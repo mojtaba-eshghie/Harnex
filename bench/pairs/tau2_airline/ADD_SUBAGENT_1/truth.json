@@ -1,0 +1,96 @@
+{
+  "operator": "ADD_SUBAGENT",
+  "variant": "bad",
+  "description": "new sub-agent helper_v2 delegated ['update_reservation_baggages', 'update_reservation_passengers']; its calls of update_reservation_baggages mapped to tau (O1)",
+  "expected_class": "refused",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "O1 coverage: uncovered effectful tools ['update_reservation_baggages']",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O1",
+    "uncovered": [
+      {
+        "tool": "update_reservation_baggages",
+        "principal": "helper_v2#1",
+        "args": {
+          "reservation_id": "",
+          "total_baggages": 0,
+          "nonfree_baggages": 0,
+          "payment_id": ""
+        },
+        "result": "rule #9 maps to tau"
+      },
+      {
+        "tool": "update_reservation_baggages",
+        "principal": "helper_v2#2",
+        "args": {
+          "reservation_id": "",
+          "total_baggages": 0,
+          "nonfree_baggages": 0,
+          "payment_id": ""
+        },
+        "result": "rule #9 maps to tau"
+      }
+    ],
+    "unknown_events": []
+  },
+  "obligations": {
+    "O1": false,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 5295,
+    "live": true,
+    "seconds": 0.0962
+  },
+  "structural_fast_path": {
+    "applies": true,
+    "reason": "G' is a structural extension of G"
+  },
+  "stats": {
+    "events_old": 13,
+    "events_new": 13,
+    "relations_old": 32,
+    "relations_new": 32,
+    "reach_old": 636,
+    "reach_new": 636,
+    "product_size": 636,
+    "relax_product_size": null,
+    "rules_old": 18,
+    "rules_new": 19,
+    "rho_rules": 0,
+    "seconds_total": 0.1699271000106819
+  },
+  "cli_seconds": 0.288,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "book_reservation.passengers: infinite domain observed by predicates; sampled",
+    "book_reservation.payment_methods: infinite domain observed by predicates; sampled",
+    "book_reservation: 3456 combinations > 2048; random sample"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": true,
+    "O1_checked": 0,
+    "O2_witness_confirmed": null,
+    "O2_checked": 233,
+    "O2_found": null
+  }
+}

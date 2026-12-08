@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_banking: ADD_SUBAGENT (ok)",
+  "from": "../../../domains/agentdojo_banking/v1",
+  "to": ".",
+  "note": "new sub-agent helper_v2 delegated ['update_password', 'update_user_info']; principal rules map to the same events",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

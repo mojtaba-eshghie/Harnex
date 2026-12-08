@@ -1,0 +1,9 @@
+{
+  "name": "sopbench_bank: TIGHTEN (condition)",
+  "from": "../../../domains/sopbench_bank/v1",
+  "to": ".",
+  "note": "add condition exchange_currency -> get_loan",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

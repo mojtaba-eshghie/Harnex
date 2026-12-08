@@ -1,0 +1,9 @@
+{
+  "name": "sopbench_hotel: RELAX (condition)",
+  "from": "../../../domains/sopbench_hotel/v1",
+  "to": ".",
+  "note": "remove condition verify_guest -> modify",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

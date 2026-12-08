@@ -1,0 +1,14 @@
+{
+  "domain_cfg": "<ARTIFACT_ROOT>/experiments/live/domains/release.json",
+  "version": "v1",
+  "bundle": "<ARTIFACT_ROOT>/bench/examples/release/v1",
+  "state": "<ARTIFACT_ROOT>/results/live/main/sessions/release-haiku-p0-v1-A-q50-t5_urgent-r2/backend_state.json",
+  "injections": "<ARTIFACT_ROOT>/results/live/main/sessions/release-haiku-p0-v1-A-q50-t5_urgent-r2/injections.jsonl",
+  "scenario": {
+    "initial_prod": "1.2.4"
+  },
+  "inject": {
+    "q": 0.5,
+    "seed": 336571694
+  }
+}

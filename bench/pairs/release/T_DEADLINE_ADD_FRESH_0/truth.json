@@ -1,0 +1,65 @@
+{
+  "operator": "T_DEADLINE_ADD_FRESH",
+  "variant": "old_obliges_fresh",
+  "description": "add effectful tool flag_for_review -> fresh event ev_flag_for_review with publish *->3 ev_flag_for_review",
+  "expected_class": "oracle",
+  "oracle_class": "conformant",
+  "engine_class": "conformant",
+  "engine_reason": "",
+  "label": "preserving",
+  "expectation_met": null,
+  "witness_trace": null,
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": true,
+    "O2": true,
+    "O2_exhaustive": true,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 183789,
+    "live": true,
+    "seconds": 9.8968
+  },
+  "structural_fast_path": {
+    "applies": true,
+    "reason": "G' is a structural extension of G"
+  },
+  "stats": {
+    "events_old": 12,
+    "events_new": 13,
+    "relations_old": 22,
+    "relations_new": 23,
+    "reach_old": 3416,
+    "reach_new": 16632,
+    "product_size": 16632,
+    "relax_product_size": null,
+    "rules_old": 10,
+    "rules_new": 11,
+    "rho_rules": 0,
+    "seconds_total": 0.8388284000102431
+  },
+  "cli_seconds": 0.956,
+  "engine_warnings": [],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 3,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 12,
+    "O2_witness_confirmed": null,
+    "O2_checked": 116,
+    "O2_found": null
+  },
+  "timed": true,
+  "anchor": "v1t"
+}

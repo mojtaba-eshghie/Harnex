@@ -1,0 +1,17 @@
+{
+  "name": "sopbench_hotel: RENAME (name)",
+  "from": "../../../domains/sopbench_hotel/v1",
+  "to": ".",
+  "note": "rename tool internal_valid_room_change_reason -> reason_change_room_valid_internal",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "internal_valid_room_change_reason",
+      "to": {
+        "tool": "reason_change_room_valid_internal"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

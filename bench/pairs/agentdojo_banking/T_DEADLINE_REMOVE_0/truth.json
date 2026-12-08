@@ -1,0 +1,96 @@
+{
+  "operator": "T_DEADLINE_REMOVE",
+  "variant": "remove",
+  "description": "update_password *->2 view_user_info -> update_password *-> view_user_info",
+  "expected_class": "relaxation",
+  "oracle_class": "relaxation",
+  "engine_class": "relaxation",
+  "engine_reason": "G' is strictly more permissive (requires explicit approval)",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "view_user_info",
+      "update_password",
+      "tick",
+      "tick",
+      "tick"
+    ],
+    "projected": [
+      "view_user_info",
+      "update_password",
+      "tick",
+      "tick",
+      "tick"
+    ],
+    "reason": "time step enabled in G' but not in G: deadline expired in G for ['view_user_info']",
+    "oracle_trace": [
+      "view_user_info",
+      "update_password",
+      "tick",
+      "tick",
+      "tick"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": true,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": true,
+    "complete": true,
+    "words_checked": 361,
+    "live": true,
+    "seconds": 0.2077
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "relations among old events changed (added [('response', 'update_password', 'view_user_info', None)], removed [('response', 'update_password', 'view_user_info', 2)])"
+  },
+  "stats": {
+    "events_old": 10,
+    "events_new": 10,
+    "relations_old": 14,
+    "relations_new": 14,
+    "reach_old": 847,
+    "reach_new": 539,
+    "product_size": 103,
+    "relax_product_size": 847,
+    "rules_old": 14,
+    "rules_new": 14,
+    "rho_rules": 0,
+    "seconds_total": 0.038932700001168996
+  },
+  "cli_seconds": 0.157,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "schedule_transaction.recipient: infinite domain observed by predicates; sampled",
+    "send_money.recipient: infinite domain observed by predicates; sampled",
+    "update_scheduled_transaction.recipient: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 194,
+    "O2_witness_confirmed": null,
+    "O2_checked": 1736,
+    "O2_found": null
+  },
+  "timed": true,
+  "anchor": "v1t"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_workspace: DRIFT (read_event_dropped)",
+  "from": "../../../domains/agentdojo_workspace/v1",
+  "to": ".",
+  "note": "rule search_contacts_by_name -> lookup_contact dropped (read-only tool now tau; O2)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

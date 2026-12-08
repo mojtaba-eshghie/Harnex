@@ -1,0 +1,19 @@
+Source,Corpus file,Collected,Eligible,RQ2a,v1-accepted,RQ3 sessions,RQ3 cuts/pair
+agentdojo,agentdojo_banking,6918,6918,6918,4068,300,848
+agentdojo,agentdojo_slack,5453,5453,5453,2453,300,1822
+agentdojo,agentdojo_travel,6946,0,0,0,0,0
+agentdojo,agentdojo_workspace,15496,15496,15496,9840,300,645
+forge,forge_agentdojo_banking,240,0,0,0,0,0
+forge,forge_agentdojo_slack,840,0,0,0,0,0
+forge,forge_agentdojo_travel,650,0,0,0,0,0
+forge,forge_agentdojo_workspace,600,0,0,0,0,0
+sopbench,sopbench_bank,9991,9991,9991,6299,300,1075
+sopbench,sopbench_dmv,6202,0,0,0,0,0
+sopbench,sopbench_hotel,10517,10517,10517,4469,300,1476
+sopbench,sopbench_library,4858,0,0,0,0,0
+tau1,tau1_airline,600,600,600,428,300,1857
+tau1,tau1_retail,1380,1380,1380,1271,300,2184
+tau2,tau2_airline,800,800,800,636,300,2219
+tau2,tau2_retail,1824,1824,1824,1641,300,2250
+tau2,tau2_telecom,8208,8208,8208,6165,300,3360
+total,,81523,61187,61187,37270,3000,17736

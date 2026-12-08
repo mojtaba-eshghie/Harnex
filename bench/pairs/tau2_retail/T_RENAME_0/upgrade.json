@@ -1,0 +1,17 @@
+{
+  "name": "tau2_retail: T_RENAME (name)",
+  "from": "../../../domains/tau2_retail/v1t",
+  "to": ".",
+  "note": "rename tool modify_pending_order_items -> items_order_pending_modify (timed anchor v1t; timing constants unchanged)",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "modify_pending_order_items",
+      "to": {
+        "tool": "items_order_pending_modify"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

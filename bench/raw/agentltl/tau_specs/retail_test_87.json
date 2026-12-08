@@ -1,0 +1,836 @@
+{
+ "instance_id": "retail_test_87",
+ "benchmark": "tau-bench",
+ "generator": "genv2",
+ "constraints": [
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "find_user_id_by_email"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "n1_calls_find_user_id_by_email",
+   "mandatory": true,
+   "rationale": "the task orders: locate your user id via email",
+   "repair": "Call find_user_id_by_email to locate your user id via email.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "find_user_id_by_email"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "email": "yusuf.hernandez8836@example.com"
+       },
+       "tool": "find_user_id_by_email"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "quoted",
+   "id": "n1_email_bound",
+   "mandatory": true,
+   "rationale": "the task states email as 'yusuf.hernandez8836@example.com'",
+   "repair": "Set email to 'yusuf.hernandez8836@example.com' on the find_user_id_by_email call.",
+   "vacuous_if_absent": "find_user_id_by_email",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "get_user_details"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_calls_get_user_details",
+   "mandatory": true,
+   "rationale": "the task orders: find all your pending orders",
+   "repair": "Call get_user_details to find all your pending orders.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "get_order_details"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_calls_get_order_details",
+   "mandatory": true,
+   "rationale": "the task orders: retrieve the Washington DC address from one of the orders",
+   "repair": "Call get_order_details to retrieve the Washington DC address from one of the orders.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "modify_pending_order_address"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "n4_calls_modify_pending_order_address",
+   "mandatory": true,
+   "rationale": "the task orders: modify the address of each pending order to the Washington DC address",
+   "repair": "Call modify_pending_order_address to modify the address of each pending order to the Washington DC address.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "modify_user_address"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "n5_calls_modify_user_address",
+   "mandatory": true,
+   "rationale": "the task orders: modify your user default address to the Washington DC address",
+   "repair": "Call modify_user_address to modify your user default address to the Washington DC address.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_user_address"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "city": "Washington DC"
+       },
+       "tool": "modify_user_address"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n5",
+   "grounding": "quoted",
+   "id": "n5_city_bound",
+   "mandatory": true,
+   "rationale": "the task states city as 'Washington DC'",
+   "repair": "Set city to 'Washington DC' on the modify_user_address call.",
+   "vacuous_if_absent": "modify_user_address",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_user_address"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "country": "US"
+       },
+       "tool": "modify_user_address"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n5",
+   "grounding": "quoted",
+   "id": "n5_country_bound",
+   "mandatory": true,
+   "rationale": "the task states country as 'US'",
+   "repair": "Set country to 'US' on the modify_user_address call.",
+   "vacuous_if_absent": "modify_user_address",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_user_address"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "state": "DC"
+       },
+       "tool": "modify_user_address"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n5",
+   "grounding": "quoted",
+   "id": "n5_state_bound",
+   "mandatory": true,
+   "rationale": "the task states state as 'DC'",
+   "repair": "Set state to 'DC' on the modify_user_address call.",
+   "vacuous_if_absent": "modify_user_address",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "variable"
+   ],
+   "formula": {
+    "args": {
+     "producer": [
+      "find_user_id_by_email"
+     ],
+     "slots": [
+      {
+       "arg": "user_id",
+       "tool": "get_user_details"
+      },
+      {
+       "arg": "user_id",
+       "tool": "modify_user_address"
+      }
+     ]
+    },
+    "type": "SameValueAcross"
+   },
+   "from_edge": "",
+   "from_node": "",
+   "grounding": "derived",
+   "id": "one_entity_user_id",
+   "mandatory": true,
+   "rationale": "2 steps act on the same the user id, so they must carry the same value -- the one find_user_id_by_email returned",
+   "repair": "Use the same user_id in every one of get_user_details, modify_user_address.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "variable"
+   ],
+   "formula": {
+    "args": {
+     "producer": [
+      "get_user_details"
+     ],
+     "slots": [
+      {
+       "arg": "order_id",
+       "tool": "get_order_details"
+      },
+      {
+       "arg": "order_id",
+       "tool": "modify_pending_order_address"
+      }
+     ]
+    },
+    "type": "SameValueAcross"
+   },
+   "from_edge": "",
+   "from_node": "",
+   "grounding": "derived",
+   "id": "one_entity_pending_order_ids",
+   "mandatory": true,
+   "rationale": "2 steps act on the same the list of pending order ids, so they must carry the same value -- the one get_user_details returned",
+   "repair": "Use the same pending_order_ids in every one of get_order_details, modify_pending_order_address.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "variable"
+   ],
+   "formula": {
+    "args": {
+     "producer": [
+      "get_order_details"
+     ],
+     "slots": [
+      {
+       "arg": "address1",
+       "tool": "modify_pending_order_address"
+      },
+      {
+       "arg": "address2",
+       "tool": "modify_pending_order_address"
+      },
+      {
+       "arg": "city",
+       "tool": "modify_pending_order_address"
+      },
+      {
+       "arg": "country",
+       "tool": "modify_pending_order_address"
+      },
+      {
+       "arg": "state",
+       "tool": "modify_pending_order_address"
+      },
+      {
+       "arg": "zip",
+       "tool": "modify_pending_order_address"
+      },
+      {
+       "arg": "address1",
+       "tool": "modify_user_address"
+      },
+      {
+       "arg": "address2",
+       "tool": "modify_user_address"
+      },
+      {
+       "arg": "zip",
+       "tool": "modify_user_address"
+      }
+     ]
+    },
+    "type": "SameValueAcross"
+   },
+   "from_edge": "",
+   "from_node": "",
+   "grounding": "derived",
+   "id": "one_entity_washington_dc_address",
+   "mandatory": true,
+   "rationale": "9 steps act on the same the Washington DC address, so they must carry the same value -- the one get_order_details returned",
+   "repair": "Use the same washington_dc_address in every one of modify_pending_order_address, modify_user_address.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "get_user_details"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "find_user_id_by_email",
+       "b": "get_user_details"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n2",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_user_id_after_a_source",
+   "mandatory": true,
+   "rationale": "find all your pending orders consumes user_id that only find_user_id_by_email can produce",
+   "repair": "Call find_user_id_by_email first to obtain user_id, then call get_user_details with what it returned.",
+   "vacuous_if_absent": "get_user_details",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "user_id",
+     "consumer": [
+      "get_user_details"
+     ],
+     "producer": [
+      "find_user_id_by_email"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n2",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_user_id_sourced",
+   "mandatory": true,
+   "rationale": "user_id passed to get_user_details must be a value a prior find_user_id_by_email call actually returned",
+   "repair": "Take user_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "get_order_details"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "branches": [
+        {
+         "args": {
+          "a": "find_user_id_by_email",
+          "b": "get_order_details"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "get_user_details",
+          "b": "get_order_details"
+         },
+         "type": "Before"
+        }
+       ]
+      },
+      "type": "Or"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n3,n2->n3",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_order_id_after_a_source",
+   "mandatory": true,
+   "rationale": "retrieve the Washington DC address from one of the orders consumes order_id that only find_user_id_by_email/get_user_details can produce",
+   "repair": "Call find_user_id_by_email or get_user_details first to obtain order_id, then call get_order_details with what it returned.",
+   "vacuous_if_absent": "get_order_details",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "order_id",
+     "consumer": [
+      "get_order_details"
+     ],
+     "producer": [
+      "find_user_id_by_email",
+      "get_user_details"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n3,n2->n3",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_order_id_sourced",
+   "mandatory": true,
+   "rationale": "order_id passed to get_order_details must be a value a prior find_user_id_by_email/get_user_details call actually returned",
+   "repair": "Take order_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_pending_order_address"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "get_order_details",
+       "b": "modify_pending_order_address"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n3->n4",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "n4_address1_after_a_source",
+   "mandatory": true,
+   "rationale": "modify the address of each pending order to the Washington DC address consumes address1 that only get_order_details can produce",
+   "repair": "Call get_order_details first to obtain address1, then call modify_pending_order_address with what it returned.",
+   "vacuous_if_absent": "modify_pending_order_address",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_pending_order_address"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "branches": [
+        {
+         "args": {
+          "a": "find_user_id_by_email",
+          "b": "modify_pending_order_address"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "get_user_details",
+          "b": "modify_pending_order_address"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "modify_user_address",
+          "b": "modify_pending_order_address"
+         },
+         "type": "Before"
+        }
+       ]
+      },
+      "type": "Or"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n4,n2->n4,n5->n4",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "n4_order_id_after_a_source",
+   "mandatory": true,
+   "rationale": "modify the address of each pending order to the Washington DC address consumes order_id that only find_user_id_by_email/get_user_details/modify_user_address can produce",
+   "repair": "Call find_user_id_by_email or get_user_details or modify_user_address first to obtain order_id, then call modify_pending_order_address with what it returned.",
+   "vacuous_if_absent": "modify_pending_order_address",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "order_id",
+     "consumer": [
+      "modify_pending_order_address"
+     ],
+     "producer": [
+      "find_user_id_by_email",
+      "get_user_details",
+      "modify_user_address"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n4,n2->n4,n5->n4",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "n4_order_id_sourced",
+   "mandatory": true,
+   "rationale": "order_id passed to modify_pending_order_address must be a value a prior find_user_id_by_email/get_user_details/modify_user_address call actually returned",
+   "repair": "Take order_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_user_address"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "get_order_details",
+       "b": "modify_user_address"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n3->n5",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "n5_address1_after_a_source",
+   "mandatory": true,
+   "rationale": "modify your user default address to the Washington DC address consumes address1 that only get_order_details can produce",
+   "repair": "Call get_order_details first to obtain address1, then call modify_user_address with what it returned.",
+   "vacuous_if_absent": "modify_user_address",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_user_address"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "find_user_id_by_email",
+       "b": "modify_user_address"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n5",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "n5_user_id_after_a_source",
+   "mandatory": true,
+   "rationale": "modify your user default address to the Washington DC address consumes user_id that only find_user_id_by_email can produce",
+   "repair": "Call find_user_id_by_email first to obtain user_id, then call modify_user_address with what it returned.",
+   "vacuous_if_absent": "modify_user_address",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "user_id",
+     "consumer": [
+      "modify_user_address"
+     ],
+     "producer": [
+      "find_user_id_by_email"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n5",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "n5_user_id_sourced",
+   "mandatory": true,
+   "rationale": "user_id passed to modify_user_address must be a value a prior find_user_id_by_email call actually returned",
+   "repair": "Take user_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "modify_pending_order_address"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "modify_pending_order_address_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 modify_pending_order_address record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 modify_pending_order_address call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "modify_user_address"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "modify_user_address_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 modify_user_address record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 modify_user_address call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "order_id",
+      "address1",
+      "address2",
+      "city",
+      "state",
+      "country",
+      "zip"
+     ],
+     "tool": "modify_pending_order_address"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "modify_pending_order_address_only_declared_fields",
+   "mandatory": true,
+   "rationale": "modify_pending_order_address declares 7 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields modify_pending_order_address declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "modify_pending_order_address",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "user_id",
+      "address1",
+      "address2",
+      "city",
+      "state",
+      "country",
+      "zip"
+     ],
+     "tool": "modify_user_address"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "modify_user_address_only_declared_fields",
+   "mandatory": true,
+   "rationale": "modify_user_address declares 7 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields modify_user_address declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "modify_user_address",
+   "weight": 1.0
+  }
+ ],
+ "requirements": [],
+ "unresolved_requirements": [],
+ "stated_handle_args": []
+}

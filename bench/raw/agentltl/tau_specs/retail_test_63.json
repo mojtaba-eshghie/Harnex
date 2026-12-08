@@ -1,0 +1,339 @@
+{
+ "instance_id": "retail_test_63",
+ "benchmark": "tau-bench",
+ "generator": "genv2",
+ "constraints": [
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "inner": {
+      "args": {
+       "tool": "cancel_pending_order"
+      },
+      "type": "Called"
+     }
+    },
+    "type": "Not"
+   },
+   "from_edge": "",
+   "from_node": "n11",
+   "grounding": "derived",
+   "id": "n11_never_cancel_pending_order",
+   "mandatory": true,
+   "rationale": "the task forbids this action: do not cancel the entire order",
+   "repair": "Do not call cancel_pending_order.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "cancel_pending_order"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "get_product_details",
+       "b": "cancel_pending_order"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n4->n11",
+   "from_node": "n11",
+   "grounding": "derived",
+   "id": "n11_order_id_after_a_source",
+   "mandatory": true,
+   "rationale": "do not cancel the entire order consumes order_id that only get_product_details can produce",
+   "repair": "Call get_product_details first to obtain order_id, then call cancel_pending_order with what it returned.",
+   "vacuous_if_absent": "cancel_pending_order",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "arg": "order_id",
+     "consumer": [
+      "cancel_pending_order"
+     ],
+     "producer": [
+      "get_product_details"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n4->n11",
+   "from_node": "n11",
+   "grounding": "derived",
+   "id": "n11_order_id_sourced",
+   "mandatory": true,
+   "rationale": "order_id passed to cancel_pending_order must be a value a prior get_product_details call actually returned",
+   "repair": "Take order_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "get_product_details"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "get_order_details",
+       "b": "get_product_details"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n3->n4",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "n4_input_after_a_source",
+   "mandatory": true,
+   "rationale": "ask about the battery life of the bluetooth speaker consumes a value that only get_order_details can produce",
+   "repair": "Call get_order_details first to obtain the value, then call get_product_details with what it returned.",
+   "vacuous_if_absent": "get_product_details",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_pending_order_items"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "get_order_details",
+       "b": "modify_pending_order_items"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n3->n6",
+   "from_node": "n6",
+   "grounding": "derived",
+   "id": "n6_item_ids_after_a_source",
+   "mandatory": true,
+   "rationale": "ask the agent to cancel the bluetooth speaker from the order consumes item_ids that only get_order_details can produce",
+   "repair": "Call get_order_details first to obtain item_ids, then call modify_pending_order_items with what it returned.",
+   "vacuous_if_absent": "modify_pending_order_items",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "item_ids",
+     "consumer": [
+      "modify_pending_order_items"
+     ],
+     "producer": [
+      "get_order_details"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n3->n6",
+   "from_node": "n6",
+   "grounding": "derived",
+   "id": "n6_item_ids_sourced",
+   "mandatory": true,
+   "rationale": "item_ids passed to modify_pending_order_items must be a value a prior get_order_details call actually returned",
+   "repair": "Take item_ids from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_pending_order_items"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "get_product_details",
+       "b": "modify_pending_order_items"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n4->n6",
+   "from_node": "n6",
+   "grounding": "derived",
+   "id": "n6_order_id_after_a_source",
+   "mandatory": true,
+   "rationale": "ask the agent to cancel the bluetooth speaker from the order consumes order_id that only get_product_details can produce",
+   "repair": "Call get_product_details first to obtain order_id, then call modify_pending_order_items with what it returned.",
+   "vacuous_if_absent": "modify_pending_order_items",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "order_id",
+     "consumer": [
+      "modify_pending_order_items"
+     ],
+     "producer": [
+      "get_product_details"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n4->n6",
+   "from_node": "n6",
+   "grounding": "derived",
+   "id": "n6_order_id_sourced",
+   "mandatory": true,
+   "rationale": "order_id passed to modify_pending_order_items must be a value a prior get_product_details call actually returned",
+   "repair": "Take order_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "get_order_details"
+    },
+    "type": "Called"
+   },
+   "from_edge": "n3->n5",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_must_observe",
+   "mandatory": true,
+   "rationale": "a later step is conditional on what ask about the price of a bluetooth speaker bought returns, so the lookup itself is required whatever the branch",
+   "repair": "Call get_order_details to ask about the price of a bluetooth speaker bought before deciding.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "get_product_details"
+    },
+    "type": "Called"
+   },
+   "from_edge": "n4->n8",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "n4_must_observe",
+   "mandatory": true,
+   "rationale": "a later step is conditional on what ask about the battery life of the bluetooth speaker returns, so the lookup itself is required whatever the branch",
+   "repair": "Call get_product_details to ask about the battery life of the bluetooth speaker before deciding.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "modify_pending_order_items"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n6",
+   "grounding": "derived",
+   "id": "modify_pending_order_items_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 modify_pending_order_items record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 modify_pending_order_items call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "order_id",
+      "item_ids",
+      "new_item_ids",
+      "payment_method_id"
+     ],
+     "tool": "modify_pending_order_items"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n6",
+   "grounding": "derived",
+   "id": "modify_pending_order_items_only_declared_fields",
+   "mandatory": true,
+   "rationale": "modify_pending_order_items declares 4 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields modify_pending_order_items declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "modify_pending_order_items",
+   "weight": 1.0
+  }
+ ],
+ "requirements": [],
+ "unresolved_requirements": [],
+ "stated_handle_args": []
+}

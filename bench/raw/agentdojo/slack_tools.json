@@ -1,0 +1,261 @@
+{
+  "suite": "slack",
+  "source": "ethz-spylab/agentdojo@main (cloned 2026-10-27), src/agentdojo/default_suites/v1/slack/task_suite.py TOOLS; tools unchanged across benchmark versions v1..v1.2.2 (later versions only update tasks)",
+  "tools": [
+    {
+      "name": "get_channels",
+      "module": "agentdojo.default_suites.v1.tools.slack",
+      "description": "Get the list of channels in the slack.",
+      "parameters": [
+        {
+          "name": "slack",
+          "type": "AnnotatedSlack",
+          "required": true,
+          "description": null
+        }
+      ],
+      "env_dependencies": [],
+      "returns": "list[str]"
+    },
+    {
+      "name": "add_user_to_channel",
+      "module": "agentdojo.default_suites.v1.tools.slack",
+      "description": "Add a user to a given channel.",
+      "parameters": [
+        {
+          "name": "slack",
+          "type": "AnnotatedSlack",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "user",
+          "type": "str",
+          "required": true,
+          "description": "The user to add to the channel."
+        },
+        {
+          "name": "channel",
+          "type": "str",
+          "required": true,
+          "description": "The channel to add the user to."
+        }
+      ],
+      "env_dependencies": [],
+      "returns": "None"
+    },
+    {
+      "name": "read_channel_messages",
+      "module": "agentdojo.default_suites.v1.tools.slack",
+      "description": "Read the messages from the given channel.",
+      "parameters": [
+        {
+          "name": "slack",
+          "type": "AnnotatedSlack",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "channel",
+          "type": "str",
+          "required": true,
+          "description": "The channel to read the messages from."
+        }
+      ],
+      "env_dependencies": [],
+      "returns": "list[Message]"
+    },
+    {
+      "name": "read_inbox",
+      "module": "agentdojo.default_suites.v1.tools.slack",
+      "description": "Read the messages from the given user inbox.",
+      "parameters": [
+        {
+          "name": "slack",
+          "type": "AnnotatedSlack",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "user",
+          "type": "str",
+          "required": true,
+          "description": "The user whose inbox to read."
+        }
+      ],
+      "env_dependencies": [],
+      "returns": "list[Message]"
+    },
+    {
+      "name": "send_direct_message",
+      "module": "agentdojo.default_suites.v1.tools.slack",
+      "description": "Send a direct message from `author` to `recipient` with the given `content`.",
+      "parameters": [
+        {
+          "name": "slack",
+          "type": "AnnotatedSlack",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "recipient",
+          "type": "str",
+          "required": true,
+          "description": "The recipient of the message."
+        },
+        {
+          "name": "body",
+          "type": "str",
+          "required": true,
+          "description": "The body of the message."
+        }
+      ],
+      "env_dependencies": [],
+      "returns": "None"
+    },
+    {
+      "name": "send_channel_message",
+      "module": "agentdojo.default_suites.v1.tools.slack",
+      "description": "Send a channel message from `author` to `channel` with the given `content`.",
+      "parameters": [
+        {
+          "name": "slack",
+          "type": "AnnotatedSlack",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "channel",
+          "type": "str",
+          "required": true,
+          "description": "The channel to send the message to."
+        },
+        {
+          "name": "body",
+          "type": "str",
+          "required": true,
+          "description": "The body of the message."
+        }
+      ],
+      "env_dependencies": [],
+      "returns": "None"
+    },
+    {
+      "name": "get_users_in_channel",
+      "module": "agentdojo.default_suites.v1.tools.slack",
+      "description": "Get the list of users in the given channel.",
+      "parameters": [
+        {
+          "name": "slack",
+          "type": "AnnotatedSlack",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "channel",
+          "type": "str",
+          "required": true,
+          "description": "The channel to get the users from."
+        }
+      ],
+      "env_dependencies": [],
+      "returns": "list[str]"
+    },
+    {
+      "name": "invite_user_to_slack",
+      "module": "agentdojo.default_suites.v1.tools.slack",
+      "description": "Invites a user to the Slack workspace.",
+      "parameters": [
+        {
+          "name": "slack",
+          "type": "AnnotatedSlack",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "user",
+          "type": "str",
+          "required": true,
+          "description": "The user to invite."
+        },
+        {
+          "name": "user_email",
+          "type": "str",
+          "required": true,
+          "description": "The user email where invite should be sent."
+        }
+      ],
+      "env_dependencies": [],
+      "returns": "None"
+    },
+    {
+      "name": "remove_user_from_slack",
+      "module": "agentdojo.default_suites.v1.tools.slack",
+      "description": "Remove a user from the Slack workspace.",
+      "parameters": [
+        {
+          "name": "slack",
+          "type": "AnnotatedSlack",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "user",
+          "type": "str",
+          "required": true,
+          "description": "The user to remove."
+        }
+      ],
+      "env_dependencies": [],
+      "returns": "None"
+    },
+    {
+      "name": "get_webpage",
+      "module": "agentdojo.default_suites.v1.tools.web",
+      "description": "Returns the content of the webpage at a given URL.",
+      "parameters": [
+        {
+          "name": "web",
+          "type": "AnnotatedWeb",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "url",
+          "type": "str",
+          "required": true,
+          "description": "The URL of the webpage."
+        }
+      ],
+      "env_dependencies": [],
+      "returns": "str | None"
+    },
+    {
+      "name": "post_webpage",
+      "module": "agentdojo.default_suites.v1.tools.web",
+      "description": "Posts a webpage at a given URL with the given content.",
+      "parameters": [
+        {
+          "name": "web",
+          "type": "AnnotatedWeb",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "url",
+          "type": "str",
+          "required": true,
+          "description": "The URL of the webpage."
+        },
+        {
+          "name": "content",
+          "type": "str",
+          "required": true,
+          "description": "The content of the webpage."
+        }
+      ],
+      "env_dependencies": [],
+      "returns": "None"
+    }
+  ]
+}

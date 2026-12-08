@@ -1,0 +1,67 @@
+{
+  "operator": "ADD_TOOL_EFFECTFUL_MAPPED",
+  "variant": "condition+response",
+  "description": "add effectful tool export_report -> fresh event ev_export_report with [('condition', 'ev_export_report', 'list_members'), ('response', 'ev_export_report', 'list_members')] (no include/exclude from fresh)",
+  "expected_class": "conformant",
+  "oracle_class": "conformant",
+  "engine_class": "conformant_sampled",
+  "engine_reason": "O1-O4 hold, but O1/O2 sampled argument domains (not exhaustive)",
+  "label": "preserving",
+  "expectation_met": true,
+  "witness_trace": null,
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 31233,
+    "live": true,
+    "seconds": 0.4422
+  },
+  "structural_fast_path": {
+    "applies": true,
+    "reason": "G' is a structural extension of G"
+  },
+  "stats": {
+    "events_old": 13,
+    "events_new": 14,
+    "relations_old": 10,
+    "relations_new": 12,
+    "reach_old": 1392,
+    "reach_new": 2784,
+    "product_size": 2784,
+    "relax_product_size": null,
+    "rules_old": 12,
+    "rules_new": 13,
+    "rho_rules": 0,
+    "seconds_total": 0.07136239996179938
+  },
+  "cli_seconds": 0.178,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "invite_user_to_slack.user_email: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 70,
+    "O2_witness_confirmed": null,
+    "O2_checked": 854,
+    "O2_found": null
+  }
+}

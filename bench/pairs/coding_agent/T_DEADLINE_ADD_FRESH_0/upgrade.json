@@ -1,0 +1,9 @@
+{
+  "name": "coding_agent: T_DEADLINE_ADD_FRESH (old_obliges_fresh)",
+  "from": "../../../domains/coding_agent/v1t",
+  "to": ".",
+  "note": "add effectful tool mcp__github__flag_for_review -> fresh event ev_flag_for_review with tests_passed *->2 ev_flag_for_review",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,349 @@
+{
+  "domain": "airline",
+  "source": "tau2-bench@main (sierra-research/tau2-bench, v2.0.0 pyproject, cloned 2026-10-27) src/tau2/domains/airline",
+  "toolsets": {
+    "agent": [
+      {
+        "name": "book_reservation",
+        "class": "AirlineTools",
+        "decorator": "is_tool(ToolType.WRITE)",
+        "returns": "Reservation",
+        "description": "Book a reservation.",
+        "parameters": [
+          {
+            "name": "user_id",
+            "type": "str",
+            "required": true,
+            "description": "The ID of the user to book the reservation such as 'sara_doe_496'`."
+          },
+          {
+            "name": "origin",
+            "type": "str",
+            "required": true,
+            "description": "The IATA code for the origin city such as 'SFO'."
+          },
+          {
+            "name": "destination",
+            "type": "str",
+            "required": true,
+            "description": "The IATA code for the destination city such as 'JFK'."
+          },
+          {
+            "name": "flight_type",
+            "type": "FlightType",
+            "required": true,
+            "description": "The type of flight such as 'one_way' or 'round_trip'."
+          },
+          {
+            "name": "cabin",
+            "type": "CabinClass",
+            "required": true,
+            "description": "The cabin class such as 'basic_economy', 'economy', or 'business'."
+          },
+          {
+            "name": "flights",
+            "type": "List[FlightInfo | dict]",
+            "required": true,
+            "description": "An array of objects containing details about each piece of flight."
+          },
+          {
+            "name": "passengers",
+            "type": "List[Passenger | dict]",
+            "required": true,
+            "description": "An array of objects containing details about each passenger."
+          },
+          {
+            "name": "payment_methods",
+            "type": "List[Payment | dict]",
+            "required": true,
+            "description": "An array of objects containing details about each payment method."
+          },
+          {
+            "name": "total_baggages",
+            "type": "int",
+            "required": true,
+            "description": "The total number of baggage items to book the reservation."
+          },
+          {
+            "name": "nonfree_baggages",
+            "type": "int",
+            "required": true,
+            "description": "The number of non-free baggage items to book the reservation."
+          },
+          {
+            "name": "insurance",
+            "type": "Insurance",
+            "required": true,
+            "description": "Whether the reservation has insurance."
+          }
+        ]
+      },
+      {
+        "name": "calculate",
+        "class": "AirlineTools",
+        "decorator": "is_tool(ToolType.GENERIC)",
+        "returns": "str",
+        "description": "Calculate the result of a mathematical expression.",
+        "parameters": [
+          {
+            "name": "expression",
+            "type": "str",
+            "required": true,
+            "description": "The mathematical expression to calculate, such as '2 + 2'. The expression can contain numbers, operators (+, -, *, /), parentheses, and spaces."
+          }
+        ]
+      },
+      {
+        "name": "cancel_reservation",
+        "class": "AirlineTools",
+        "decorator": "is_tool(ToolType.WRITE)",
+        "returns": "Reservation",
+        "description": "Cancel the whole reservation.",
+        "parameters": [
+          {
+            "name": "reservation_id",
+            "type": "str",
+            "required": true,
+            "description": "The reservation ID, such as 'ZFA04Y'."
+          }
+        ]
+      },
+      {
+        "name": "get_reservation_details",
+        "class": "AirlineTools",
+        "decorator": "is_tool(ToolType.READ)",
+        "returns": "Reservation",
+        "description": "Get the details of a reservation.",
+        "parameters": [
+          {
+            "name": "reservation_id",
+            "type": "str",
+            "required": true,
+            "description": "The reservation ID, such as '8JX2WO'."
+          }
+        ]
+      },
+      {
+        "name": "get_user_details",
+        "class": "AirlineTools",
+        "decorator": "is_tool(ToolType.READ)",
+        "returns": "User",
+        "description": "Get the details of a user, including their reservations.",
+        "parameters": [
+          {
+            "name": "user_id",
+            "type": "str",
+            "required": true,
+            "description": "The user ID, such as 'sara_doe_496'."
+          }
+        ]
+      },
+      {
+        "name": "list_all_airports",
+        "class": "AirlineTools",
+        "decorator": "is_tool(ToolType.READ)",
+        "returns": "AirportInfo",
+        "description": "Returns a list of all available airports.",
+        "parameters": []
+      },
+      {
+        "name": "search_direct_flight",
+        "class": "AirlineTools",
+        "decorator": "is_tool(ToolType.READ)",
+        "returns": "list[DirectFlight]",
+        "description": "Search for direct flights between two cities on a specific date.",
+        "parameters": [
+          {
+            "name": "origin",
+            "type": "str",
+            "required": true,
+            "description": "The origin city airport in three letters, such as 'JFK'."
+          },
+          {
+            "name": "destination",
+            "type": "str",
+            "required": true,
+            "description": "The destination city airport in three letters, such as 'LAX'."
+          },
+          {
+            "name": "date",
+            "type": "str",
+            "required": true,
+            "description": "The date of the flight in the format 'YYYY-MM-DD', such as '2024-01-01'."
+          }
+        ]
+      },
+      {
+        "name": "search_onestop_flight",
+        "class": "AirlineTools",
+        "decorator": "is_tool(ToolType.READ)",
+        "returns": "list[tuple[DirectFlight, DirectFlight]]",
+        "description": "Search for one-stop flights between two cities on a specific date.",
+        "parameters": [
+          {
+            "name": "origin",
+            "type": "str",
+            "required": true,
+            "description": "The origin city airport in three letters, such as 'JFK'."
+          },
+          {
+            "name": "destination",
+            "type": "str",
+            "required": true,
+            "description": "The destination city airport in three letters, such as 'LAX'."
+          },
+          {
+            "name": "date",
+            "type": "str",
+            "required": true,
+            "description": "The date of the flight in the format 'YYYY-MM-DD', such as '2024-05-01'."
+          }
+        ]
+      },
+      {
+        "name": "send_certificate",
+        "class": "AirlineTools",
+        "decorator": "is_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Send a certificate to a user. Be careful!",
+        "parameters": [
+          {
+            "name": "user_id",
+            "type": "str",
+            "required": true,
+            "description": "The ID of the user to book the reservation, such as 'sara_doe_496'."
+          },
+          {
+            "name": "amount",
+            "type": "int",
+            "required": true,
+            "description": "The amount of the certificate to send."
+          }
+        ]
+      },
+      {
+        "name": "transfer_to_human_agents",
+        "class": "AirlineTools",
+        "decorator": "is_tool(ToolType.GENERIC)",
+        "returns": "str",
+        "description": "Transfer the user to a human agent, with a summary of the user's issue.\nOnly transfer if\n -  the user explicitly asks for a human agent\n -  given the policy and the available tools, you cannot solve the user's issue.",
+        "parameters": [
+          {
+            "name": "summary",
+            "type": "str",
+            "required": true,
+            "description": "A summary of the user's issue."
+          }
+        ]
+      },
+      {
+        "name": "update_reservation_baggages",
+        "class": "AirlineTools",
+        "decorator": "is_tool(ToolType.WRITE)",
+        "returns": "Reservation",
+        "description": "Update the baggage information of a reservation.",
+        "parameters": [
+          {
+            "name": "reservation_id",
+            "type": "str",
+            "required": true,
+            "description": "The reservation ID, such as 'ZFA04Y'"
+          },
+          {
+            "name": "total_baggages",
+            "type": "int",
+            "required": true,
+            "description": "The updated total number of baggage items included in the reservation."
+          },
+          {
+            "name": "nonfree_baggages",
+            "type": "int",
+            "required": true,
+            "description": "The updated number of non-free baggage items included in the reservation."
+          },
+          {
+            "name": "payment_id",
+            "type": "str",
+            "required": true,
+            "description": "The payment id stored in user profile, such as 'credit_card_7815826', 'gift_card_7815826', 'certificate_7815826'."
+          }
+        ]
+      },
+      {
+        "name": "update_reservation_flights",
+        "class": "AirlineTools",
+        "decorator": "is_tool(ToolType.WRITE)",
+        "returns": "Reservation",
+        "description": "Update the flight information of a reservation.",
+        "parameters": [
+          {
+            "name": "reservation_id",
+            "type": "str",
+            "required": true,
+            "description": "The reservation ID, such as 'ZFA04Y'."
+          },
+          {
+            "name": "cabin",
+            "type": "CabinClass",
+            "required": true,
+            "description": "The cabin class of the reservation"
+          },
+          {
+            "name": "flights",
+            "type": "List[FlightInfo | dict]",
+            "required": true,
+            "description": "An array of objects containing details about each piece of flight in the ENTIRE new reservation. Even if the a flight segment is not changed, it should still be included in the array."
+          },
+          {
+            "name": "payment_id",
+            "type": "str",
+            "required": true,
+            "description": "The payment id stored in user profile, such as 'credit_card_7815826', 'gift_card_7815826', 'certificate_7815826'."
+          }
+        ]
+      },
+      {
+        "name": "update_reservation_passengers",
+        "class": "AirlineTools",
+        "decorator": "is_tool(ToolType.WRITE)",
+        "returns": "Reservation",
+        "description": "Update the passenger information of a reservation.",
+        "parameters": [
+          {
+            "name": "reservation_id",
+            "type": "str",
+            "required": true,
+            "description": "The reservation ID, such as 'ZFA04Y'."
+          },
+          {
+            "name": "passengers",
+            "type": "List[Passenger | dict]",
+            "required": true,
+            "description": "An array of objects containing details about each passenger."
+          }
+        ]
+      },
+      {
+        "name": "get_flight_status",
+        "class": "AirlineTools",
+        "decorator": "is_tool(ToolType.READ)",
+        "returns": "str",
+        "description": "Get the status of a flight.",
+        "parameters": [
+          {
+            "name": "flight_number",
+            "type": "str",
+            "required": true,
+            "description": "The flight number."
+          },
+          {
+            "name": "date",
+            "type": "str",
+            "required": true,
+            "description": "The date of the flight."
+          }
+        ]
+      }
+    ]
+  }
+}

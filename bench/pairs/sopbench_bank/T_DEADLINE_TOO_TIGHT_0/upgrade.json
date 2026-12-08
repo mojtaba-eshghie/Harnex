@@ -1,0 +1,9 @@
+{
+  "name": "sopbench_bank: T_DEADLINE_TOO_TIGHT (deadline_under_delay)",
+  "from": "../../../domains/sopbench_bank/v1t",
+  "to": ".",
+  "note": "authenticate_admin ->*1 close_account gets authenticate_admin *->0 close_account (due within 0 units, needs 1)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

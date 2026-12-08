@@ -1,0 +1,9 @@
+{
+  "name": "tau2_airline: INVASIVE_ADD (exclude)",
+  "from": "../../../domains/tau2_airline/v1",
+  "to": ".",
+  "note": "add effectful tool record_audit_entry -> fresh event ev_record_audit_entry with ev_record_audit_entry ->% search_flights",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

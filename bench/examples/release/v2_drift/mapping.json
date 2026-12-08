@@ -1,0 +1,34 @@
+{
+  "name": "release-v2-drift",
+  "version": "2-drift",
+  "rules": [
+    {
+      "tool": "run_build",
+      "event": "build"
+    },
+    {
+      "tool": "unit_tests",
+      "event": "unit"
+    },
+    {
+      "tool": "integration_tests",
+      "event": "integ"
+    },
+    {
+      "tool": "request_approval",
+      "event": "approve"
+    },
+    {
+      "tool": "rollback_service",
+      "event": "rollback"
+    },
+    {
+      "tool": "send_notification",
+      "event": "notify"
+    },
+    {
+      "tool": "read_logs",
+      "event": "tau"
+    }
+  ]
+}

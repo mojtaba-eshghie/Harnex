@@ -1,0 +1,50 @@
+{
+  "name": "release-v3",
+  "version": "3",
+  "rules": [
+    {
+      "tool": "run_build",
+      "event": "build"
+    },
+    {
+      "tool": "unit_tests",
+      "event": "unit"
+    },
+    {
+      "tool": "integration_tests",
+      "event": "integ"
+    },
+    {
+      "tool": "request_approval",
+      "event": "approve"
+    },
+    {
+      "tool": "release",
+      "when": {
+        "op": "in",
+        "arg": "env",
+        "values": [
+          "staging",
+          "prod"
+        ]
+      },
+      "event": "deploy"
+    },
+    {
+      "tool": "rollback_service",
+      "event": "rollback"
+    },
+    {
+      "tool": "notify_channel",
+      "event": "notify"
+    },
+    {
+      "tool": "read_logs",
+      "event": "tau"
+    },
+    {
+      "tool": "post_check",
+      "event": "verify"
+    }
+  ]
+}

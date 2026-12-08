@@ -1,0 +1,20 @@
+{
+  "name": "tau2_retail: UNDO (undo_SPLIT_1)",
+  "from": "../SPLIT_1",
+  "to": ".",
+  "note": "undo of SPLIT_1 (exit-split modify_pending_order_payment -> [prepare_modify_pending_order_payment, modify_pending_order_payment]; fresh event prep_modify_payment ->* modify_payment); inverse by engine invert()",
+  "rho": [
+    {
+      "type": "merge",
+      "from": [
+        "prepare_modify_pending_order_payment",
+        "modify_pending_order_payment"
+      ],
+      "to": {
+        "tool": "modify_pending_order_payment"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

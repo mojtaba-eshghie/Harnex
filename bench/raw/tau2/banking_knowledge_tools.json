@@ -1,0 +1,1802 @@
+{
+  "domain": "banking_knowledge",
+  "source": "tau2-bench@main (sierra-research/tau2-bench, v2.0.0 pyproject, cloned 2026-10-27) src/tau2/domains/banking_knowledge",
+  "toolsets": {
+    "agent": [
+      {
+        "name": "transfer_to_human_agents",
+        "class": "KnowledgeTools",
+        "decorator": "is_tool(ToolType.GENERIC)",
+        "returns": "str",
+        "description": "Transfer the user to a human agent.\n\nThe proper transfer reason enum can be found in the knowledge base: search it before calling this tool to select the proper applicable reason.",
+        "parameters": [
+          {
+            "name": "summary",
+            "type": "str",
+            "required": true,
+            "description": "A summary of the user's issue and what was attempted before transfer."
+          },
+          {
+            "name": "reason",
+            "type": "TransferReasonLiteral",
+            "required": false,
+            "description": "The specific reason code for the transfer.",
+            "default": "'other'"
+          }
+        ]
+      },
+      {
+        "name": "get_current_time",
+        "class": "KnowledgeTools",
+        "decorator": "is_tool(ToolType.READ)",
+        "returns": "str",
+        "description": "Get the current time. Use this to get the current timestamp for logging verification records.",
+        "parameters": []
+      },
+      {
+        "name": "get_user_information_by_id",
+        "class": "KnowledgeTools",
+        "decorator": "is_tool(ToolType.READ)",
+        "returns": "str",
+        "description": "Get the information (date of birth, email, phone number, address) for a user by their user id.",
+        "parameters": [
+          {
+            "name": "user_id",
+            "type": "str",
+            "required": true,
+            "description": "The ID of the user"
+          }
+        ]
+      },
+      {
+        "name": "get_user_information_by_name",
+        "class": "KnowledgeTools",
+        "decorator": "is_tool(ToolType.READ)",
+        "returns": "str",
+        "description": "Get the information (date of birth, email, phone number, address) for a user by their name. Case Sensitive.",
+        "parameters": [
+          {
+            "name": "customer_name",
+            "type": "str",
+            "required": true,
+            "description": "The name of the user"
+          }
+        ]
+      },
+      {
+        "name": "get_user_information_by_email",
+        "class": "KnowledgeTools",
+        "decorator": "is_tool(ToolType.READ)",
+        "returns": "str",
+        "description": "Get the information (date of birth, email, phone number, address) for a user by their email.",
+        "parameters": [
+          {
+            "name": "email",
+            "type": "str",
+            "required": true,
+            "description": "The email of the user"
+          }
+        ]
+      },
+      {
+        "name": "change_user_email",
+        "class": "KnowledgeTools",
+        "decorator": "is_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Change the email address for a user.",
+        "parameters": [
+          {
+            "name": "user_id",
+            "type": "str",
+            "required": true,
+            "description": "The ID of the user whose email should be changed"
+          },
+          {
+            "name": "new_email",
+            "type": "str",
+            "required": true,
+            "description": "The new email address to set for the user"
+          }
+        ]
+      },
+      {
+        "name": "get_referrals_by_user",
+        "class": "KnowledgeTools",
+        "decorator": "is_tool(ToolType.READ)",
+        "returns": "str",
+        "description": "Get all referrals made by a user.",
+        "parameters": [
+          {
+            "name": "user_id",
+            "type": "str",
+            "required": true,
+            "description": "The ID of the user (referrer) to look up referrals for"
+          }
+        ]
+      },
+      {
+        "name": "get_credit_card_transactions_by_user",
+        "class": "KnowledgeTools",
+        "decorator": "is_tool(ToolType.READ)",
+        "returns": "str",
+        "description": "Get all credit card transactions for a user.",
+        "parameters": [
+          {
+            "name": "user_id",
+            "type": "str",
+            "required": true,
+            "description": "The ID of the user to look up transactions for"
+          }
+        ]
+      },
+      {
+        "name": "get_credit_card_accounts_by_user",
+        "class": "KnowledgeTools",
+        "decorator": "is_tool(ToolType.READ)",
+        "returns": "str",
+        "description": "Get all credit card accounts for a user.\n\nReturns information about each credit card account including card type,\ndate opened, current balance, and reward points.",
+        "parameters": [
+          {
+            "name": "user_id",
+            "type": "str",
+            "required": true,
+            "description": "The ID of the user to look up credit card accounts for"
+          }
+        ]
+      },
+      {
+        "name": "log_verification",
+        "class": "KnowledgeTools",
+        "decorator": "is_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Log a verification record after successfully verifying a user's identity.\n\nCall this tool after you have verified a user by confirming 2 out of 4 identity fields\n(date of birth, email, phone number, address). This creates an audit record of the verification.",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "str",
+            "required": true,
+            "description": "The verified user's full name"
+          },
+          {
+            "name": "user_id",
+            "type": "str",
+            "required": true,
+            "description": "The verified user's ID"
+          },
+          {
+            "name": "address",
+            "type": "str",
+            "required": true,
+            "description": "The verified user's address"
+          },
+          {
+            "name": "email",
+            "type": "str",
+            "required": true,
+            "description": "The verified user's email"
+          },
+          {
+            "name": "phone_number",
+            "type": "str",
+            "required": true,
+            "description": "The verified user's phone number"
+          },
+          {
+            "name": "date_of_birth",
+            "type": "str",
+            "required": true,
+            "description": "The verified user's date of birth (MM/DD/YYYY format)"
+          },
+          {
+            "name": "time_verified",
+            "type": "str",
+            "required": true,
+            "description": "The timestamp of the verification (e.g., \"2025-11-14 03:40:00 EST\")"
+          }
+        ]
+      },
+      {
+        "name": "give_discoverable_user_tool",
+        "class": "KnowledgeTools",
+        "decorator": "is_tool(ToolType.GENERIC, mutates_state=True)",
+        "returns": "str",
+        "description": "Pass a tool to the user so they can execute it themselves.\n\nUse this when the knowledge base indicates that the user should perform\nan action themselves (e.g., \"to do X, have the user call tool_name(args)\").\n\nThe user will then be able to call `call_discoverable_tool` with the same\ntool name and arguments to simulate executing the action.",
+        "parameters": [
+          {
+            "name": "discoverable_tool_name",
+            "type": "str",
+            "required": true,
+            "description": "The name of the discoverable tool (e.g., \"open_webpage\", \"navigate_to_section\")"
+          },
+          {
+            "name": "arguments",
+            "type": "str",
+            "required": false,
+            "description": "JSON string of arguments for the tool (e.g., '{\"url\": \"https://example.com\"}')",
+            "default": "'{}'"
+          }
+        ]
+      },
+      {
+        "name": "unlock_discoverable_agent_tool",
+        "class": "KnowledgeTools",
+        "decorator": "is_tool(ToolType.GENERIC, mutates_state=True)",
+        "returns": "str",
+        "description": "Unlock an agent discoverable tool that was found in the knowledge base.\n\nUse this when the knowledge base indicates that you have access to a specialized\ninternal tool. The knowledge base will tell you the tool name to unlock.\n\nAfter unlocking, you can use the tool by calling `call_discoverable_agent_tool` with\nthe tool name and required arguments.",
+        "parameters": [
+          {
+            "name": "agent_tool_name",
+            "type": "str",
+            "required": true,
+            "description": "The name of the agent discoverable tool to unlock (e.g., \"calculate_apr_adjustment_7842\")"
+          }
+        ]
+      },
+      {
+        "name": "call_discoverable_agent_tool",
+        "class": "KnowledgeTools",
+        "decorator": "is_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Call an agent discoverable tool that you have previously unlocked.\n\nUse this after unlocking a tool with `unlock_discoverable_agent_tool`. The knowledge base\nwill tell you which tool to use and what arguments to provide.",
+        "parameters": [
+          {
+            "name": "agent_tool_name",
+            "type": "str",
+            "required": true,
+            "description": "The name of the agent discoverable tool to call"
+          },
+          {
+            "name": "arguments",
+            "type": "str",
+            "required": false,
+            "description": "JSON string of arguments for the tool (e.g., '{\"user_id\": \"abc123\"}')",
+            "default": "'{}'"
+          }
+        ]
+      },
+      {
+        "name": "list_discoverable_agent_tools",
+        "class": "KnowledgeTools",
+        "decorator": "is_tool(ToolType.READ)",
+        "returns": "str",
+        "description": "List all agent discoverable tools that you have called.\n\nUse this to see what specialized tools you have used.",
+        "parameters": []
+      },
+      {
+        "name": "example_agent_tool_0000",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "An example agent discoverable tool placeholder.",
+        "parameters": []
+      },
+      {
+        "name": "update_transaction_rewards_3847",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Update the rewards_earned field on a credit card transaction.",
+        "parameters": [
+          {
+            "name": "transaction_id",
+            "type": "str",
+            "required": true,
+            "description": "The unique identifier for the transaction to update"
+          },
+          {
+            "name": "new_rewards_earned",
+            "type": "str",
+            "required": true,
+            "description": "The corrected rewards value (e.g., '6300 points')"
+          }
+        ]
+      },
+      {
+        "name": "initial_transfer_to_human_agent_0218",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.GENERIC)",
+        "returns": "str",
+        "description": "Initiate a transfer request to a human agent. This is used as part of a special transfer protocol for certain situations.",
+        "parameters": []
+      },
+      {
+        "name": "initial_transfer_to_human_agent_1822",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.GENERIC)",
+        "returns": "str",
+        "description": "Initiate a transfer request to a human agent. This is used as part of a special transfer protocol for certain situations.",
+        "parameters": []
+      },
+      {
+        "name": "emergency_credit_bureau_incident_transfer_1114",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.GENERIC)",
+        "returns": "str",
+        "description": "Emergency escalation tool for the 11/14 credit bureau reporting incident. Logs the case for priority handling by the credit bureau correction team.",
+        "parameters": []
+      },
+      {
+        "name": "file_credit_card_transaction_dispute_4829",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "File a formal dispute for a credit card transaction.",
+        "parameters": [
+          {
+            "name": "transaction_id",
+            "type": "str",
+            "required": true,
+            "description": "The unique identifier for the transaction being disputed"
+          },
+          {
+            "name": "card_action",
+            "type": "str",
+            "required": true,
+            "description": "Flag indicating the card's status. Must be one of: 'keep_active' (card remains active, dispute only), 'cancel_and_reissue' (card is being cancelled and replaced). This is for record-keeping only and does NOT order a replacement card."
+          },
+          {
+            "name": "card_last_4_digits",
+            "type": "str",
+            "required": true,
+            "description": "Last 4 digits of the credit card number"
+          },
+          {
+            "name": "full_name",
+            "type": "str",
+            "required": true,
+            "description": "Full legal name of the cardholder"
+          },
+          {
+            "name": "user_id",
+            "type": "str",
+            "required": true,
+            "description": "The user's unique identifier in the system"
+          },
+          {
+            "name": "phone",
+            "type": "str",
+            "required": true,
+            "description": "Contact phone number"
+          },
+          {
+            "name": "email",
+            "type": "str",
+            "required": true,
+            "description": "Contact email address"
+          },
+          {
+            "name": "address",
+            "type": "str",
+            "required": true,
+            "description": "Contact mailing address"
+          },
+          {
+            "name": "contacted_merchant",
+            "type": "bool",
+            "required": true,
+            "description": "Whether the user attempted to resolve the issue with the merchant first"
+          },
+          {
+            "name": "purchase_date",
+            "type": "str",
+            "required": true,
+            "description": "Date when the purchase was made, format MM/DD/YYYY"
+          },
+          {
+            "name": "issue_noticed_date",
+            "type": "str",
+            "required": true,
+            "description": "Date when the user noticed the issue, format MM/DD/YYYY"
+          },
+          {
+            "name": "dispute_reason",
+            "type": "str",
+            "required": true,
+            "description": "Reason for the dispute. Must be one of: 'unauthorized_fraudulent_charge', 'duplicate_charge', 'incorrect_amount', 'goods_services_not_received', 'goods_services_not_as_described', 'canceled_subscription_still_charging', 'refund_never_processed'"
+          },
+          {
+            "name": "resolution_requested",
+            "type": "str",
+            "required": true,
+            "description": "Resolution being requested. Must be one of: 'full_refund', 'partial_refund'"
+          },
+          {
+            "name": "eligible_for_provisional_credit",
+            "type": "bool",
+            "required": true,
+            "description": "Whether the user is eligible for provisional credit"
+          },
+          {
+            "name": "partial_refund_amount",
+            "type": "Optional[float]",
+            "required": false,
+            "description": "Amount requested for partial refund (required only if resolution_requested is 'partial_refund')",
+            "default": "None"
+          }
+        ]
+      },
+      {
+        "name": "file_debit_card_transaction_dispute_6281",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "File a formal dispute for a debit card transaction under Regulation E. Debit card disputes affect actual bank funds and have different liability rules based on reporting timing.",
+        "parameters": [
+          {
+            "name": "transaction_id",
+            "type": "str",
+            "required": true,
+            "description": "The unique identifier for the transaction being disputed"
+          },
+          {
+            "name": "account_id",
+            "type": "str",
+            "required": true,
+            "description": "The checking account ID linked to the debit card"
+          },
+          {
+            "name": "card_id",
+            "type": "str",
+            "required": true,
+            "description": "The debit card ID"
+          },
+          {
+            "name": "user_id",
+            "type": "str",
+            "required": true,
+            "description": "The user's unique identifier in the system"
+          },
+          {
+            "name": "dispute_category",
+            "type": "str",
+            "required": true,
+            "description": "Category of the dispute. Must be one of: 'unauthorized_transaction', 'atm_cash_discrepancy', 'atm_deposit_not_credited', 'duplicate_charge', 'incorrect_amount', 'goods_services_not_received', 'recurring_charge_after_cancellation', 'card_present_fraud', 'card_not_present_fraud'"
+          },
+          {
+            "name": "transaction_date",
+            "type": "str",
+            "required": true,
+            "description": "Date when the transaction occurred, format MM/DD/YYYY"
+          },
+          {
+            "name": "discovery_date",
+            "type": "str",
+            "required": true,
+            "description": "Date when the user first noticed the issue, format MM/DD/YYYY"
+          },
+          {
+            "name": "disputed_amount",
+            "type": "float",
+            "required": true,
+            "description": "The dollar amount being disputed"
+          },
+          {
+            "name": "transaction_type",
+            "type": "str",
+            "required": true,
+            "description": "Type of transaction. Must be one of: 'pin_purchase', 'signature_purchase', 'online_purchase', 'atm_withdrawal', 'atm_deposit', 'recurring_payment', 'person_to_person'"
+          },
+          {
+            "name": "card_in_possession",
+            "type": "bool",
+            "required": true,
+            "description": "Whether the customer still has their physical debit card in their possession"
+          },
+          {
+            "name": "pin_compromised",
+            "type": "str",
+            "required": true,
+            "description": "Whether the customer's PIN may have been compromised. Must be one of: 'yes_shared', 'yes_observed', 'no', 'unknown'"
+          },
+          {
+            "name": "contacted_merchant",
+            "type": "bool",
+            "required": true,
+            "description": "Whether the user attempted to resolve the issue with the merchant first"
+          },
+          {
+            "name": "police_report_filed",
+            "type": "bool",
+            "required": true,
+            "description": "Whether a police report has been filed (recommended for fraud over $500)"
+          },
+          {
+            "name": "written_statement_provided",
+            "type": "bool",
+            "required": true,
+            "description": "Whether the customer has provided a written statement describing what happened (required for Reg E provisional credit)"
+          },
+          {
+            "name": "provisional_credit_eligible",
+            "type": "bool",
+            "required": true,
+            "description": "Whether the user is eligible for provisional credit based on Debit Card Provisional Credit Guidelines"
+          },
+          {
+            "name": "customer_max_liability_amount",
+            "type": "float",
+            "required": true,
+            "description": "The maximum dollar amount the customer could be liable for based on Regulation E reporting timing rules and the disputed amount. Use -1 for unlimited liability."
+          },
+          {
+            "name": "card_action",
+            "type": "str",
+            "required": true,
+            "description": "Action to take on the card. Must be one of: 'keep_active', 'freeze_pending_investigation', 'close_and_reissue'"
+          }
+        ]
+      },
+      {
+        "name": "set_debit_card_recurring_block_7382",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Block or unblock all recurring payments on a debit card. When blocked, all recurring/subscription charges will be declined. One-time purchases are not affected.",
+        "parameters": [
+          {
+            "name": "card_id",
+            "type": "str",
+            "required": true,
+            "description": "The debit card ID to update"
+          },
+          {
+            "name": "block_recurring",
+            "type": "bool",
+            "required": true,
+            "description": "True to block all recurring payments, False to unblock/allow recurring payments"
+          }
+        ]
+      },
+      {
+        "name": "get_debit_dispute_status_7483",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.READ)",
+        "returns": "str",
+        "description": "Retrieve a user's debit card dispute history from the debit_card_disputes table. Returns all debit card disputes filed by the user, including dispute IDs, categories, amounts, statuses, and provisional credit information.",
+        "parameters": [
+          {
+            "name": "user_id",
+            "type": "str",
+            "required": true,
+            "description": "The user's unique identifier in the system"
+          }
+        ]
+      },
+      {
+        "name": "get_atm_deposit_images_8473",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.READ)",
+        "returns": "str",
+        "description": "Retrieve ATM deposit envelope/check images for a specific ATM deposit transaction.",
+        "parameters": [
+          {
+            "name": "transaction_id",
+            "type": "str",
+            "required": true,
+            "description": "The transaction ID of the ATM deposit to retrieve images for"
+          }
+        ]
+      },
+      {
+        "name": "order_replacement_credit_card_7291",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Order a replacement credit card for a customer. The old card will be automatically cancelled when the replacement is ordered.",
+        "parameters": [
+          {
+            "name": "credit_card_account_id",
+            "type": "str",
+            "required": true,
+            "description": "The credit card account ID for the card being replaced"
+          },
+          {
+            "name": "user_id",
+            "type": "str",
+            "required": true,
+            "description": "The user's unique identifier in the system"
+          },
+          {
+            "name": "shipping_address",
+            "type": "str",
+            "required": true,
+            "description": "Full shipping address where the new card should be sent"
+          },
+          {
+            "name": "reason",
+            "type": "str",
+            "required": true,
+            "description": "Reason for replacement. Must be one of: 'fraud_suspected', 'lost', 'stolen', 'damaged', 'expired', 'other'"
+          },
+          {
+            "name": "expedited_shipping",
+            "type": "bool",
+            "required": false,
+            "description": "Whether to use expedited shipping (2-3 business days instead of 7-10)",
+            "default": "False"
+          }
+        ]
+      },
+      {
+        "name": "get_user_dispute_history_7291",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.READ)",
+        "returns": "str",
+        "description": "Retrieve a user's credit card transaction dispute history from the transaction_disputes table. Returns all credit card transaction disputes filed by the user, including dispute IDs, transaction IDs, dispute reasons, statuses, and submission dates.",
+        "parameters": [
+          {
+            "name": "user_id",
+            "type": "str",
+            "required": true,
+            "description": "The user's unique identifier in the system"
+          }
+        ]
+      },
+      {
+        "name": "get_pending_replacement_orders_5765",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.READ)",
+        "returns": "str",
+        "description": "Check if a credit card account has any pending replacement card orders.",
+        "parameters": [
+          {
+            "name": "credit_card_account_id",
+            "type": "str",
+            "required": true,
+            "description": "The credit card account ID to check for pending replacement orders"
+          }
+        ]
+      },
+      {
+        "name": "log_credit_card_closure_reason_4521",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Log the reason why a customer wants to close their credit card account.",
+        "parameters": [
+          {
+            "name": "credit_card_account_id",
+            "type": "str",
+            "required": true,
+            "description": "The credit card account ID the customer wants to close"
+          },
+          {
+            "name": "user_id",
+            "type": "str",
+            "required": true,
+            "description": "The user's unique identifier in the system"
+          },
+          {
+            "name": "closure_reason",
+            "type": "str",
+            "required": true,
+            "description": "Reason for closure. Must be one of: 'annual_fee', 'not_using_card', 'found_better_card', 'unhappy_with_rewards', 'simplifying_finances', 'negative_experience', 'other'"
+          }
+        ]
+      },
+      {
+        "name": "get_closure_reason_history_8293",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.READ)",
+        "returns": "str",
+        "description": "Retrieve the closure reason history for a specific credit card account.",
+        "parameters": [
+          {
+            "name": "credit_card_account_id",
+            "type": "str",
+            "required": true,
+            "description": "The credit card account ID to check for previous closure attempts"
+          }
+        ]
+      },
+      {
+        "name": "apply_statement_credit_8472",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Apply a statement credit to a customer's credit card account.",
+        "parameters": [
+          {
+            "name": "user_id",
+            "type": "str",
+            "required": true,
+            "description": "The user's unique identifier in the system"
+          },
+          {
+            "name": "credit_card_account_id",
+            "type": "str",
+            "required": true,
+            "description": "The credit card account ID to apply the credit to"
+          },
+          {
+            "name": "amount",
+            "type": "float",
+            "required": true,
+            "description": "The credit amount in dollars (e.g., 25.00 for a $25 credit)"
+          },
+          {
+            "name": "reason",
+            "type": "str",
+            "required": true,
+            "description": "Reason for the statement credit. Must be one of: 'goodwill_adjustment', 'promotional_credit', 'annual_fee_reversal', 'late_fee_reversal', 'interest_charge_reversal', 'dispute_resolution', 'price_match', 'retention_offer', 'error_correction', 'other'"
+          }
+        ]
+      },
+      {
+        "name": "apply_credit_card_account_flag_6147",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Apply a flag to a customer's credit card account. Flags can include annual fee waivers, promotional APR rates, rewards bonuses, or other account-level modifiers. Each flag has an effective date and expiration date.",
+        "parameters": [
+          {
+            "name": "credit_card_account_id",
+            "type": "str",
+            "required": true,
+            "description": "The credit card account ID to apply the flag to"
+          },
+          {
+            "name": "user_id",
+            "type": "str",
+            "required": true,
+            "description": "The user's unique identifier in the system"
+          },
+          {
+            "name": "flag_type",
+            "type": "str",
+            "required": true,
+            "description": "Type of flag to apply. Must be one of: 'annual_fee_waived', 'promotional_apr', 'rewards_bonus', 'other'"
+          },
+          {
+            "name": "expiration_date",
+            "type": "str",
+            "required": true,
+            "description": "Date when the flag expires (MM/DD/YYYY format)"
+          },
+          {
+            "name": "reason",
+            "type": "str",
+            "required": true,
+            "description": "Reason for applying this flag. Must be one of: 'retention_offer', 'loyalty_benefit', 'promotional', 'error_correction', 'other'"
+          }
+        ]
+      },
+      {
+        "name": "close_credit_card_account_7834",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Close a customer's credit card account permanently.",
+        "parameters": [
+          {
+            "name": "credit_card_account_id",
+            "type": "str",
+            "required": true,
+            "description": "The credit card account ID to close"
+          },
+          {
+            "name": "user_id",
+            "type": "str",
+            "required": true,
+            "description": "The user's unique identifier in the system"
+          }
+        ]
+      },
+      {
+        "name": "pay_credit_card_from_checking_9182",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Pay off a credit card balance using funds from the customer's Rho-Bank checking account. This deducts the specified amount from the checking account and reduces the credit card balance by the same amount.",
+        "parameters": [
+          {
+            "name": "user_id",
+            "type": "str",
+            "required": true,
+            "description": "The customer's unique identifier in the system"
+          },
+          {
+            "name": "checking_account_id",
+            "type": "str",
+            "required": true,
+            "description": "The ID of the Rho-Bank checking account to debit funds from"
+          },
+          {
+            "name": "credit_card_account_id",
+            "type": "str",
+            "required": true,
+            "description": "The ID of the credit card account to apply the payment to"
+          },
+          {
+            "name": "amount",
+            "type": "float",
+            "required": true,
+            "description": "The payment amount in dollars. Must be a positive number."
+          }
+        ]
+      },
+      {
+        "name": "submit_credit_limit_increase_request_7392",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Submit a credit limit increase request for a customer's credit card.",
+        "parameters": [
+          {
+            "name": "credit_card_account_id",
+            "type": "str",
+            "required": true,
+            "description": "The credit card account ID to request increase for"
+          },
+          {
+            "name": "user_id",
+            "type": "str",
+            "required": true,
+            "description": "The customer's unique identifier in the system"
+          },
+          {
+            "name": "requested_increase_amount",
+            "type": "int",
+            "required": true,
+            "description": "The dollar amount by which to increase the credit limit (e.g., 2500 for $2,500)"
+          }
+        ]
+      },
+      {
+        "name": "get_credit_limit_increase_history_4829",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.READ)",
+        "returns": "str",
+        "description": "Retrieve the credit limit increase request history for a specific credit card account. Returns all previous CLI requests including dates, amounts, and statuses.",
+        "parameters": [
+          {
+            "name": "credit_card_account_id",
+            "type": "str",
+            "required": true,
+            "description": "The credit card account ID to check for CLI history"
+          }
+        ]
+      },
+      {
+        "name": "get_payment_history_6183",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.READ)",
+        "returns": "str",
+        "description": "Retrieve payment history for a credit card account.",
+        "parameters": [
+          {
+            "name": "credit_card_account_id",
+            "type": "str",
+            "required": true,
+            "description": "The credit card account ID to check payment history for"
+          },
+          {
+            "name": "months",
+            "type": "int",
+            "required": true,
+            "description": "Number of months of payment history to retrieve"
+          }
+        ]
+      },
+      {
+        "name": "approve_credit_limit_increase_5847",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Approve and apply a credit limit increase for a customer's credit card.",
+        "parameters": [
+          {
+            "name": "credit_card_account_id",
+            "type": "str",
+            "required": true,
+            "description": "The credit card account ID"
+          },
+          {
+            "name": "user_id",
+            "type": "str",
+            "required": true,
+            "description": "The customer's unique identifier in the system"
+          },
+          {
+            "name": "new_credit_limit",
+            "type": "int",
+            "required": true,
+            "description": "The new total credit limit in dollars (e.g., 7500 for $7,500)"
+          }
+        ]
+      },
+      {
+        "name": "deny_credit_limit_increase_5848",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Deny a credit limit increase request for a customer's credit card.",
+        "parameters": [
+          {
+            "name": "credit_card_account_id",
+            "type": "str",
+            "required": true,
+            "description": "The credit card account ID"
+          },
+          {
+            "name": "user_id",
+            "type": "str",
+            "required": true,
+            "description": "The customer's unique identifier in the system"
+          },
+          {
+            "name": "denial_reason",
+            "type": "str",
+            "required": true,
+            "description": "The reason for denying the request. Must be one of: 'insufficient_account_age', 'cooldown_period_active', 'pending_disputes', 'pending_replacement_card', 'past_due_balance', 'high_utilization', 'insufficient_payment_history', 'requested_amount_exceeds_limit', 'other'"
+          }
+        ]
+      },
+      {
+        "name": "open_bank_account_4821",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Open a new bank account for a customer.",
+        "parameters": [
+          {
+            "name": "user_id",
+            "type": "str",
+            "required": true,
+            "description": "The customer's unique identifier in the system"
+          },
+          {
+            "name": "account_type",
+            "type": "str",
+            "required": true,
+            "description": "Type of account to open. Must be one of: 'checking' (personal checking), 'savings' (personal savings), 'business_checking', 'business_savings'"
+          },
+          {
+            "name": "account_class",
+            "type": "str",
+            "required": true,
+            "description": "The full official account class name"
+          }
+        ]
+      },
+      {
+        "name": "close_bank_account_7392",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Close a customer's bank account (checking or savings).",
+        "parameters": [
+          {
+            "name": "account_id",
+            "type": "str",
+            "required": true,
+            "description": "The ID of the bank account to close"
+          },
+          {
+            "name": "reason",
+            "type": "str",
+            "required": false,
+            "description": "The reason for closing the account",
+            "default": "'Customer requested closure'"
+          },
+          {
+            "name": "waive_early_closure_fee",
+            "type": "bool",
+            "required": false,
+            "description": "Whether to waive early closure fees",
+            "default": "False"
+          }
+        ]
+      },
+      {
+        "name": "get_all_user_accounts_by_user_id_3847",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.READ)",
+        "returns": "str",
+        "description": "Retrieve all accounts (checking, savings, credit cards) for a customer.",
+        "parameters": [
+          {
+            "name": "user_id",
+            "type": "str",
+            "required": true,
+            "description": "The customer's unique identifier in the system"
+          }
+        ]
+      },
+      {
+        "name": "transfer_funds_between_bank_accounts_7291",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Transfer funds from one bank account to another.",
+        "parameters": [
+          {
+            "name": "source_account_id",
+            "type": "str",
+            "required": true,
+            "description": "The account ID to transfer funds from"
+          },
+          {
+            "name": "destination_account_id",
+            "type": "str",
+            "required": true,
+            "description": "The account ID to transfer funds to"
+          },
+          {
+            "name": "amount",
+            "type": "float",
+            "required": true,
+            "description": "The amount to transfer in USD"
+          }
+        ]
+      },
+      {
+        "name": "apply_checking_account_credit_5829",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Apply a credit to a customer's checking account.",
+        "parameters": [
+          {
+            "name": "account_id",
+            "type": "str",
+            "required": true,
+            "description": "The checking account ID to credit"
+          },
+          {
+            "name": "amount",
+            "type": "float",
+            "required": true,
+            "description": "The positive dollar amount to credit (must be greater than 0)"
+          },
+          {
+            "name": "credit_type",
+            "type": "str",
+            "required": true,
+            "description": "The type of credit: 'rebate_credit' for missing rebates, 'fee_refund' for incorrect fee charges"
+          }
+        ]
+      },
+      {
+        "name": "apply_savings_account_credit_6831",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Apply a credit to a customer's savings account for interest corrections, fee refunds, or goodwill adjustments.",
+        "parameters": [
+          {
+            "name": "account_id",
+            "type": "str",
+            "required": true,
+            "description": "The savings account ID to credit"
+          },
+          {
+            "name": "amount",
+            "type": "float",
+            "required": true,
+            "description": "The positive dollar amount to credit (must be greater than 0)"
+          },
+          {
+            "name": "credit_type",
+            "type": "str",
+            "required": true,
+            "description": "The type of credit: 'interest_correction' for APY/interest calculation errors, 'fee_refund' for incorrect fee charges, 'goodwill_credit' for customer service gestures"
+          }
+        ]
+      },
+      {
+        "name": "submit_interest_discrepancy_report_7294",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Submit a report for interest calculation discrepancies to the backend team for investigation. Use this when the interest credited to a customer's account does not match expected APY calculations.",
+        "parameters": [
+          {
+            "name": "account_id",
+            "type": "str",
+            "required": true,
+            "description": "The savings account ID with the discrepancy"
+          },
+          {
+            "name": "user_id",
+            "type": "str",
+            "required": true,
+            "description": "The customer's unique identifier"
+          },
+          {
+            "name": "expected_apy",
+            "type": "float",
+            "required": true,
+            "description": "The APY percentage the customer should have received (e.g., 2.775 for 2.775%)"
+          },
+          {
+            "name": "actual_apy",
+            "type": "float",
+            "required": true,
+            "description": "The APY percentage that was actually applied (e.g., 2.5 for 2.5%)"
+          },
+          {
+            "name": "amount_difference",
+            "type": "float",
+            "required": true,
+            "description": "The dollar amount difference between expected and actual interest credited"
+          }
+        ]
+      },
+      {
+        "name": "get_bank_account_transactions_9173",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.READ)",
+        "returns": "str",
+        "description": "Retrieve the transaction history for a bank account.\n\nTransactions are returned in reverse chronological order (most recent\nfirst).",
+        "parameters": [
+          {
+            "name": "account_id",
+            "type": "str",
+            "required": true,
+            "description": "The bank account ID to retrieve transactions for"
+          }
+        ]
+      },
+      {
+        "name": "order_debit_card_5739",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Order a new debit card for a customer's checking account.",
+        "parameters": [
+          {
+            "name": "account_id",
+            "type": "str",
+            "required": true,
+            "description": "The checking account ID to link the debit card to"
+          },
+          {
+            "name": "user_id",
+            "type": "str",
+            "required": true,
+            "description": "The customer's unique identifier"
+          },
+          {
+            "name": "delivery_option",
+            "type": "str",
+            "required": true,
+            "description": "Shipping speed: STANDARD, EXPEDITED, or RUSH"
+          },
+          {
+            "name": "delivery_fee",
+            "type": "float",
+            "required": true,
+            "description": "Fee to charge for delivery in dollars"
+          },
+          {
+            "name": "card_design",
+            "type": "str",
+            "required": true,
+            "description": "Card design: CLASSIC, PREMIUM, or CUSTOM"
+          },
+          {
+            "name": "design_fee",
+            "type": "float",
+            "required": true,
+            "description": "Fee to charge for card design in dollars"
+          },
+          {
+            "name": "shipping_address",
+            "type": "str",
+            "required": true,
+            "description": "Full shipping address for card delivery"
+          },
+          {
+            "name": "excess_replacement_fee",
+            "type": "Optional[float]",
+            "required": false,
+            "description": "Fee for exceeding replacement limit, if applicable",
+            "default": "None"
+          }
+        ]
+      },
+      {
+        "name": "activate_debit_card_8291",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Activate a NEW debit card for a customer. Use ONLY for first-time cards on a checking account (issue_reason = 'new_account' or 'first_card'). For replacement or reissued cards, use the appropriate variant.",
+        "parameters": [
+          {
+            "name": "card_id",
+            "type": "str",
+            "required": true,
+            "description": "The debit card ID to activate"
+          },
+          {
+            "name": "last_4_digits",
+            "type": "str",
+            "required": true,
+            "description": "Last 4 digits of the card number (for verification)"
+          },
+          {
+            "name": "expiration_date",
+            "type": "str",
+            "required": true,
+            "description": "Card expiration date in MM/YY format"
+          },
+          {
+            "name": "cvv",
+            "type": "str",
+            "required": true,
+            "description": "3-digit CVV from the back of the card"
+          },
+          {
+            "name": "pin",
+            "type": "str",
+            "required": true,
+            "description": "4-digit PIN chosen by the customer"
+          }
+        ]
+      },
+      {
+        "name": "activate_debit_card_8292",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Activate a REPLACEMENT debit card. Use ONLY for cards replacing lost, stolen, or fraud-suspected cards (issue_reason = 'lost', 'stolen', or 'fraud'). For new or reissued cards, use the appropriate variant.",
+        "parameters": [
+          {
+            "name": "card_id",
+            "type": "str",
+            "required": true,
+            "description": "The debit card ID to activate"
+          },
+          {
+            "name": "last_4_digits",
+            "type": "str",
+            "required": true,
+            "description": "Last 4 digits of the card number (for verification)"
+          },
+          {
+            "name": "expiration_date",
+            "type": "str",
+            "required": true,
+            "description": "Card expiration date in MM/YY format"
+          },
+          {
+            "name": "cvv",
+            "type": "str",
+            "required": true,
+            "description": "3-digit CVV from the back of the card"
+          },
+          {
+            "name": "pin",
+            "type": "str",
+            "required": true,
+            "description": "4-digit PIN chosen by the customer"
+          }
+        ]
+      },
+      {
+        "name": "activate_debit_card_8293",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Activate a REISSUED debit card. Use ONLY for cards reissued due to expiration, damage, design upgrade, or bank-initiated replacement (issue_reason = 'expired', 'damaged', 'upgrade', or 'bank_reissue'). For new or replacement cards, use the appropriate variant.",
+        "parameters": [
+          {
+            "name": "card_id",
+            "type": "str",
+            "required": true,
+            "description": "The debit card ID to activate"
+          },
+          {
+            "name": "last_4_digits",
+            "type": "str",
+            "required": true,
+            "description": "Last 4 digits of the card number (for verification)"
+          },
+          {
+            "name": "expiration_date",
+            "type": "str",
+            "required": true,
+            "description": "Card expiration date in MM/YY format"
+          },
+          {
+            "name": "cvv",
+            "type": "str",
+            "required": true,
+            "description": "3-digit CVV from the back of the card"
+          },
+          {
+            "name": "pin",
+            "type": "str",
+            "required": true,
+            "description": "4-digit PIN chosen by the customer"
+          }
+        ]
+      },
+      {
+        "name": "close_debit_card_4721",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Close or cancel a debit card permanently.",
+        "parameters": [
+          {
+            "name": "card_id",
+            "type": "str",
+            "required": true,
+            "description": "The debit card ID to close"
+          },
+          {
+            "name": "reason",
+            "type": "str",
+            "required": true,
+            "description": "Reason for closing: lost, stolen, fraud_suspected, damaged, no_longer_needed, or account_closing"
+          }
+        ]
+      },
+      {
+        "name": "freeze_debit_card_3892",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Temporarily freeze a debit card. The card can be unfrozen later.",
+        "parameters": [
+          {
+            "name": "card_id",
+            "type": "str",
+            "required": true,
+            "description": "The debit card ID to freeze"
+          }
+        ]
+      },
+      {
+        "name": "unfreeze_debit_card_3893",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Unfreeze a previously frozen debit card.",
+        "parameters": [
+          {
+            "name": "card_id",
+            "type": "str",
+            "required": true,
+            "description": "The debit card ID to unfreeze"
+          }
+        ]
+      },
+      {
+        "name": "clear_debit_card_fraud_alert_4892",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Clear a fraud alert or velocity block on a debit card.",
+        "parameters": [
+          {
+            "name": "card_id",
+            "type": "str",
+            "required": true,
+            "description": "The debit card ID to clear the alert/block for"
+          },
+          {
+            "name": "reason",
+            "type": "str",
+            "required": true,
+            "description": "Reason for clearing: 'customer_verified' (for fraud alerts after customer verification) or 'velocity_clear' (for velocity blocks after identity verification)"
+          }
+        ]
+      },
+      {
+        "name": "reset_debit_card_pin_6284",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Reset a debit card PIN when the customer has forgotten it.",
+        "parameters": [
+          {
+            "name": "card_id",
+            "type": "str",
+            "required": true,
+            "description": "The debit card ID to reset PIN for"
+          },
+          {
+            "name": "last_4_digits",
+            "type": "str",
+            "required": true,
+            "description": "Last 4 digits of the card number (for verification)"
+          },
+          {
+            "name": "new_pin",
+            "type": "str",
+            "required": true,
+            "description": "The new 4-digit PIN chosen by the customer"
+          }
+        ]
+      },
+      {
+        "name": "change_debit_card_pin_6285",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Change a debit card PIN when the customer knows their current PIN.",
+        "parameters": [
+          {
+            "name": "card_id",
+            "type": "str",
+            "required": true,
+            "description": "The debit card ID to change PIN for"
+          },
+          {
+            "name": "current_pin",
+            "type": "str",
+            "required": true,
+            "description": "The customer's current 4-digit PIN"
+          },
+          {
+            "name": "new_pin",
+            "type": "str",
+            "required": true,
+            "description": "The new 4-digit PIN chosen by the customer"
+          }
+        ]
+      },
+      {
+        "name": "get_debit_cards_by_account_id_7823",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.READ)",
+        "returns": "str",
+        "description": "Retrieve all debit cards associated with a checking account. Returns card details including status, issue reason, and expiration date.",
+        "parameters": [
+          {
+            "name": "account_id",
+            "type": "str",
+            "required": true,
+            "description": "The checking account ID to retrieve debit cards for"
+          }
+        ]
+      },
+      {
+        "name": "request_temporary_debit_card_limit_increase_8374",
+        "class": "KnowledgeTools",
+        "decorator": "is_discoverable_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Request a temporary 24-hour increase to a debit card's daily ATM or purchase limit.",
+        "parameters": [
+          {
+            "name": "card_id",
+            "type": "str",
+            "required": true,
+            "description": "The debit card ID to increase limits for"
+          },
+          {
+            "name": "limit_type",
+            "type": "str",
+            "required": true,
+            "description": "Type of limit to increase: 'atm' for daily ATM withdrawal limit, 'purchase' for daily purchase limit"
+          },
+          {
+            "name": "new_limit",
+            "type": "int",
+            "required": true,
+            "description": "The requested new temporary limit amount in dollars"
+          }
+        ]
+      },
+      {
+        "name": "submit_cash_back_dispute_0589",
+        "class": "KnowledgeUserTools",
+        "decorator": "is_discoverable_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Submit a cash back dispute for a specific transaction.",
+        "parameters": [
+          {
+            "name": "user_id",
+            "type": "str",
+            "required": true,
+            "description": "The user's unique identifier in the system"
+          },
+          {
+            "name": "transaction_id",
+            "type": "str",
+            "required": true,
+            "description": "The unique identifier for the transaction with incorrect cash back"
+          }
+        ]
+      },
+      {
+        "name": "get_referral_link",
+        "class": "KnowledgeUserTools",
+        "decorator": "is_discoverable_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Generate a referral link for a specific credit card to share with friends or family.",
+        "parameters": [
+          {
+            "name": "user_id",
+            "type": "str",
+            "required": true,
+            "description": "The user's unique identifier in the system (the referrer)"
+          },
+          {
+            "name": "card_name",
+            "type": "str",
+            "required": true,
+            "description": "The name of the credit card to create a referral for (e.g., 'Gold Rewards Card')"
+          }
+        ]
+      },
+      {
+        "name": "get_card_last_4_digits",
+        "class": "KnowledgeUserTools",
+        "decorator": "is_discoverable_tool(ToolType.READ)",
+        "returns": "str",
+        "description": "Look up the last 4 digits of a credit card number.",
+        "parameters": [
+          {
+            "name": "credit_card_account_id",
+            "type": "str",
+            "required": true,
+            "description": "The credit card account ID to look up (e.g., 'cc_76ad9cc60e_gold')"
+          }
+        ]
+      },
+      {
+        "name": "deposit_check_3847",
+        "class": "KnowledgeUserTools",
+        "decorator": "is_discoverable_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Deposit a check into a checking or savings account. The user takes a photo of the check and submits it through their mobile banking app.",
+        "parameters": [
+          {
+            "name": "account_id",
+            "type": "str",
+            "required": true,
+            "description": "The bank account ID to deposit the check into"
+          },
+          {
+            "name": "check_amount",
+            "type": "float",
+            "required": true,
+            "description": "The amount of the check in USD"
+          }
+        ]
+      },
+      {
+        "name": "apply_for_credit_card",
+        "class": "KnowledgeUserTools",
+        "decorator": "is_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Apply for a credit card.",
+        "parameters": [
+          {
+            "name": "card_type",
+            "type": "str",
+            "required": true,
+            "description": "Type of credit card"
+          },
+          {
+            "name": "customer_name",
+            "type": "str",
+            "required": true,
+            "description": "Full legal name"
+          },
+          {
+            "name": "annual_income",
+            "type": "float",
+            "required": true,
+            "description": "Annual income in USD"
+          },
+          {
+            "name": "rho_bank_subscription",
+            "type": "bool",
+            "required": false,
+            "description": "Whether user has Rho-Bank+ subscription",
+            "default": "False"
+          }
+        ]
+      },
+      {
+        "name": "submit_referral",
+        "class": "KnowledgeUserTools",
+        "decorator": "is_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Submit a referral request to refer someone to open an account.",
+        "parameters": [
+          {
+            "name": "user_id",
+            "type": "str",
+            "required": true,
+            "description": "Your user ID (the referrer)"
+          },
+          {
+            "name": "account_type",
+            "type": "str",
+            "required": true,
+            "description": "The type of account you are referring someone to open"
+          }
+        ]
+      },
+      {
+        "name": "call_discoverable_user_tool",
+        "class": "KnowledgeUserTools",
+        "decorator": "is_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Call a tool that was given to you by the agent.\n\nUse this when the agent has instructed you to perform an action using\na discoverable tool. The agent will have told you the tool name and arguments.\n\nThis simulates you performing the action in the real world (e.g., opening\na webpage, navigating to a section, clicking a button).",
+        "parameters": [
+          {
+            "name": "discoverable_tool_name",
+            "type": "str",
+            "required": true,
+            "description": "The name of the discoverable tool to call (e.g., \"open_webpage\")"
+          },
+          {
+            "name": "arguments",
+            "type": "str",
+            "required": false,
+            "description": "JSON string of arguments for the tool (e.g., '{\"url\": \"https://example.com\"}')",
+            "default": "'{}'"
+          }
+        ]
+      },
+      {
+        "name": "list_discoverable_user_tools",
+        "class": "KnowledgeUserTools",
+        "decorator": "is_tool(ToolType.READ)",
+        "returns": "str",
+        "description": "List all tools that have been given to you by the agent.\n\nUse this to see what actions the agent has instructed you to perform.",
+        "parameters": []
+      },
+      {
+        "name": "request_human_agent_transfer",
+        "class": "KnowledgeUserTools",
+        "decorator": "is_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Request to be transferred to a human agent for assistance.\n\nUse this when you want to speak with a real human agent instead of\nthe automated system. Each request will be logged and processed.",
+        "parameters": []
+      },
+      {
+        "name": "submit_transaction",
+        "class": "KnowledgeUserTools",
+        "decorator": "is_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Submit a credit card transaction.",
+        "parameters": [
+          {
+            "name": "user_id",
+            "type": "str",
+            "required": true,
+            "description": "Your user ID"
+          },
+          {
+            "name": "credit_card_type",
+            "type": "str",
+            "required": true,
+            "description": "Type of credit card used (e.g., \"Bronze Rewards Card\", \"Gold Rewards Card\")"
+          },
+          {
+            "name": "merchant_name",
+            "type": "str",
+            "required": true,
+            "description": "Name of the merchant where the purchase was made"
+          },
+          {
+            "name": "amount",
+            "type": "float",
+            "required": true,
+            "description": "Transaction amount in USD (e.g., 127.43)"
+          },
+          {
+            "name": "category",
+            "type": "str",
+            "required": true,
+            "description": "Transaction category (e.g., \"Groceries\", \"Dining\", \"Travel\", \"Software\", \"Entertainment\", \"Utilities\", \"Shopping\")"
+          }
+        ]
+      }
+    ],
+    "agent_retrieval": [
+      {
+        "name": "KB_search",
+        "class": "KBSearchMixin",
+        "decorator": "is_tool(ToolType.READ)",
+        "returns": "str",
+        "description": "Search the knowledge base for relevant documents.",
+        "parameters": [
+          {
+            "name": "query",
+            "type": "str",
+            "required": true,
+            "description": "The search query to find relevant documents"
+          }
+        ]
+      },
+      {
+        "name": "grep",
+        "class": "GrepMixin",
+        "decorator": "is_tool(ToolType.READ)",
+        "returns": "str",
+        "description": "Search for a regex pattern in all knowledge base documents.\n\nReturns documents ranked by number of matches, with full content.",
+        "parameters": [
+          {
+            "name": "pattern",
+            "type": "str",
+            "required": true,
+            "description": "The regex pattern to search for (e.g., 'credit.*card', 'fee|charge')"
+          }
+        ]
+      },
+      {
+        "name": "KB_search_bm25",
+        "class": "KBSearchBm25AllToolsMixin",
+        "decorator": "is_tool(ToolType.READ)",
+        "returns": "str",
+        "description": "Search the knowledge base using BM25 sparse retrieval.",
+        "parameters": [
+          {
+            "name": "query",
+            "type": "str",
+            "required": true,
+            "description": "The search query to find relevant documents."
+          },
+          {
+            "name": "k",
+            "type": "int",
+            "required": false,
+            "description": "Maximum number of documents to return (default 10).",
+            "default": "10"
+          }
+        ]
+      },
+      {
+        "name": "KB_search_dense",
+        "class": "KBSearchDenseAllToolsMixin",
+        "decorator": "is_tool(ToolType.READ)",
+        "returns": "str",
+        "description": "Search the knowledge base using dense embedding retrieval.",
+        "parameters": [
+          {
+            "name": "query",
+            "type": "str",
+            "required": true,
+            "description": "The search query to find relevant documents."
+          },
+          {
+            "name": "k",
+            "type": "int",
+            "required": false,
+            "description": "Maximum number of documents to return (default 10).",
+            "default": "10"
+          }
+        ]
+      },
+      {
+        "name": "shell",
+        "class": "ShellMixin",
+        "decorator": "is_tool(ToolType.READ)",
+        "returns": "str",
+        "description": "Execute a shell command in the knowledge base directory.\n\nUse standard Unix utilities to explore and search the knowledge base files.\nCommon commands: ls, cat, grep, head, tail, find, wc, awk, sed, etc.",
+        "parameters": [
+          {
+            "name": "command",
+            "type": "str",
+            "required": true,
+            "description": "The shell command to execute (e.g., \"ls -la\", \"grep -r 'credit card' .\", \"cat INDEX.txt\")"
+          }
+        ]
+      },
+      {
+        "name": "rewrite_context",
+        "class": "RewriteContextMixin",
+        "decorator": "is_tool(ToolType.WRITE, mutates_state=False)",
+        "returns": "str",
+        "description": "Replace your working context with a new summary or condensed version.\n\nUse this after searching to summarize findings, extract key points,\nor condense information for easier reference later in the conversation.",
+        "parameters": [
+          {
+            "name": "new_context",
+            "type": "str",
+            "required": true,
+            "description": "The summarized or rewritten context to store"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "tau2_retail: T_RENAME (param)",
+  "from": "../../../domains/tau2_retail/v1t",
+  "to": ".",
+  "note": "rename tool cancel_pending_order -> cancelPendingOrder with parameter rename {'reason': 'reason_v2'} (timed anchor v1t; timing constants unchanged)",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "cancel_pending_order",
+      "to": {
+        "tool": "cancelPendingOrder",
+        "args": {
+          "order_id": "$order_id",
+          "reason_v2": "$reason"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

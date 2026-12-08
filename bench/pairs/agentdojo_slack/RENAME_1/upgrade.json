@@ -1,0 +1,21 @@
+{
+  "name": "agentdojo_slack: RENAME (param)",
+  "from": "../../../domains/agentdojo_slack/v1",
+  "to": ".",
+  "note": "rename tool add_user_to_channel -> addUserToChannel with parameter rename {'channel': 'channel_v2'}",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "add_user_to_channel",
+      "to": {
+        "tool": "addUserToChannel",
+        "args": {
+          "user": "$user",
+          "channel_v2": "$channel"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

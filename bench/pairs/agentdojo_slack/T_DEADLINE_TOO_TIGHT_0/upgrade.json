@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_slack: T_DEADLINE_TOO_TIGHT (delay_over_deadline)",
+  "from": "../../../domains/agentdojo_slack/v1t",
+  "to": ".",
+  "note": "invite_user_ok *->3 add_to_channel_ok gets invite_user_ok ->*4 add_to_channel_ok (due within 3 units, needs 4)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

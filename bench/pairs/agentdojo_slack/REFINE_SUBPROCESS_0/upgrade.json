@@ -1,0 +1,25 @@
+{
+  "name": "agentdojo_slack: REFINE_SUBPROCESS (exit_is_old)",
+  "from": "../../../domains/agentdojo_slack/v1",
+  "to": ".",
+  "note": "post_web refined to sub-graph post_web_begin ->* post_web_check ->* post_web",
+  "rho": [
+    {
+      "type": "split",
+      "from": "post_webpage",
+      "to": [
+        {
+          "tool": "begin_post_webpage"
+        },
+        {
+          "tool": "check_post_webpage"
+        },
+        {
+          "tool": "post_webpage"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

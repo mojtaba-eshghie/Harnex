@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_workspace: TIGHTEN (milestone)",
+  "from": "../../../domains/agentdojo_workspace/v1",
+  "to": ".",
+  "note": "add milestone send_email_ok -> cancel_event",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

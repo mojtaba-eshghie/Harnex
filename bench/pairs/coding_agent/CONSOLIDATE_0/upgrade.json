@@ -1,0 +1,32 @@
+{
+  "name": "coding_agent: CONSOLIDATE (2to1)",
+  "from": "../../../domains/coding_agent/v1",
+  "to": ".",
+  "note": "consolidate ['Write', 'Edit'] -> manage_Edit_Write(method in ['Write', 'Edit']); method-guarded rules",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "Write",
+      "to": {
+        "tool": "manage_Edit_Write",
+        "keep": true,
+        "args": {
+          "method": "Write"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "Edit",
+      "to": {
+        "tool": "manage_Edit_Write",
+        "keep": true,
+        "args": {
+          "method": "Edit"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

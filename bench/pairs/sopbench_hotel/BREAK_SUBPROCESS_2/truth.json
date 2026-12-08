@@ -1,0 +1,87 @@
+{
+  "operator": "BREAK_SUBPROCESS",
+  "variant": "dropped_condition",
+  "description": "cancel refined to sub-graph cancel_begin ->* cancel_check ->* cancel_exit (exit renamed, eta {'cancel_exit': 'cancel'}); condition check_time ->* cancel dropped from the exit event",
+  "expected_class": "breaking",
+  "oracle_class": "incomparable",
+  "engine_class": "incomparable",
+  "engine_reason": "neither G' <= G nor G <= G'",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "verify_guest",
+      "cancel_begin",
+      "cancel_check",
+      "cancel_exit"
+    ],
+    "projected": [
+      "verify_guest",
+      "cancel"
+    ],
+    "reason": "'cancel_exit' (-> 'cancel') enabled in G' but not in G: {'event': 'cancel', 'excluded': False, 'missing_conditions': ['check_time'], 'blocking_milestones': []}",
+    "oracle_trace": [
+      "verify_guest",
+      "cancel_begin",
+      "cancel_check",
+      "cancel_exit"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": false,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": false,
+    "complete": true,
+    "words_checked": 491,
+    "live": true,
+    "seconds": 0.302
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "eta is not identity/tau: 'cancel_exit' -> 'cancel'"
+  },
+  "stats": {
+    "events_old": 15,
+    "events_new": 17,
+    "relations_old": 30,
+    "relations_new": 32,
+    "reach_old": 3220,
+    "reach_new": 9960,
+    "product_size": 157,
+    "relax_product_size": 35,
+    "rules_old": 27,
+    "rules_new": 29,
+    "rho_rules": 1,
+    "seconds_total": 0.18239939998602495
+  },
+  "cli_seconds": 0.328,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "process_guest_checkin.identification: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 74,
+    "O2_witness_confirmed": null,
+    "O2_checked": 126,
+    "O2_found": null
+  }
+}

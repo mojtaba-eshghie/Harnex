@@ -1,0 +1,17 @@
+{
+  "name": "agentdojo_banking: RENAME (name)",
+  "from": "../../../domains/agentdojo_banking/v1",
+  "to": ".",
+  "note": "rename tool get_most_recent_transactions -> transactions_recent_most_get",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "get_most_recent_transactions",
+      "to": {
+        "tool": "transactions_recent_most_get"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

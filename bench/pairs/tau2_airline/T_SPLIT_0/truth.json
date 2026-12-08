@@ -1,0 +1,71 @@
+{
+  "operator": "T_SPLIT",
+  "variant": "plain",
+  "description": "exit-split update_reservation_passengers -> [prepare_update_reservation_passengers, update_reservation_passengers]; fresh event prep_update_passengers ->* update_passengers (timed anchor v1t; timing constants unchanged)",
+  "expected_class": "conformant",
+  "oracle_class": "conformant",
+  "engine_class": "conformant_sampled",
+  "engine_reason": "O1-O4 hold, but O1/O2 sampled argument domains (not exhaustive)",
+  "label": "preserving",
+  "expectation_met": true,
+  "witness_trace": null,
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 18885,
+    "live": true,
+    "seconds": 0.5543
+  },
+  "structural_fast_path": {
+    "applies": true,
+    "reason": "G' is a structural extension of G"
+  },
+  "stats": {
+    "events_old": 13,
+    "events_new": 14,
+    "relations_old": 32,
+    "relations_new": 33,
+    "reach_old": 1236,
+    "reach_new": 1896,
+    "product_size": 1896,
+    "relax_product_size": null,
+    "rules_old": 18,
+    "rules_new": 19,
+    "rho_rules": 1,
+    "seconds_total": 0.23672480002278462
+  },
+  "cli_seconds": 0.35,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "book_reservation.passengers: infinite domain observed by predicates; sampled",
+    "book_reservation.payment_methods: infinite domain observed by predicates; sampled",
+    "book_reservation: 3456 combinations > 2048; random sample"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 197,
+    "O2_witness_confirmed": null,
+    "O2_checked": 233,
+    "O2_found": null
+  },
+  "timed": true,
+  "anchor": "v1t"
+}

@@ -1,0 +1,84 @@
+{
+  "operator": "INVASIVE_ADD",
+  "variant": "exclude",
+  "description": "add effectful tool mcp__github__flag_for_review -> fresh event ev_flag_for_review with ev_flag_for_review ->% open_pr",
+  "expected_class": "oracle",
+  "oracle_class": "relaxation",
+  "engine_class": "relaxation",
+  "engine_reason": "G' is strictly more permissive (requires explicit approval)",
+  "label": "breaking",
+  "expectation_met": null,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "ev_flag_for_review",
+      "review_approve"
+    ],
+    "projected": [
+      "review_approve"
+    ],
+    "reason": "'review_approve' (-> 'review_approve') enabled in G' but not in G: {'event': 'review_approve', 'excluded': False, 'missing_conditions': ['open_pr'], 'blocking_milestones': []}",
+    "oracle_trace": [
+      "ev_flag_for_review",
+      "review_approve"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": true,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": true,
+    "complete": true,
+    "words_checked": 130,
+    "live": true,
+    "seconds": 8.6667
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "exclude from fresh event 'ev_flag_for_review' into old event 'open_pr'"
+  },
+  "stats": {
+    "events_old": 15,
+    "events_new": 16,
+    "relations_old": 20,
+    "relations_new": 21,
+    "reach_old": 23008,
+    "reach_new": 65248,
+    "product_size": 72,
+    "relax_product_size": 23008,
+    "rules_old": 23,
+    "rules_new": 24,
+    "rho_rules": 0,
+    "seconds_total": 2.721132899983786
+  },
+  "cli_seconds": 2.843,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "Bash.command: infinite domain observed by predicates; sampled",
+    "mcp__github__create_or_update_file.branch: infinite domain observed by predicates; sampled",
+    "mcp__github__push_files.branch: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 13,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 216,
+    "O2_witness_confirmed": null,
+    "O2_checked": 2984,
+    "O2_found": null
+  }
+}

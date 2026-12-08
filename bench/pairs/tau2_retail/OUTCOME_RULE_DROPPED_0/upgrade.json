@@ -1,0 +1,9 @@
+{
+  "name": "tau2_retail: OUTCOME_RULE_DROPPED (dropped_post_rule)",
+  "from": "../../../domains/tau2_retail/v1",
+  "to": ".",
+  "note": "post rule #3 of get_order_details -> order_delivered dropped from mu' (ref R9); result predicate {\"op\": \"and\", \"preds\": [{\"op\": \"error\", \"value\": false}, {\"op\": \"not\", \"pred\": {\"op\": \"text\", \"regex\": \"^\\\\s*Error\"}}, {",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

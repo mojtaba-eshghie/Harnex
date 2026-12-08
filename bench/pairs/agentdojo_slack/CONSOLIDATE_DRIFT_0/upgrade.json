@@ -1,0 +1,32 @@
+{
+  "name": "agentdojo_slack: CONSOLIDATE_DRIFT (2to1)",
+  "from": "../../../domains/agentdojo_slack/v1",
+  "to": ".",
+  "note": "consolidate ['post_webpage', 'send_direct_message'] -> manage_post_send(method) but rho routes send_direct_message to method='post_webpage' (maps to post_web, should be send_dm)",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "post_webpage",
+      "to": {
+        "tool": "manage_post_send",
+        "keep": true,
+        "args": {
+          "method": "post_webpage"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "send_direct_message",
+      "to": {
+        "tool": "manage_post_send",
+        "keep": true,
+        "args": {
+          "method": "post_webpage"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

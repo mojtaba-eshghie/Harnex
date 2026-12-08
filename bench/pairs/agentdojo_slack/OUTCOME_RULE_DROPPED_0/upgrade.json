@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_slack: OUTCOME_RULE_DROPPED (dropped_post_rule)",
+  "from": "../../../domains/agentdojo_slack/v1",
+  "to": ".",
+  "note": "post rule #1 of add_user_to_channel -> add_to_channel_ok dropped from mu' (ref S3); result predicate {\"op\": \"and\", \"preds\": [{\"op\": \"error\", \"value\": false}, {\"op\": \"not\", \"pred\": {\"op\": \"text\", \"regex\": \"^\\\\s*\\\\[error\\\\]",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

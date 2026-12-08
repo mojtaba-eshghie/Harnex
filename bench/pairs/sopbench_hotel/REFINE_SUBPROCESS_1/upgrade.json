@@ -1,0 +1,27 @@
+{
+  "name": "sopbench_hotel: REFINE_SUBPROCESS (renamed_exit)",
+  "from": "../../../domains/sopbench_hotel/v1",
+  "to": ".",
+  "note": "room_change refined to sub-graph room_change_begin ->* room_change_check ->* room_change_exit (exit renamed, eta {'room_change_exit': 'room_change'})",
+  "rho": [
+    {
+      "type": "split",
+      "from": "request_room_change",
+      "to": [
+        {
+          "tool": "begin_request_room_change"
+        },
+        {
+          "tool": "check_request_room_change"
+        },
+        {
+          "tool": "request_room_change"
+        }
+      ]
+    }
+  ],
+  "eta": {
+    "room_change_exit": "room_change"
+  },
+  "require_liveness": true
+}

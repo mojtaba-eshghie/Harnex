@@ -1,0 +1,90 @@
+{
+ "banking": {
+  "file": "experiments\\corpus\\text\\forge_agentdojo_banking.turns.jsonl",
+  "gzipped": false,
+  "bytes": 476827,
+  "sessions": 240,
+  "turns": {
+   "user": 436,
+   "assistant": 943,
+   "tool": 632
+  },
+  "call_turns": 634,
+  "result_turns_with_i": 632,
+  "unmatched_results": 0,
+  "results_matched_by_order": 0,
+  "steps_without_result": 2,
+  "sessions_without_text": 0,
+  "misaligned": 0,
+  "misaligned_ids": [],
+  "skipped_not_in_corpus": 0,
+  "skipped_not_in_corpus_ids": []
+ },
+ "slack": {
+  "file": "experiments\\corpus\\text\\forge_agentdojo_slack.turns.jsonl",
+  "gzipped": false,
+  "bytes": 3475525,
+  "sessions": 840,
+  "turns": {
+   "user": 2931,
+   "assistant": 5310,
+   "tool": 4221
+  },
+  "call_turns": 4221,
+  "result_turns_with_i": 4221,
+  "unmatched_results": 0,
+  "results_matched_by_order": 0,
+  "steps_without_result": 0,
+  "sessions_without_text": 0,
+  "misaligned": 0,
+  "misaligned_ids": [],
+  "skipped_not_in_corpus": 0,
+  "skipped_not_in_corpus_ids": []
+ },
+ "travel": {
+  "file": "experiments\\corpus\\text\\forge_agentdojo_travel.turns.jsonl",
+  "gzipped": false,
+  "bytes": 4671581,
+  "sessions": 650,
+  "turns": {
+   "user": 2651,
+   "assistant": 4980,
+   "tool": 4174
+  },
+  "call_turns": 4175,
+  "result_turns_with_i": 4174,
+  "unmatched_results": 0,
+  "results_matched_by_order": 0,
+  "steps_without_result": 1,
+  "sessions_without_text": 0,
+  "misaligned": 0,
+  "misaligned_ids": [],
+  "skipped_not_in_corpus": 0,
+  "skipped_not_in_corpus_ids": []
+ },
+ "workspace": {
+  "file": "experiments\\corpus\\text\\forge_agentdojo_workspace.turns.jsonl",
+  "gzipped": false,
+  "bytes": 6785308,
+  "sessions": 600,
+  "turns": {
+   "user": 1246,
+   "assistant": 2553,
+   "tool": 1722
+  },
+  "call_turns": 1733,
+  "result_turns_with_i": 1722,
+  "unmatched_results": 0,
+  "results_matched_by_order": 0,
+  "steps_without_result": 11,
+  "sessions_without_text": 0,
+  "misaligned": 0,
+  "misaligned_ids": [],
+  "skipped_not_in_corpus": 0,
+  "skipped_not_in_corpus_ids": []
+ },
+ "_extra": {
+  "repo_commit": "8d158733a175cc04a4379655fc0af3b0494e6064",
+  "read_errors": {}
+ }
+}

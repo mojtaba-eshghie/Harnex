@@ -1,0 +1,440 @@
+{
+ "instance_id": "airline_test_32",
+ "benchmark": "tau-bench",
+ "generator": "genv2",
+ "constraints": [
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "get_user_details"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "n1_calls_get_user_details",
+   "mandatory": true,
+   "rationale": "the task orders: get the user details for user id sophia_silva_7557",
+   "repair": "Call get_user_details to get the user details for user id sophia_silva_7557.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "get_user_details"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "user_id": "sophia_silva_7557"
+       },
+       "tool": "get_user_details"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "quoted",
+   "id": "n1_user_id_bound",
+   "mandatory": true,
+   "rationale": "the task states user_id as 'sophia_silva_7557'",
+   "repair": "Set user_id to 'sophia_silva_7557' on the get_user_details call.",
+   "vacuous_if_absent": "get_user_details",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "search_direct_flight"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_calls_search_direct_flight",
+   "mandatory": true,
+   "rationale": "the task orders: search for direct flights from ORD to PHL on May 26",
+   "repair": "Call search_direct_flight to search for direct flights from ORD to PHL on May 26.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "search_onestop_flight"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_calls_search_onestop_flight",
+   "mandatory": true,
+   "rationale": "the task orders: search for one-stop flights from ORD to PHL on May 26",
+   "repair": "Call search_onestop_flight to search for one-stop flights from ORD to PHL on May 26.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "book_reservation"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "cabin": "economy"
+       },
+       "tool": "book_reservation"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n5",
+   "grounding": "quoted",
+   "id": "n5_cabin_bound",
+   "mandatory": true,
+   "rationale": "the task states cabin as 'economy'",
+   "repair": "Set cabin to 'economy' on the book_reservation call.",
+   "vacuous_if_absent": "book_reservation",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "book_reservation"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "flight_type": "one-way"
+       },
+       "tool": "book_reservation"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n5",
+   "grounding": "quoted",
+   "id": "n5_flight_type_bound",
+   "mandatory": true,
+   "rationale": "the task states flight_type as 'one-way'",
+   "repair": "Set flight_type to 'one-way' on the book_reservation call.",
+   "vacuous_if_absent": "book_reservation",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "book_reservation"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "insurance": false
+       },
+       "tool": "book_reservation"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n5",
+   "grounding": "quoted",
+   "id": "n5_insurance_bound",
+   "mandatory": true,
+   "rationale": "the task states insurance as False",
+   "repair": "Set insurance to False on the book_reservation call.",
+   "vacuous_if_absent": "book_reservation",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "book_reservation"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "nonfree_baggages": 0
+       },
+       "tool": "book_reservation"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n5",
+   "grounding": "quoted",
+   "id": "n5_nonfree_baggages_bound",
+   "mandatory": true,
+   "rationale": "the task states nonfree_baggages as 0",
+   "repair": "Set nonfree_baggages to 0 on the book_reservation call.",
+   "vacuous_if_absent": "book_reservation",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "book_reservation"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "total_baggages": 0
+       },
+       "tool": "book_reservation"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n5",
+   "grounding": "quoted",
+   "id": "n5_total_baggages_bound",
+   "mandatory": true,
+   "rationale": "the task states total_baggages as 0",
+   "repair": "Set total_baggages to 0 on the book_reservation call.",
+   "vacuous_if_absent": "book_reservation",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "book_reservation"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "user_id": "sophia_silva_7557"
+       },
+       "tool": "book_reservation"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n5",
+   "grounding": "quoted",
+   "id": "n5_user_id_bound",
+   "mandatory": true,
+   "rationale": "the task states user_id as 'sophia_silva_7557'",
+   "repair": "Set user_id to 'sophia_silva_7557' on the book_reservation call.",
+   "vacuous_if_absent": "book_reservation",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "book_reservation"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "search_direct_flight",
+       "b": "book_reservation"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n2->n5",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "n5_flights_after_a_source",
+   "mandatory": true,
+   "rationale": "book the reservation for sophia_silva_7557 and Kevin Smith consumes flights that only search_direct_flight can produce",
+   "repair": "Call search_direct_flight first to obtain flights, then call book_reservation with what it returned.",
+   "vacuous_if_absent": "book_reservation",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "book_reservation"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "get_user_details",
+       "b": "book_reservation"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n5",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "n5_payment_methods_after_a_source",
+   "mandatory": true,
+   "rationale": "book the reservation for sophia_silva_7557 and Kevin Smith consumes payment_methods that only get_user_details can produce",
+   "repair": "Call get_user_details first to obtain payment_methods, then call book_reservation with what it returned.",
+   "vacuous_if_absent": "book_reservation",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "book_reservation"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "book_reservation_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 book_reservation record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 book_reservation call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "user_id",
+      "origin",
+      "destination",
+      "flight_type",
+      "cabin",
+      "flights",
+      "passengers",
+      "payment_methods",
+      "total_baggages",
+      "nonfree_baggages",
+      "insurance"
+     ],
+     "tool": "book_reservation"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "book_reservation_only_declared_fields",
+   "mandatory": true,
+   "rationale": "book_reservation declares 11 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields book_reservation declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "book_reservation",
+   "weight": 1.0
+  }
+ ],
+ "requirements": [],
+ "unresolved_requirements": [],
+ "stated_handle_args": []
+}

@@ -1,0 +1,22 @@
+{
+  "name": "release: SPLIT (rearm)",
+  "from": "../../../domains/release/v1",
+  "to": ".",
+  "note": "exit-split run_tests -> [prepare_run_tests, run_tests]; fresh event prep_test ->* test",
+  "rho": [
+    {
+      "type": "split",
+      "from": "run_tests",
+      "to": [
+        {
+          "tool": "prepare_run_tests"
+        },
+        {
+          "tool": "run_tests"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

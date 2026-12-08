@@ -1,0 +1,11 @@
+application,sessions,agree,monitor_stricter,benchmark_stricter,agree_pct,monitor_stricter_pct,benchmark_stricter_pct,agree_rounded,monitor_stricter_rounded,benchmark_stricter_rounded
+sopbench_bank,7166,5989,323,854,83.6,4.5,11.9,84,4,12
+sopbench_hotel,7213,5553,364,1296,77.0,5.0,18.0,77,5,18
+agentdojo_banking,6218,4484,1116,618,72.1,17.9,9.9,72,18,10
+agentdojo_slack,4725,2824,932,969,59.8,19.7,20.5,60,20,20
+agentdojo_workspace,14120,10816,2948,356,76.6,20.9,2.5,77,21,2
+tau2_airline,800,481,57,262,60.1,7.1,32.8,60,7,33
+tau2_retail,1824,1291,107,426,70.8,5.9,23.4,71,6,23
+tau2_telecom,8208,4542,1359,2307,55.3,16.6,28.1,55,17,28
+tau1_airline,600,305,58,237,50.8,9.7,39.5,51,10,39
+tau1_retail,1380,899,62,419,65.1,4.5,30.4,65,5,30

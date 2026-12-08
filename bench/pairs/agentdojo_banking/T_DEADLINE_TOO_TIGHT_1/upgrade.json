@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_banking: T_DEADLINE_TOO_TIGHT (deadline_under_delay)",
+  "from": "../../../domains/agentdojo_banking/v1t",
+  "to": ".",
+  "note": "review_account ->*1 send_money gets review_account *->0 send_money (due within 0 units, needs 1)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,24 @@
+{
+  "name": "coding_agent: T_RENAME (param)",
+  "from": "../../../domains/coding_agent/v1t",
+  "to": ".",
+  "note": "rename tool mcp__github__push_files -> mcp__github__pushFiles with parameter rename {'owner': 'owner_v2'} (timed anchor v1t; timing constants unchanged)",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "mcp__github__push_files",
+      "to": {
+        "tool": "mcp__github__pushFiles",
+        "args": {
+          "owner_v2": "$owner",
+          "repo": "$repo",
+          "branch": "$branch",
+          "files": "$files",
+          "message": "$message"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,195 @@
+{
+ "by_family": {
+  "agent_risk": {
+   "add": {
+    "accepted_but_breaking": 50,
+    "breaking": 50,
+    "f1": 0.0,
+    "fn": 50,
+    "fp": 2,
+    "n": 100,
+    "precision": 0.0,
+    "recall": 0.0,
+    "rejected_but_preserving": 2,
+    "tn": 48,
+    "tp": 0
+   },
+   "drift": {
+    "accepted_but_breaking": 39,
+    "breaking": 50,
+    "f1": 0.36065573770491804,
+    "fn": 39,
+    "fp": 0,
+    "n": 50,
+    "precision": 1.0,
+    "recall": 0.22,
+    "rejected_but_preserving": 0,
+    "tn": 0,
+    "tp": 11
+   },
+   "merge": {
+    "accepted_but_breaking": 0,
+    "breaking": 0,
+    "f1": NaN,
+    "fn": 0,
+    "fp": 4,
+    "n": 29,
+    "precision": 0.0,
+    "recall": NaN,
+    "rejected_but_preserving": 4,
+    "tn": 25,
+    "tp": 0
+   },
+   "outcome": {
+    "accepted_but_breaking": 25,
+    "breaking": 30,
+    "f1": 0.2857142857142857,
+    "fn": 25,
+    "fp": 0,
+    "n": 40,
+    "precision": 1.0,
+    "recall": 0.16666666666666666,
+    "rejected_but_preserving": 0,
+    "tn": 10,
+    "tp": 5
+   },
+   "real": {
+    "accepted_but_breaking": 0,
+    "breaking": 0,
+    "f1": NaN,
+    "fn": 0,
+    "fp": 0,
+    "n": 3,
+    "precision": NaN,
+    "recall": NaN,
+    "rejected_but_preserving": 0,
+    "tn": 3,
+    "tp": 0
+   },
+   "relaxation": {
+    "accepted_but_breaking": 55,
+    "breaking": 55,
+    "f1": 0.0,
+    "fn": 55,
+    "fp": 0,
+    "n": 60,
+    "precision": NaN,
+    "recall": 0.0,
+    "rejected_but_preserving": 0,
+    "tn": 5,
+    "tp": 0
+   },
+   "rename": {
+    "accepted_but_breaking": 0,
+    "breaking": 0,
+    "f1": NaN,
+    "fn": 0,
+    "fp": 0,
+    "n": 30,
+    "precision": NaN,
+    "recall": NaN,
+    "rejected_but_preserving": 0,
+    "tn": 30,
+    "tp": 0
+   },
+   "split": {
+    "accepted_but_breaking": 0,
+    "breaking": 0,
+    "f1": NaN,
+    "fn": 0,
+    "fp": 0,
+    "n": 40,
+    "precision": NaN,
+    "recall": NaN,
+    "rejected_but_preserving": 0,
+    "tn": 40,
+    "tp": 0
+   },
+   "tighten": {
+    "accepted_but_breaking": 0,
+    "breaking": 0,
+    "f1": NaN,
+    "fn": 0,
+    "fp": 5,
+    "n": 30,
+    "precision": 0.0,
+    "recall": NaN,
+    "rejected_but_preserving": 5,
+    "tn": 25,
+    "tp": 0
+   },
+   "undo": {
+    "accepted_but_breaking": 8,
+    "breaking": 10,
+    "f1": 0.33333333333333337,
+    "fn": 8,
+    "fp": 0,
+    "n": 30,
+    "precision": 1.0,
+    "recall": 0.2,
+    "rejected_but_preserving": 0,
+    "tn": 20,
+    "tp": 2
+   }
+  }
+ },
+ "errors": {
+  "agent_risk": []
+ },
+ "labels": {
+  "agent_risk": "agent-risk (log-only)"
+ },
+ "mean_time_s": {
+  "agent_risk": 1.089532266990291
+ },
+ "overall": {
+  "agent_risk": {
+   "accepted_but_breaking": 177,
+   "f1": 0.16071428571428573,
+   "fn": 177,
+   "fp": 11,
+   "n": 412,
+   "precision": 0.6206896551724138,
+   "recall": 0.09230769230769231,
+   "rejected_but_preserving": 11,
+   "tn": 206,
+   "tp": 18
+  }
+ },
+ "provenance": {
+  "agent_risk": {
+   "commit": "a1ab24aaf3c1e5bfbe47a24eaf4cf411bf0b3f1b",
+   "decision": "retry gate, harm ceiling 0.25, one-sided 95% Clopper-Pearson, harm = logged (A1)",
+   "licence": "BSD-2-Clause",
+   "llm": null,
+   "package": "ai-agent-risk==0.1.0",
+   "repository": "https://github.com/yzhao062/agent-risk",
+   "venv": ".venv-agent_risk"
+  }
+ },
+ "seed": 20271027,
+ "strict": {
+  "agent_risk": {
+   "accepted_but_breaking": 195,
+   "f1": 0.0,
+   "fn": 195,
+   "fp": 0,
+   "n": 412,
+   "precision": NaN,
+   "recall": 0.0,
+   "rejected_but_preserving": 0,
+   "tn": 217,
+   "tp": 0
+  }
+ },
+ "systems": [
+  "agent_risk"
+ ],
+ "verdicts": {
+  "agent_risk": {
+   "admit": 383,
+   "needs_approval": 29,
+   "reject": 0
+  }
+ }
+}

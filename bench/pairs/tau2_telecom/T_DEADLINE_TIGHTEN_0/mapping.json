@@ -1,0 +1,183 @@
+{
+  "name": "tau2-telecom",
+  "version": "tau2+t_deadline_tighten",
+  "rules": [
+    {
+      "tool": "get_customer_by_phone",
+      "event": "identify"
+    },
+    {
+      "tool": "get_customer_by_id",
+      "event": "identify"
+    },
+    {
+      "tool": "get_customer_by_name",
+      "event": "identify"
+    },
+    {
+      "tool": "get_details_by_id",
+      "event": "check_details"
+    },
+    {
+      "tool": "get_bills_for_customer",
+      "event": "check_bills"
+    },
+    {
+      "tool": "get_data_usage",
+      "event": "check_usage"
+    },
+    {
+      "tool": "send_payment_request",
+      "event": "send_payment_request"
+    },
+    {
+      "tool": "suspend_line",
+      "event": "suspend_line"
+    },
+    {
+      "tool": "resume_line",
+      "event": "resume_line"
+    },
+    {
+      "tool": "enable_roaming",
+      "event": "enable_roaming"
+    },
+    {
+      "tool": "disable_roaming",
+      "event": "disable_roaming"
+    },
+    {
+      "tool": "refuel_data",
+      "when": {
+        "op": "gt",
+        "arg": "gb_amount",
+        "value": 2
+      },
+      "event": "deny",
+      "ref": "A1"
+    },
+    {
+      "tool": "refuel_data",
+      "event": "refuel_data"
+    },
+    {
+      "tool": "transfer_to_human_agents",
+      "event": "transfer"
+    }
+  ],
+  "post_rules": [
+    {
+      "tool": "get_customer_by_phone",
+      "result": {
+        "op": "and",
+        "preds": [
+          {
+            "op": "error",
+            "value": false
+          },
+          {
+            "op": "not",
+            "pred": {
+              "op": "text",
+              "regex": "^\\s*Error"
+            }
+          }
+        ]
+      },
+      "event": "identify_ok",
+      "ref": "T8"
+    },
+    {
+      "tool": "get_customer_by_id",
+      "result": {
+        "op": "and",
+        "preds": [
+          {
+            "op": "error",
+            "value": false
+          },
+          {
+            "op": "not",
+            "pred": {
+              "op": "text",
+              "regex": "^\\s*Error"
+            }
+          }
+        ]
+      },
+      "event": "identify_ok",
+      "ref": "T8"
+    },
+    {
+      "tool": "get_customer_by_name",
+      "result": {
+        "op": "and",
+        "preds": [
+          {
+            "op": "error",
+            "value": false
+          },
+          {
+            "op": "not",
+            "pred": {
+              "op": "text",
+              "regex": "^\\s*Error"
+            }
+          }
+        ]
+      },
+      "event": "identify_ok",
+      "ref": "T8"
+    },
+    {
+      "tool": "get_bills_for_customer",
+      "result": {
+        "op": "and",
+        "preds": [
+          {
+            "op": "error",
+            "value": false
+          },
+          {
+            "op": "not",
+            "pred": {
+              "op": "text",
+              "regex": "^\\s*Error"
+            }
+          },
+          {
+            "op": "text",
+            "regex": "\"status\":\\s*\"Overdue\""
+          }
+        ]
+      },
+      "event": "bill_overdue",
+      "ref": "T9"
+    },
+    {
+      "tool": "check_sim_status",
+      "result": {
+        "op": "and",
+        "preds": [
+          {
+            "op": "error",
+            "value": false
+          },
+          {
+            "op": "not",
+            "pred": {
+              "op": "text",
+              "regex": "^\\s*Error"
+            }
+          },
+          {
+            "op": "text",
+            "regex": "(?i)\\blocked\\b"
+          }
+        ]
+      },
+      "event": "sim_locked",
+      "ref": "T10"
+    }
+  ]
+}

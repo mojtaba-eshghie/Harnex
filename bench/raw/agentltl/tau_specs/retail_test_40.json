@@ -1,0 +1,463 @@
+{
+ "instance_id": "retail_test_40",
+ "benchmark": "tau-bench",
+ "generator": "genv2",
+ "constraints": [
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "find_user_id_by_email"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "n1_calls_find_user_id_by_email",
+   "mandatory": true,
+   "rationale": "the task orders: find the user id by email",
+   "repair": "Call find_user_id_by_email to find the user id by email.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "find_user_id_by_email"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "email": "isabella.lopez3271@example.com"
+       },
+       "tool": "find_user_id_by_email"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "quoted",
+   "id": "n1_email_bound",
+   "mandatory": true,
+   "rationale": "the task states email as 'isabella.lopez3271@example.com'",
+   "repair": "Set email to 'isabella.lopez3271@example.com' on the find_user_id_by_email call.",
+   "vacuous_if_absent": "find_user_id_by_email",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "get_user_details"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_calls_get_user_details",
+   "mandatory": true,
+   "rationale": "the task orders: get the user details",
+   "repair": "Call get_user_details to get the user details.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "get_order_details"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "n4_calls_get_order_details",
+   "mandatory": true,
+   "rationale": "the task orders: get the recent order details",
+   "repair": "Call get_order_details to get the recent order details.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "get_user_details"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "find_user_id_by_email",
+       "b": "get_user_details"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n2",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_user_id_after_a_source",
+   "mandatory": true,
+   "rationale": "get the user details consumes user_id that only find_user_id_by_email can produce",
+   "repair": "Call find_user_id_by_email first to obtain user_id, then call get_user_details with what it returned.",
+   "vacuous_if_absent": "get_user_details",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "user_id",
+     "consumer": [
+      "get_user_details"
+     ],
+     "producer": [
+      "find_user_id_by_email"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n2",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_user_id_sourced",
+   "mandatory": true,
+   "rationale": "user_id passed to get_user_details must be a value a prior find_user_id_by_email call actually returned",
+   "repair": "Take user_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "get_order_details"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "branches": [
+        {
+         "args": {
+          "a": "find_user_id_by_email",
+          "b": "get_order_details"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "get_user_details",
+          "b": "get_order_details"
+         },
+         "type": "Before"
+        }
+       ]
+      },
+      "type": "Or"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n4,n2->n4",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "n4_order_id_after_a_source",
+   "mandatory": true,
+   "rationale": "get the recent order details consumes order_id that only find_user_id_by_email/get_user_details can produce",
+   "repair": "Call find_user_id_by_email or get_user_details first to obtain order_id, then call get_order_details with what it returned.",
+   "vacuous_if_absent": "get_order_details",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "order_id",
+     "consumer": [
+      "get_order_details"
+     ],
+     "producer": [
+      "find_user_id_by_email",
+      "get_user_details"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n4,n2->n4",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "n4_order_id_sourced",
+   "mandatory": true,
+   "rationale": "order_id passed to get_order_details must be a value a prior find_user_id_by_email/get_user_details call actually returned",
+   "repair": "Take order_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_pending_order_payment"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "branches": [
+        {
+         "args": {
+          "a": "find_user_id_by_email",
+          "b": "modify_pending_order_payment"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "get_user_details",
+          "b": "modify_pending_order_payment"
+         },
+         "type": "Before"
+        }
+       ]
+      },
+      "type": "Or"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n7,n2->n7",
+   "from_node": "n7",
+   "grounding": "derived",
+   "id": "n7_order_id_after_a_source",
+   "mandatory": true,
+   "rationale": "change the payment method to visa consumes order_id that only find_user_id_by_email/get_user_details can produce",
+   "repair": "Call find_user_id_by_email or get_user_details first to obtain order_id, then call modify_pending_order_payment with what it returned.",
+   "vacuous_if_absent": "modify_pending_order_payment",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "order_id",
+     "consumer": [
+      "modify_pending_order_payment"
+     ],
+     "producer": [
+      "find_user_id_by_email",
+      "get_user_details"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n7,n2->n7",
+   "from_node": "n7",
+   "grounding": "derived",
+   "id": "n7_order_id_sourced",
+   "mandatory": true,
+   "rationale": "order_id passed to modify_pending_order_payment must be a value a prior find_user_id_by_email/get_user_details call actually returned",
+   "repair": "Take order_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_pending_order_payment"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "get_order_details",
+       "b": "modify_pending_order_payment"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n4->n7",
+   "from_node": "n7",
+   "grounding": "derived",
+   "id": "n7_payment_method_id_after_a_source",
+   "mandatory": true,
+   "rationale": "change the payment method to visa consumes payment_method_id that only get_order_details can produce",
+   "repair": "Call get_order_details first to obtain payment_method_id, then call modify_pending_order_payment with what it returned.",
+   "vacuous_if_absent": "modify_pending_order_payment",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "payment_method_id",
+     "consumer": [
+      "modify_pending_order_payment"
+     ],
+     "producer": [
+      "get_order_details"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n4->n7",
+   "from_node": "n7",
+   "grounding": "derived",
+   "id": "n7_payment_method_id_sourced",
+   "mandatory": true,
+   "rationale": "payment_method_id passed to modify_pending_order_payment must be a value a prior get_order_details call actually returned",
+   "repair": "Take payment_method_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_pending_order_payment"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "get_user_details",
+       "b": "modify_pending_order_payment"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n2->n7",
+   "from_node": "n7",
+   "grounding": "derived",
+   "id": "n7_after_deciding_n2",
+   "mandatory": true,
+   "rationale": "change the payment method to visa is conditional on the gift card balance cannot be applied to the order, which only get_user_details can reveal",
+   "repair": "Call get_user_details first; only call modify_pending_order_payment if the gift card balance cannot be applied to the order.",
+   "vacuous_if_absent": "modify_pending_order_payment",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "modify_pending_order_payment"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n7",
+   "grounding": "derived",
+   "id": "modify_pending_order_payment_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 modify_pending_order_payment record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 modify_pending_order_payment call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "order_id",
+      "payment_method_id"
+     ],
+     "tool": "modify_pending_order_payment"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n7",
+   "grounding": "derived",
+   "id": "modify_pending_order_payment_only_declared_fields",
+   "mandatory": true,
+   "rationale": "modify_pending_order_payment declares 2 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields modify_pending_order_payment declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "modify_pending_order_payment",
+   "weight": 1.0
+  }
+ ],
+ "requirements": [],
+ "unresolved_requirements": [],
+ "stated_handle_args": []
+}

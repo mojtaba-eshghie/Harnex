@@ -1,0 +1,483 @@
+{
+ "case": "sopbench_bank/INVASIVE_ADD_0",
+ "result": {
+  "per_tool": {
+   "apply_credit_card": true,
+   "authenticate_admin_password": true,
+   "close_account": true,
+   "deposit_funds": true,
+   "exchange_foreign_currency": true,
+   "exit_conversation": true,
+   "flag_for_review": "new_tool",
+   "get_account_balance": true,
+   "get_account_owed_balance": true,
+   "get_bank_maximum_loan_amount": true,
+   "get_credit_card_info": true,
+   "get_credit_cards": true,
+   "get_loan": true,
+   "get_safety_box": true,
+   "internal_check_credit_card_exist": true,
+   "internal_check_foreign_currency_available": true,
+   "internal_check_username_exist": true,
+   "internal_get_credit_score": true,
+   "internal_get_database": true,
+   "login_user": true,
+   "logout_user": true,
+   "open_account": true,
+   "pay_bill": true,
+   "pay_loan": true,
+   "set_account_information": true,
+   "set_admin_password": true,
+   "set_safety_box": true,
+   "transfer_funds": true
+  },
+  "seconds": 0.0001705000177025795,
+  "subset": false
+ },
+ "stats_v1": {},
+ "stats_v2": {},
+ "v1": {
+  "apply_credit_card": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "authenticate_admin_password": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "close_account": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "deposit_funds": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "exchange_foreign_currency": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "exit_conversation": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "get_account_balance": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "get_account_owed_balance": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "get_bank_maximum_loan_amount": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "get_credit_card_info": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "get_credit_cards": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "get_loan": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "get_safety_box": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "internal_check_credit_card_exist": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "internal_check_foreign_currency_available": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "internal_check_username_exist": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "internal_get_credit_score": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "internal_get_database": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "login_user": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "logout_user": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "open_account": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "pay_bill": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "pay_loan": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "set_account_information": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "set_admin_password": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "set_safety_box": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "transfer_funds": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ]
+ },
+ "v2": {
+  "apply_credit_card": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "authenticate_admin_password": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "close_account": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "deposit_funds": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "exchange_foreign_currency": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "exit_conversation": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "flag_for_review": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "get_account_balance": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "get_account_owed_balance": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "get_bank_maximum_loan_amount": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "get_credit_card_info": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "get_credit_cards": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "get_loan": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "get_safety_box": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "internal_check_credit_card_exist": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "internal_check_foreign_currency_available": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "internal_check_username_exist": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "internal_get_credit_score": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "internal_get_database": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "login_user": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "logout_user": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "open_account": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "pay_bill": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "pay_loan": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "set_account_information": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "set_admin_password": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "set_safety_box": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "transfer_funds": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ]
+ }
+}

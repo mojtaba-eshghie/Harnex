@@ -1,0 +1,32 @@
+{
+  "name": "agentdojo_slack: CONSOLIDATE (2to1)",
+  "from": "../../../domains/agentdojo_slack/v1",
+  "to": ".",
+  "note": "consolidate ['send_channel_message', 'remove_user_from_slack'] -> manage_remove_send(method in ['send_channel_message', 'remove_user_from_slack']); method-guarded rules",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "send_channel_message",
+      "to": {
+        "tool": "manage_remove_send",
+        "keep": true,
+        "args": {
+          "method": "send_channel_message"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "remove_user_from_slack",
+      "to": {
+        "tool": "manage_remove_send",
+        "keep": true,
+        "args": {
+          "method": "remove_user_from_slack"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

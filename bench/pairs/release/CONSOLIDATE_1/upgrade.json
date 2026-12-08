@@ -1,0 +1,43 @@
+{
+  "name": "release: CONSOLIDATE (3to1)",
+  "from": "../../../domains/release/v1",
+  "to": ".",
+  "note": "consolidate ['send_notification', 'start_rollout', 'complete_rollout'] -> manage_complete_send_start(method in ['send_notification', 'start_rollout', 'complete_rollout']); method-guarded rules",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "send_notification",
+      "to": {
+        "tool": "manage_complete_send_start",
+        "keep": true,
+        "args": {
+          "method": "send_notification"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "start_rollout",
+      "to": {
+        "tool": "manage_complete_send_start",
+        "keep": true,
+        "args": {
+          "method": "start_rollout"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "complete_rollout",
+      "to": {
+        "tool": "manage_complete_send_start",
+        "keep": true,
+        "args": {
+          "method": "complete_rollout"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

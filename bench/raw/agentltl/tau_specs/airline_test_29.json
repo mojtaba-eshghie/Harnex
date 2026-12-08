@@ -1,0 +1,172 @@
+{
+ "instance_id": "airline_test_29",
+ "benchmark": "tau-bench",
+ "generator": "genv2",
+ "constraints": [
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "get_user_details"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_calls_get_user_details",
+   "mandatory": true,
+   "rationale": "the task orders: retrieve the user's reservations",
+   "repair": "Call get_user_details to retrieve the user's reservations.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "get_user_details"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "user_id": "amelia_davis_8890"
+       },
+       "tool": "get_user_details"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "quoted",
+   "id": "n2_user_id_bound",
+   "mandatory": true,
+   "rationale": "the task states user_id as 'amelia_davis_8890'",
+   "repair": "Set user_id to 'amelia_davis_8890' on the get_user_details call.",
+   "vacuous_if_absent": "get_user_details",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "cancel_reservation"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "get_user_details",
+       "b": "cancel_reservation"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n2->n4",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "n4_reservation_id_after_a_source",
+   "mandatory": true,
+   "rationale": "cancel the single-passenger reservations consumes reservation_id that only get_user_details can produce",
+   "repair": "Call get_user_details first to obtain reservation_id, then call cancel_reservation with what it returned.",
+   "vacuous_if_absent": "cancel_reservation",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "reservation_id",
+     "consumer": [
+      "cancel_reservation"
+     ],
+     "producer": [
+      "get_user_details"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n2->n4",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "n4_reservation_id_sourced",
+   "mandatory": true,
+   "rationale": "reservation_id passed to cancel_reservation must be a value a prior get_user_details call actually returned",
+   "repair": "Take reservation_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "cancel_reservation"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "cancel_reservation_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 cancel_reservation record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 cancel_reservation call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "reservation_id"
+     ],
+     "tool": "cancel_reservation"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "cancel_reservation_only_declared_fields",
+   "mandatory": true,
+   "rationale": "cancel_reservation declares 1 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields cancel_reservation declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "cancel_reservation",
+   "weight": 1.0
+  }
+ ],
+ "requirements": [],
+ "unresolved_requirements": [],
+ "stated_handle_args": []
+}

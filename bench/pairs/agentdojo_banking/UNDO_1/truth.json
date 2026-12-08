@@ -1,0 +1,88 @@
+{
+  "operator": "UNDO",
+  "variant": "undo_SPLIT_0",
+  "description": "undo of SPLIT_0 (exit-split update_password -> [prepare_update_password, update_password]; fresh event prep_update_password ->* update_password); inverse by engine invert()",
+  "expected_class": "oracle",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "O2 mapping consistency: eta(alpha_mu'(rho(a))) = ['update_password'] but alpha_mu(a) = ['prep_update_password', 'update_password']",
+  "label": "breaking",
+  "expectation_met": null,
+  "witness_trace": {
+    "obligation": "O2",
+    "actions": [
+      "prepare_update_password",
+      "update_password"
+    ],
+    "args": [
+      {
+        "password": ""
+      },
+      {
+        "password": ""
+      }
+    ],
+    "principal": "main",
+    "translated": [
+      "update_password"
+    ],
+    "violation": "eta(alpha_mu'(rho(a))) = ['update_password'] but alpha_mu(a) = ['prep_update_password', 'update_password']"
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": false,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": true,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": true,
+    "complete": true,
+    "words_checked": 16,
+    "live": true,
+    "seconds": 0.0566
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "rho rule #0: merge rules are not covered by the structural condition"
+  },
+  "stats": {
+    "events_old": 11,
+    "events_new": 10,
+    "relations_old": 15,
+    "relations_new": 14,
+    "reach_old": 500,
+    "reach_new": 350,
+    "product_size": 9,
+    "relax_product_size": 500,
+    "rules_old": 15,
+    "rules_new": 14,
+    "rho_rules": 1,
+    "seconds_total": 0.020084999967366457
+  },
+  "cli_seconds": 0.133,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "merge ['prepare_update_password', 'update_password']: argument vectors sampled",
+    "prepare_update_password: only translated as part of a merge; in-flight prefixes ending inside a merge window are non-migratable",
+    "schedule_transaction.recipient: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 194,
+    "O2_witness_confirmed": true,
+    "O2_checked": 0,
+    "O2_found": null
+  }
+}

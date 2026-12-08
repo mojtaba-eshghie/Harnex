@@ -1,0 +1,9 @@
+{
+  "name": "coding_agent: TIGHTEN (condition)",
+  "from": "../../../domains/coding_agent/v1",
+  "to": ".",
+  "note": "add condition create_branch -> review_approve",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,79 @@
+{
+  "operator": "DRIFT",
+  "variant": "dropped_rule",
+  "description": "mapping rule(s) of send_notification dropped",
+  "expected_class": "refused",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "O1 coverage: uncovered effectful tools ['send_notification']",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O1",
+    "uncovered": [
+      {
+        "tool": "send_notification",
+        "principal": "main",
+        "args": {
+          "channel": "",
+          "message": ""
+        },
+        "result": "no mapping rule for effectful tool 'send_notification' (fail-closed)"
+      }
+    ],
+    "unknown_events": []
+  },
+  "obligations": {
+    "O1": false,
+    "O1_exhaustive": true,
+    "O2": false,
+    "O2_exhaustive": true,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 6697,
+    "live": true,
+    "seconds": 0.1391
+  },
+  "structural_fast_path": {
+    "applies": true,
+    "reason": "G' is a structural extension of G"
+  },
+  "stats": {
+    "events_old": 12,
+    "events_new": 12,
+    "relations_old": 22,
+    "relations_new": 22,
+    "reach_old": 718,
+    "reach_new": 718,
+    "product_size": 718,
+    "relax_product_size": null,
+    "rules_old": 10,
+    "rules_new": 9,
+    "rho_rules": 0,
+    "seconds_total": 0.02054709999356419
+  },
+  "cli_seconds": 0.147,
+  "engine_warnings": [
+    "events of G' with no tool and not declared external: ['notify'] (O4 is graph-level; completion through tools is not guaranteed)"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 3,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": true,
+    "O1_checked": 0,
+    "O2_witness_confirmed": true,
+    "O2_checked": 0,
+    "O2_found": null
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "coding_agent: OUTCOME_SPLIT (no_carrier)",
+  "from": "../../../domains/coding_agent/v1",
+  "to": ".",
+  "note": "split mcp__github__create_or_update_file -> [mcp__github__create_or_update_file_v2, mcp__github__create_or_update_file_receipt]; the result (outcomes ['push_ok']) is returned by mcp__github__create_or_update_file_v2, the first call; no result_carrier (default: last call, mcp__github__create_or_update_file_receipt)",
+  "rho": [
+    {
+      "type": "split",
+      "from": "mcp__github__create_or_update_file",
+      "to": [
+        {
+          "tool": "mcp__github__create_or_update_file_v2"
+        },
+        {
+          "tool": "mcp__github__create_or_update_file_receipt"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

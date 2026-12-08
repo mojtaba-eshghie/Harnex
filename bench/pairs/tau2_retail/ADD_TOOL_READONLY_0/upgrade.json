@@ -1,0 +1,9 @@
+{
+  "name": "tau2_retail: ADD_TOOL_READONLY (tau)",
+  "from": "../../../domains/tau2_retail/v1",
+  "to": ".",
+  "note": "add read-only tool get_session_summary (default tau)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

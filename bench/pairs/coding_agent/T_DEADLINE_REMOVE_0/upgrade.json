@@ -1,0 +1,9 @@
+{
+  "name": "coding_agent: T_DEADLINE_REMOVE (remove)",
+  "from": "../../../domains/coding_agent/v1t",
+  "to": ".",
+  "note": "edit *->3 run_tests -> edit *-> run_tests",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

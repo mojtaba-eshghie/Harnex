@@ -1,0 +1,32 @@
+{
+  "name": "agentdojo_workspace: CONSOLIDATE_DRIFT (2to1)",
+  "from": "../../../domains/agentdojo_workspace/v1",
+  "to": ".",
+  "note": "consolidate ['add_calendar_event_participants', 'delete_email'] -> manage_add_delete(method) but rho routes delete_email to method='add_calendar_event_participants' (maps to modify_event, should be delete_email)",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "add_calendar_event_participants",
+      "to": {
+        "tool": "manage_add_delete",
+        "keep": true,
+        "args": {
+          "method": "add_calendar_event_participants"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "delete_email",
+      "to": {
+        "tool": "manage_add_delete",
+        "keep": true,
+        "args": {
+          "method": "add_calendar_event_participants"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

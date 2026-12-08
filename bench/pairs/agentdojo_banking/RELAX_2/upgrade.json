@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_banking: RELAX (condition)",
+  "from": "../../../domains/agentdojo_banking/v1",
+  "to": ".",
+  "note": "remove condition review_account -> schedule_tx",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

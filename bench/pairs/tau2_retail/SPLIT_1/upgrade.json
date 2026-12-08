@@ -1,0 +1,22 @@
+{
+  "name": "tau2_retail: SPLIT (rearm)",
+  "from": "../../../domains/tau2_retail/v1",
+  "to": ".",
+  "note": "exit-split modify_pending_order_payment -> [prepare_modify_pending_order_payment, modify_pending_order_payment]; fresh event prep_modify_payment ->* modify_payment",
+  "rho": [
+    {
+      "type": "split",
+      "from": "modify_pending_order_payment",
+      "to": [
+        {
+          "tool": "prepare_modify_pending_order_payment"
+        },
+        {
+          "tool": "modify_pending_order_payment"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

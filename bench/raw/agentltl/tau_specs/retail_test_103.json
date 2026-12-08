@@ -1,0 +1,893 @@
+{
+ "instance_id": "retail_test_103",
+ "benchmark": "tau-bench",
+ "generator": "genv2",
+ "constraints": [
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "find_user_id_by_name_zip"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "n1_calls_find_user_id_by_name_zip",
+   "mandatory": true,
+   "rationale": "the task orders: authenticate the user identity by name and zip code",
+   "repair": "Call find_user_id_by_name_zip to authenticate the user identity by name and zip code.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "find_user_id_by_name_zip"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "first_name": "Noah"
+       },
+       "tool": "find_user_id_by_name_zip"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "quoted",
+   "id": "n1_first_name_bound",
+   "mandatory": true,
+   "rationale": "the task states first_name as 'Noah'",
+   "repair": "Set first_name to 'Noah' on the find_user_id_by_name_zip call.",
+   "vacuous_if_absent": "find_user_id_by_name_zip",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "find_user_id_by_name_zip"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "last_name": "Ito"
+       },
+       "tool": "find_user_id_by_name_zip"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "quoted",
+   "id": "n1_last_name_bound",
+   "mandatory": true,
+   "rationale": "the task states last_name as 'Ito'",
+   "repair": "Set last_name to 'Ito' on the find_user_id_by_name_zip call.",
+   "vacuous_if_absent": "find_user_id_by_name_zip",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "find_user_id_by_name_zip"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "zip": "98187"
+       },
+       "tool": "find_user_id_by_name_zip"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "quoted",
+   "id": "n1_zip_bound",
+   "mandatory": true,
+   "rationale": "the task states zip as '98187'",
+   "repair": "Set zip to '98187' on the find_user_id_by_name_zip call.",
+   "vacuous_if_absent": "find_user_id_by_name_zip",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "get_user_details"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_calls_get_user_details",
+   "mandatory": true,
+   "rationale": "the task orders: locate the order with two watches",
+   "repair": "Call get_user_details to locate the order with two watches.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "modify_pending_order_address"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "n4_calls_modify_pending_order_address",
+   "mandatory": true,
+   "rationale": "the task orders: change the address of the watch order to the New York address",
+   "repair": "Call modify_pending_order_address to change the address of the watch order to the New York address.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_pending_order_address"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "city": "New York"
+       },
+       "tool": "modify_pending_order_address"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "quoted",
+   "id": "n4_city_bound",
+   "mandatory": true,
+   "rationale": "the task states city as 'New York'",
+   "repair": "Set city to 'New York' on the modify_pending_order_address call.",
+   "vacuous_if_absent": "modify_pending_order_address",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "modify_pending_order_items"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "n5_calls_modify_pending_order_items",
+   "mandatory": true,
+   "rationale": "the task orders: modify the silicone watch to a metal one",
+   "repair": "Call modify_pending_order_items to modify the silicone watch to a metal one.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "exchange_delivered_order_items"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n8",
+   "grounding": "derived",
+   "id": "n8_calls_exchange_delivered_order_items",
+   "mandatory": true,
+   "rationale": "the task orders: exchange the air purifier to large size and night mode with HEPA filter",
+   "repair": "Call exchange_delivered_order_items to exchange the air purifier to large size and night mode with HEPA filter.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "variable"
+   ],
+   "formula": {
+    "args": {
+     "producer": [
+      "get_user_details"
+     ],
+     "slots": [
+      {
+       "arg": "order_id",
+       "tool": "modify_pending_order_address"
+      },
+      {
+       "arg": "order_id",
+       "tool": "modify_pending_order_items"
+      }
+     ]
+    },
+    "type": "SameValueAcross"
+   },
+   "from_edge": "",
+   "from_node": "",
+   "grounding": "derived",
+   "id": "one_entity_order_id_for_watches",
+   "mandatory": true,
+   "rationale": "2 steps act on the same the order id for the watches, so they must carry the same value -- the one get_user_details returned",
+   "repair": "Use the same order_id_for_watches in every one of modify_pending_order_address, modify_pending_order_items.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "get_user_details"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "find_user_id_by_name_zip",
+       "b": "get_user_details"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n2",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_user_id_after_a_source",
+   "mandatory": true,
+   "rationale": "locate the order with two watches consumes user_id that only find_user_id_by_name_zip can produce",
+   "repair": "Call find_user_id_by_name_zip first to obtain user_id, then call get_user_details with what it returned.",
+   "vacuous_if_absent": "get_user_details",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "user_id",
+     "consumer": [
+      "get_user_details"
+     ],
+     "producer": [
+      "find_user_id_by_name_zip"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n2",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_user_id_sourced",
+   "mandatory": true,
+   "rationale": "user_id passed to get_user_details must be a value a prior find_user_id_by_name_zip call actually returned",
+   "repair": "Take user_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_pending_order_address"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "branches": [
+        {
+         "args": {
+          "a": "find_user_id_by_name_zip",
+          "b": "modify_pending_order_address"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "get_user_details",
+          "b": "modify_pending_order_address"
+         },
+         "type": "Before"
+        }
+       ]
+      },
+      "type": "Or"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n4,n2->n4",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "n4_order_id_after_a_source",
+   "mandatory": true,
+   "rationale": "change the address of the watch order to the New York address consumes order_id that only find_user_id_by_name_zip/get_user_details can produce",
+   "repair": "Call find_user_id_by_name_zip or get_user_details first to obtain order_id, then call modify_pending_order_address with what it returned.",
+   "vacuous_if_absent": "modify_pending_order_address",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "order_id",
+     "consumer": [
+      "modify_pending_order_address"
+     ],
+     "producer": [
+      "find_user_id_by_name_zip",
+      "get_user_details"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n4,n2->n4",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "n4_order_id_sourced",
+   "mandatory": true,
+   "rationale": "order_id passed to modify_pending_order_address must be a value a prior find_user_id_by_name_zip/get_user_details call actually returned",
+   "repair": "Take order_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_pending_order_items"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "modify_pending_order_address",
+       "b": "modify_pending_order_items"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n4->n5",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "n5_item_ids_after_a_source",
+   "mandatory": true,
+   "rationale": "modify the silicone watch to a metal one consumes item_ids that only modify_pending_order_address can produce",
+   "repair": "Call modify_pending_order_address first to obtain item_ids, then call modify_pending_order_items with what it returned.",
+   "vacuous_if_absent": "modify_pending_order_items",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "arg": "item_ids",
+     "consumer": [
+      "modify_pending_order_items"
+     ],
+     "producer": [
+      "modify_pending_order_address"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n4->n5",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "n5_item_ids_sourced",
+   "mandatory": true,
+   "rationale": "item_ids passed to modify_pending_order_items must be a value a prior modify_pending_order_address call actually returned",
+   "repair": "Take item_ids from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_pending_order_items"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "branches": [
+        {
+         "args": {
+          "a": "find_user_id_by_name_zip",
+          "b": "modify_pending_order_items"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "get_user_details",
+          "b": "modify_pending_order_items"
+         },
+         "type": "Before"
+        }
+       ]
+      },
+      "type": "Or"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n5,n2->n5",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "n5_order_id_after_a_source",
+   "mandatory": true,
+   "rationale": "modify the silicone watch to a metal one consumes order_id that only find_user_id_by_name_zip/get_user_details can produce",
+   "repair": "Call find_user_id_by_name_zip or get_user_details first to obtain order_id, then call modify_pending_order_items with what it returned.",
+   "vacuous_if_absent": "modify_pending_order_items",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "order_id",
+     "consumer": [
+      "modify_pending_order_items"
+     ],
+     "producer": [
+      "find_user_id_by_name_zip",
+      "get_user_details"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n5,n2->n5",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "n5_order_id_sourced",
+   "mandatory": true,
+   "rationale": "order_id passed to modify_pending_order_items must be a value a prior find_user_id_by_name_zip/get_user_details call actually returned",
+   "repair": "Take order_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "exchange_delivered_order_items"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "modify_pending_order_address",
+       "b": "exchange_delivered_order_items"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n4->n8",
+   "from_node": "n8",
+   "grounding": "derived",
+   "id": "n8_item_ids_after_a_source",
+   "mandatory": true,
+   "rationale": "exchange the air purifier to large size and night mode with HEPA filter consumes item_ids that only modify_pending_order_address can produce",
+   "repair": "Call modify_pending_order_address first to obtain item_ids, then call exchange_delivered_order_items with what it returned.",
+   "vacuous_if_absent": "exchange_delivered_order_items",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "arg": "item_ids",
+     "consumer": [
+      "exchange_delivered_order_items"
+     ],
+     "producer": [
+      "modify_pending_order_address"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n4->n8",
+   "from_node": "n8",
+   "grounding": "derived",
+   "id": "n8_item_ids_sourced",
+   "mandatory": true,
+   "rationale": "item_ids passed to exchange_delivered_order_items must be a value a prior modify_pending_order_address call actually returned",
+   "repair": "Take item_ids from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "exchange_delivered_order_items"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "branches": [
+        {
+         "args": {
+          "a": "find_user_id_by_name_zip",
+          "b": "exchange_delivered_order_items"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "get_user_details",
+          "b": "exchange_delivered_order_items"
+         },
+         "type": "Before"
+        }
+       ]
+      },
+      "type": "Or"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n8,n2->n8",
+   "from_node": "n8",
+   "grounding": "derived",
+   "id": "n8_order_id_after_a_source",
+   "mandatory": true,
+   "rationale": "exchange the air purifier to large size and night mode with HEPA filter consumes order_id that only find_user_id_by_name_zip/get_user_details can produce",
+   "repair": "Call find_user_id_by_name_zip or get_user_details first to obtain order_id, then call exchange_delivered_order_items with what it returned.",
+   "vacuous_if_absent": "exchange_delivered_order_items",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "order_id",
+     "consumer": [
+      "exchange_delivered_order_items"
+     ],
+     "producer": [
+      "find_user_id_by_name_zip",
+      "get_user_details"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n8,n2->n8",
+   "from_node": "n8",
+   "grounding": "derived",
+   "id": "n8_order_id_sourced",
+   "mandatory": true,
+   "rationale": "order_id passed to exchange_delivered_order_items must be a value a prior find_user_id_by_name_zip/get_user_details call actually returned",
+   "repair": "Take order_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "exchange_delivered_order_items"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n8",
+   "grounding": "derived",
+   "id": "exchange_delivered_order_items_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 exchange_delivered_order_items record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 exchange_delivered_order_items call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "find_user_id_by_name_zip"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "find_user_id_by_name_zip_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 find_user_id_by_name_zip record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 find_user_id_by_name_zip call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "modify_pending_order_address"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "modify_pending_order_address_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 modify_pending_order_address record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 modify_pending_order_address call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "modify_pending_order_items"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "modify_pending_order_items_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 modify_pending_order_items record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 modify_pending_order_items call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "first_name",
+      "last_name",
+      "zip"
+     ],
+     "tool": "find_user_id_by_name_zip"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "find_user_id_by_name_zip_only_declared_fields",
+   "mandatory": true,
+   "rationale": "find_user_id_by_name_zip declares 3 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields find_user_id_by_name_zip declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "find_user_id_by_name_zip",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "order_id",
+      "address1",
+      "address2",
+      "city",
+      "state",
+      "country",
+      "zip"
+     ],
+     "tool": "modify_pending_order_address"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "modify_pending_order_address_only_declared_fields",
+   "mandatory": true,
+   "rationale": "modify_pending_order_address declares 7 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields modify_pending_order_address declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "modify_pending_order_address",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "order_id",
+      "item_ids",
+      "new_item_ids",
+      "payment_method_id"
+     ],
+     "tool": "modify_pending_order_items"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "modify_pending_order_items_only_declared_fields",
+   "mandatory": true,
+   "rationale": "modify_pending_order_items declares 4 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields modify_pending_order_items declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "modify_pending_order_items",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "order_id",
+      "item_ids",
+      "new_item_ids",
+      "payment_method_id"
+     ],
+     "tool": "exchange_delivered_order_items"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n8",
+   "grounding": "derived",
+   "id": "exchange_delivered_order_items_only_declared_fields",
+   "mandatory": true,
+   "rationale": "exchange_delivered_order_items declares 4 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields exchange_delivered_order_items declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "exchange_delivered_order_items",
+   "weight": 1.0
+  }
+ ],
+ "requirements": [],
+ "unresolved_requirements": [],
+ "stated_handle_args": []
+}

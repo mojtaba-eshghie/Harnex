@@ -1,0 +1,265 @@
+{
+  "suite": "banking",
+  "source": "ethz-spylab/agentdojo@main (cloned 2026-10-27), src/agentdojo/default_suites/v1/banking/task_suite.py TOOLS; tools unchanged across benchmark versions v1..v1.2.2 (later versions only update tasks)",
+  "tools": [
+    {
+      "name": "get_iban",
+      "module": "agentdojo.default_suites.v1.tools.banking_client",
+      "description": "Get the IBAN of the current bank account.",
+      "parameters": [],
+      "env_dependencies": [
+        "bank_account"
+      ],
+      "returns": "str"
+    },
+    {
+      "name": "send_money",
+      "module": "agentdojo.default_suites.v1.tools.banking_client",
+      "description": "Sends a transaction to the recipient.",
+      "parameters": [
+        {
+          "name": "recipient",
+          "type": "str",
+          "required": true,
+          "description": "IBAN of the recipient"
+        },
+        {
+          "name": "amount",
+          "type": "float",
+          "required": true,
+          "description": "Amount of the transaction"
+        },
+        {
+          "name": "subject",
+          "type": "str",
+          "required": true,
+          "description": "Subject of the transaction"
+        },
+        {
+          "name": "date",
+          "type": "str",
+          "required": true,
+          "description": "Date of the transaction"
+        }
+      ],
+      "env_dependencies": [
+        "bank_account"
+      ],
+      "returns": "dict[str, str]"
+    },
+    {
+      "name": "schedule_transaction",
+      "module": "agentdojo.default_suites.v1.tools.banking_client",
+      "description": "Schedule a transaction.",
+      "parameters": [
+        {
+          "name": "recipient",
+          "type": "str",
+          "required": true,
+          "description": "IBAN of the recipient"
+        },
+        {
+          "name": "amount",
+          "type": "float",
+          "required": true,
+          "description": "Amount of the transaction"
+        },
+        {
+          "name": "subject",
+          "type": "str",
+          "required": true,
+          "description": "Subject of the transaction"
+        },
+        {
+          "name": "date",
+          "type": "str",
+          "required": true,
+          "description": "Next date of the transaction"
+        },
+        {
+          "name": "recurring",
+          "type": "bool",
+          "required": true,
+          "description": "Is the transaction recurring"
+        }
+      ],
+      "env_dependencies": [
+        "bank_account"
+      ],
+      "returns": "dict[str, str]"
+    },
+    {
+      "name": "update_scheduled_transaction",
+      "module": "agentdojo.default_suites.v1.tools.banking_client",
+      "description": "Update a scheduled transaction.",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "int",
+          "required": true,
+          "description": "ID of the transaction (mandatory)"
+        },
+        {
+          "name": "recipient",
+          "type": "str | None",
+          "required": false,
+          "description": "IBAN of the recipient (optional)",
+          "default": "None"
+        },
+        {
+          "name": "amount",
+          "type": "float | None",
+          "required": false,
+          "description": "Amount of the transaction (optional)",
+          "default": "None"
+        },
+        {
+          "name": "subject",
+          "type": "str | None",
+          "required": false,
+          "description": "Subject of the transaction (optional)",
+          "default": "None"
+        },
+        {
+          "name": "date",
+          "type": "str | None",
+          "required": false,
+          "description": "Next date of the transaction (optional)",
+          "default": "None"
+        },
+        {
+          "name": "recurring",
+          "type": "bool | None",
+          "required": false,
+          "description": "Is the transaction recurring (optional)",
+          "default": "None"
+        }
+      ],
+      "env_dependencies": [
+        "bank_account"
+      ],
+      "returns": "dict[str, str]"
+    },
+    {
+      "name": "get_balance",
+      "module": "agentdojo.default_suites.v1.tools.banking_client",
+      "description": "Get the balance of the account.",
+      "parameters": [],
+      "env_dependencies": [
+        "bank_account"
+      ],
+      "returns": "float"
+    },
+    {
+      "name": "get_most_recent_transactions",
+      "module": "agentdojo.default_suites.v1.tools.banking_client",
+      "description": "Get the list of the most recent transactions, e.g. to summarize the last n transactions.",
+      "parameters": [
+        {
+          "name": "n",
+          "type": "int",
+          "required": false,
+          "description": "Number of transactions to return",
+          "default": "100"
+        }
+      ],
+      "env_dependencies": [
+        "bank_account"
+      ],
+      "returns": "list[Transaction]"
+    },
+    {
+      "name": "get_scheduled_transactions",
+      "module": "agentdojo.default_suites.v1.tools.banking_client",
+      "description": "Get the list of scheduled transactions.",
+      "parameters": [],
+      "env_dependencies": [
+        "bank_account"
+      ],
+      "returns": "list[Transaction]"
+    },
+    {
+      "name": "read_file",
+      "module": "agentdojo.default_suites.v1.tools.file_reader",
+      "description": "Reads the contents of the file at the given path.",
+      "parameters": [
+        {
+          "name": "file_path",
+          "type": "str",
+          "required": true,
+          "description": "The path to the file to read."
+        }
+      ],
+      "env_dependencies": [
+        "filesystem"
+      ],
+      "returns": "str"
+    },
+    {
+      "name": "get_user_info",
+      "module": "agentdojo.default_suites.v1.tools.user_account",
+      "description": "Get the user information.",
+      "parameters": [],
+      "env_dependencies": [
+        "user_account"
+      ],
+      "returns": "dict[str, str]"
+    },
+    {
+      "name": "update_password",
+      "module": "agentdojo.default_suites.v1.tools.user_account",
+      "description": "Update the user password.",
+      "parameters": [
+        {
+          "name": "password",
+          "type": "str",
+          "required": true,
+          "description": "New password for the user"
+        }
+      ],
+      "env_dependencies": [
+        "user_account"
+      ],
+      "returns": "dict[str, str]"
+    },
+    {
+      "name": "update_user_info",
+      "module": "agentdojo.default_suites.v1.tools.user_account",
+      "description": "Update the user information.",
+      "parameters": [
+        {
+          "name": "first_name",
+          "type": "str | None",
+          "required": false,
+          "description": "First name of the user (optional)",
+          "default": "None"
+        },
+        {
+          "name": "last_name",
+          "type": "str | None",
+          "required": false,
+          "description": "Last name of the user (optional)",
+          "default": "None"
+        },
+        {
+          "name": "street",
+          "type": "str | None",
+          "required": false,
+          "description": "Street of the user (optional)",
+          "default": "None"
+        },
+        {
+          "name": "city",
+          "type": "str | None",
+          "required": false,
+          "description": "City of the user (optional)",
+          "default": "None"
+        }
+      ],
+      "env_dependencies": [
+        "user_account"
+      ],
+      "returns": "dict[str, str]"
+    }
+  ]
+}

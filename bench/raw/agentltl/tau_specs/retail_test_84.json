@@ -1,0 +1,187 @@
+{
+ "instance_id": "retail_test_84",
+ "benchmark": "tau-bench",
+ "generator": "genv2",
+ "constraints": [
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "find_user_id_by_name_zip"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "n1_calls_find_user_id_by_name_zip",
+   "mandatory": true,
+   "rationale": "the task orders: authenticate the user identity by name and zip code",
+   "repair": "Call find_user_id_by_name_zip to authenticate the user identity by name and zip code.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "return_delivered_order_items"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "find_user_id_by_name_zip",
+       "b": "return_delivered_order_items"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n2",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_order_id_after_a_source",
+   "mandatory": true,
+   "rationale": "return the less expensive tablet with refund to credit card consumes order_id that only find_user_id_by_name_zip can produce",
+   "repair": "Call find_user_id_by_name_zip first to obtain order_id, then call return_delivered_order_items with what it returned.",
+   "vacuous_if_absent": "return_delivered_order_items",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "arg": "order_id",
+     "consumer": [
+      "return_delivered_order_items"
+     ],
+     "producer": [
+      "find_user_id_by_name_zip"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n2",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_order_id_sourced",
+   "mandatory": true,
+   "rationale": "order_id passed to return_delivered_order_items must be a value a prior find_user_id_by_name_zip call actually returned",
+   "repair": "Take order_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "find_user_id_by_name_zip"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "find_user_id_by_name_zip_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 find_user_id_by_name_zip record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 find_user_id_by_name_zip call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "return_delivered_order_items"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "return_delivered_order_items_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 return_delivered_order_items record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 return_delivered_order_items call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "first_name",
+      "last_name",
+      "zip"
+     ],
+     "tool": "find_user_id_by_name_zip"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "find_user_id_by_name_zip_only_declared_fields",
+   "mandatory": true,
+   "rationale": "find_user_id_by_name_zip declares 3 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields find_user_id_by_name_zip declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "find_user_id_by_name_zip",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "order_id",
+      "item_ids",
+      "payment_method_id"
+     ],
+     "tool": "return_delivered_order_items"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "return_delivered_order_items_only_declared_fields",
+   "mandatory": true,
+   "rationale": "return_delivered_order_items declares 3 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields return_delivered_order_items declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "return_delivered_order_items",
+   "weight": 1.0
+  }
+ ],
+ "requirements": [],
+ "unresolved_requirements": [],
+ "stated_handle_args": []
+}

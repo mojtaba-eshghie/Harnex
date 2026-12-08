@@ -1,0 +1,9 @@
+{
+  "name": "tau2_telecom: T_DELAY_INCREASE (to3)",
+  "from": "../../../domains/tau2_telecom/v1t",
+  "to": ".",
+  "note": "check_bills ->*1 send_payment_request -> check_bills ->*3 send_payment_request",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

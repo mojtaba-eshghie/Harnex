@@ -1,0 +1,9 @@
+{
+  "name": "coding_agent: T_DEADLINE_TOO_TIGHT (deadline_under_delay)",
+  "from": "../../../domains/coding_agent/v1t",
+  "to": ".",
+  "note": "open_pr ->*2 merge gets open_pr *->1 merge (due within 1 units, needs 2)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,23 @@
+{
+  "name": "tau2_retail: OUTCOME_SPLIT (carrier)",
+  "from": "../../../domains/tau2_retail/v1",
+  "to": ".",
+  "note": "split find_user_id_by_email -> [find_user_id_by_email_v2, find_user_id_by_email_receipt]; the result (outcomes ['authenticate_ok']) is returned by find_user_id_by_email_v2, the first call; result_carrier = find_user_id_by_email_v2",
+  "rho": [
+    {
+      "type": "split",
+      "from": "find_user_id_by_email",
+      "to": [
+        {
+          "tool": "find_user_id_by_email_v2"
+        },
+        {
+          "tool": "find_user_id_by_email_receipt"
+        }
+      ],
+      "result_carrier": "find_user_id_by_email_v2"
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

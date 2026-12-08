@@ -1,0 +1,95 @@
+{
+  "operator": "T_DELAY_DECREASE",
+  "variant": "to0",
+  "description": "authenticate_admin ->*1 close_account -> authenticate_admin ->* close_account",
+  "expected_class": "relaxation",
+  "oracle_class": "relaxation",
+  "engine_class": "relaxation",
+  "engine_reason": "G' is strictly more permissive (requires explicit approval)",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "login",
+      "login_ok",
+      "authenticate_admin",
+      "authenticate_admin_ok",
+      "close_account"
+    ],
+    "projected": [
+      "login",
+      "login_ok",
+      "authenticate_admin",
+      "authenticate_admin_ok",
+      "close_account"
+    ],
+    "reason": "'close_account' (-> 'close_account') enabled in G' but not in G: {'event': 'close_account', 'excluded': False, 'missing_conditions': [], 'blocking_milestones': [], 'delayed_conditions': [{'event': 'authenticate_admin', 'delay': 1, 'elapsed': 0}]}",
+    "oracle_trace": [
+      "login",
+      "login_ok",
+      "authenticate_admin",
+      "authenticate_admin_ok",
+      "close_account"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": true,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": true,
+    "complete": true,
+    "words_checked": 625,
+    "live": true,
+    "seconds": 21.8299
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "relations among old events changed (added [('condition', 'authenticate_admin', 'close_account', 0)], removed [('condition', 'authenticate_admin', 'close_account', 1)])"
+  },
+  "stats": {
+    "events_old": 17,
+    "events_new": 17,
+    "relations_old": 50,
+    "relations_new": 50,
+    "reach_old": 39520,
+    "reach_new": 20896,
+    "product_size": 170,
+    "relax_product_size": 39520,
+    "rules_old": 24,
+    "rules_new": 24,
+    "rho_rules": 0,
+    "seconds_total": 1.5256345000234433
+  },
+  "cli_seconds": 1.646,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "deposit_funds.amount: infinite domain observed by predicates; sampled",
+    "exchange_foreign_currency.amount: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 147,
+    "O2_witness_confirmed": null,
+    "O2_checked": 183,
+    "O2_found": null
+  },
+  "timed": true,
+  "anchor": "v1t"
+}

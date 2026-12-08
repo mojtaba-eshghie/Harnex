@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering
+\caption{Timed RQ3: resumption across timed upgrades (unit: cuts). Deadline dropped: migrated marking with a pending event whose deadline is missing or longer than in $\delta(M_0',u)$. Missed in history: the translated timed history misses a deadline of $G'$ (S2 quarantines; S0/S1/S3 migrate silently). S1 copies constants without rescaling. (A): 112 pairs, 257643 cuts; (B): 44 pairs, 103269 cuts.}
+\label{tab:timed-rq3}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+Strategy & Migr. & Viol. adm. & Oblig. lost & Spur. blocks & Silent & Deadlock & Deadl. dropped & Missed in hist. & of which migr. & Refusal rate \\
+\midrule
+\multicolumn{11}{l}{\emph{(A) pairs satisfying O1--O4: 112 pairs, 257643 cuts}} \\
+S0 reset & 257643 & 35196 & 24055 & 186698 & 22327 & 0 & 0 & 15785 & 15785 & 0.000 (0/257643) \\
+S1 copy-by-name (no rescaling) & 257643 & 27244 & 3518 & 16842 & 22327 & 0 & 2469 & 15785 & 15785 & 0.000 (0/257643) \\
+S3 unchecked replay & 257643 & 22297 & 0 & 0 & 22327 & 0 & 0 & 15785 & 15785 & 0.000 (0/257643) \\
+S4 refuse unless identical & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 15785 & 0 & 1.000 (257643/257643) \\
+S2 checked timed replay (ours) & 235316 & 0 & 0 & 0 & 0 & 0 & 0 & 15785 & 0 & 0.087 (22327/257643) \\
+\midrule
+\multicolumn{11}{l}{\emph{(B) rejected pairs (diagnostic): 44 pairs, 103269 cuts}} \\
+S0 reset & 103269 & 22344 & 16167 & 67592 & 13679 & 0 & 0 & 9291 & 9291 & 0.000 (0/103269) \\
+S1 copy-by-name (no rescaling) & 103269 & 27674 & 4812 & 0 & 13679 & 1968 & 0 & 9291 & 9291 & 0.000 (0/103269) \\
+S3 unchecked replay & 103269 & 24228 & 0 & 0 & 13679 & 3122 & 0 & 9291 & 9291 & 0.000 (0/103269) \\
+S4 refuse unless identical & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 9291 & 0 & 1.000 (103269/103269) \\
+S2 checked timed replay (ours) & 89590 & 11310 & 0 & 0 & 0 & 0 & 0 & 9291 & 0 & 0.132 (13679/103269) \\
+\bottomrule
+\end{tabular}
+\end{table*}

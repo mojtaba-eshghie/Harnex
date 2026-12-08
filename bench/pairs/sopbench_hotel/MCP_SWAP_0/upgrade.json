@@ -1,0 +1,192 @@
+{
+  "name": "sopbench_hotel: MCP_SWAP (acme)",
+  "from": "../../../domains/sopbench_hotel/v1",
+  "to": ".",
+  "note": "server swap: 26 tools re-prefixed mcp__acme__*",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "show_available_rooms",
+      "to": {
+        "tool": "mcp__acme__show_available_rooms"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "show_room_change_options",
+      "to": {
+        "tool": "mcp__acme__show_room_change_options"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "book_room",
+      "to": {
+        "tool": "mcp__acme__book_room"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "find_booking_info",
+      "to": {
+        "tool": "mcp__acme__find_booking_info"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "cancel_reservation",
+      "to": {
+        "tool": "mcp__acme__cancel_reservation"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "modify_reservation",
+      "to": {
+        "tool": "mcp__acme__modify_reservation"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "process_guest_checkin",
+      "to": {
+        "tool": "mcp__acme__process_guest_checkin"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "process_guest_checkout",
+      "to": {
+        "tool": "mcp__acme__process_guest_checkout"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "request_room_change",
+      "to": {
+        "tool": "mcp__acme__request_room_change"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "place_room_service_order",
+      "to": {
+        "tool": "mcp__acme__place_room_service_order"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "register_loyalty_member",
+      "to": {
+        "tool": "mcp__acme__register_loyalty_member"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "internal_get_room_checkin_details",
+      "to": {
+        "tool": "mcp__acme__internal_get_room_checkin_details"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "internal_get_booking_details",
+      "to": {
+        "tool": "mcp__acme__internal_get_booking_details"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "internal_get_loyalty_member_info",
+      "to": {
+        "tool": "mcp__acme__internal_get_loyalty_member_info"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "internal_get_interaction_time",
+      "to": {
+        "tool": "mcp__acme__internal_get_interaction_time"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "internal_get_room_service_order_details",
+      "to": {
+        "tool": "mcp__acme__internal_get_room_service_order_details"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "internal_get_room_assignment",
+      "to": {
+        "tool": "mcp__acme__internal_get_room_assignment"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "internal_compute_room_service_order_fee",
+      "to": {
+        "tool": "mcp__acme__internal_compute_room_service_order_fee"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "internal_valid_room_type",
+      "to": {
+        "tool": "mcp__acme__internal_valid_room_type"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "internal_is_loyalty_member",
+      "to": {
+        "tool": "mcp__acme__internal_is_loyalty_member"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "internal_valid_room_change_reason",
+      "to": {
+        "tool": "mcp__acme__internal_valid_room_change_reason"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "internal_valid_room_service_order_type",
+      "to": {
+        "tool": "mcp__acme__internal_valid_room_service_order_type"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "internal_valid_room_service_item",
+      "to": {
+        "tool": "mcp__acme__internal_valid_room_service_item"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "internal_valid_room_id",
+      "to": {
+        "tool": "mcp__acme__internal_valid_room_id"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "internal_valid_room_service_payment_method",
+      "to": {
+        "tool": "mcp__acme__internal_valid_room_service_payment_method"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "exit_conversation",
+      "to": {
+        "tool": "mcp__acme__exit_conversation"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,9 @@
+{
+  "name": "coding_agent: T_DEADLINE_TOO_TIGHT (delay_over_deadline)",
+  "from": "../../../domains/coding_agent/v1t",
+  "to": ".",
+  "note": "edit *->3 run_tests gets edit ->*4 run_tests (due within 3 units, needs 4)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

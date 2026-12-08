@@ -1,0 +1,85 @@
+{
+  "operator": "RELAX",
+  "variant": "condition",
+  "description": "remove condition scan -> approve",
+  "expected_class": "relaxation",
+  "oracle_class": "relaxation",
+  "engine_class": "relaxation",
+  "engine_reason": "G' is strictly more permissive (requires explicit approval)",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "build",
+      "test",
+      "tests_passed",
+      "approve"
+    ],
+    "projected": [
+      "build",
+      "test",
+      "tests_passed",
+      "approve"
+    ],
+    "reason": "'approve' (-> 'approve') enabled in G' but not in G: {'event': 'approve', 'excluded': False, 'missing_conditions': ['scan'], 'blocking_milestones': []}",
+    "oracle_trace": [
+      "build",
+      "test",
+      "tests_passed",
+      "approve"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": true,
+    "O2": true,
+    "O2_exhaustive": true,
+    "O3": false,
+    "O3_relax": true,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": true,
+    "complete": true,
+    "words_checked": 128,
+    "live": true,
+    "seconds": 0.1503
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "relations among old events changed (added [], removed [('condition', 'scan', 'approve', 0)])"
+  },
+  "stats": {
+    "events_old": 12,
+    "events_new": 12,
+    "relations_old": 22,
+    "relations_new": 21,
+    "reach_old": 718,
+    "reach_new": 1336,
+    "product_size": 48,
+    "relax_product_size": 718,
+    "rules_old": 10,
+    "rules_new": 10,
+    "rho_rules": 0,
+    "seconds_total": 0.028554599964991212
+  },
+  "cli_seconds": 0.135,
+  "engine_warnings": [],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 3,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 11,
+    "O2_witness_confirmed": null,
+    "O2_checked": 116,
+    "O2_found": null
+  }
+}

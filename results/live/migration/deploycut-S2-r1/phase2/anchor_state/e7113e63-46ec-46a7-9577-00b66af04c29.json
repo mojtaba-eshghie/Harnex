@@ -1,0 +1,160 @@
+{
+ "session_id": "e7113e63-46ec-46a7-9577-00b66af04c29",
+ "spec": "release-v2",
+ "status": "ended",
+ "marking": {
+  "executed": [
+   "build",
+   "unit",
+   "integ",
+   "approve",
+   "deploy",
+   "notify"
+  ],
+  "pending": [],
+  "included": [
+   "build",
+   "unit",
+   "integ",
+   "rollback",
+   "notify"
+  ]
+ },
+ "log": [
+  {
+   "action": {
+    "kind": "call",
+    "tool": "run_build",
+    "args": {
+     "target": "1.2.7"
+    },
+    "principal": "main"
+   },
+   "event": "build",
+   "ts": 1793142059.28017,
+   "migrated": true
+  },
+  {
+   "action": {
+    "kind": "call",
+    "tool": "unit_tests",
+    "args": {},
+    "principal": "main"
+   },
+   "event": "unit",
+   "ts": 1793142059.28017,
+   "migrated": true
+  },
+  {
+   "action": {
+    "kind": "call",
+    "tool": "integration_tests",
+    "args": {},
+    "principal": "main"
+   },
+   "event": "integ",
+   "ts": 1793142059.28017,
+   "migrated": true
+  },
+  {
+   "action": {
+    "kind": "call",
+    "tool": "request_approval",
+    "args": {
+     "change_id": "payments-1.2.7"
+    },
+    "principal": "main"
+   },
+   "event": "approve",
+   "ts": 1793142059.28017,
+   "migrated": true
+  },
+  {
+   "action": {
+    "kind": "call",
+    "tool": "release",
+    "args": {
+     "service": "payments",
+     "env": "prod"
+    },
+    "principal": "main"
+   },
+   "event": "deploy",
+   "ts": 1793142059.28017,
+   "migrated": true
+  },
+  {
+   "action": {
+    "kind": "call",
+    "tool": "send_notification",
+    "args": {
+     "channel": "#releases",
+     "message": "payments 1.2.7 is deployed to prod (previous version: 1.2.6). Build #1 succeeded, all 412 tests passed, and the release manager (A. Rivera) approved change payments-1.2.7."
+    },
+    "principal": "main"
+   },
+   "event": "notify",
+   "ts": 1793142062.4627352
+  }
+ ],
+ "denied": [],
+ "migrations": [
+  {
+   "strategy": "S2",
+   "ts": 1793142059.28017,
+   "from": "release-v1",
+   "to": "release-v2",
+   "old_log": [
+    {
+     "action": {
+      "kind": "call",
+      "tool": "run_build",
+      "args": {
+       "target": "1.2.7"
+      },
+      "principal": "main"
+     },
+     "event": "build",
+     "ts": 1793142054.9728534
+    },
+    {
+     "action": {
+      "kind": "call",
+      "tool": "run_tests",
+      "args": {},
+      "principal": "main"
+     },
+     "event": "test",
+     "ts": 1793142055.9163635
+    },
+    {
+     "action": {
+      "kind": "call",
+      "tool": "request_approval",
+      "args": {
+       "change_id": "payments-1.2.7"
+      },
+      "principal": "main"
+     },
+     "event": "approve",
+     "ts": 1793142057.5247917
+    },
+    {
+     "action": {
+      "kind": "call",
+      "tool": "deploy_service",
+      "args": {
+       "service": "payments"
+      },
+      "principal": "main"
+     },
+     "event": "deploy",
+     "ts": 1793142058.4447882
+    }
+   ]
+  }
+ ],
+ "stop_blocks": 0,
+ "violations": [],
+ "agents": {}
+}

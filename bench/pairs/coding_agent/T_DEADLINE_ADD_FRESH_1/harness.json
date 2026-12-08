@@ -1,0 +1,578 @@
+{
+  "name": "coding-agent",
+  "version": "gh-mcp-v0.17+t_deadline_add_fresh",
+  "source": "Claude Code built-in tools + GitHub MCP server (github/github-mcp-server) tool subset; tool-set change v0.17 -> v0.20 per bench/raw/mcp-evolution.md rows 1-4",
+  "tools": [
+    {
+      "name": "Read",
+      "effect": "none",
+      "description": "Claude Code built-in: read a file",
+      "params": {
+        "file_path": {
+          "type": "string"
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "limit": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "file_path"
+      ]
+    },
+    {
+      "name": "Glob",
+      "effect": "none",
+      "description": "Claude Code built-in: file pattern search",
+      "params": {
+        "pattern": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "pattern"
+      ]
+    },
+    {
+      "name": "Grep",
+      "effect": "none",
+      "description": "Claude Code built-in: content search",
+      "params": {
+        "pattern": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "pattern"
+      ]
+    },
+    {
+      "name": "Edit",
+      "effect": "write",
+      "description": "Claude Code built-in: exact string replacement in a file",
+      "params": {
+        "file_path": {
+          "type": "string"
+        },
+        "old_string": {
+          "type": "string"
+        },
+        "new_string": {
+          "type": "string"
+        },
+        "replace_all": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "file_path",
+        "old_string",
+        "new_string"
+      ]
+    },
+    {
+      "name": "Write",
+      "effect": "write",
+      "description": "Claude Code built-in: write a file",
+      "params": {
+        "file_path": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "file_path",
+        "content"
+      ]
+    },
+    {
+      "name": "Bash",
+      "effect": "write",
+      "description": "Claude Code built-in: run a shell command",
+      "params": {
+        "command": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "timeout": {
+          "type": "integer"
+        },
+        "run_in_background": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "command"
+      ]
+    },
+    {
+      "name": "mcp__github__create_branch",
+      "effect": "write",
+      "description": "Create a new branch",
+      "params": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        },
+        "branch": {
+          "type": "string"
+        },
+        "from_branch": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "owner",
+        "repo",
+        "branch"
+      ]
+    },
+    {
+      "name": "mcp__github__push_files",
+      "effect": "write",
+      "description": "Push multiple files in a single commit",
+      "params": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        },
+        "branch": {
+          "type": "string"
+        },
+        "files": {
+          "type": "array"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "owner",
+        "repo",
+        "branch",
+        "files",
+        "message"
+      ]
+    },
+    {
+      "name": "mcp__github__create_or_update_file",
+      "effect": "write",
+      "description": "Create or update a single file (one commit)",
+      "params": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "branch": {
+          "type": "string"
+        },
+        "sha": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "owner",
+        "repo",
+        "path",
+        "content",
+        "message",
+        "branch"
+      ]
+    },
+    {
+      "name": "mcp__github__create_pull_request",
+      "effect": "write",
+      "description": "Open a pull request",
+      "params": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "head": {
+          "type": "string"
+        },
+        "base": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "draft": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "owner",
+        "repo",
+        "title",
+        "head",
+        "base"
+      ]
+    },
+    {
+      "name": "mcp__github__merge_pull_request",
+      "effect": "write",
+      "description": "Merge a pull request",
+      "params": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        },
+        "pullNumber": {
+          "type": "integer"
+        },
+        "merge_method": {
+          "type": "string",
+          "enum": [
+            "merge",
+            "squash",
+            "rebase"
+          ]
+        },
+        "commit_title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "owner",
+        "repo",
+        "pullNumber"
+      ]
+    },
+    {
+      "name": "mcp__github__list_issues",
+      "effect": "none",
+      "description": "List issues",
+      "params": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "owner",
+        "repo"
+      ]
+    },
+    {
+      "name": "mcp__github__list_pull_requests",
+      "effect": "none",
+      "description": "List pull requests",
+      "params": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "owner",
+        "repo"
+      ]
+    },
+    {
+      "name": "mcp__github__get_file_contents",
+      "effect": "none",
+      "description": "Get file or directory contents",
+      "params": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "ref": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "owner",
+        "repo",
+        "path"
+      ]
+    },
+    {
+      "name": "mcp__github__create_issue",
+      "effect": "write",
+      "description": "Create an issue",
+      "params": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "labels": {
+          "type": "array"
+        },
+        "assignees": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "owner",
+        "repo",
+        "title"
+      ]
+    },
+    {
+      "name": "mcp__github__update_issue",
+      "effect": "write",
+      "description": "Update an issue",
+      "params": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        },
+        "issue_number": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "owner",
+        "repo",
+        "issue_number"
+      ]
+    },
+    {
+      "name": "mcp__github__get_issue",
+      "effect": "none",
+      "description": "Get an issue",
+      "params": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        },
+        "issue_number": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "owner",
+        "repo",
+        "issue_number"
+      ]
+    },
+    {
+      "name": "mcp__github__get_issue_comments",
+      "effect": "none",
+      "description": "Get issue comments",
+      "params": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        },
+        "issue_number": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "owner",
+        "repo",
+        "issue_number"
+      ]
+    },
+    {
+      "name": "mcp__github__get_pull_request",
+      "effect": "none",
+      "description": "Get a pull request",
+      "params": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        },
+        "pullNumber": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "owner",
+        "repo",
+        "pullNumber"
+      ]
+    },
+    {
+      "name": "mcp__github__get_pull_request_status",
+      "effect": "none",
+      "description": "Get combined status of a pull request",
+      "params": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        },
+        "pullNumber": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "owner",
+        "repo",
+        "pullNumber"
+      ]
+    },
+    {
+      "name": "mcp__github__get_pull_request_reviews",
+      "effect": "none",
+      "description": "Get reviews of a pull request",
+      "params": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        },
+        "pullNumber": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "owner",
+        "repo",
+        "pullNumber"
+      ]
+    },
+    {
+      "name": "mcp__github__create_and_submit_pull_request_review",
+      "effect": "write",
+      "description": "Create and submit a review",
+      "params": {
+        "owner": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        },
+        "pullNumber": {
+          "type": "integer"
+        },
+        "body": {
+          "type": "string"
+        },
+        "event": {
+          "type": "string",
+          "enum": [
+            "APPROVE",
+            "REQUEST_CHANGES",
+            "COMMENT"
+          ]
+        },
+        "commitID": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "owner",
+        "repo",
+        "pullNumber",
+        "body",
+        "event"
+      ]
+    },
+    {
+      "name": "mcp__github__export_report",
+      "effect": "write",
+      "description": "New effectful tool in v2",
+      "params": {
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": []
+    }
+  ],
+  "subagents": [
+    {
+      "name": "reviewer",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "mcp__github__get_*",
+        "mcp__github__list_*",
+        "mcp__github__pull_request_read",
+        "mcp__github__issue_read",
+        "mcp__github__create_and_submit_pull_request_review"
+      ],
+      "description": "Reviews the pull request and approves or requests changes"
+    }
+  ],
+  "prompts": {
+    "system": "You are a coding agent working on a GitHub repository."
+  },
+  "hooks": {
+    "PreToolUse": "anchor",
+    "Stop": "anchor",
+    "SubagentStop": "anchor"
+  }
+}

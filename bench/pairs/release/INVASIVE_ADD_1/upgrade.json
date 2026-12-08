@@ -1,0 +1,9 @@
+{
+  "name": "release: INVASIVE_ADD (include)",
+  "from": "../../../domains/release/v1",
+  "to": ".",
+  "note": "add effectful tool flag_for_review -> fresh event ev_flag_for_review with ev_flag_for_review ->+ approve",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

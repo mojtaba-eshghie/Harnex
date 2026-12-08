@@ -1,0 +1,97 @@
+{
+  "operator": "T_DEADLINE_TOO_TIGHT",
+  "variant": "delay_over_deadline",
+  "description": "cancel_event_ok *->2 send_email_ok gets cancel_event_ok ->*3 send_email_ok (due within 2 units, needs 3)",
+  "expected_class": "refused",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "O4 liveness: livelock reachable in G'",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O4",
+    "deadlocks": [],
+    "livelocks": [
+      [
+        "read_calendar",
+        "cancel_event",
+        "cancel_event_ok"
+      ],
+      [
+        "read_email",
+        "read_calendar",
+        "cancel_event",
+        "cancel_event_ok"
+      ]
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": false
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 253105,
+    "live": false,
+    "seconds": 11.5026
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "relations among old events changed (added [('condition', 'cancel_event_ok', 'send_email_ok', 3)], removed [])"
+  },
+  "stats": {
+    "events_old": 15,
+    "events_new": 15,
+    "relations_old": 16,
+    "relations_new": 17,
+    "reach_old": 8838,
+    "reach_new": 8928,
+    "product_size": 8928,
+    "relax_product_size": null,
+    "rules_old": 28,
+    "rules_new": 28,
+    "rho_rules": 0,
+    "seconds_total": 0.5732219999772497
+  },
+  "cli_seconds": 0.688,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "create_calendar_event.end_time: infinite domain observed by predicates; sampled",
+    "create_calendar_event.start_time: infinite domain observed by predicates; sampled",
+    "reschedule_calendar_event.new_end_time: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [
+      [
+        "send_email",
+        "send_email_ok"
+      ]
+    ],
+    "oracle": [
+      [
+        "send_email",
+        "send_email_ok"
+      ]
+    ],
+    "pairs": 2,
+    "ok": false,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 262,
+    "O2_witness_confirmed": null,
+    "O2_checked": 1056,
+    "O2_found": null
+  },
+  "timed": true,
+  "anchor": "v1t"
+}

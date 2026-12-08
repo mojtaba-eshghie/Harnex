@@ -1,0 +1,25 @@
+{
+  "name": "sopbench_bank: BREAK_SUBPROCESS (fresh_includes_old)",
+  "from": "../../../domains/sopbench_bank/v1",
+  "to": ".",
+  "note": "open_account refined to sub-graph open_account_begin ->* open_account_check ->* open_account; open_account_begin ->+ set_account_info (fresh includes old)",
+  "rho": [
+    {
+      "type": "split",
+      "from": "open_account",
+      "to": [
+        {
+          "tool": "begin_open_account"
+        },
+        {
+          "tool": "check_open_account"
+        },
+        {
+          "tool": "open_account"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

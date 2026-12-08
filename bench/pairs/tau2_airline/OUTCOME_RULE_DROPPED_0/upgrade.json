@@ -1,0 +1,9 @@
+{
+  "name": "tau2_airline: OUTCOME_RULE_DROPPED (dropped_post_rule)",
+  "from": "../../../domains/tau2_airline/v1",
+  "to": ".",
+  "note": "post rule #1 of get_reservation_details -> reservation_basic_economy dropped from mu' (ref R9); result predicate {\"op\": \"and\", \"preds\": [{\"op\": \"error\", \"value\": false}, {\"op\": \"not\", \"pred\": {\"op\": \"text\", \"regex\": \"^\\\\s*Error\"}}, {",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

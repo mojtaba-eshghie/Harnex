@@ -1,0 +1,21 @@
+{
+  "name": "sopbench_hotel: RENAME (param)",
+  "from": "../../../domains/sopbench_hotel/v1",
+  "to": ".",
+  "note": "rename tool internal_valid_room_service_item -> internalValidRoomServiceItem with parameter rename {'order_items': 'order_items_v2'}",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "internal_valid_room_service_item",
+      "to": {
+        "tool": "internalValidRoomServiceItem",
+        "args": {
+          "order_type": "$order_type",
+          "order_items_v2": "$order_items"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

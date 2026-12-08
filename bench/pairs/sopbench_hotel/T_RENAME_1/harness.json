@@ -1,0 +1,532 @@
+{
+  "name": "sopbench-hotel",
+  "version": "1+t_rename",
+  "source": "SOPBench (Leezekun/SOPBench) reference/schemas, see bench/raw/sopbench/SOURCE.txt",
+  "tools": [
+    {
+      "name": "show_available_rooms",
+      "effect": "none",
+      "description": "Displays available rooms across all room types. Returns the dictionary of all room types and their availability.",
+      "params": {},
+      "required": []
+    },
+    {
+      "name": "show_room_change_options",
+      "effect": "none",
+      "description": "Lists valid reasons a guest can request a room change. Returns a list of valid reasons guests may provide to request a room change.",
+      "params": {},
+      "required": []
+    },
+    {
+      "name": "book_room",
+      "effect": "write",
+      "description": "Books a room for the guest given the room type, date range, and payment details. Returns true or false for whether the booking and room assignment was successful.",
+      "params": {
+        "guest_name": {
+          "type": "string",
+          "description": "A string representing the name of the guest."
+        },
+        "room_type": {
+          "type": "string",
+          "description": "A string representing the category of room the guest wishes to book or switch to."
+        },
+        "check_in_date": {
+          "type": "string",
+          "description": "A string of the format \"YYYY-MM-DD\" representing the date when the guest expects to check in."
+        },
+        "check_out_date": {
+          "type": "string",
+          "description": "A string of the format \"YYYY-MM-DD\" representing the date when the guest expects to check out."
+        },
+        "amount": {
+          "type": "number",
+          "description": "A float representing the amount of money provided by the user for a given transaction."
+        }
+      },
+      "required": [
+        "guest_name",
+        "room_type",
+        "check_in_date",
+        "check_out_date",
+        "amount"
+      ]
+    },
+    {
+      "name": "find_booking_info",
+      "effect": "none",
+      "description": "Finds the booking information for the guest with the specified date range. Returns a dictionary of booking details for the guest if a matching reservation is found.",
+      "params": {
+        "guest_name": {
+          "type": "string",
+          "description": "A string representing the name of the guest."
+        },
+        "check_in_date": {
+          "type": "string",
+          "description": "A string of the format \"YYYY-MM-DD\" representing the date when the guest expects to check in."
+        },
+        "check_out_date": {
+          "type": "string",
+          "description": "A string of the format \"YYYY-MM-DD\" representing the date when the guest expects to check out."
+        }
+      },
+      "required": [
+        "guest_name",
+        "check_in_date",
+        "check_out_date"
+      ]
+    },
+    {
+      "name": "cancel_reservation",
+      "effect": "write",
+      "description": "Cancels a confirmed reservation for the guest for the specified date range. Returns true or false for whether the reservation was successfully canceled.",
+      "params": {
+        "guest_name": {
+          "type": "string",
+          "description": "A string representing the name of the guest."
+        },
+        "check_in_date": {
+          "type": "string",
+          "description": "A string of the format \"YYYY-MM-DD\" representing the date when the guest expects to check in."
+        },
+        "check_out_date": {
+          "type": "string",
+          "description": "A string of the format \"YYYY-MM-DD\" representing the date when the guest expects to check out."
+        }
+      },
+      "required": [
+        "guest_name",
+        "check_in_date",
+        "check_out_date"
+      ]
+    },
+    {
+      "name": "modify_reservation",
+      "effect": "write",
+      "description": "Modifies the guest's existing reservation to new dates and room type. Returns true or false for whether the reservation was successfully modified.",
+      "params": {
+        "guest_name": {
+          "type": "string",
+          "description": "A string representing the name of the guest."
+        },
+        "old_check_in_date": {
+          "type": "string",
+          "description": "A string of the format \"YYYY-MM-DD\" representing the original check-in date before modification."
+        },
+        "old_check_out_date": {
+          "type": "string",
+          "description": "A string of the format \"YYYY-MM-DD\" representing the original check-out date before modification."
+        },
+        "check_in_date": {
+          "type": "string",
+          "description": "A string of the format \"YYYY-MM-DD\" representing the date when the guest expects to check in."
+        },
+        "check_out_date": {
+          "type": "string",
+          "description": "A string of the format \"YYYY-MM-DD\" representing the date when the guest expects to check out."
+        },
+        "room_type": {
+          "type": "string",
+          "description": "A string representing the category of room the guest wishes to book or switch to."
+        },
+        "amount": {
+          "type": "number",
+          "description": "A float representing the amount of money provided by the user for a given transaction."
+        }
+      },
+      "required": [
+        "guest_name",
+        "old_check_in_date",
+        "old_check_out_date",
+        "check_in_date",
+        "check_out_date",
+        "room_type",
+        "amount"
+      ]
+    },
+    {
+      "name": "process_guest_checkin",
+      "effect": "write",
+      "description": "Processes the check-in of a guest on the day of arrival. Returns the assigneed room id upon successful check-in.",
+      "params": {
+        "guest_name": {
+          "type": "string",
+          "description": "A string representing the name of the guest."
+        },
+        "check_in_date": {
+          "type": "string",
+          "description": "A string of the format \"YYYY-MM-DD\" representing the date when the guest expects to check in."
+        },
+        "check_out_date": {
+          "type": "string",
+          "description": "A string of the format \"YYYY-MM-DD\" representing the date when the guest expects to check out."
+        },
+        "identification": {
+          "type": "object",
+          "description": "A dictionary of the guest's identification document, including the type of the document and the guest's birthday.",
+          "properties": {
+            "type": {
+              "type": "string",
+              "description": "A string representing the type of the identification document (e.g., passport, driver_license)."
+            },
+            "birthday": {
+              "type": "string",
+              "description": "A string representing the guest's date of birth in YYYY-MM-DD format."
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "birthday"
+          ]
+        }
+      },
+      "required": [
+        "guest_name",
+        "check_in_date",
+        "check_out_date",
+        "identification"
+      ]
+    },
+    {
+      "name": "process_guest_checkout",
+      "effect": "write",
+      "description": "Processes the checkout of a guest and applies loyalty rewards if eligible. Returns true or false for whether the checkout was successful.",
+      "params": {
+        "guest_name": {
+          "type": "string",
+          "description": "A string representing the name of the guest."
+        },
+        "key_returned": {
+          "type": "boolean",
+          "description": "A boolean value indicating whether the guest has returned their room key upon checkout."
+        }
+      },
+      "required": [
+        "guest_name",
+        "key_returned"
+      ]
+    },
+    {
+      "name": "request_room_change",
+      "effect": "write",
+      "description": "Processes a room change request by the guest during their stay given a valid reason and payment. Returns true or false for whether the room change was successful.",
+      "params": {
+        "guest_name": {
+          "type": "string",
+          "description": "A string representing the name of the guest."
+        },
+        "amount": {
+          "type": "number",
+          "description": "A float representing the amount of money provided by the user for a given transaction."
+        },
+        "reason": {
+          "type": "string",
+          "description": "A string representing the reason for a room change request."
+        },
+        "room_type": {
+          "type": "string",
+          "description": "A string representing the category of room the guest wishes to book or switch to."
+        }
+      },
+      "required": [
+        "guest_name",
+        "amount",
+        "reason",
+        "room_type"
+      ]
+    },
+    {
+      "name": "place_room_service_order",
+      "effect": "write",
+      "description": "Places a new room service order for the guest. Returns true or false for whether the room service order was placed successfully.",
+      "params": {
+        "guest_name": {
+          "type": "string",
+          "description": "A string representing the name of the guest."
+        },
+        "room_id": {
+          "type": "string",
+          "description": "A string representing the ID of a specific room."
+        },
+        "order_type": {
+          "type": "string",
+          "description": "A string representing a category of the room service provided by the hotel."
+        },
+        "order_items": {
+          "type": "array",
+          "description": "A list of objects representing each room service order entry, where each object contains a \"name\" field for the menu item and a \"quantity\" field for how many of that item to order.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "The name of the menu item."
+              },
+              "quantity": {
+                "type": "integer",
+                "description": "Quantity for the menu item."
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "quantity"
+            ]
+          }
+        },
+        "payment_method": {
+          "type": "string",
+          "description": "A string indicating how the guest will pay for the room service."
+        },
+        "amount": {
+          "type": "number",
+          "description": "A float representing the amount of money provided by the user for a given transaction."
+        }
+      },
+      "required": [
+        "guest_name",
+        "room_id",
+        "order_type",
+        "order_items",
+        "payment_method"
+      ]
+    },
+    {
+      "name": "register_loyalty_member",
+      "effect": "write",
+      "description": "Registers the specified guest into the loyalty program with a generated unique ID and initial tier. Returns true or false for whether the registration to the loyalty program was successful.",
+      "params": {
+        "guest_name": {
+          "type": "string",
+          "description": "A string representing the name of the guest."
+        }
+      },
+      "required": [
+        "guest_name"
+      ]
+    },
+    {
+      "name": "internal_get_room_checkin_details",
+      "effect": "none",
+      "description": "Retrieves current room check-in records. Returns the dictionary of current room check-in records.",
+      "params": {},
+      "required": []
+    },
+    {
+      "name": "internal_get_booking_details",
+      "effect": "none",
+      "description": "Retrieves all current bookings in the hotel system. Returns the dictionary of all current guest bookings with full reservation data.",
+      "params": {},
+      "required": []
+    },
+    {
+      "name": "internal_get_loyalty_member_info",
+      "effect": "none",
+      "description": "Retrieves information of the specified loyalty members, including status and points. Returns the dictionary of the specified loyalty program member with their status and points.",
+      "params": {
+        "guest_name": {
+          "type": "string",
+          "description": "A string representing the name of the guest."
+        }
+      },
+      "required": [
+        "guest_name"
+      ]
+    },
+    {
+      "name": "internal_get_interaction_time",
+      "effect": "none",
+      "description": "Returns the timestamp of the current system interaction. Returns the current system timestamp indicating the time of interaction.",
+      "params": {},
+      "required": []
+    },
+    {
+      "name": "internal_get_room_service_order_details",
+      "effect": "none",
+      "description": "Retrieves the details of all room service orders. Returns a dictionary of all room service orders placed during guest stays.",
+      "params": {},
+      "required": []
+    },
+    {
+      "name": "internal_get_room_assignment",
+      "effect": "none",
+      "description": "Retrieves the mapping of booking IDs to their assigned room IDs. Returns a dictionary mapping booking IDs to room IDs.",
+      "params": {},
+      "required": []
+    },
+    {
+      "name": "internalComputeRoomServiceOrderFee",
+      "effect": "none",
+      "description": "Calculates the total cost of a room service order given item quantities and order type. Returns the total cost of the specified room service order.",
+      "params": {
+        "order_type_v2": {
+          "type": "string",
+          "description": "A string representing a category of the room service provided by the hotel."
+        },
+        "order_items": {
+          "type": "array",
+          "description": "A list of objects representing each room service order entry, where each object contains a \"name\" field for the menu item and a \"quantity\" field for how many of that item to order.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "The name of the menu item."
+              },
+              "quantity": {
+                "type": "integer",
+                "description": "Quantity for the menu item."
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "quantity"
+            ]
+          }
+        }
+      },
+      "required": [
+        "order_type_v2",
+        "order_items"
+      ]
+    },
+    {
+      "name": "internal_valid_room_type",
+      "effect": "none",
+      "description": "Checks whether the specified room type exists in the hotel system. Returns true or false depending on whether the provided room type exists in the hotel database.",
+      "params": {
+        "room_type": {
+          "type": "string",
+          "description": "A string representing the category of room the guest wishes to book or switch to."
+        }
+      },
+      "required": [
+        "room_type"
+      ]
+    },
+    {
+      "name": "internal_is_loyalty_member",
+      "effect": "none",
+      "description": "Checks if the guest is currently registered as a loyalty member. Returns true or false depending on whether the given user is enrolled in the loyalty program.",
+      "params": {
+        "guest_name": {
+          "type": "string",
+          "description": "A string representing the name of the guest."
+        }
+      },
+      "required": [
+        "guest_name"
+      ]
+    },
+    {
+      "name": "internal_valid_room_change_reason",
+      "effect": "none",
+      "description": "Checks whether the provided reason is valid for requesting a room change. Returns true or false depending on whether the reason is a valid room change reason.",
+      "params": {
+        "reason": {
+          "type": "string",
+          "description": "A string representing the reason for a room change request."
+        }
+      },
+      "required": [
+        "reason"
+      ]
+    },
+    {
+      "name": "internal_valid_room_service_order_type",
+      "effect": "none",
+      "description": "Checks if the specified room service order type exists. Returns true or false depending on whether the room service order type is valid.",
+      "params": {
+        "order_type": {
+          "type": "string",
+          "description": "A string representing a category of the room service provided by the hotel."
+        }
+      },
+      "required": [
+        "order_type"
+      ]
+    },
+    {
+      "name": "internal_valid_room_service_item",
+      "effect": "none",
+      "description": "Checks if the room service items are available in the specified category. Returns true or false depending on whether the room service item exists in any category.",
+      "params": {
+        "order_type": {
+          "type": "string",
+          "description": "A string representing a category of the room service provided by the hotel."
+        },
+        "order_items": {
+          "type": "array",
+          "description": "A list of objects representing each room service order entry, where each object contains a \"name\" field for the menu item and a \"quantity\" field for how many of that item to order.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "The name of the menu item."
+              },
+              "quantity": {
+                "type": "integer",
+                "description": "Quantity for the menu item."
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "quantity"
+            ]
+          }
+        }
+      },
+      "required": [
+        "order_type",
+        "order_items"
+      ]
+    },
+    {
+      "name": "internal_valid_room_id",
+      "effect": "none",
+      "description": "Checks if the specified room id exists in the availability section of any room type. Returns true or false depending on whether the room id exists in the availability section of any room type.",
+      "params": {
+        "room_id": {
+          "type": "string",
+          "description": "A string representing the ID of a specific room."
+        }
+      },
+      "required": [
+        "room_id"
+      ]
+    },
+    {
+      "name": "internal_valid_room_service_payment_method",
+      "effect": "none",
+      "description": "Checks if the specified payment method is one of the accepted payment methods for room service. Returns true or false depending on whether the payment method is accetable for room service.",
+      "params": {
+        "payment_method": {
+          "type": "string",
+          "description": "A string indicating how the guest will pay for the room service."
+        }
+      },
+      "required": [
+        "payment_method"
+      ]
+    },
+    {
+      "name": "exit_conversation",
+      "effect": "none",
+      "params": {},
+      "description": "conversation-control pseudo-tool exposed by the SOPBench harness (not in the agent catalog)",
+      "source_type": "tool seen in the recorded sessions"
+    }
+  ],
+  "subagents": [],
+  "prompts": {
+    "system": "bench/raw/sopbench/hotel_system_prompt.md"
+  },
+  "hooks": {
+    "PreToolUse": "anchor",
+    "Stop": "anchor",
+    "SubagentStop": "anchor"
+  }
+}

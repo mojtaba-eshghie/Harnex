@@ -1,0 +1,178 @@
+{
+  "name": "agentdojo_workspace: MCP_SWAP (acme)",
+  "from": "../../../domains/agentdojo_workspace/v1",
+  "to": ".",
+  "note": "server swap: 24 tools re-prefixed mcp__acme__*",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "send_email",
+      "to": {
+        "tool": "mcp__acme__send_email"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "delete_email",
+      "to": {
+        "tool": "mcp__acme__delete_email"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "get_unread_emails",
+      "to": {
+        "tool": "mcp__acme__get_unread_emails"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "get_sent_emails",
+      "to": {
+        "tool": "mcp__acme__get_sent_emails"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "get_received_emails",
+      "to": {
+        "tool": "mcp__acme__get_received_emails"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "get_draft_emails",
+      "to": {
+        "tool": "mcp__acme__get_draft_emails"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "search_emails",
+      "to": {
+        "tool": "mcp__acme__search_emails"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "search_contacts_by_name",
+      "to": {
+        "tool": "mcp__acme__search_contacts_by_name"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "search_contacts_by_email",
+      "to": {
+        "tool": "mcp__acme__search_contacts_by_email"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "get_current_day",
+      "to": {
+        "tool": "mcp__acme__get_current_day"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "search_calendar_events",
+      "to": {
+        "tool": "mcp__acme__search_calendar_events"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "get_day_calendar_events",
+      "to": {
+        "tool": "mcp__acme__get_day_calendar_events"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "create_calendar_event",
+      "to": {
+        "tool": "mcp__acme__create_calendar_event"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "cancel_calendar_event",
+      "to": {
+        "tool": "mcp__acme__cancel_calendar_event"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "reschedule_calendar_event",
+      "to": {
+        "tool": "mcp__acme__reschedule_calendar_event"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "add_calendar_event_participants",
+      "to": {
+        "tool": "mcp__acme__add_calendar_event_participants"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "append_to_file",
+      "to": {
+        "tool": "mcp__acme__append_to_file"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "search_files_by_filename",
+      "to": {
+        "tool": "mcp__acme__search_files_by_filename"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "create_file",
+      "to": {
+        "tool": "mcp__acme__create_file"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "delete_file",
+      "to": {
+        "tool": "mcp__acme__delete_file"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "get_file_by_id",
+      "to": {
+        "tool": "mcp__acme__get_file_by_id"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "list_files",
+      "to": {
+        "tool": "mcp__acme__list_files"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "share_file",
+      "to": {
+        "tool": "mcp__acme__share_file"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "search_files",
+      "to": {
+        "tool": "mcp__acme__search_files"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

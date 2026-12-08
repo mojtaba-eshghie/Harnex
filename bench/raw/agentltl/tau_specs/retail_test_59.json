@@ -1,0 +1,250 @@
+{
+ "instance_id": "retail_test_59",
+ "benchmark": "tau-bench",
+ "generator": "genv2",
+ "constraints": [
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "get_order_details"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "n1_calls_get_order_details",
+   "mandatory": true,
+   "rationale": "the task orders: inquire about the status difference between your two orders, #W2702727 and #W8268610",
+   "repair": "Call get_order_details to inquire about the status difference between your two orders, #W2702727 and #W8268610.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "get_order_details"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "order_id": "#W8268610"
+       },
+       "tool": "get_order_details"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "quoted",
+   "id": "n1_order_id_bound",
+   "mandatory": true,
+   "rationale": "the task states order_id as '#W8268610'",
+   "repair": "Set order_id to '#W8268610' on the get_order_details call.",
+   "vacuous_if_absent": "get_order_details",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "modify_pending_order_address"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "n5_calls_modify_pending_order_address",
+   "mandatory": true,
+   "rationale": "the task orders: switch the shipping address to your new home",
+   "repair": "Call modify_pending_order_address to switch the shipping address to your new home.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "cancel_pending_order"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "get_order_details",
+       "b": "cancel_pending_order"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n3",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_input_after_a_source",
+   "mandatory": true,
+   "rationale": "cancel the older order consumes a value that only get_order_details can produce",
+   "repair": "Call get_order_details first to obtain the value, then call cancel_pending_order with what it returned.",
+   "vacuous_if_absent": "cancel_pending_order",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_pending_order_address"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "get_order_details",
+       "b": "modify_pending_order_address"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n5",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "n5_input_after_a_source",
+   "mandatory": true,
+   "rationale": "switch the shipping address to your new home consumes a value that only get_order_details can produce",
+   "repair": "Call get_order_details first to obtain the value, then call modify_pending_order_address with what it returned.",
+   "vacuous_if_absent": "modify_pending_order_address",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "cancel_pending_order"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "cancel_pending_order_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 cancel_pending_order record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 cancel_pending_order call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "modify_pending_order_address"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "modify_pending_order_address_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 modify_pending_order_address record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 modify_pending_order_address call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "order_id",
+      "reason"
+     ],
+     "tool": "cancel_pending_order"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "cancel_pending_order_only_declared_fields",
+   "mandatory": true,
+   "rationale": "cancel_pending_order declares 2 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields cancel_pending_order declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "cancel_pending_order",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "order_id",
+      "address1",
+      "address2",
+      "city",
+      "state",
+      "country",
+      "zip"
+     ],
+     "tool": "modify_pending_order_address"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "modify_pending_order_address_only_declared_fields",
+   "mandatory": true,
+   "rationale": "modify_pending_order_address declares 7 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields modify_pending_order_address declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "modify_pending_order_address",
+   "weight": 1.0
+  }
+ ],
+ "requirements": [],
+ "unresolved_requirements": [],
+ "stated_handle_args": []
+}

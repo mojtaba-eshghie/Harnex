@@ -1,0 +1,43 @@
+{
+  "name": "tau2_retail: CONSOLIDATE (3to1)",
+  "from": "../../../domains/tau2_retail/v1",
+  "to": ".",
+  "note": "consolidate ['modify_user_address', 'transfer_to_human_agents', 'modify_pending_order_items'] -> manage_modify_transfer(method in ['modify_user_address', 'transfer_to_human_agents', 'modify_pending_order_items']); method-guarded rules",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "modify_user_address",
+      "to": {
+        "tool": "manage_modify_transfer",
+        "keep": true,
+        "args": {
+          "method": "modify_user_address"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "transfer_to_human_agents",
+      "to": {
+        "tool": "manage_modify_transfer",
+        "keep": true,
+        "args": {
+          "method": "transfer_to_human_agents"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "modify_pending_order_items",
+      "to": {
+        "tool": "manage_modify_transfer",
+        "keep": true,
+        "args": {
+          "method": "modify_pending_order_items"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

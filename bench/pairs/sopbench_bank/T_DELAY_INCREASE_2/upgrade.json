@@ -1,0 +1,9 @@
+{
+  "name": "sopbench_bank: T_DELAY_INCREASE (add)",
+  "from": "../../../domains/sopbench_bank/v1t",
+  "to": ".",
+  "note": "authenticate_admin ->* transfer_funds -> authenticate_admin ->*1 transfer_funds",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

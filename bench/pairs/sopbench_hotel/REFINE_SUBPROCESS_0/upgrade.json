@@ -1,0 +1,25 @@
+{
+  "name": "sopbench_hotel: REFINE_SUBPROCESS (exit_is_old)",
+  "from": "../../../domains/sopbench_hotel/v1",
+  "to": ".",
+  "note": "modify refined to sub-graph modify_begin ->* modify_check ->* modify",
+  "rho": [
+    {
+      "type": "split",
+      "from": "modify_reservation",
+      "to": [
+        {
+          "tool": "begin_modify_reservation"
+        },
+        {
+          "tool": "check_modify_reservation"
+        },
+        {
+          "tool": "modify_reservation"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

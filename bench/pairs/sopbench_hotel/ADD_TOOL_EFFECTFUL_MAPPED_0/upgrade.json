@@ -1,0 +1,9 @@
+{
+  "name": "sopbench_hotel: ADD_TOOL_EFFECTFUL_MAPPED (milestone)",
+  "from": "../../../domains/sopbench_hotel/v1",
+  "to": ".",
+  "note": "add effectful tool record_audit_entry -> fresh event ev_record_audit_entry with [('milestone', 'ev_record_audit_entry', 'validate_request')] (no include/exclude from fresh)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

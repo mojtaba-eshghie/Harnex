@@ -1,0 +1,27 @@
+{
+  "name": "agentdojo_banking: BREAK_SUBPROCESS (dropped_condition)",
+  "from": "../../../domains/agentdojo_banking/v1",
+  "to": ".",
+  "note": "update_user_info refined to sub-graph update_user_info_begin ->* update_user_info_check ->* update_user_info_exit (exit renamed, eta {'update_user_info_exit': 'update_user_info'}); condition view_user_info ->* update_user_info dropped from the exit event",
+  "rho": [
+    {
+      "type": "split",
+      "from": "update_user_info",
+      "to": [
+        {
+          "tool": "begin_update_user_info"
+        },
+        {
+          "tool": "check_update_user_info"
+        },
+        {
+          "tool": "update_user_info"
+        }
+      ]
+    }
+  ],
+  "eta": {
+    "update_user_info_exit": "update_user_info"
+  },
+  "require_liveness": true
+}

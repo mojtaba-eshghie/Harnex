@@ -1,0 +1,11 @@
+{
+  "name": "tau-bench v1 -> tau2-bench (retail), real harness evolution",
+  "from": "../v0_tau1",
+  "to": "../v1",
+  "note": "REAL upgrade (sierra-research tau-bench -> tau2-bench). Tool catalog: `think` removed (dropped), `get_item_details` added (read-only -> tau); the other 15 tools unchanged (rho = identity). Policy rewritten: the transfer protocol sentence is new in tau2 and adds R6 (transfer excludes all effectful events), a TIGHTENING; 'Exchange or modify order tools can only be called once' became '... once per order' (a relaxation at the object level that the event-level spec cannot express: R4/R5 are kept in both versions, see ../spec-rationale.md). Expected: conformant. Argument rules and outcomes: both mappings carry the same argument rule (A1: cancellation reason outside the two listed ones -> deny; tau1 lists them as 'either ... or', tau2 adds 'Other reasons are not acceptable') and the same post rules (authenticate_ok, order_pending, order_delivered, modify_items_failed, exchange_items_failed); rho translates the tools they read to themselves (default result carrier), so O2 with results is decided exactly. Result of anchor check: conformant (sampled: the reason argument is a string).",
+  "rho": [
+    {"type": "drop", "from": "think"}
+  ],
+  "eta": {},
+  "require_liveness": true
+}

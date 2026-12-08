@@ -1,0 +1,721 @@
+{
+ "instance_id": "retail_test_32",
+ "benchmark": "tau-bench",
+ "generator": "genv2",
+ "constraints": [
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "find_user_id_by_name_zip"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "n1_calls_find_user_id_by_name_zip",
+   "mandatory": true,
+   "rationale": "the task orders: authenticate the user identity",
+   "repair": "Call find_user_id_by_name_zip to authenticate the user identity.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "find_user_id_by_name_zip"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "first_name": "Olivia"
+       },
+       "tool": "find_user_id_by_name_zip"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "quoted",
+   "id": "n1_first_name_bound",
+   "mandatory": true,
+   "rationale": "the task states first_name as 'Olivia'",
+   "repair": "Set first_name to 'Olivia' on the find_user_id_by_name_zip call.",
+   "vacuous_if_absent": "find_user_id_by_name_zip",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "find_user_id_by_name_zip"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "last_name": "Lopez"
+       },
+       "tool": "find_user_id_by_name_zip"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "quoted",
+   "id": "n1_last_name_bound",
+   "mandatory": true,
+   "rationale": "the task states last_name as 'Lopez'",
+   "repair": "Set last_name to 'Lopez' on the find_user_id_by_name_zip call.",
+   "vacuous_if_absent": "find_user_id_by_name_zip",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "find_user_id_by_name_zip"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "zip": "76171"
+       },
+       "tool": "find_user_id_by_name_zip"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "quoted",
+   "id": "n1_zip_bound",
+   "mandatory": true,
+   "rationale": "the task states zip as '76171'",
+   "repair": "Set zip to '76171' on the find_user_id_by_name_zip call.",
+   "vacuous_if_absent": "find_user_id_by_name_zip",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "get_user_details"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_calls_get_user_details",
+   "mandatory": true,
+   "rationale": "the task orders: find the order containing the tablet",
+   "repair": "Call get_user_details to find the order containing the tablet.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "get_order_details"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_calls_get_order_details",
+   "mandatory": true,
+   "rationale": "the task orders: get the tracking number of the tablet order",
+   "repair": "Call get_order_details to get the tracking number of the tablet order.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "cancel_pending_order"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n6",
+   "grounding": "derived",
+   "id": "n6_calls_cancel_pending_order",
+   "mandatory": true,
+   "rationale": "the task orders: cancel the charger order",
+   "repair": "Call cancel_pending_order to cancel the charger order.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "return_delivered_order_items"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n9",
+   "grounding": "derived",
+   "id": "n9_calls_return_delivered_order_items",
+   "mandatory": true,
+   "rationale": "the task orders: return the sneaker",
+   "repair": "Call return_delivered_order_items to return the sneaker.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "get_user_details"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "find_user_id_by_name_zip",
+       "b": "get_user_details"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n2",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_user_id_after_a_source",
+   "mandatory": true,
+   "rationale": "find the order containing the tablet consumes user_id that only find_user_id_by_name_zip can produce",
+   "repair": "Call find_user_id_by_name_zip first to obtain user_id, then call get_user_details with what it returned.",
+   "vacuous_if_absent": "get_user_details",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "user_id",
+     "consumer": [
+      "get_user_details"
+     ],
+     "producer": [
+      "find_user_id_by_name_zip"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n2",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_user_id_sourced",
+   "mandatory": true,
+   "rationale": "user_id passed to get_user_details must be a value a prior find_user_id_by_name_zip call actually returned",
+   "repair": "Take user_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "get_order_details"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "branches": [
+        {
+         "args": {
+          "a": "find_user_id_by_name_zip",
+          "b": "get_order_details"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "get_user_details",
+          "b": "get_order_details"
+         },
+         "type": "Before"
+        }
+       ]
+      },
+      "type": "Or"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n3,n2->n3",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_order_id_after_a_source",
+   "mandatory": true,
+   "rationale": "get the tracking number of the tablet order consumes order_id that only find_user_id_by_name_zip/get_user_details can produce",
+   "repair": "Call find_user_id_by_name_zip or get_user_details first to obtain order_id, then call get_order_details with what it returned.",
+   "vacuous_if_absent": "get_order_details",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "order_id",
+     "consumer": [
+      "get_order_details"
+     ],
+     "producer": [
+      "find_user_id_by_name_zip",
+      "get_user_details"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n3,n2->n3",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_order_id_sourced",
+   "mandatory": true,
+   "rationale": "order_id passed to get_order_details must be a value a prior find_user_id_by_name_zip/get_user_details call actually returned",
+   "repair": "Take order_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "cancel_pending_order"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "branches": [
+        {
+         "args": {
+          "a": "find_user_id_by_name_zip",
+          "b": "cancel_pending_order"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "get_user_details",
+          "b": "cancel_pending_order"
+         },
+         "type": "Before"
+        }
+       ]
+      },
+      "type": "Or"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n6,n2->n6",
+   "from_node": "n6",
+   "grounding": "derived",
+   "id": "n6_order_id_after_a_source",
+   "mandatory": true,
+   "rationale": "cancel the charger order consumes order_id that only find_user_id_by_name_zip/get_user_details can produce",
+   "repair": "Call find_user_id_by_name_zip or get_user_details first to obtain order_id, then call cancel_pending_order with what it returned.",
+   "vacuous_if_absent": "cancel_pending_order",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "arg": "order_id",
+     "consumer": [
+      "cancel_pending_order"
+     ],
+     "producer": [
+      "find_user_id_by_name_zip",
+      "get_user_details"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n6,n2->n6",
+   "from_node": "n6",
+   "grounding": "derived",
+   "id": "n6_order_id_sourced",
+   "mandatory": true,
+   "rationale": "order_id passed to cancel_pending_order must be a value a prior find_user_id_by_name_zip/get_user_details call actually returned",
+   "repair": "Take order_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "return_delivered_order_items"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "branches": [
+        {
+         "args": {
+          "a": "cancel_pending_order",
+          "b": "return_delivered_order_items"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "get_order_details",
+          "b": "return_delivered_order_items"
+         },
+         "type": "Before"
+        }
+       ]
+      },
+      "type": "Or"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n3->n9,n6->n9",
+   "from_node": "n9",
+   "grounding": "derived",
+   "id": "n9_item_ids_after_a_source",
+   "mandatory": true,
+   "rationale": "return the sneaker consumes item_ids that only cancel_pending_order/get_order_details can produce",
+   "repair": "Call cancel_pending_order or get_order_details first to obtain item_ids, then call return_delivered_order_items with what it returned.",
+   "vacuous_if_absent": "return_delivered_order_items",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "arg": "item_ids",
+     "consumer": [
+      "return_delivered_order_items"
+     ],
+     "producer": [
+      "cancel_pending_order",
+      "get_order_details"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n3->n9,n6->n9",
+   "from_node": "n9",
+   "grounding": "derived",
+   "id": "n9_item_ids_sourced",
+   "mandatory": true,
+   "rationale": "item_ids passed to return_delivered_order_items must be a value a prior cancel_pending_order/get_order_details call actually returned",
+   "repair": "Take item_ids from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "return_delivered_order_items"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "branches": [
+        {
+         "args": {
+          "a": "find_user_id_by_name_zip",
+          "b": "return_delivered_order_items"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "get_user_details",
+          "b": "return_delivered_order_items"
+         },
+         "type": "Before"
+        }
+       ]
+      },
+      "type": "Or"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n9,n2->n9",
+   "from_node": "n9",
+   "grounding": "derived",
+   "id": "n9_order_id_after_a_source",
+   "mandatory": true,
+   "rationale": "return the sneaker consumes order_id that only find_user_id_by_name_zip/get_user_details can produce",
+   "repair": "Call find_user_id_by_name_zip or get_user_details first to obtain order_id, then call return_delivered_order_items with what it returned.",
+   "vacuous_if_absent": "return_delivered_order_items",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "arg": "order_id",
+     "consumer": [
+      "return_delivered_order_items"
+     ],
+     "producer": [
+      "find_user_id_by_name_zip",
+      "get_user_details"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n9,n2->n9",
+   "from_node": "n9",
+   "grounding": "derived",
+   "id": "n9_order_id_sourced",
+   "mandatory": true,
+   "rationale": "order_id passed to return_delivered_order_items must be a value a prior find_user_id_by_name_zip/get_user_details call actually returned",
+   "repair": "Take order_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "cancel_pending_order"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n6",
+   "grounding": "derived",
+   "id": "cancel_pending_order_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 cancel_pending_order record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 cancel_pending_order call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "find_user_id_by_name_zip"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "find_user_id_by_name_zip_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 find_user_id_by_name_zip record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 find_user_id_by_name_zip call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "return_delivered_order_items"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n9",
+   "grounding": "derived",
+   "id": "return_delivered_order_items_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 return_delivered_order_items record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 return_delivered_order_items call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "first_name",
+      "last_name",
+      "zip"
+     ],
+     "tool": "find_user_id_by_name_zip"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "find_user_id_by_name_zip_only_declared_fields",
+   "mandatory": true,
+   "rationale": "find_user_id_by_name_zip declares 3 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields find_user_id_by_name_zip declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "find_user_id_by_name_zip",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "order_id",
+      "reason"
+     ],
+     "tool": "cancel_pending_order"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n6",
+   "grounding": "derived",
+   "id": "cancel_pending_order_only_declared_fields",
+   "mandatory": true,
+   "rationale": "cancel_pending_order declares 2 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields cancel_pending_order declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "cancel_pending_order",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "order_id",
+      "item_ids",
+      "payment_method_id"
+     ],
+     "tool": "return_delivered_order_items"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n9",
+   "grounding": "derived",
+   "id": "return_delivered_order_items_only_declared_fields",
+   "mandatory": true,
+   "rationale": "return_delivered_order_items declares 3 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields return_delivered_order_items declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "return_delivered_order_items",
+   "weight": 1.0
+  }
+ ],
+ "requirements": [],
+ "unresolved_requirements": [],
+ "stated_handle_args": []
+}

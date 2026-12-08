@@ -1,0 +1,83 @@
+{
+  "operator": "UNDO",
+  "variant": "undo_SPLIT_1",
+  "description": "undo of SPLIT_1 (exit-split run_tests -> [prepare_run_tests, run_tests]; fresh event prep_test ->* test); inverse by engine invert()",
+  "expected_class": "oracle",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "O2 mapping consistency: eta(alpha_mu'(rho(a))) = ['test'] but alpha_mu(a) = ['prep_test', 'test']",
+  "label": "breaking",
+  "expectation_met": null,
+  "witness_trace": {
+    "obligation": "O2",
+    "actions": [
+      "prepare_run_tests",
+      "run_tests"
+    ],
+    "args": [
+      {},
+      {}
+    ],
+    "principal": "main",
+    "translated": [
+      "run_tests"
+    ],
+    "violation": "eta(alpha_mu'(rho(a))) = ['test'] but alpha_mu(a) = ['prep_test', 'test']"
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": true,
+    "O2": false,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": true,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": true,
+    "complete": true,
+    "words_checked": 8,
+    "live": true,
+    "seconds": 0.2983
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "rho rule #0: merge rules are not covered by the structural condition"
+  },
+  "stats": {
+    "events_old": 13,
+    "events_new": 12,
+    "relations_old": 25,
+    "relations_new": 22,
+    "reach_old": 1436,
+    "reach_new": 718,
+    "product_size": 6,
+    "relax_product_size": 1436,
+    "rules_old": 11,
+    "rules_new": 10,
+    "rho_rules": 1,
+    "seconds_total": 0.030916199961211532
+  },
+  "cli_seconds": 0.142,
+  "engine_warnings": [
+    "O2 not exhaustive (sampled argument domains)",
+    "O2 with results decided on sampled results (post rules do not agree syntactically) for ['prepare_run_tests+run_tests']",
+    "merge ['prepare_run_tests', 'run_tests']: argument vectors sampled",
+    "prepare_run_tests: only translated as part of a merge; in-flight prefixes ending inside a merge window are non-migratable"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 3,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 11,
+    "O2_witness_confirmed": true,
+    "O2_checked": 0,
+    "O2_found": null
+  }
+}

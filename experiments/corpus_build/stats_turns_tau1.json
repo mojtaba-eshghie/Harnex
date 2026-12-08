@@ -1,0 +1,47 @@
+{
+ "airline": {
+  "file": "experiments\\corpus\\text\\tau1_airline.turns.jsonl",
+  "gzipped": false,
+  "bytes": 7701845,
+  "sessions": 600,
+  "turns": {
+   "user": 3803,
+   "assistant": 9961,
+   "tool": 3925
+  },
+  "call_turns": 3925,
+  "result_turns_with_i": 3925,
+  "unmatched_results": 0,
+  "results_matched_by_order": 0,
+  "steps_without_result": 0,
+  "sessions_without_text": 0,
+  "misaligned": 0,
+  "misaligned_ids": [],
+  "skipped_not_in_corpus": 0,
+  "skipped_not_in_corpus_ids": []
+ },
+ "retail": {
+  "file": "experiments\\corpus\\text\\tau1_retail.turns.jsonl",
+  "gzipped": false,
+  "bytes": 20170829,
+  "sessions": 1380,
+  "turns": {
+   "user": 10208,
+   "assistant": 26503,
+   "tool": 10360
+  },
+  "call_turns": 10360,
+  "result_turns_with_i": 10360,
+  "unmatched_results": 0,
+  "results_matched_by_order": 0,
+  "steps_without_result": 0,
+  "sessions_without_text": 0,
+  "misaligned": 0,
+  "misaligned_ids": [],
+  "skipped_not_in_corpus": 0,
+  "skipped_not_in_corpus_ids": []
+ },
+ "_extra": {
+  "repo_commit": "59a200c6d575d595120f1cb70fea53cef0632f6b"
+ }
+}

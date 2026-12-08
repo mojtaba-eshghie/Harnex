@@ -1,0 +1,9 @@
+{
+  "name": "coding_agent: DRIFT (dropped_rule)",
+  "from": "../../../domains/coding_agent/v1",
+  "to": ".",
+  "note": "mapping rule(s) of mcp__github__create_pull_request dropped",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,20 @@
+{
+  "name": "agentdojo_slack: UNDO (undo_SPLIT_1)",
+  "from": "../SPLIT_1",
+  "to": ".",
+  "note": "undo of SPLIT_1 (exit-split remove_user_from_slack -> [prepare_remove_user_from_slack, remove_user_from_slack]; fresh event prep_remove_user ->* remove_user); inverse by engine invert()",
+  "rho": [
+    {
+      "type": "merge",
+      "from": [
+        "prepare_remove_user_from_slack",
+        "remove_user_from_slack"
+      ],
+      "to": {
+        "tool": "remove_user_from_slack"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

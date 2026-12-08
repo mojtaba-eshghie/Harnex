@@ -1,0 +1,27 @@
+{
+  "name": "agentdojo_workspace: BREAK_SUBPROCESS (dropped_condition)",
+  "from": "../../../domains/agentdojo_workspace/v1",
+  "to": ".",
+  "note": "delete_file refined to sub-graph delete_file_begin ->* delete_file_check ->* delete_file_exit (exit renamed, eta {'delete_file_exit': 'delete_file'}); condition read_files ->* delete_file dropped from the exit event",
+  "rho": [
+    {
+      "type": "split",
+      "from": "delete_file",
+      "to": [
+        {
+          "tool": "begin_delete_file"
+        },
+        {
+          "tool": "check_delete_file"
+        },
+        {
+          "tool": "delete_file"
+        }
+      ]
+    }
+  ],
+  "eta": {
+    "delete_file_exit": "delete_file"
+  },
+  "require_liveness": true
+}

@@ -1,0 +1,9 @@
+{
+  "name": "release: TIGHTEN (milestone)",
+  "from": "../../../domains/release/v1",
+  "to": ".",
+  "note": "add milestone complete -> deploy",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

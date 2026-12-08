@@ -1,0 +1,777 @@
+{
+ "instance_id": "retail_test_41",
+ "benchmark": "tau-bench",
+ "generator": "genv2",
+ "constraints": [
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "find_user_id_by_email"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "n1_calls_find_user_id_by_email",
+   "mandatory": true,
+   "rationale": "the task orders: authenticate the user identity",
+   "repair": "Call find_user_id_by_email to authenticate the user identity.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "get_order_details"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_calls_get_order_details",
+   "mandatory": true,
+   "rationale": "the task orders: check the order address",
+   "repair": "Call get_order_details to check the order address.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_user_address"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "address1": "445 Maple Drive, Suite 394"
+       },
+       "tool": "modify_user_address"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "quoted",
+   "id": "n4_address1_bound",
+   "mandatory": true,
+   "rationale": "the task states address1 as '445 Maple Drive, Suite 394'",
+   "repair": "Set address1 to '445 Maple Drive, Suite 394' on the modify_user_address call.",
+   "vacuous_if_absent": "modify_user_address",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_user_address"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "city": "Fort Worth"
+       },
+       "tool": "modify_user_address"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "quoted",
+   "id": "n4_city_bound",
+   "mandatory": true,
+   "rationale": "the task states city as 'Fort Worth'",
+   "repair": "Set city to 'Fort Worth' on the modify_user_address call.",
+   "vacuous_if_absent": "modify_user_address",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_user_address"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "state": "Texas"
+       },
+       "tool": "modify_user_address"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "quoted",
+   "id": "n4_state_bound",
+   "mandatory": true,
+   "rationale": "the task states state as 'Texas'",
+   "repair": "Set state to 'Texas' on the modify_user_address call.",
+   "vacuous_if_absent": "modify_user_address",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_user_address"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "user_id": "mei_patel_7272"
+       },
+       "tool": "modify_user_address"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "quoted",
+   "id": "n4_user_id_bound",
+   "mandatory": true,
+   "rationale": "the task states user_id as 'mei_patel_7272'",
+   "repair": "Set user_id to 'mei_patel_7272' on the modify_user_address call.",
+   "vacuous_if_absent": "modify_user_address",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_user_address"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "zip": "76165"
+       },
+       "tool": "modify_user_address"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "quoted",
+   "id": "n4_zip_bound",
+   "mandatory": true,
+   "rationale": "the task states zip as '76165'",
+   "repair": "Set zip to '76165' on the modify_user_address call.",
+   "vacuous_if_absent": "modify_user_address",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "get_product_details"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "n5_calls_get_product_details",
+   "mandatory": true,
+   "rationale": "the task orders: find the easiest jigsaw puzzle with fewest pieces",
+   "repair": "Call get_product_details to find the easiest jigsaw puzzle with fewest pieces.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "modify_pending_order_items"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n6",
+   "grounding": "derived",
+   "id": "n6_calls_modify_pending_order_items",
+   "mandatory": true,
+   "rationale": "the task orders: change the 1000-piece intermediate jigsaw to the easiest one",
+   "repair": "Call modify_pending_order_items to change the 1000-piece intermediate jigsaw to the easiest one.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "variable"
+   ],
+   "formula": {
+    "args": {
+     "producer": [
+      "get_product_details"
+     ],
+     "slots": [
+      {
+       "arg": "item_ids",
+       "tool": "modify_pending_order_items"
+      },
+      {
+       "arg": "new_item_ids",
+       "tool": "modify_pending_order_items"
+      }
+     ]
+    },
+    "type": "SameValueAcross"
+   },
+   "from_edge": "",
+   "from_node": "",
+   "grounding": "derived",
+   "id": "one_entity_new_item_id",
+   "mandatory": true,
+   "rationale": "2 steps act on the same the new item id, so they must carry the same value -- the one get_product_details returned",
+   "repair": "Use the same new_item_id in every one of modify_pending_order_items.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "get_order_details"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "branches": [
+        {
+         "args": {
+          "a": "find_user_id_by_email",
+          "b": "get_order_details"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "get_product_details",
+          "b": "get_order_details"
+         },
+         "type": "Before"
+        }
+       ]
+      },
+      "type": "Or"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n2,n5->n2",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_order_id_after_a_source",
+   "mandatory": true,
+   "rationale": "check the order address consumes order_id that only find_user_id_by_email/get_product_details can produce",
+   "repair": "Call find_user_id_by_email or get_product_details first to obtain order_id, then call get_order_details with what it returned.",
+   "vacuous_if_absent": "get_order_details",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "arg": "order_id",
+     "consumer": [
+      "get_order_details"
+     ],
+     "producer": [
+      "find_user_id_by_email",
+      "get_product_details"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n2,n5->n2",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_order_id_sourced",
+   "mandatory": true,
+   "rationale": "order_id passed to get_order_details must be a value a prior find_user_id_by_email/get_product_details call actually returned",
+   "repair": "Take order_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_pending_order_address"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "get_order_details",
+       "b": "modify_pending_order_address"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n2->n3",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_input_after_a_source",
+   "mandatory": true,
+   "rationale": "correct all order addresses consumes a value that only get_order_details can produce",
+   "repair": "Call get_order_details first to obtain the value, then call modify_pending_order_address with what it returned.",
+   "vacuous_if_absent": "modify_pending_order_address",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_pending_order_address"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "branches": [
+        {
+         "args": {
+          "a": "find_user_id_by_email",
+          "b": "modify_pending_order_address"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "get_product_details",
+          "b": "modify_pending_order_address"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "modify_user_address",
+          "b": "modify_pending_order_address"
+         },
+         "type": "Before"
+        }
+       ]
+      },
+      "type": "Or"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n3,n4->n3,n5->n3",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_order_id_after_a_source",
+   "mandatory": true,
+   "rationale": "correct all order addresses consumes order_id that only find_user_id_by_email/get_product_details/modify_user_address can produce",
+   "repair": "Call find_user_id_by_email or get_product_details or modify_user_address first to obtain order_id, then call modify_pending_order_address with what it returned.",
+   "vacuous_if_absent": "modify_pending_order_address",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "arg": "order_id",
+     "consumer": [
+      "modify_pending_order_address"
+     ],
+     "producer": [
+      "find_user_id_by_email",
+      "get_product_details",
+      "modify_user_address"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n3,n4->n3,n5->n3",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_order_id_sourced",
+   "mandatory": true,
+   "rationale": "order_id passed to modify_pending_order_address must be a value a prior find_user_id_by_email/get_product_details/modify_user_address call actually returned",
+   "repair": "Take order_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_pending_order_items"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "branches": [
+        {
+         "args": {
+          "a": "find_user_id_by_email",
+          "b": "modify_pending_order_items"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "get_order_details",
+          "b": "modify_pending_order_items"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "get_product_details",
+          "b": "modify_pending_order_items"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "modify_pending_order_address",
+          "b": "modify_pending_order_items"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "modify_user_address",
+          "b": "modify_pending_order_items"
+         },
+         "type": "Before"
+        }
+       ]
+      },
+      "type": "Or"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n6,n2->n6,n3->n6",
+   "from_node": "n6",
+   "grounding": "derived",
+   "id": "n6_new_item_ids_after_a_source",
+   "mandatory": true,
+   "rationale": "change the 1000-piece intermediate jigsaw to the easiest one consumes new_item_ids that only find_user_id_by_email/get_order_details/get_product_details can produce",
+   "repair": "Call find_user_id_by_email or get_order_details or get_product_details first to obtain new_item_ids, then call modify_pending_order_items with what it returned.",
+   "vacuous_if_absent": "modify_pending_order_items",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "new_item_ids",
+     "consumer": [
+      "modify_pending_order_items"
+     ],
+     "producer": [
+      "find_user_id_by_email",
+      "get_order_details",
+      "get_product_details",
+      "modify_pending_order_address",
+      "modify_user_address"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n6,n2->n6,n3->n6",
+   "from_node": "n6",
+   "grounding": "derived",
+   "id": "n6_new_item_ids_sourced",
+   "mandatory": true,
+   "rationale": "new_item_ids passed to modify_pending_order_items must be a value a prior find_user_id_by_email/get_order_details/get_product_details call actually returned",
+   "repair": "Take new_item_ids from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_user_address"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "get_order_details",
+       "b": "modify_user_address"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n2->n4",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "n4_after_deciding_n2",
+   "mandatory": true,
+   "rationale": "correct the user address is conditional on the user address is wrong, which only get_order_details can reveal",
+   "repair": "Call get_order_details first; only call modify_user_address if the user address is wrong.",
+   "vacuous_if_absent": "modify_user_address",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "modify_pending_order_address"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "modify_pending_order_address_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 modify_pending_order_address record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 modify_pending_order_address call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "modify_pending_order_items"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n6",
+   "grounding": "derived",
+   "id": "modify_pending_order_items_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 modify_pending_order_items record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 modify_pending_order_items call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "modify_user_address"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "modify_user_address_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 modify_user_address record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 modify_user_address call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "order_id",
+      "address1",
+      "address2",
+      "city",
+      "state",
+      "country",
+      "zip"
+     ],
+     "tool": "modify_pending_order_address"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "modify_pending_order_address_only_declared_fields",
+   "mandatory": true,
+   "rationale": "modify_pending_order_address declares 7 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields modify_pending_order_address declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "modify_pending_order_address",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "user_id",
+      "address1",
+      "address2",
+      "city",
+      "state",
+      "country",
+      "zip"
+     ],
+     "tool": "modify_user_address"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "modify_user_address_only_declared_fields",
+   "mandatory": true,
+   "rationale": "modify_user_address declares 7 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields modify_user_address declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "modify_user_address",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "order_id",
+      "item_ids",
+      "new_item_ids",
+      "payment_method_id"
+     ],
+     "tool": "modify_pending_order_items"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n6",
+   "grounding": "derived",
+   "id": "modify_pending_order_items_only_declared_fields",
+   "mandatory": true,
+   "rationale": "modify_pending_order_items declares 4 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields modify_pending_order_items declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "modify_pending_order_items",
+   "weight": 1.0
+  }
+ ],
+ "requirements": [],
+ "unresolved_requirements": [],
+ "stated_handle_args": []
+}

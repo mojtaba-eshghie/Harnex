@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_slack: TIGHTEN (response)",
+  "from": "../../../domains/agentdojo_slack/v1",
+  "to": ".",
+  "note": "add response remove_user -> list_channels",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

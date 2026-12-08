@@ -1,0 +1,88 @@
+{
+  "operator": "UNDO",
+  "variant": "undo_SPLIT_1",
+  "description": "undo of SPLIT_1 (exit-split delete_email -> [prepare_delete_email, delete_email]; fresh event prep_delete_email ->* delete_email); inverse by engine invert()",
+  "expected_class": "oracle",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "O2 mapping consistency: eta(alpha_mu'(rho(a))) = ['delete_email'] but alpha_mu(a) = ['prep_delete_email', 'delete_email']",
+  "label": "breaking",
+  "expectation_met": null,
+  "witness_trace": {
+    "obligation": "O2",
+    "actions": [
+      "prepare_delete_email",
+      "delete_email"
+    ],
+    "args": [
+      {
+        "email_id": ""
+      },
+      {
+        "email_id": ""
+      }
+    ],
+    "principal": "main",
+    "translated": [
+      "delete_email"
+    ],
+    "violation": "eta(alpha_mu'(rho(a))) = ['delete_email'] but alpha_mu(a) = ['prep_delete_email', 'delete_email']"
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": false,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": true,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": true,
+    "complete": true,
+    "words_checked": 11,
+    "live": true,
+    "seconds": 1.8179
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "rho rule #0: merge rules are not covered by the structural condition"
+  },
+  "stats": {
+    "events_old": 16,
+    "events_new": 15,
+    "relations_old": 19,
+    "relations_new": 16,
+    "reach_old": 7044,
+    "reach_new": 3522,
+    "product_size": 9,
+    "relax_product_size": 7044,
+    "rules_old": 29,
+    "rules_new": 28,
+    "rho_rules": 1,
+    "seconds_total": 0.18622510001296178
+  },
+  "cli_seconds": 0.327,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "create_calendar_event.end_time: infinite domain observed by predicates; sampled",
+    "create_calendar_event.start_time: infinite domain observed by predicates; sampled",
+    "merge ['prepare_delete_email', 'delete_email']: argument vectors sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 262,
+    "O2_witness_confirmed": true,
+    "O2_checked": 0,
+    "O2_found": null
+  }
+}

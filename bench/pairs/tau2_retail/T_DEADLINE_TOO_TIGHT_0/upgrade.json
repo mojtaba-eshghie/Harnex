@@ -1,0 +1,9 @@
+{
+  "name": "tau2_retail: T_DEADLINE_TOO_TIGHT (deadline_under_delay)",
+  "from": "../../../domains/tau2_retail/v1t",
+  "to": ".",
+  "note": "check_order ->*1 cancel gets check_order *->0 cancel (due within 0 units, needs 1)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

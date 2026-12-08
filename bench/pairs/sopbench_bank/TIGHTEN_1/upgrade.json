@@ -1,0 +1,9 @@
+{
+  "name": "sopbench_bank: TIGHTEN (response)",
+  "from": "../../../domains/sopbench_bank/v1",
+  "to": ".",
+  "note": "add response open_account -> close_account",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

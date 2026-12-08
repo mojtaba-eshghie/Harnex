@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_workspace: T_DEADLINE_ADD_FRESH (invasive_include)",
+  "from": "../../../domains/agentdojo_workspace/v1t",
+  "to": ".",
+  "note": "add effectful tool create_ticket -> fresh event ev_create_ticket with delete_file *->1 ev_create_ticket and ev_create_ticket ->+ delete_file",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

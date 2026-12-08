@@ -1,0 +1,9 @@
+{
+  "name": "release: DRIFT (dropped_rule)",
+  "from": "../../../domains/release/v1",
+  "to": ".",
+  "note": "mapping rule(s) of send_notification dropped",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

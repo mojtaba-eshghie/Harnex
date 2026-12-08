@@ -1,0 +1,22 @@
+{
+  "name": "sopbench_bank: SPLIT (rearm)",
+  "from": "../../../domains/sopbench_bank/v1",
+  "to": ".",
+  "note": "exit-split close_account -> [prepare_close_account, close_account]; fresh event prep_close_account ->* close_account",
+  "rho": [
+    {
+      "type": "split",
+      "from": "close_account",
+      "to": [
+        {
+          "tool": "prepare_close_account"
+        },
+        {
+          "tool": "close_account"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

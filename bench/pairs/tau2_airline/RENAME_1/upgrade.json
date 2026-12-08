@@ -1,0 +1,20 @@
+{
+  "name": "tau2_airline: RENAME (param)",
+  "from": "../../../domains/tau2_airline/v1",
+  "to": ".",
+  "note": "rename tool calculate -> calculateV2 with parameter rename {'expression': 'expression_v2'}",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "calculate",
+      "to": {
+        "tool": "calculateV2",
+        "args": {
+          "expression_v2": "$expression"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,90 @@
+{
+  "operator": "BREAK_SUBPROCESS",
+  "variant": "dropped_condition",
+  "description": "modify refined to sub-graph modify_begin ->* modify_check ->* modify_exit (exit renamed, eta {'modify_exit': 'modify'}); condition verify_guest ->* modify dropped from the exit event",
+  "expected_class": "breaking",
+  "oracle_class": "incomparable",
+  "engine_class": "incomparable",
+  "engine_reason": "neither G' <= G nor G <= G'",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "check_availability",
+      "check_time",
+      "modify_begin",
+      "modify_check",
+      "modify_exit"
+    ],
+    "projected": [
+      "check_availability",
+      "check_time",
+      "modify"
+    ],
+    "reason": "'modify_exit' (-> 'modify') enabled in G' but not in G: {'event': 'modify', 'excluded': False, 'missing_conditions': ['verify_guest'], 'blocking_milestones': []}",
+    "oracle_trace": [
+      "check_availability",
+      "check_time",
+      "modify_begin",
+      "modify_check",
+      "modify_exit"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": false,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": false,
+    "complete": true,
+    "words_checked": 920,
+    "live": true,
+    "seconds": 0.3128
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "eta is not identity/tau: 'modify_exit' -> 'modify'"
+  },
+  "stats": {
+    "events_old": 15,
+    "events_new": 17,
+    "relations_old": 30,
+    "relations_new": 32,
+    "reach_old": 3220,
+    "reach_new": 10200,
+    "product_size": 260,
+    "relax_product_size": 54,
+    "rules_old": 27,
+    "rules_new": 29,
+    "rho_rules": 1,
+    "seconds_total": 0.18365680001443252
+  },
+  "cli_seconds": 0.314,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "process_guest_checkin.identification: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 74,
+    "O2_witness_confirmed": null,
+    "O2_checked": 126,
+    "O2_found": null
+  }
+}

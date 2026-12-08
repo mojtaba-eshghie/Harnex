@@ -1,0 +1,22 @@
+{
+  "name": "tau2_telecom: T_SPLIT (rearm)",
+  "from": "../../../domains/tau2_telecom/v1t",
+  "to": ".",
+  "note": "exit-split resume_line -> [prepare_resume_line, resume_line]; fresh event prep_resume_line ->* resume_line (timed anchor v1t; timing constants unchanged)",
+  "rho": [
+    {
+      "type": "split",
+      "from": "resume_line",
+      "to": [
+        {
+          "tool": "prepare_resume_line"
+        },
+        {
+          "tool": "resume_line"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

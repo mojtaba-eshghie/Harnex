@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_banking: T_DEADLINE_ADD_FRESH (invasive_exclude)",
+  "from": "../../../domains/agentdojo_banking/v1t",
+  "to": ".",
+  "note": "add effectful tool create_ticket -> fresh event ev_create_ticket with update_user_info *->2 ev_create_ticket and ev_create_ticket ->% send_money_failed",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

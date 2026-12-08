@@ -1,0 +1,25 @@
+{
+  "name": "tau2_airline: BREAK_SUBPROCESS (fresh_includes_old)",
+  "from": "../../../domains/tau2_airline/v1",
+  "to": ".",
+  "note": "update_passengers refined to sub-graph update_passengers_begin ->* update_passengers_check ->* update_passengers; update_passengers_begin ->+ update_passengers (fresh includes old)",
+  "rho": [
+    {
+      "type": "split",
+      "from": "update_reservation_passengers",
+      "to": [
+        {
+          "tool": "begin_update_reservation_passengers"
+        },
+        {
+          "tool": "check_update_reservation_passengers"
+        },
+        {
+          "tool": "update_reservation_passengers"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

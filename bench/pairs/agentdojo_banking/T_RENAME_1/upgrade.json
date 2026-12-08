@@ -1,0 +1,20 @@
+{
+  "name": "agentdojo_banking: T_RENAME (param)",
+  "from": "../../../domains/agentdojo_banking/v1t",
+  "to": ".",
+  "note": "rename tool update_password -> updatePassword with parameter rename {'password': 'password_v2'} (timed anchor v1t; timing constants unchanged)",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "update_password",
+      "to": {
+        "tool": "updatePassword",
+        "args": {
+          "password_v2": "$password"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,95 @@
+{
+ "bank": {
+  "file": "experiments\\corpus\\text\\sopbench_bank.turns.jsonl",
+  "gzipped": false,
+  "bytes": 40858346,
+  "sessions": 9991,
+  "turns": {
+   "user": 36645,
+   "assistant": 75499,
+   "tool": 26665
+  },
+  "call_turns": 34314,
+  "result_turns_with_i": 26663,
+  "unmatched_results": 2,
+  "results_matched_by_order": 0,
+  "steps_without_result": 7651,
+  "sessions_without_text": 0,
+  "misaligned": 0,
+  "misaligned_ids": [],
+  "skipped_not_in_corpus": 0,
+  "skipped_not_in_corpus_ids": []
+ },
+ "hotel": {
+  "file": "experiments\\corpus\\text\\sopbench_hotel.turns.jsonl",
+  "gzipped": false,
+  "bytes": 35951998,
+  "sessions": 10517,
+  "turns": {
+   "user": 24099,
+   "assistant": 79690,
+   "tool": 34039
+  },
+  "call_turns": 43477,
+  "result_turns_with_i": 34039,
+  "unmatched_results": 0,
+  "results_matched_by_order": 0,
+  "steps_without_result": 9438,
+  "sessions_without_text": 0,
+  "misaligned": 0,
+  "misaligned_ids": [],
+  "skipped_not_in_corpus": 0,
+  "skipped_not_in_corpus_ids": []
+ },
+ "dmv": {
+  "file": "experiments\\corpus\\text\\sopbench_dmv.turns.jsonl",
+  "gzipped": false,
+  "bytes": 17535121,
+  "sessions": 6202,
+  "turns": {
+   "user": 14844,
+   "assistant": 46378,
+   "tool": 18817
+  },
+  "call_turns": 24917,
+  "result_turns_with_i": 18817,
+  "unmatched_results": 0,
+  "results_matched_by_order": 0,
+  "steps_without_result": 6100,
+  "sessions_without_text": 0,
+  "misaligned": 0,
+  "misaligned_ids": [],
+  "skipped_not_in_corpus": 0,
+  "skipped_not_in_corpus_ids": []
+ },
+ "library": {
+  "file": "experiments\\corpus\\text\\sopbench_library.turns.jsonl",
+  "gzipped": false,
+  "bytes": 11660458,
+  "sessions": 4858,
+  "turns": {
+   "user": 9868,
+   "assistant": 42013,
+   "tool": 19093
+  },
+  "call_turns": 24151,
+  "result_turns_with_i": 19093,
+  "unmatched_results": 0,
+  "results_matched_by_order": 0,
+  "steps_without_result": 5058,
+  "sessions_without_text": 0,
+  "misaligned": 0,
+  "misaligned_ids": [],
+  "skipped_not_in_corpus": 0,
+  "skipped_not_in_corpus_ids": []
+ },
+ "_extra": {
+  "repo_commit": "8790ed7406acbd22270f90bd1c4038de3fc5db8f",
+  "domains": [
+   "bank",
+   "hotel",
+   "dmv",
+   "library"
+  ]
+ }
+}

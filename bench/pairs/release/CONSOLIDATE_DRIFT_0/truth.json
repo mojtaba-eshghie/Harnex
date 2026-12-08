@@ -1,0 +1,84 @@
+{
+  "operator": "CONSOLIDATE_DRIFT",
+  "variant": "2to1",
+  "description": "consolidate ['run_tests', 'complete_rollout'] -> manage_complete_run(method) but rho routes complete_rollout to method='run_tests' (maps to test, should be complete)",
+  "expected_class": "refused",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "O2 mapping consistency: eta(alpha_mu'(rho(a))) = ['test'] but alpha_mu(a) = ['complete']",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O2",
+    "actions": [
+      "complete_rollout"
+    ],
+    "args": [
+      {
+        "service": "",
+        "method": "run_tests"
+      }
+    ],
+    "principal": "main",
+    "translated": [
+      "manage_complete_run"
+    ],
+    "violation": "eta(alpha_mu'(rho(a))) = ['test'] but alpha_mu(a) = ['complete']"
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": true,
+    "O2": false,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 6697,
+    "live": true,
+    "seconds": 0.1458
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "rho rule #0: exit target 'manage_complete_run' may map to ['<default>'] (must map to old events)"
+  },
+  "stats": {
+    "events_old": 12,
+    "events_new": 12,
+    "relations_old": 22,
+    "relations_new": 22,
+    "reach_old": 718,
+    "reach_new": 718,
+    "product_size": 718,
+    "relax_product_size": null,
+    "rules_old": 10,
+    "rules_new": 10,
+    "rho_rules": 2,
+    "seconds_total": 0.03212889999849722
+  },
+  "cli_seconds": 0.16,
+  "engine_warnings": [
+    "O2 not exhaustive (sampled argument domains)",
+    "O2 with results decided on sampled results (post rules do not agree syntactically) for ['complete_rollout']",
+    "complete_rollout.method: infinite domain observed by predicates; sampled",
+    "run_tests.method: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 3,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 11,
+    "O2_witness_confirmed": true,
+    "O2_checked": 0,
+    "O2_found": null
+  }
+}

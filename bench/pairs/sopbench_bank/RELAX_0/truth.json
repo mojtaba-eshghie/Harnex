@@ -1,0 +1,81 @@
+{
+  "operator": "RELAX",
+  "variant": "condition",
+  "description": "remove condition login -> login_ok",
+  "expected_class": "relaxation",
+  "oracle_class": "relaxation",
+  "engine_class": "relaxation",
+  "engine_reason": "G' is strictly more permissive (requires explicit approval)",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "login_ok"
+    ],
+    "projected": [
+      "login_ok"
+    ],
+    "reason": "'login_ok' (-> 'login_ok') enabled in G' but not in G: {'event': 'login_ok', 'excluded': False, 'missing_conditions': ['login'], 'blocking_milestones': []}",
+    "oracle_trace": [
+      "login_ok"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": true,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": true,
+    "complete": true,
+    "words_checked": 7,
+    "live": true,
+    "seconds": 8.9129
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "relations among old events changed (added [], removed [('condition', 'login', 'login_ok', 0)])"
+  },
+  "stats": {
+    "events_old": 17,
+    "events_new": 17,
+    "relations_old": 50,
+    "relations_new": 49,
+    "reach_old": 20896,
+    "reach_new": 20920,
+    "product_size": 6,
+    "relax_product_size": 20896,
+    "rules_old": 24,
+    "rules_new": 24,
+    "rho_rules": 0,
+    "seconds_total": 0.6534534000093117
+  },
+  "cli_seconds": 0.775,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "deposit_funds.amount: infinite domain observed by predicates; sampled",
+    "exchange_foreign_currency.amount: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 147,
+    "O2_witness_confirmed": null,
+    "O2_checked": 183,
+    "O2_found": null
+  }
+}

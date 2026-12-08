@@ -1,0 +1,9 @@
+{
+  "name": "tau2_retail: ADD_TOOL_EFFECTFUL_MAPPED (milestone+condition)",
+  "from": "../../../domains/tau2_retail/v1",
+  "to": ".",
+  "note": "add effectful tool record_audit_entry -> fresh event ev_record_audit_entry with [('milestone', 'ev_record_audit_entry', 'transfer'), ('condition', 'ev_record_audit_entry', 'transfer')] (no include/exclude from fresh)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

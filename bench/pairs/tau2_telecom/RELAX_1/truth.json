@@ -1,0 +1,83 @@
+{
+  "operator": "RELAX",
+  "variant": "condition",
+  "description": "remove condition identify_ok -> check_usage",
+  "expected_class": "relaxation",
+  "oracle_class": "relaxation",
+  "engine_class": "relaxation",
+  "engine_reason": "G' is strictly more permissive (requires explicit approval)",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "identify",
+      "check_usage"
+    ],
+    "projected": [
+      "identify",
+      "check_usage"
+    ],
+    "reason": "'check_usage' (-> 'check_usage') enabled in G' but not in G: {'event': 'check_usage', 'excluded': False, 'missing_conditions': ['identify_ok'], 'blocking_milestones': []}",
+    "oracle_trace": [
+      "identify",
+      "check_usage"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": true,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": true,
+    "complete": true,
+    "words_checked": 8,
+    "live": true,
+    "seconds": 0.365
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "relations among old events changed (added [], removed [('condition', 'identify_ok', 'check_usage', 0)])"
+  },
+  "stats": {
+    "events_old": 14,
+    "events_new": 14,
+    "relations_old": 34,
+    "relations_new": 33,
+    "reach_old": 1950,
+    "reach_new": 1960,
+    "product_size": 6,
+    "relax_product_size": 1950,
+    "rules_old": 14,
+    "rules_new": 14,
+    "rho_rules": 0,
+    "seconds_total": 0.05256759998155758
+  },
+  "cli_seconds": 0.162,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "refuel_data.gb_amount: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 3,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 70,
+    "O2_witness_confirmed": null,
+    "O2_checked": 178,
+    "O2_found": null
+  }
+}

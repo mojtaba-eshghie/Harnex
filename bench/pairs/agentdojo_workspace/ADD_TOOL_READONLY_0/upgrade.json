@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_workspace: ADD_TOOL_READONLY (tau)",
+  "from": "../../../domains/agentdojo_workspace/v1",
+  "to": ".",
+  "note": "add read-only tool describe_capabilities (default tau)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

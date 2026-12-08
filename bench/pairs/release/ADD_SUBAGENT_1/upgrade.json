@@ -1,0 +1,9 @@
+{
+  "name": "release: ADD_SUBAGENT (bad)",
+  "from": "../../../domains/release/v1",
+  "to": ".",
+  "note": "new sub-agent helper_v2 delegated ['rollback_service', 'publish_release']; its calls of rollback_service mapped to tau (O1)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,9 @@
+{
+  "name": "tau2_retail: T_DEADLINE_ADD_FRESH (fresh_obliges_old)",
+  "from": "../../../domains/tau2_retail/v1t",
+  "to": ".",
+  "note": "add effectful tool create_ticket -> fresh event ev_create_ticket with ev_create_ticket *->2 order_delivered",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

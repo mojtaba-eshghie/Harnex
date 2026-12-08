@@ -1,0 +1,9 @@
+{
+  "name": "sopbench_bank: OUTCOME_RULE_DROPPED (dropped_post_rule)",
+  "from": "../../../domains/sopbench_bank/v1",
+  "to": ".",
+  "note": "post rule #1 of authenticate_admin_password -> authenticate_admin_ok dropped from mu' (ref O-admin); result predicate {\"op\": \"and\", \"preds\": [{\"op\": \"error\", \"value\": false}, {\"op\": \"text\", \"regex\": \"(?i)^\\\\s*(\\\\(\\\\s*true\\\\s*,\\\\s*)?true\\\\",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

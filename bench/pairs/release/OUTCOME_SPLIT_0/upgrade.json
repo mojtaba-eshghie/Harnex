@@ -1,0 +1,23 @@
+{
+  "name": "release: OUTCOME_SPLIT (carrier)",
+  "from": "../../../domains/release/v1",
+  "to": ".",
+  "note": "split request_approval -> [request_approval_v2, request_approval_receipt]; the result (outcomes ['approval_denied']) is returned by request_approval_v2, the first call; result_carrier = request_approval_v2",
+  "rho": [
+    {
+      "type": "split",
+      "from": "request_approval",
+      "to": [
+        {
+          "tool": "request_approval_v2"
+        },
+        {
+          "tool": "request_approval_receipt"
+        }
+      ],
+      "result_carrier": "request_approval_v2"
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

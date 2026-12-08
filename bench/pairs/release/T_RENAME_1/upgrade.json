@@ -1,0 +1,21 @@
+{
+  "name": "release: T_RENAME (param)",
+  "from": "../../../domains/release/v1t",
+  "to": ".",
+  "note": "rename tool publish_release -> publishRelease with parameter rename {'service': 'service_v2'} (timed anchor v1t; timing constants unchanged)",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "publish_release",
+      "to": {
+        "tool": "publishRelease",
+        "args": {
+          "service_v2": "$service",
+          "version": "$version"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

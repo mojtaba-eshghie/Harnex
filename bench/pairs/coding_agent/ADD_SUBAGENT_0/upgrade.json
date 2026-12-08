@@ -1,0 +1,9 @@
+{
+  "name": "coding_agent: ADD_SUBAGENT (ok)",
+  "from": "../../../domains/coding_agent/v1",
+  "to": ".",
+  "note": "new sub-agent helper_v2 delegated ['mcp__github__create_branch', 'mcp__github__create_pull_request']; principal rules map to the same events",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

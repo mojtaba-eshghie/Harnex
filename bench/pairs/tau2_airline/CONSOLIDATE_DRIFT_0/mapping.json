@@ -1,0 +1,610 @@
+{
+  "name": "tau2-airline",
+  "version": "tau2+consolidate_drift",
+  "rules": [
+    {
+      "tool": "get_user_details",
+      "event": "authenticate"
+    },
+    {
+      "tool": "get_reservation_details",
+      "event": "lookup_reservation"
+    },
+    {
+      "tool": "search_direct_flight",
+      "event": "search_flights"
+    },
+    {
+      "tool": "search_onestop_flight",
+      "event": "search_flights"
+    },
+    {
+      "tool": "book_reservation",
+      "when": {
+        "op": "or",
+        "preds": [
+          {
+            "op": "exists",
+            "arg": "passengers.5"
+          },
+          {
+            "op": "or",
+            "preds": [
+              {
+                "op": "exists",
+                "arg": "payment_methods.5"
+              },
+              {
+                "op": "and",
+                "preds": [
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.0.payment_id",
+                    "value": "certificate_"
+                  },
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.1.payment_id",
+                    "value": "certificate_"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "preds": [
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.0.payment_id",
+                    "value": "certificate_"
+                  },
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.2.payment_id",
+                    "value": "certificate_"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "preds": [
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.0.payment_id",
+                    "value": "certificate_"
+                  },
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.3.payment_id",
+                    "value": "certificate_"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "preds": [
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.0.payment_id",
+                    "value": "certificate_"
+                  },
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.4.payment_id",
+                    "value": "certificate_"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "preds": [
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.1.payment_id",
+                    "value": "certificate_"
+                  },
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.2.payment_id",
+                    "value": "certificate_"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "preds": [
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.1.payment_id",
+                    "value": "certificate_"
+                  },
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.3.payment_id",
+                    "value": "certificate_"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "preds": [
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.1.payment_id",
+                    "value": "certificate_"
+                  },
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.4.payment_id",
+                    "value": "certificate_"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "preds": [
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.2.payment_id",
+                    "value": "certificate_"
+                  },
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.3.payment_id",
+                    "value": "certificate_"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "preds": [
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.2.payment_id",
+                    "value": "certificate_"
+                  },
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.4.payment_id",
+                    "value": "certificate_"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "preds": [
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.3.payment_id",
+                    "value": "certificate_"
+                  },
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.4.payment_id",
+                    "value": "certificate_"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "preds": [
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.0.payment_id",
+                    "value": "credit_card_"
+                  },
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.1.payment_id",
+                    "value": "credit_card_"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "preds": [
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.0.payment_id",
+                    "value": "credit_card_"
+                  },
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.2.payment_id",
+                    "value": "credit_card_"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "preds": [
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.0.payment_id",
+                    "value": "credit_card_"
+                  },
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.3.payment_id",
+                    "value": "credit_card_"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "preds": [
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.0.payment_id",
+                    "value": "credit_card_"
+                  },
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.4.payment_id",
+                    "value": "credit_card_"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "preds": [
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.1.payment_id",
+                    "value": "credit_card_"
+                  },
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.2.payment_id",
+                    "value": "credit_card_"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "preds": [
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.1.payment_id",
+                    "value": "credit_card_"
+                  },
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.3.payment_id",
+                    "value": "credit_card_"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "preds": [
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.1.payment_id",
+                    "value": "credit_card_"
+                  },
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.4.payment_id",
+                    "value": "credit_card_"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "preds": [
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.2.payment_id",
+                    "value": "credit_card_"
+                  },
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.3.payment_id",
+                    "value": "credit_card_"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "preds": [
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.2.payment_id",
+                    "value": "credit_card_"
+                  },
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.4.payment_id",
+                    "value": "credit_card_"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "preds": [
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.3.payment_id",
+                    "value": "credit_card_"
+                  },
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.4.payment_id",
+                    "value": "credit_card_"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "preds": [
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.0.payment_id",
+                    "value": "gift_card_"
+                  },
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.1.payment_id",
+                    "value": "gift_card_"
+                  },
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.2.payment_id",
+                    "value": "gift_card_"
+                  },
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.3.payment_id",
+                    "value": "gift_card_"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "preds": [
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.0.payment_id",
+                    "value": "gift_card_"
+                  },
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.1.payment_id",
+                    "value": "gift_card_"
+                  },
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.2.payment_id",
+                    "value": "gift_card_"
+                  },
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.4.payment_id",
+                    "value": "gift_card_"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "preds": [
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.0.payment_id",
+                    "value": "gift_card_"
+                  },
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.1.payment_id",
+                    "value": "gift_card_"
+                  },
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.3.payment_id",
+                    "value": "gift_card_"
+                  },
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.4.payment_id",
+                    "value": "gift_card_"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "preds": [
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.0.payment_id",
+                    "value": "gift_card_"
+                  },
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.2.payment_id",
+                    "value": "gift_card_"
+                  },
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.3.payment_id",
+                    "value": "gift_card_"
+                  },
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.4.payment_id",
+                    "value": "gift_card_"
+                  }
+                ]
+              },
+              {
+                "op": "and",
+                "preds": [
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.1.payment_id",
+                    "value": "gift_card_"
+                  },
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.2.payment_id",
+                    "value": "gift_card_"
+                  },
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.3.payment_id",
+                    "value": "gift_card_"
+                  },
+                  {
+                    "op": "prefix",
+                    "arg": "payment_methods.4.payment_id",
+                    "value": "gift_card_"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "event": "deny",
+      "ref": "A1, A2"
+    },
+    {
+      "tool": "book_reservation",
+      "event": "book"
+    },
+    {
+      "tool": "update_reservation_flights",
+      "when": {
+        "op": "prefix",
+        "arg": "payment_id",
+        "value": "certificate_"
+      },
+      "event": "deny",
+      "ref": "A3"
+    },
+    {
+      "tool": "update_reservation_flights",
+      "when": {
+        "op": "eq",
+        "arg": "cabin",
+        "value": "basic_economy"
+      },
+      "event": "update_flights_basic",
+      "ref": "A4"
+    },
+    {
+      "tool": "update_reservation_flights",
+      "event": "update_flights"
+    },
+    {
+      "tool": "update_reservation_baggages",
+      "event": "update_baggage"
+    },
+    {
+      "tool": "manage_transfer_update",
+      "when": {
+        "op": "eq",
+        "arg": "method",
+        "value": "transfer_to_human_agents"
+      },
+      "event": "transfer"
+    },
+    {
+      "tool": "manage_transfer_update",
+      "when": {
+        "op": "eq",
+        "arg": "method",
+        "value": "update_reservation_passengers"
+      },
+      "event": "update_passengers"
+    },
+    {
+      "tool": "cancel_reservation",
+      "event": "cancel"
+    },
+    {
+      "tool": "send_certificate",
+      "when": {
+        "op": "not",
+        "pred": {
+          "op": "in",
+          "arg": "amount",
+          "values": [
+            50,
+            100,
+            150,
+            200,
+            250,
+            300,
+            400,
+            500
+          ]
+        }
+      },
+      "event": "deny",
+      "ref": "A5"
+    },
+    {
+      "tool": "send_certificate",
+      "event": "compensate"
+    },
+    {
+      "tool": "list_all_airports",
+      "event": "tau"
+    },
+    {
+      "tool": "calculate",
+      "event": "tau"
+    },
+    {
+      "tool": "get_flight_status",
+      "event": "tau"
+    }
+  ],
+  "post_rules": [
+    {
+      "tool": "get_user_details",
+      "result": {
+        "op": "and",
+        "preds": [
+          {
+            "op": "error",
+            "value": false
+          },
+          {
+            "op": "not",
+            "pred": {
+              "op": "text",
+              "regex": "^\\s*Error"
+            }
+          }
+        ]
+      },
+      "event": "authenticate_ok",
+      "ref": "R8"
+    },
+    {
+      "tool": "get_reservation_details",
+      "result": {
+        "op": "and",
+        "preds": [
+          {
+            "op": "error",
+            "value": false
+          },
+          {
+            "op": "not",
+            "pred": {
+              "op": "text",
+              "regex": "^\\s*Error"
+            }
+          },
+          {
+            "op": "text",
+            "regex": "\"cabin\":\\s*\"basic_economy\""
+          }
+        ]
+      },
+      "event": "reservation_basic_economy",
+      "ref": "R9"
+    }
+  ]
+}

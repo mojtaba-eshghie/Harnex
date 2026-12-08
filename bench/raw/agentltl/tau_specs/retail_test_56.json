@@ -1,0 +1,724 @@
+{
+ "instance_id": "retail_test_56",
+ "benchmark": "tau-bench",
+ "generator": "genv2",
+ "constraints": [
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "find_user_id_by_name_zip"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "n1_calls_find_user_id_by_name_zip",
+   "mandatory": true,
+   "rationale": "the task orders: locate the user id via name and zip code",
+   "repair": "Call find_user_id_by_name_zip to locate the user id via name and zip code.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "find_user_id_by_name_zip"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "first_name": "ivan"
+       },
+       "tool": "find_user_id_by_name_zip"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "quoted",
+   "id": "n1_first_name_bound",
+   "mandatory": true,
+   "rationale": "the task states first_name as 'ivan'",
+   "repair": "Set first_name to 'ivan' on the find_user_id_by_name_zip call.",
+   "vacuous_if_absent": "find_user_id_by_name_zip",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "find_user_id_by_name_zip"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "last_name": "hernandez"
+       },
+       "tool": "find_user_id_by_name_zip"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "quoted",
+   "id": "n1_last_name_bound",
+   "mandatory": true,
+   "rationale": "the task states last_name as 'hernandez'",
+   "repair": "Set last_name to 'hernandez' on the find_user_id_by_name_zip call.",
+   "vacuous_if_absent": "find_user_id_by_name_zip",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "find_user_id_by_name_zip"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "zip": "92133"
+       },
+       "tool": "find_user_id_by_name_zip"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "quoted",
+   "id": "n1_zip_bound",
+   "mandatory": true,
+   "rationale": "the task states zip as '92133'",
+   "repair": "Set zip to '92133' on the find_user_id_by_name_zip call.",
+   "vacuous_if_absent": "find_user_id_by_name_zip",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "get_user_details"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_calls_get_user_details",
+   "mandatory": true,
+   "rationale": "the task orders: get the user details to find the gift card id",
+   "repair": "Call get_user_details to get the user details to find the gift card id.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "get_user_details"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "user_id": "ivan_hernandez_6923"
+       },
+       "tool": "get_user_details"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "quoted",
+   "id": "n2_user_id_bound",
+   "mandatory": true,
+   "rationale": "the task states user_id as 'ivan_hernandez_6923'",
+   "repair": "Set user_id to 'ivan_hernandez_6923' on the get_user_details call.",
+   "vacuous_if_absent": "get_user_details",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "get_order_details"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_calls_get_order_details",
+   "mandatory": true,
+   "rationale": "the task orders: check when the air purifier is arriving",
+   "repair": "Call get_order_details to check when the air purifier is arriving.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "variable"
+   ],
+   "formula": {
+    "args": {
+     "producer": [
+      "get_order_details"
+     ],
+     "slots": [
+      {
+       "arg": "order_id",
+       "tool": "cancel_pending_order"
+      },
+      {
+       "arg": "order_id",
+       "tool": "modify_pending_order_items"
+      }
+     ]
+    },
+    "type": "SameValueAcross"
+   },
+   "from_edge": "",
+   "from_node": "",
+   "grounding": "derived",
+   "id": "one_entity_order_id",
+   "mandatory": true,
+   "rationale": "2 steps act on the same the order id, so they must carry the same value -- the one get_order_details returned",
+   "repair": "Use the same order_id in every one of cancel_pending_order, modify_pending_order_items.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "get_order_details"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "branches": [
+        {
+         "args": {
+          "a": "find_user_id_by_name_zip",
+          "b": "get_order_details"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "get_user_details",
+          "b": "get_order_details"
+         },
+         "type": "Before"
+        }
+       ]
+      },
+      "type": "Or"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n3,n2->n3",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_order_id_after_a_source",
+   "mandatory": true,
+   "rationale": "check when the air purifier is arriving consumes order_id that only find_user_id_by_name_zip/get_user_details can produce",
+   "repair": "Call find_user_id_by_name_zip or get_user_details first to obtain order_id, then call get_order_details with what it returned.",
+   "vacuous_if_absent": "get_order_details",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "order_id",
+     "consumer": [
+      "get_order_details"
+     ],
+     "producer": [
+      "find_user_id_by_name_zip",
+      "get_user_details"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n3,n2->n3",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_order_id_sourced",
+   "mandatory": true,
+   "rationale": "order_id passed to get_order_details must be a value a prior find_user_id_by_name_zip/get_user_details call actually returned",
+   "repair": "Take order_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "cancel_pending_order"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "branches": [
+        {
+         "args": {
+          "a": "find_user_id_by_name_zip",
+          "b": "cancel_pending_order"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "get_order_details",
+          "b": "cancel_pending_order"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "get_user_details",
+          "b": "cancel_pending_order"
+         },
+         "type": "Before"
+        }
+       ]
+      },
+      "type": "Or"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n5,n2->n5,n3->n5",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "n5_order_id_after_a_source",
+   "mandatory": true,
+   "rationale": "cancel the air purifier inside the order consumes order_id that only find_user_id_by_name_zip/get_order_details/get_user_details can produce",
+   "repair": "Call find_user_id_by_name_zip or get_order_details or get_user_details first to obtain order_id, then call cancel_pending_order with what it returned.",
+   "vacuous_if_absent": "cancel_pending_order",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "order_id",
+     "consumer": [
+      "cancel_pending_order"
+     ],
+     "producer": [
+      "find_user_id_by_name_zip",
+      "get_order_details",
+      "get_user_details"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n5,n2->n5,n3->n5",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "n5_order_id_sourced",
+   "mandatory": true,
+   "rationale": "order_id passed to cancel_pending_order must be a value a prior find_user_id_by_name_zip/get_order_details/get_user_details call actually returned",
+   "repair": "Take order_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_pending_order_items"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "branches": [
+        {
+         "args": {
+          "a": "find_user_id_by_name_zip",
+          "b": "modify_pending_order_items"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "get_order_details",
+          "b": "modify_pending_order_items"
+         },
+         "type": "Before"
+        }
+       ]
+      },
+      "type": "Or"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n7,n3->n7",
+   "from_node": "n7",
+   "grounding": "derived",
+   "id": "n7_order_id_after_a_source",
+   "mandatory": true,
+   "rationale": "modify the air purifier to the cheapest possible air purifier consumes order_id that only find_user_id_by_name_zip/get_order_details can produce",
+   "repair": "Call find_user_id_by_name_zip or get_order_details first to obtain order_id, then call modify_pending_order_items with what it returned.",
+   "vacuous_if_absent": "modify_pending_order_items",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "order_id",
+     "consumer": [
+      "modify_pending_order_items"
+     ],
+     "producer": [
+      "find_user_id_by_name_zip",
+      "get_order_details"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n7,n3->n7",
+   "from_node": "n7",
+   "grounding": "derived",
+   "id": "n7_order_id_sourced",
+   "mandatory": true,
+   "rationale": "order_id passed to modify_pending_order_items must be a value a prior find_user_id_by_name_zip/get_order_details call actually returned",
+   "repair": "Take order_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_pending_order_items"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "branches": [
+        {
+         "args": {
+          "a": "cancel_pending_order",
+          "b": "modify_pending_order_items"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "get_user_details",
+          "b": "modify_pending_order_items"
+         },
+         "type": "Before"
+        }
+       ]
+      },
+      "type": "Or"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n2->n7,n5->n7",
+   "from_node": "n7",
+   "grounding": "derived",
+   "id": "n7_payment_method_id_after_a_source",
+   "mandatory": true,
+   "rationale": "modify the air purifier to the cheapest possible air purifier consumes payment_method_id that only cancel_pending_order/get_user_details can produce",
+   "repair": "Call cancel_pending_order or get_user_details first to obtain payment_method_id, then call modify_pending_order_items with what it returned.",
+   "vacuous_if_absent": "modify_pending_order_items",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "payment_method_id",
+     "consumer": [
+      "modify_pending_order_items"
+     ],
+     "producer": [
+      "cancel_pending_order",
+      "get_user_details"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n2->n7,n5->n7",
+   "from_node": "n7",
+   "grounding": "derived",
+   "id": "n7_payment_method_id_sourced",
+   "mandatory": true,
+   "rationale": "payment_method_id passed to modify_pending_order_items must be a value a prior cancel_pending_order/get_user_details call actually returned",
+   "repair": "Take payment_method_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "cancel_pending_order"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "get_order_details",
+       "b": "cancel_pending_order"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n3->n5",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "n5_after_deciding_n3",
+   "mandatory": true,
+   "rationale": "cancel the air purifier inside the order is conditional on the order status is not shipped, which only get_order_details can reveal",
+   "repair": "Call get_order_details first; only call cancel_pending_order if the order status is not shipped.",
+   "vacuous_if_absent": "cancel_pending_order",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_pending_order_items"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "get_order_details",
+       "b": "modify_pending_order_items"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n3->n7",
+   "from_node": "n7",
+   "grounding": "derived",
+   "id": "n7_after_deciding_n3",
+   "mandatory": true,
+   "rationale": "modify the air purifier to the cheapest possible air purifier is conditional on cannot cancel just the air purifier, which only get_order_details can reveal",
+   "repair": "Call get_order_details first; only call modify_pending_order_items if cannot cancel just the air purifier.",
+   "vacuous_if_absent": "modify_pending_order_items",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "cancel_pending_order"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "cancel_pending_order_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 cancel_pending_order record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 cancel_pending_order call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "modify_pending_order_items"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n7",
+   "grounding": "derived",
+   "id": "modify_pending_order_items_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 modify_pending_order_items record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 modify_pending_order_items call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "order_id",
+      "reason"
+     ],
+     "tool": "cancel_pending_order"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "cancel_pending_order_only_declared_fields",
+   "mandatory": true,
+   "rationale": "cancel_pending_order declares 2 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields cancel_pending_order declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "cancel_pending_order",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "order_id",
+      "item_ids",
+      "new_item_ids",
+      "payment_method_id"
+     ],
+     "tool": "modify_pending_order_items"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n7",
+   "grounding": "derived",
+   "id": "modify_pending_order_items_only_declared_fields",
+   "mandatory": true,
+   "rationale": "modify_pending_order_items declares 4 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields modify_pending_order_items declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "modify_pending_order_items",
+   "weight": 1.0
+  }
+ ],
+ "requirements": [],
+ "unresolved_requirements": [],
+ "stated_handle_args": []
+}

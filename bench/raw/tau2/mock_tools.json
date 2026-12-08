@@ -1,0 +1,105 @@
+{
+  "domain": "mock",
+  "source": "tau2-bench@main (sierra-research/tau2-bench, v2.0.0 pyproject, cloned 2026-10-27) src/tau2/domains/mock",
+  "toolsets": {
+    "agent": [
+      {
+        "name": "create_task",
+        "class": "MockTools",
+        "decorator": "is_tool(ToolType.WRITE)",
+        "returns": "Task",
+        "description": "Create a new task for a user.",
+        "parameters": [
+          {
+            "name": "user_id",
+            "type": "str",
+            "required": true,
+            "description": "The ID of the user creating the task"
+          },
+          {
+            "name": "title",
+            "type": "str",
+            "required": true,
+            "description": "The title of the task"
+          },
+          {
+            "name": "description",
+            "type": "str",
+            "required": false,
+            "description": "Optional description of the task",
+            "default": "None"
+          }
+        ]
+      },
+      {
+        "name": "get_users",
+        "class": "MockTools",
+        "decorator": "is_tool(ToolType.READ)",
+        "returns": "list[User]",
+        "description": "Get all users in the database.",
+        "parameters": []
+      },
+      {
+        "name": "update_task_status",
+        "class": "MockTools",
+        "decorator": "is_tool(ToolType.WRITE)",
+        "returns": "Task",
+        "description": "Update the status of a task.",
+        "parameters": [
+          {
+            "name": "task_id",
+            "type": "str",
+            "required": true,
+            "description": "The ID of the task to update"
+          },
+          {
+            "name": "status",
+            "type": "TaskStatus",
+            "required": true,
+            "description": "The new status of the task"
+          }
+        ]
+      },
+      {
+        "name": "transfer_to_human_agents",
+        "class": "MockTools",
+        "decorator": "is_tool(ToolType.GENERIC)",
+        "returns": "str",
+        "description": "Transfer the user to a human agent, with a summary of the user's issue.\nOnly transfer if\n -  the user explicitly asks for a human agent\n -  given the policy and the available tools, you cannot solve the user's issue.",
+        "parameters": [
+          {
+            "name": "summary",
+            "type": "str",
+            "required": true,
+            "description": "A summary of the user's issue."
+          }
+        ]
+      }
+    ],
+    "user": [
+      {
+        "name": "check_notifications",
+        "class": "MockUserTools",
+        "decorator": "is_tool(ToolType.READ)",
+        "returns": "list[Notification]",
+        "description": "Check all notifications in the user's inbox.",
+        "parameters": []
+      },
+      {
+        "name": "dismiss_notification",
+        "class": "MockUserTools",
+        "decorator": "is_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Dismiss (mark as read) a notification.",
+        "parameters": [
+          {
+            "name": "notification_id",
+            "type": "str",
+            "required": true,
+            "description": "The ID of the notification to dismiss."
+          }
+        ]
+      }
+    ]
+  }
+}

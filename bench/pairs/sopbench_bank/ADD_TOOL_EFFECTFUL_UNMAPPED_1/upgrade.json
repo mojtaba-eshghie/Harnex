@@ -1,0 +1,9 @@
+{
+  "name": "sopbench_bank: ADD_TOOL_EFFECTFUL_UNMAPPED (no_rule)",
+  "from": "../../../domains/sopbench_bank/v1",
+  "to": ".",
+  "note": "add effectful tool log_case_note without a mapping rule (O1)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

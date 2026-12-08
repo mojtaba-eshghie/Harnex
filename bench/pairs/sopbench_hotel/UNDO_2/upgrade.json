@@ -1,0 +1,14 @@
+{
+  "name": "sopbench_hotel: UNDO (undo_ADD_TOOL_READONLY_0)",
+  "from": "../ADD_TOOL_READONLY_0",
+  "to": ".",
+  "note": "undo of ADD_TOOL_READONLY_0 (add read-only tool get_audit_log (default tau)); inverse by engine invert()",
+  "rho": [
+    {
+      "type": "drop",
+      "from": "get_audit_log"
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

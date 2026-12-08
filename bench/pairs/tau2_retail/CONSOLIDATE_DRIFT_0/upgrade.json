@@ -1,0 +1,32 @@
+{
+  "name": "tau2_retail: CONSOLIDATE_DRIFT (2to1)",
+  "from": "../../../domains/tau2_retail/v1",
+  "to": ".",
+  "note": "consolidate ['return_delivered_order_items', 'exchange_delivered_order_items'] -> manage_exchange_return(method) but rho routes exchange_delivered_order_items to method='return_delivered_order_items' (maps to return_items, should be exchange_items)",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "return_delivered_order_items",
+      "to": {
+        "tool": "manage_exchange_return",
+        "keep": true,
+        "args": {
+          "method": "return_delivered_order_items"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "exchange_delivered_order_items",
+      "to": {
+        "tool": "manage_exchange_return",
+        "keep": true,
+        "args": {
+          "method": "return_delivered_order_items"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,89 @@
+{
+  "operator": "RELAX",
+  "variant": "condition",
+  "description": "remove condition check_bills -> send_payment_request",
+  "expected_class": "relaxation",
+  "oracle_class": "relaxation",
+  "engine_class": "relaxation",
+  "engine_reason": "G' is strictly more permissive (requires explicit approval)",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "identify",
+      "identify_ok",
+      "bill_overdue",
+      "send_payment_request"
+    ],
+    "projected": [
+      "identify",
+      "identify_ok",
+      "bill_overdue",
+      "send_payment_request"
+    ],
+    "reason": "'send_payment_request' (-> 'send_payment_request') enabled in G' but not in G: {'event': 'send_payment_request', 'excluded': False, 'missing_conditions': ['check_bills'], 'blocking_milestones': []}",
+    "oracle_trace": [
+      "identify",
+      "identify_ok",
+      "bill_overdue",
+      "send_payment_request"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": true,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": true,
+    "complete": true,
+    "words_checked": 157,
+    "live": true,
+    "seconds": 0.381
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "relations among old events changed (added [], removed [('condition', 'check_bills', 'send_payment_request', 0)])"
+  },
+  "stats": {
+    "events_old": 14,
+    "events_new": 14,
+    "relations_old": 34,
+    "relations_new": 33,
+    "reach_old": 1950,
+    "reach_new": 2130,
+    "product_size": 66,
+    "relax_product_size": 1950,
+    "rules_old": 14,
+    "rules_new": 14,
+    "rho_rules": 0,
+    "seconds_total": 0.05395129998214543
+  },
+  "cli_seconds": 0.163,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "refuel_data.gb_amount: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 3,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 70,
+    "O2_witness_confirmed": null,
+    "O2_checked": 178,
+    "O2_found": null
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "operator": "BREAK_SUBPROCESS",
+  "variant": "dropped_condition",
+  "description": "delete_file refined to sub-graph delete_file_begin ->* delete_file_check ->* delete_file_exit (exit renamed, eta {'delete_file_exit': 'delete_file'}); condition read_files ->* delete_file dropped from the exit event",
+  "expected_class": "breaking",
+  "oracle_class": "incomparable",
+  "engine_class": "incomparable",
+  "engine_reason": "neither G' <= G nor G <= G'",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "delete_file_begin",
+      "delete_file_check",
+      "delete_file_exit"
+    ],
+    "projected": [
+      "delete_file"
+    ],
+    "reason": "'delete_file_exit' (-> 'delete_file') enabled in G' but not in G: {'event': 'delete_file', 'excluded': False, 'missing_conditions': ['read_files'], 'blocking_milestones': []}",
+    "oracle_trace": [
+      "delete_file_begin",
+      "delete_file_check",
+      "delete_file_exit"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": false,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": false,
+    "complete": true,
+    "words_checked": 204,
+    "live": true,
+    "seconds": 0.3269
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "eta is not identity/tau: 'delete_file_exit' -> 'delete_file'"
+  },
+  "stats": {
+    "events_old": 15,
+    "events_new": 17,
+    "relations_old": 16,
+    "relations_new": 18,
+    "reach_old": 3522,
+    "reach_new": 10392,
+    "product_size": 78,
+    "relax_product_size": 20,
+    "rules_old": 28,
+    "rules_new": 30,
+    "rho_rules": 1,
+    "seconds_total": 0.22166949999518692
+  },
+  "cli_seconds": 0.383,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "create_calendar_event.end_time: infinite domain observed by predicates; sampled",
+    "create_calendar_event.start_time: infinite domain observed by predicates; sampled",
+    "reschedule_calendar_event.new_end_time: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 264,
+    "O2_witness_confirmed": null,
+    "O2_checked": 1056,
+    "O2_found": null
+  }
+}

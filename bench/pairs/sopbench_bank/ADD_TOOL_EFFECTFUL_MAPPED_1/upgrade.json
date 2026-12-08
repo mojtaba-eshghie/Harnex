@@ -1,0 +1,9 @@
+{
+  "name": "sopbench_bank: ADD_TOOL_EFFECTFUL_MAPPED (response+milestone)",
+  "from": "../../../domains/sopbench_bank/v1",
+  "to": ".",
+  "note": "add effectful tool flag_for_review -> fresh event ev_flag_for_review with [('response', 'ev_flag_for_review', 'login'), ('milestone', 'ev_flag_for_review', 'login')] (no include/exclude from fresh)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

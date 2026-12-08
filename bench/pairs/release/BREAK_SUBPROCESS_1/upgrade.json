@@ -1,0 +1,25 @@
+{
+  "name": "release: BREAK_SUBPROCESS (fresh_includes_old)",
+  "from": "../../../domains/release/v1",
+  "to": ".",
+  "note": "publish refined to sub-graph publish_begin ->* publish_check ->* publish; publish_begin ->+ deploy (fresh includes old)",
+  "rho": [
+    {
+      "type": "split",
+      "from": "publish_release",
+      "to": [
+        {
+          "tool": "begin_publish_release"
+        },
+        {
+          "tool": "check_publish_release"
+        },
+        {
+          "tool": "publish_release"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

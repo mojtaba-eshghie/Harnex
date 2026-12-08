@@ -1,0 +1,22 @@
+{
+  "session_id": "01a18470-43b7-78e3-967a-24b176aebcd1",
+  "thread_id": "01a18470-43b7-78e3-967a-24b176aebcd1",
+  "subtype": "success",
+  "is_error": false,
+  "num_turns": 1,
+  "duration_ms": null,
+  "usage": {
+    "input_tokens": 207109,
+    "cached_input_tokens": 191360,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 590,
+    "reasoning_output_tokens": 119
+  },
+  "result": "Posted the payments 1.2.7 production release notice to `#releases`. Stopping here.",
+  "errors": [],
+  "warnings": [
+    "`--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation.",
+    "`--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation."
+  ],
+  "permission_denials": []
+}

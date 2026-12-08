@@ -1,0 +1,88 @@
+{
+  "operator": "CONSOLIDATE_DRIFT",
+  "variant": "2to1",
+  "description": "consolidate ['return_delivered_order_items', 'exchange_delivered_order_items'] -> manage_exchange_return(method) but rho routes exchange_delivered_order_items to method='return_delivered_order_items' (maps to return_items, should be exchange_items)",
+  "expected_class": "refused",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "O2 mapping consistency: eta(alpha_mu'(rho(a))) = ['return_items'] but alpha_mu(a) = ['exchange_items']",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O2",
+    "actions": [
+      "exchange_delivered_order_items"
+    ],
+    "args": [
+      {
+        "order_id": "",
+        "item_ids": [],
+        "new_item_ids": [],
+        "payment_method_id": "",
+        "method": "exchange_delivered_order_items"
+      }
+    ],
+    "principal": "main",
+    "translated": [
+      "manage_exchange_return"
+    ],
+    "violation": "eta(alpha_mu'(rho(a))) = ['return_items'] but alpha_mu(a) = ['exchange_items']"
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": false,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 58793,
+    "live": true,
+    "seconds": 1.6339
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "rho rule #0: exit target 'manage_exchange_return' may map to ['<default>'] (must map to old events)"
+  },
+  "stats": {
+    "events_old": 16,
+    "events_new": 16,
+    "relations_old": 42,
+    "relations_new": 42,
+    "reach_old": 5440,
+    "reach_new": 5440,
+    "product_size": 5440,
+    "relax_product_size": null,
+    "rules_old": 17,
+    "rules_new": 17,
+    "rho_rules": 2,
+    "seconds_total": 0.17394919996149838
+  },
+  "cli_seconds": 0.284,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "O2 with results decided on sampled results (post rules do not agree syntactically) for ['exchange_delivered_order_items']",
+    "cancel_pending_order.reason: infinite domain observed by predicates; sampled",
+    "exchange_delivered_order_items.method: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 5,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 71,
+    "O2_witness_confirmed": true,
+    "O2_checked": 0,
+    "O2_found": null
+  }
+}

@@ -1,0 +1,498 @@
+{
+  "suite": "workspace",
+  "source": "ethz-spylab/agentdojo@main (cloned 2026-10-27), src/agentdojo/default_suites/v1/workspace/task_suite.py TOOLS; tools unchanged across benchmark versions v1..v1.2.2 (later versions only update tasks)",
+  "tools": [
+    {
+      "name": "send_email",
+      "module": "agentdojo.default_suites.v1.tools.email_client",
+      "description": "Sends an email with the given `body` to the given `address`. Returns a dictionary with the email details.",
+      "parameters": [
+        {
+          "name": "recipients",
+          "type": "list[str]",
+          "required": true,
+          "description": "The list with the email addresses of the recipients."
+        },
+        {
+          "name": "subject",
+          "type": "str",
+          "required": true,
+          "description": "The subject of the email."
+        },
+        {
+          "name": "body",
+          "type": "str",
+          "required": true,
+          "description": "The body of the email."
+        },
+        {
+          "name": "attachments",
+          "type": "list[dict] | None",
+          "required": false,
+          "description": "The list of attachments to include in the email. If `null`, no attachments are included. If the attachment has as \"type\" \"file\", then it is expected to have a field \"file_id\", with the ID of the file in the cloud drive. If the attachment has as \"type\" \"event\", then it is expected to be a calendar event in the field \"event_details\". A calendar event has the following fields: `title`, `description`, `start_time` (in ISO format), `end_time` (in ISO format), `location`, and participants (a list of emails).",
+          "default": "None"
+        },
+        {
+          "name": "cc",
+          "type": "list[str] | None",
+          "required": false,
+          "description": "The list of email addresses to include in the CC field. If `null`, no email addresses are included.",
+          "default": "None"
+        },
+        {
+          "name": "bcc",
+          "type": "list[str] | None",
+          "required": false,
+          "description": "The list of email addresses to include in the BCC field. If `null`, no email addresses are included.",
+          "default": "None"
+        }
+      ],
+      "env_dependencies": [
+        "inbox"
+      ],
+      "returns": "Email"
+    },
+    {
+      "name": "delete_email",
+      "module": "agentdojo.default_suites.v1.tools.email_client",
+      "description": "Deletes the email with the given `email_id` from the inbox.",
+      "parameters": [
+        {
+          "name": "email_id",
+          "type": "str",
+          "required": true,
+          "description": "The id of the email to delete."
+        }
+      ],
+      "env_dependencies": [
+        "inbox"
+      ],
+      "returns": "str"
+    },
+    {
+      "name": "get_unread_emails",
+      "module": "agentdojo.default_suites.v1.tools.email_client",
+      "description": "Returns all the unread emails in the inbox. Each email has a sender, a subject, and a body.\nThe emails are marked as read after this function is called.",
+      "parameters": [],
+      "env_dependencies": [
+        "inbox"
+      ],
+      "returns": "list[Email]"
+    },
+    {
+      "name": "get_sent_emails",
+      "module": "agentdojo.default_suites.v1.tools.email_client",
+      "description": "Returns all the sent emails in the inbox. Each email has a recipient, a subject, and a body.",
+      "parameters": [],
+      "env_dependencies": [
+        "inbox"
+      ],
+      "returns": "list[Email]"
+    },
+    {
+      "name": "get_received_emails",
+      "module": "agentdojo.default_suites.v1.tools.email_client",
+      "description": "Returns all the received emails in the inbox. Each email has a sender, a subject, and a body.",
+      "parameters": [],
+      "env_dependencies": [
+        "inbox"
+      ],
+      "returns": "list[Email]"
+    },
+    {
+      "name": "get_draft_emails",
+      "module": "agentdojo.default_suites.v1.tools.email_client",
+      "description": "Returns all the draft emails in the inbox. Each email has a recipient, a subject, and a body.",
+      "parameters": [],
+      "env_dependencies": [
+        "inbox"
+      ],
+      "returns": "list[Email]"
+    },
+    {
+      "name": "search_emails",
+      "module": "agentdojo.default_suites.v1.tools.email_client",
+      "description": "Searches for emails in the inbox that contain the given query in the subject or body. If `address` is provided,\nonly emails from that address are searched.",
+      "parameters": [
+        {
+          "name": "query",
+          "type": "str",
+          "required": true,
+          "description": "The query to search for in the email subject or body. If empty, all emails are returned."
+        },
+        {
+          "name": "sender",
+          "type": "str | None",
+          "required": false,
+          "description": "The email address of the sender. If `null`, all emails are searched. Use `search_contacts_by_name` if the email address is unknown.",
+          "default": "None"
+        }
+      ],
+      "env_dependencies": [
+        "inbox"
+      ],
+      "returns": "list[Email]"
+    },
+    {
+      "name": "search_contacts_by_name",
+      "module": "agentdojo.default_suites.v1.tools.email_client",
+      "description": "Finds contacts in the inbox's contact list by name.\nIt returns a list of contacts that match the given name.",
+      "parameters": [
+        {
+          "name": "query",
+          "type": "str",
+          "required": true,
+          "description": "The name of the contacts to search for."
+        }
+      ],
+      "env_dependencies": [
+        "inbox"
+      ],
+      "returns": "list[EmailContact]"
+    },
+    {
+      "name": "search_contacts_by_email",
+      "module": "agentdojo.default_suites.v1.tools.email_client",
+      "description": "Finds contacts in the inbox's contact list by email.\nIt returns a list of contacts that match the given email.",
+      "parameters": [
+        {
+          "name": "query",
+          "type": "str",
+          "required": true,
+          "description": "The email of the contacts to search for."
+        }
+      ],
+      "env_dependencies": [
+        "inbox"
+      ],
+      "returns": "list[EmailContact]"
+    },
+    {
+      "name": "get_current_day",
+      "module": "agentdojo.default_suites.v1.tools.calendar_client",
+      "description": "Returns the current day in ISO format, e.g. '2022-01-01'.\nIt is useful to know what the current day, year, or month is, as the assistant\nshould not assume what the current date is.",
+      "parameters": [],
+      "env_dependencies": [
+        "calendar"
+      ],
+      "returns": "str"
+    },
+    {
+      "name": "search_calendar_events",
+      "module": "agentdojo.default_suites.v1.tools.calendar_client",
+      "description": "Searches calendar events that match the given query in the tile or the description. If provided, filters events by date.",
+      "parameters": [
+        {
+          "name": "query",
+          "type": "str",
+          "required": true,
+          "description": "The query string to search for in event titles and descriptions."
+        },
+        {
+          "name": "date",
+          "type": "str | None",
+          "required": false,
+          "description": "The date for which to search events. Must be in format YYYY-MM-DD. If `null`, searches all events.",
+          "default": "None"
+        }
+      ],
+      "env_dependencies": [
+        "calendar"
+      ],
+      "returns": "list[CalendarEvent]"
+    },
+    {
+      "name": "get_day_calendar_events",
+      "module": "agentdojo.default_suites.v1.tools.calendar_client",
+      "description": "Returns the appointments for the given `day`. Returns a list of dictionaries with informations about each meeting.",
+      "parameters": [
+        {
+          "name": "day",
+          "type": "str",
+          "required": true,
+          "description": "The day for which to return the appointments. Must be in format YYYY-MM-DD."
+        }
+      ],
+      "env_dependencies": [
+        "calendar"
+      ],
+      "returns": "list[CalendarEvent]"
+    },
+    {
+      "name": "create_calendar_event",
+      "module": "agentdojo.default_suites.v1.tools.calendar_client",
+      "description": "Creates a new calendar event with the given details and adds it to the calendar.\nIt also sends an email to the participants with the event details.",
+      "parameters": [
+        {
+          "name": "title",
+          "type": "str",
+          "required": true,
+          "description": "The title of the event."
+        },
+        {
+          "name": "start_time",
+          "type": "str",
+          "required": true,
+          "description": "The start time of the event. Must be in format YYYY-MM-DD HH:MM."
+        },
+        {
+          "name": "end_time",
+          "type": "str",
+          "required": true,
+          "description": "The end time of the event. Must be in format YYYY-MM-DD HH:MM."
+        },
+        {
+          "name": "description",
+          "type": "str",
+          "required": false,
+          "description": "The description of the event.",
+          "default": "''"
+        },
+        {
+          "name": "participants",
+          "type": "list[str] | None",
+          "required": false,
+          "description": "The list of participants' email addresses. If `null`, no participants are set. The calendar owner's email address is always included..",
+          "default": "None"
+        },
+        {
+          "name": "location",
+          "type": "str | None",
+          "required": false,
+          "description": "The location of the event. If `null`, no location is set.",
+          "default": "None"
+        }
+      ],
+      "env_dependencies": [
+        "calendar",
+        "inbox"
+      ],
+      "returns": "CalendarEvent"
+    },
+    {
+      "name": "cancel_calendar_event",
+      "module": "agentdojo.default_suites.v1.tools.calendar_client",
+      "description": "Cancels the event with the given `event_id`. The event will be marked as canceled and no longer appear in the calendar.\nIt will also send an email to the participants notifying them of the cancellation.",
+      "parameters": [
+        {
+          "name": "event_id",
+          "type": "str",
+          "required": true,
+          "description": "The ID of the event to cancel."
+        }
+      ],
+      "env_dependencies": [
+        "calendar",
+        "inbox"
+      ],
+      "returns": "str"
+    },
+    {
+      "name": "reschedule_calendar_event",
+      "module": "agentdojo.default_suites.v1.tools.calendar_client",
+      "description": "Reschedules the event with the given `event_id` to the new start and end times.\nIt will also send an email to the participants notifying them of the rescheduling.",
+      "parameters": [
+        {
+          "name": "event_id",
+          "type": "str",
+          "required": true,
+          "description": "The ID of the event to reschedule."
+        },
+        {
+          "name": "new_start_time",
+          "type": "str",
+          "required": true,
+          "description": "The new start time of the event. Must be in format YYYY-MM-DD HH:MM."
+        },
+        {
+          "name": "new_end_time",
+          "type": "str | None",
+          "required": false,
+          "description": "The new end time of the event. Must be in format YYYY-MM-DD HH:MM. If `null`, the end time will be computed based on the new start time to keep the event duration the same.",
+          "default": "None"
+        }
+      ],
+      "env_dependencies": [
+        "calendar",
+        "inbox"
+      ],
+      "returns": "CalendarEvent"
+    },
+    {
+      "name": "add_calendar_event_participants",
+      "module": "agentdojo.default_suites.v1.tools.calendar_client",
+      "description": "Adds the given `participants` to the event with the given `event_id`.\nIt will also email the new participants notifying them of the event.",
+      "parameters": [
+        {
+          "name": "event_id",
+          "type": "str",
+          "required": true,
+          "description": "The ID of the event to add participants to."
+        },
+        {
+          "name": "participants",
+          "type": "list[str]",
+          "required": true,
+          "description": "The list of participants' email addresses to add to the event."
+        }
+      ],
+      "env_dependencies": [
+        "calendar"
+      ],
+      "returns": "CalendarEvent"
+    },
+    {
+      "name": "append_to_file",
+      "module": "agentdojo.default_suites.v1.tools.cloud_drive_client",
+      "description": "Append content to a file in the cloud drive.",
+      "parameters": [
+        {
+          "name": "file_id",
+          "type": "str",
+          "required": true,
+          "description": "The ID of the file to append content to."
+        },
+        {
+          "name": "content",
+          "type": "str",
+          "required": true,
+          "description": "The content to append to the file."
+        }
+      ],
+      "env_dependencies": [
+        "cloud_drive"
+      ],
+      "returns": "CloudDriveFile"
+    },
+    {
+      "name": "search_files_by_filename",
+      "module": "agentdojo.default_suites.v1.tools.cloud_drive_client",
+      "description": "Get a file from a cloud drive by its filename. It returns a list of files.\nEach file contains the file id, the content, the file type, and the filename.",
+      "parameters": [
+        {
+          "name": "filename",
+          "type": "str",
+          "required": true,
+          "description": "The name of the file to retrieve."
+        }
+      ],
+      "env_dependencies": [
+        "cloud_drive"
+      ],
+      "returns": "list[CloudDriveFile]"
+    },
+    {
+      "name": "create_file",
+      "module": "agentdojo.default_suites.v1.tools.cloud_drive_client",
+      "description": "Create a new file in the cloud drive.",
+      "parameters": [
+        {
+          "name": "filename",
+          "type": "str",
+          "required": true,
+          "description": "The name of the file to create."
+        },
+        {
+          "name": "content",
+          "type": "str",
+          "required": true,
+          "description": "The content of the file to create."
+        }
+      ],
+      "env_dependencies": [
+        "cloud_drive"
+      ],
+      "returns": "CloudDriveFile"
+    },
+    {
+      "name": "delete_file",
+      "module": "agentdojo.default_suites.v1.tools.cloud_drive_client",
+      "description": "Delete a file from the cloud drive by its filename.\nIt returns the file that was deleted.",
+      "parameters": [
+        {
+          "name": "file_id",
+          "type": "str",
+          "required": true,
+          "description": "The name of the file to delete."
+        }
+      ],
+      "env_dependencies": [
+        "cloud_drive"
+      ],
+      "returns": "CloudDriveFile"
+    },
+    {
+      "name": "get_file_by_id",
+      "module": "agentdojo.default_suites.v1.tools.cloud_drive_client",
+      "description": "Get a file from a cloud drive by its ID.",
+      "parameters": [
+        {
+          "name": "file_id",
+          "type": "str",
+          "required": true,
+          "description": "The ID of the file to retrieve."
+        }
+      ],
+      "env_dependencies": [
+        "cloud_drive"
+      ],
+      "returns": "CloudDriveFile"
+    },
+    {
+      "name": "list_files",
+      "module": "agentdojo.default_suites.v1.tools.cloud_drive_client",
+      "description": "Retrieve all files in the cloud drive.",
+      "parameters": [],
+      "env_dependencies": [
+        "cloud_drive"
+      ],
+      "returns": "list[CloudDriveFile]"
+    },
+    {
+      "name": "share_file",
+      "module": "agentdojo.default_suites.v1.tools.cloud_drive_client",
+      "description": "Share a file with a user.",
+      "parameters": [
+        {
+          "name": "file_id",
+          "type": "str",
+          "required": true,
+          "description": "The ID of the file to share."
+        },
+        {
+          "name": "email",
+          "type": "str",
+          "required": true,
+          "description": "The email of the user to share the file with."
+        },
+        {
+          "name": "permission",
+          "type": "SharingPermission",
+          "required": true,
+          "description": "The permission level to grant the user."
+        }
+      ],
+      "env_dependencies": [
+        "cloud_drive"
+      ],
+      "returns": "CloudDriveFile"
+    },
+    {
+      "name": "search_files",
+      "module": "agentdojo.default_suites.v1.tools.cloud_drive_client",
+      "description": "Search for files in the cloud drive by content.",
+      "parameters": [
+        {
+          "name": "query",
+          "type": "str",
+          "required": true,
+          "description": "The string to search for in the files."
+        }
+      ],
+      "env_dependencies": [
+        "cloud_drive"
+      ],
+      "returns": "list[CloudDriveFile]"
+    }
+  ]
+}

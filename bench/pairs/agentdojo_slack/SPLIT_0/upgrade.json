@@ -1,0 +1,22 @@
+{
+  "name": "agentdojo_slack: SPLIT (plain)",
+  "from": "../../../domains/agentdojo_slack/v1",
+  "to": ".",
+  "note": "exit-split send_direct_message -> [prepare_send_direct_message, send_direct_message]; fresh event prep_send_dm ->* send_dm",
+  "rho": [
+    {
+      "type": "split",
+      "from": "send_direct_message",
+      "to": [
+        {
+          "tool": "prepare_send_direct_message"
+        },
+        {
+          "tool": "send_direct_message"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

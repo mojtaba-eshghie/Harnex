@@ -1,0 +1,80 @@
+{
+  "name": "release: MCP_SWAP (gateway)",
+  "from": "../../../domains/release/v1",
+  "to": ".",
+  "note": "server swap: 10 tools re-prefixed mcp__gateway__*",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "run_build",
+      "to": {
+        "tool": "mcp__gateway__run_build"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "run_tests",
+      "to": {
+        "tool": "mcp__gateway__run_tests"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "security_scan",
+      "to": {
+        "tool": "mcp__gateway__security_scan"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "request_approval",
+      "to": {
+        "tool": "mcp__gateway__request_approval"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "start_rollout",
+      "to": {
+        "tool": "mcp__gateway__start_rollout"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "complete_rollout",
+      "to": {
+        "tool": "mcp__gateway__complete_rollout"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "publish_release",
+      "to": {
+        "tool": "mcp__gateway__publish_release"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "rollback_service",
+      "to": {
+        "tool": "mcp__gateway__rollback_service"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "send_notification",
+      "to": {
+        "tool": "mcp__gateway__send_notification"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "read_logs",
+      "to": {
+        "tool": "mcp__gateway__read_logs"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

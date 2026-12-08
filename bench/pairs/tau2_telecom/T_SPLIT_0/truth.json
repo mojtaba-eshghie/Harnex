@@ -1,0 +1,69 @@
+{
+  "operator": "T_SPLIT",
+  "variant": "plain",
+  "description": "exit-split transfer_to_human_agents -> [prepare_transfer_to_human_agents, transfer_to_human_agents]; fresh event prep_transfer ->* transfer (timed anchor v1t; timing constants unchanged)",
+  "expected_class": "conformant",
+  "oracle_class": "conformant",
+  "engine_class": "conformant_sampled",
+  "engine_reason": "O1-O4 hold, but O1/O2 sampled argument domains (not exhaustive)",
+  "label": "preserving",
+  "expectation_met": true,
+  "witness_trace": null,
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 49313,
+    "live": true,
+    "seconds": 1.7575
+  },
+  "structural_fast_path": {
+    "applies": true,
+    "reason": "G' is a structural extension of G"
+  },
+  "stats": {
+    "events_old": 14,
+    "events_new": 15,
+    "relations_old": 34,
+    "relations_new": 35,
+    "reach_old": 3390,
+    "reach_new": 4386,
+    "product_size": 4386,
+    "relax_product_size": null,
+    "rules_old": 14,
+    "rules_new": 15,
+    "rho_rules": 1,
+    "seconds_total": 0.24246650002896786
+  },
+  "cli_seconds": 0.363,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "refuel_data.gb_amount: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 3,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 71,
+    "O2_witness_confirmed": null,
+    "O2_checked": 178,
+    "O2_found": null
+  },
+  "timed": true,
+  "anchor": "v1t"
+}

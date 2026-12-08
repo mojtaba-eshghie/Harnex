@@ -1,0 +1,9 @@
+{
+  "name": "coding_agent: RELAX (milestone)",
+  "from": "../../../domains/coding_agent/v1",
+  "to": ".",
+  "note": "remove milestone run_tests -> merge",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

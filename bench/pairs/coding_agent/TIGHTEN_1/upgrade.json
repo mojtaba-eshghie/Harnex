@@ -1,0 +1,9 @@
+{
+  "name": "coding_agent: TIGHTEN (response)",
+  "from": "../../../domains/coding_agent/v1",
+  "to": ".",
+  "note": "add response create_issue -> run_tests",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

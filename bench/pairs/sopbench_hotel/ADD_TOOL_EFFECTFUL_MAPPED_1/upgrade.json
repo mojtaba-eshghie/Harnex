@@ -1,0 +1,9 @@
+{
+  "name": "sopbench_hotel: ADD_TOOL_EFFECTFUL_MAPPED (condition+condition)",
+  "from": "../../../domains/sopbench_hotel/v1",
+  "to": ".",
+  "note": "add effectful tool flag_for_review -> fresh event ev_flag_for_review with [('condition', 'ev_flag_for_review', 'modify'), ('condition', 'modify', 'ev_flag_for_review')] (no include/exclude from fresh)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

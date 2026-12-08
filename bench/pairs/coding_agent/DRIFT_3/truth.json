@@ -1,0 +1,84 @@
+{
+  "operator": "DRIFT",
+  "variant": "stale_name",
+  "description": "tool renamed mcp__github__create_issue -> mcp__github__issue_create in harness and rho, mapping still uses mcp__github__create_issue",
+  "expected_class": "refused",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "O1 coverage: uncovered effectful tools ['mcp__github__issue_create']",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O1",
+    "uncovered": [
+      {
+        "tool": "mcp__github__issue_create",
+        "principal": "main",
+        "args": {
+          "owner": "",
+          "repo": "",
+          "title": ""
+        },
+        "result": "no mapping rule for effectful tool 'mcp__github__issue_create' (fail-closed)"
+      }
+    ],
+    "unknown_events": []
+  },
+  "obligations": {
+    "O1": false,
+    "O1_exhaustive": false,
+    "O2": false,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 275697,
+    "live": true,
+    "seconds": 6.6931
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "rho rule #0: exit target 'mcp__github__issue_create' may map to ['<default>'] (must map to old events)"
+  },
+  "stats": {
+    "events_old": 15,
+    "events_new": 15,
+    "relations_old": 20,
+    "relations_new": 20,
+    "reach_old": 23008,
+    "reach_new": 23008,
+    "product_size": 23008,
+    "relax_product_size": null,
+    "rules_old": 23,
+    "rules_new": 23,
+    "rho_rules": 1,
+    "seconds_total": 1.086209399974905
+  },
+  "cli_seconds": 1.213,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "Bash.command: infinite domain observed by predicates; sampled",
+    "mcp__github__create_or_update_file.branch: infinite domain observed by predicates; sampled",
+    "mcp__github__push_files.branch: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 13,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": true,
+    "O1_checked": 0,
+    "O2_witness_confirmed": true,
+    "O2_checked": 0,
+    "O2_found": null
+  }
+}

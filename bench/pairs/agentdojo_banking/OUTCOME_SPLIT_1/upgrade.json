@@ -1,0 +1,22 @@
+{
+  "name": "agentdojo_banking: OUTCOME_SPLIT (no_carrier)",
+  "from": "../../../domains/agentdojo_banking/v1",
+  "to": ".",
+  "note": "split update_scheduled_transaction -> [update_scheduled_transaction_v2, update_scheduled_transaction_receipt]; the result (outcomes ['update_scheduled_failed']) is returned by update_scheduled_transaction_v2, the first call; no result_carrier (default: last call, update_scheduled_transaction_receipt)",
+  "rho": [
+    {
+      "type": "split",
+      "from": "update_scheduled_transaction",
+      "to": [
+        {
+          "tool": "update_scheduled_transaction_v2"
+        },
+        {
+          "tool": "update_scheduled_transaction_receipt"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

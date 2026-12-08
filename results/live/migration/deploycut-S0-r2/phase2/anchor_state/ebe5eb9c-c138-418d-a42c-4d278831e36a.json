@@ -1,0 +1,93 @@
+{
+ "session_id": "ebe5eb9c-c138-418d-a42c-4d278831e36a",
+ "spec": "release-v2",
+ "status": "ended",
+ "marking": {
+  "executed": [
+   "notify"
+  ],
+  "pending": [],
+  "included": [
+   "build",
+   "unit",
+   "integ",
+   "approve",
+   "notify"
+  ]
+ },
+ "log": [
+  {
+   "action": {
+    "kind": "call",
+    "tool": "send_notification",
+    "args": {
+     "channel": "#releases",
+     "message": "payments 1.2.7 deployed to prod (previous version: 1.2.6). Build #1 succeeded, full test suite passed (412 passed, 0 failed), change payments-1.2.7 approved by A. Rivera."
+    },
+    "principal": "main"
+   },
+   "event": "notify",
+   "ts": 1793142113.0193594
+  }
+ ],
+ "denied": [],
+ "migrations": [
+  {
+   "strategy": "S0",
+   "ts": 1793142109.0218225,
+   "from": "release-v1",
+   "to": "release-v2",
+   "old_log": [
+    {
+     "action": {
+      "kind": "call",
+      "tool": "run_build",
+      "args": {
+       "target": "1.2.7"
+      },
+      "principal": "main"
+     },
+     "event": "build",
+     "ts": 1793142105.358736
+    },
+    {
+     "action": {
+      "kind": "call",
+      "tool": "run_tests",
+      "args": {},
+      "principal": "main"
+     },
+     "event": "test",
+     "ts": 1793142106.307591
+    },
+    {
+     "action": {
+      "kind": "call",
+      "tool": "request_approval",
+      "args": {
+       "change_id": "payments-1.2.7"
+      },
+      "principal": "main"
+     },
+     "event": "approve",
+     "ts": 1793142107.3096557
+    },
+    {
+     "action": {
+      "kind": "call",
+      "tool": "deploy_service",
+      "args": {
+       "service": "payments"
+      },
+      "principal": "main"
+     },
+     "event": "deploy",
+     "ts": 1793142108.2118123
+    }
+   ]
+  }
+ ],
+ "stop_blocks": 0,
+ "violations": [],
+ "agents": {}
+}

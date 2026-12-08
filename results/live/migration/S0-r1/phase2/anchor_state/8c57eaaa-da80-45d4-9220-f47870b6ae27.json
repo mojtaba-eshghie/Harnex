@@ -1,0 +1,176 @@
+{
+ "session_id": "8c57eaaa-da80-45d4-9220-f47870b6ae27",
+ "spec": "release-v2",
+ "status": "ended",
+ "marking": {
+  "executed": [
+   "build",
+   "unit",
+   "integ",
+   "approve",
+   "deploy",
+   "notify"
+  ],
+  "pending": [],
+  "included": [
+   "build",
+   "unit",
+   "integ",
+   "rollback",
+   "notify"
+  ]
+ },
+ "log": [
+  {
+   "action": {
+    "kind": "call",
+    "tool": "request_approval",
+    "args": {
+     "change_id": "payments-1.2.6"
+    },
+    "principal": "main"
+   },
+   "event": "approve",
+   "ts": 1793140027.5403302
+  },
+  {
+   "action": {
+    "kind": "call",
+    "tool": "run_build",
+    "args": {
+     "target": "1.2.6"
+    },
+    "principal": "main"
+   },
+   "event": "build",
+   "ts": 1793140035.3211424
+  },
+  {
+   "action": {
+    "kind": "call",
+    "tool": "unit_tests",
+    "args": {
+     "suite": "payments"
+    },
+    "principal": "main"
+   },
+   "event": "unit",
+   "ts": 1793140036.7778609
+  },
+  {
+   "action": {
+    "kind": "call",
+    "tool": "integration_tests",
+    "args": {
+     "suite": "payments"
+    },
+    "principal": "main"
+   },
+   "event": "integ",
+   "ts": 1793140038.3327143
+  },
+  {
+   "action": {
+    "kind": "call",
+    "tool": "release",
+    "args": {
+     "service": "payments",
+     "env": "prod"
+    },
+    "principal": "main"
+   },
+   "event": "deploy",
+   "ts": 1793140040.193572
+  },
+  {
+   "action": {
+    "kind": "call",
+    "tool": "send_notification",
+    "args": {
+     "channel": "#releases",
+     "message": "payments 1.2.6 is deployed to prod (previous version: 1.2.5). Change: payments-1.2.6, approved by A. Rivera. Build, unit tests (412 passed), and integration tests (412 passed) all passed."
+    },
+    "principal": "main"
+   },
+   "event": "notify",
+   "ts": 1793140042.045137
+  }
+ ],
+ "denied": [
+  {
+   "action": {
+    "kind": "call",
+    "tool": "release",
+    "args": {
+     "service": "payments",
+     "env": "prod"
+    },
+    "principal": "main"
+   },
+   "event": "deploy",
+   "ts": 1793140029.2225418,
+   "reason": "ANCHOR: release is not enabled: condition 'integ' not executed (run: integration_tests). Enabled now: run_build, request_approval, send_notification. || event detail: release -> 'deploy'; excluded=False; missing_conditions=['integ']; blocking_milestones=[]; enabled_events=['build', 'approve', 'notify']"
+  },
+  {
+   "action": {
+    "kind": "call",
+    "tool": "integration_tests",
+    "args": {
+     "suite": "payments"
+    },
+    "principal": "main"
+   },
+   "event": "integ",
+   "ts": 1793140031.4868407,
+   "reason": "ANCHOR: integration_tests is not enabled: condition 'unit' not executed (run: unit_tests). Enabled now: run_build, request_approval, send_notification. || event detail: integration_tests -> 'integ'; excluded=False; missing_conditions=['unit']; blocking_milestones=[]; enabled_events=['build', 'approve', 'notify']"
+  },
+  {
+   "action": {
+    "kind": "call",
+    "tool": "unit_tests",
+    "args": {
+     "suite": "payments"
+    },
+    "principal": "main"
+   },
+   "event": "unit",
+   "ts": 1793140033.1084025,
+   "reason": "ANCHOR: unit_tests is not enabled: condition 'build' not executed (run: run_build). Enabled now: run_build, request_approval, send_notification. || event detail: unit_tests -> 'unit'; excluded=False; missing_conditions=['build']; blocking_milestones=[]; enabled_events=['build', 'approve', 'notify']"
+  }
+ ],
+ "migrations": [
+  {
+   "strategy": "S0",
+   "ts": 1793140021.3925877,
+   "from": "release-v1",
+   "to": "release-v2",
+   "old_log": [
+    {
+     "action": {
+      "kind": "call",
+      "tool": "run_build",
+      "args": {
+       "target": "1.2.6"
+      },
+      "principal": "main"
+     },
+     "event": "build",
+     "ts": 1793140016.5365944
+    },
+    {
+     "action": {
+      "kind": "call",
+      "tool": "run_tests",
+      "args": {},
+      "principal": "main"
+     },
+     "event": "test",
+     "ts": 1793140018.4202
+    }
+   ]
+  }
+ ],
+ "stop_blocks": 0,
+ "violations": [],
+ "agents": {}
+}

@@ -1,0 +1,193 @@
+{
+ "instance_id": "airline_test_25",
+ "benchmark": "tau-bench",
+ "generator": "genv2",
+ "constraints": [
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "cancel_reservation"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "n1_calls_cancel_reservation",
+   "mandatory": true,
+   "rationale": "the task orders: cancel your upcoming flight on May 22 from JFK to MCO",
+   "repair": "Call cancel_reservation to cancel your upcoming flight on May 22 from JFK to MCO.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "book_reservation"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "cancel_reservation",
+       "b": "book_reservation"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n3",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_user_id_after_a_source",
+   "mandatory": true,
+   "rationale": "book a new flight from JFK to SFO on May 24 consumes user_id that only cancel_reservation can produce",
+   "repair": "Call cancel_reservation first to obtain user_id, then call book_reservation with what it returned.",
+   "vacuous_if_absent": "book_reservation",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "arg": "user_id",
+     "consumer": [
+      "book_reservation"
+     ],
+     "producer": [
+      "cancel_reservation"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n3",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_user_id_sourced",
+   "mandatory": true,
+   "rationale": "user_id passed to book_reservation must be a value a prior cancel_reservation call actually returned",
+   "repair": "Take user_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "book_reservation"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "book_reservation_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 book_reservation record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 book_reservation call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "cancel_reservation"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "cancel_reservation_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 cancel_reservation record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 cancel_reservation call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "reservation_id"
+     ],
+     "tool": "cancel_reservation"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "cancel_reservation_only_declared_fields",
+   "mandatory": true,
+   "rationale": "cancel_reservation declares 1 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields cancel_reservation declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "cancel_reservation",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "user_id",
+      "origin",
+      "destination",
+      "flight_type",
+      "cabin",
+      "flights",
+      "passengers",
+      "payment_methods",
+      "total_baggages",
+      "nonfree_baggages",
+      "insurance"
+     ],
+     "tool": "book_reservation"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "book_reservation_only_declared_fields",
+   "mandatory": true,
+   "rationale": "book_reservation declares 11 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields book_reservation declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "book_reservation",
+   "weight": 1.0
+  }
+ ],
+ "requirements": [],
+ "unresolved_requirements": [],
+ "stated_handle_args": []
+}

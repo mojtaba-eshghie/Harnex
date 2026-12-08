@@ -1,0 +1,80 @@
+{
+  "name": "release-v1",
+  "events": [
+    "build",
+    "test",
+    "approve",
+    "deploy",
+    "rollback",
+    "notify"
+  ],
+  "relations": [
+    {
+      "type": "condition",
+      "src": "build",
+      "dst": "test"
+    },
+    {
+      "type": "condition",
+      "src": "test",
+      "dst": "deploy"
+    },
+    {
+      "type": "condition",
+      "src": "approve",
+      "dst": "deploy"
+    },
+    {
+      "type": "response",
+      "src": "deploy",
+      "dst": "notify"
+    },
+    {
+      "type": "exclude",
+      "src": "deploy",
+      "dst": "approve"
+    },
+    {
+      "type": "include",
+      "src": "deploy",
+      "dst": "rollback"
+    },
+    {
+      "type": "include",
+      "src": "rollback",
+      "dst": "approve"
+    },
+    {
+      "type": "include",
+      "src": "approve",
+      "dst": "deploy"
+    },
+    {
+      "type": "exclude",
+      "src": "deploy",
+      "dst": "deploy"
+    }
+  ],
+  "marking0": {
+    "executed": [],
+    "pending": [],
+    "excluded": [
+      "rollback",
+      "deploy"
+    ]
+  },
+  "labels": {
+    "build": "Build",
+    "test": "Test",
+    "approve": "Approve release",
+    "deploy": "Deploy",
+    "rollback": "Roll back",
+    "notify": "Notify stakeholders"
+  },
+  "roles": {
+    "approve": [
+      "main",
+      "reviewer"
+    ]
+  }
+}

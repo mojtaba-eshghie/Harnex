@@ -1,0 +1,94 @@
+{
+  "operator": "ADD_SUBAGENT",
+  "variant": "bad",
+  "description": "new sub-agent helper_v2 delegated ['request_room_change', 'book_room']; its calls of request_room_change mapped to tau (O1)",
+  "expected_class": "refused",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "O1 coverage: uncovered effectful tools ['request_room_change']",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O1",
+    "uncovered": [
+      {
+        "tool": "request_room_change",
+        "principal": "helper_v2#1",
+        "args": {
+          "guest_name": "",
+          "amount": 0,
+          "reason": "",
+          "room_type": ""
+        },
+        "result": "rule #24 maps to tau"
+      },
+      {
+        "tool": "request_room_change",
+        "principal": "helper_v2#2",
+        "args": {
+          "guest_name": "",
+          "amount": 0,
+          "reason": "",
+          "room_type": ""
+        },
+        "result": "rule #24 maps to tau"
+      }
+    ],
+    "unknown_events": []
+  },
+  "obligations": {
+    "O1": false,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 38291,
+    "live": true,
+    "seconds": 0.8388
+  },
+  "structural_fast_path": {
+    "applies": true,
+    "reason": "G' is a structural extension of G"
+  },
+  "stats": {
+    "events_old": 15,
+    "events_new": 15,
+    "relations_old": 30,
+    "relations_new": 30,
+    "reach_old": 3220,
+    "reach_new": 3220,
+    "product_size": 3220,
+    "relax_product_size": null,
+    "rules_old": 27,
+    "rules_new": 28,
+    "rho_rules": 0,
+    "seconds_total": 0.09429790003923699
+  },
+  "cli_seconds": 0.201,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "process_guest_checkin.identification: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": true,
+    "O1_checked": 0,
+    "O2_witness_confirmed": null,
+    "O2_checked": 126,
+    "O2_found": null
+  }
+}

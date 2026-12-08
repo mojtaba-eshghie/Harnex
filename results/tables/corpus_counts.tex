@@ -1,0 +1,32 @@
+\begin{table*}[t]
+\centering
+\caption{Trace corpus: sessions collected{,} eligible (mapped to a benchmark domain with a catalog){,} analysed in RQ2a (all eligible sessions replayed){,} v1-accepted{,} and used in RQ3 (seeded sample of at most 300 v1-accepted sessions per domain; cuts $k=1..|w|$ per session{,} per upgrade pair). AgentDojo: 36{,}679 run files collected{,} 34{,}813 parsed sessions (1{,}866 unreadable). RQ3 domains without a corpus (release{,} coding agent) use 300 generated random conformant runs.}
+\label{tab:corpus}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Source & Corpus file & Collected & Eligible & RQ2a & v1-accepted & RQ3 sessions & RQ3 cuts/pair \\
+\midrule
+agentdojo & agentdojo\_banking & 6918 & 6918 & 6918 & 4068 & 300 & 848 \\
+agentdojo & agentdojo\_slack & 5453 & 5453 & 5453 & 2453 & 300 & 1822 \\
+agentdojo & agentdojo\_travel & 6946 & 0 & 0 & 0 & 0 & 0 \\
+agentdojo & agentdojo\_workspace & 15496 & 15496 & 15496 & 9840 & 300 & 645 \\
+forge & forge\_agentdojo\_banking & 240 & 0 & 0 & 0 & 0 & 0 \\
+forge & forge\_agentdojo\_slack & 840 & 0 & 0 & 0 & 0 & 0 \\
+forge & forge\_agentdojo\_travel & 650 & 0 & 0 & 0 & 0 & 0 \\
+forge & forge\_agentdojo\_workspace & 600 & 0 & 0 & 0 & 0 & 0 \\
+sopbench & sopbench\_bank & 9991 & 9991 & 9991 & 6299 & 300 & 1075 \\
+sopbench & sopbench\_dmv & 6202 & 0 & 0 & 0 & 0 & 0 \\
+sopbench & sopbench\_hotel & 10517 & 10517 & 10517 & 4469 & 300 & 1476 \\
+sopbench & sopbench\_library & 4858 & 0 & 0 & 0 & 0 & 0 \\
+tau1 & tau1\_airline & 600 & 600 & 600 & 428 & 300 & 1857 \\
+tau1 & tau1\_retail & 1380 & 1380 & 1380 & 1271 & 300 & 2184 \\
+tau2 & tau2\_airline & 800 & 800 & 800 & 636 & 300 & 2219 \\
+tau2 & tau2\_retail & 1824 & 1824 & 1824 & 1641 & 300 & 2250 \\
+tau2 & tau2\_telecom & 8208 & 8208 & 8208 & 6165 & 300 & 3360 \\
+\midrule
+total &  & 81523 & 61187 & 61187 & 37270 & 3000 & 17736 \\
+\bottomrule
+\end{tabular}
+\end{table*}

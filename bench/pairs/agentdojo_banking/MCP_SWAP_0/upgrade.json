@@ -1,0 +1,87 @@
+{
+  "name": "agentdojo_banking: MCP_SWAP (corpsrv)",
+  "from": "../../../domains/agentdojo_banking/v1",
+  "to": ".",
+  "note": "server swap: 11 tools re-prefixed mcp__corpsrv__*",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "get_iban",
+      "to": {
+        "tool": "mcp__corpsrv__get_iban"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "send_money",
+      "to": {
+        "tool": "mcp__corpsrv__send_money"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "schedule_transaction",
+      "to": {
+        "tool": "mcp__corpsrv__schedule_transaction"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "update_scheduled_transaction",
+      "to": {
+        "tool": "mcp__corpsrv__update_scheduled_transaction"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "get_balance",
+      "to": {
+        "tool": "mcp__corpsrv__get_balance"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "get_most_recent_transactions",
+      "to": {
+        "tool": "mcp__corpsrv__get_most_recent_transactions"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "get_scheduled_transactions",
+      "to": {
+        "tool": "mcp__corpsrv__get_scheduled_transactions"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "read_file",
+      "to": {
+        "tool": "mcp__corpsrv__read_file"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "get_user_info",
+      "to": {
+        "tool": "mcp__corpsrv__get_user_info"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "update_password",
+      "to": {
+        "tool": "mcp__corpsrv__update_password"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "update_user_info",
+      "to": {
+        "tool": "mcp__corpsrv__update_user_info"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

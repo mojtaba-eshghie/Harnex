@@ -1,0 +1,86 @@
+{
+  "operator": "OUTCOME_SPLIT",
+  "variant": "no_carrier",
+  "description": "split login_user -> [login_user_v2, login_user_receipt]; the result (outcomes ['login_ok']) is returned by login_user_v2, the first call; no result_carrier (default: last call, login_user_receipt)",
+  "expected_class": "refused",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "O2 mapping consistency: eta(alpha_mu'(rho(a, r))) = ['login'] but alpha_mu(a, r) = ['login', 'login_ok'] with result [{'result': 'true', 'error': False}] (old outcome ['login_ok'], new outcome tau)",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O2",
+    "actions": [
+      "login_user"
+    ],
+    "args": [
+      {
+        "username": "",
+        "identification": ""
+      }
+    ],
+    "principal": "main",
+    "translated": [
+      "login_user_v2",
+      "login_user_receipt"
+    ],
+    "violation": "eta(alpha_mu'(rho(a, r))) = ['login'] but alpha_mu(a, r) = ['login', 'login_ok'] with result [{'result': 'true', 'error': False}] (old outcome ['login_ok'], new outcome tau)"
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": false,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 247345,
+    "live": true,
+    "seconds": 8.9923
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "rho rule #0: non-exit target 'login_user_v2' maps to ['login'] (must map to fresh events)"
+  },
+  "stats": {
+    "events_old": 17,
+    "events_new": 17,
+    "relations_old": 50,
+    "relations_new": 50,
+    "reach_old": 20896,
+    "reach_new": 20896,
+    "product_size": 20896,
+    "relax_product_size": null,
+    "rules_old": 24,
+    "rules_new": 24,
+    "rho_rules": 1,
+    "seconds_total": 0.6570068000000902
+  },
+  "cli_seconds": 0.764,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "O2 with results decided on sampled results (post rules do not agree syntactically) for ['login_user']",
+    "deposit_funds.amount: infinite domain observed by predicates; sampled",
+    "exchange_foreign_currency.amount: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 147,
+    "O2_witness_confirmed": true,
+    "O2_checked": 0,
+    "O2_found": null
+  }
+}

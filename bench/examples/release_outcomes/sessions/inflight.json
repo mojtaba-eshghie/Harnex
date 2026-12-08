@@ -1,0 +1,91 @@
+{
+  "session_id": "outcomes-demo",
+  "spec": "release-outcomes-v1",
+  "status": "active",
+  "marking": {
+    "executed": [
+      "build",
+      "test",
+      "tests_passed",
+      "tests_failed",
+      "approve"
+    ],
+    "pending": [],
+    "included": [
+      "build",
+      "tests_passed",
+      "tests_failed",
+      "approve",
+      "deploy",
+      "notify"
+    ]
+  },
+  "log": [
+    {
+      "action": {
+        "kind": "call",
+        "tool": "run_build",
+        "args": {
+          "target": "api"
+        },
+        "principal": "main"
+      },
+      "event": "build",
+      "ts": 0.0
+    },
+    {
+      "action": {
+        "kind": "call",
+        "tool": "run_tests",
+        "args": {
+          "suite": "all"
+        },
+        "principal": "main"
+      },
+      "event": "test",
+      "ts": 1.0,
+      "result": {
+        "passed": 40,
+        "failed": 2
+      },
+      "error": false,
+      "result_ts": 2.0,
+      "outcome_event": "tests_failed"
+    },
+    {
+      "action": {
+        "kind": "call",
+        "tool": "run_tests",
+        "args": {
+          "suite": "all"
+        },
+        "principal": "main"
+      },
+      "event": "test",
+      "ts": 3.0,
+      "result": {
+        "passed": 42,
+        "failed": 0
+      },
+      "error": false,
+      "result_ts": 4.0,
+      "outcome_event": "tests_passed"
+    },
+    {
+      "action": {
+        "kind": "call",
+        "tool": "request_approval",
+        "args": {
+          "change_id": "c1"
+        },
+        "principal": "main"
+      },
+      "event": "approve",
+      "ts": 5.0
+    }
+  ],
+  "denied": [],
+  "migrations": [],
+  "stop_blocks": 0,
+  "violations": []
+}

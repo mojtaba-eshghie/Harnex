@@ -1,0 +1,17 @@
+{
+  "name": "tau2_airline: DRIFT (stale_name)",
+  "from": "../../../domains/tau2_airline/v1",
+  "to": ".",
+  "note": "tool renamed transfer_to_human_agents -> agents_human_to_transfer in harness and rho, mapping still uses transfer_to_human_agents",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "transfer_to_human_agents",
+      "to": {
+        "tool": "agents_human_to_transfer"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

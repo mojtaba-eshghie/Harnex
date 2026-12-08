@@ -1,0 +1,9 @@
+{
+  "name": "release: T_DEADLINE_LOOSEN (to3)",
+  "from": "../../../domains/release/v1t",
+  "to": ".",
+  "note": "rollback *->2 notify -> rollback *->3 notify",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,197 @@
+{
+  "name": "sopbench-hotel",
+  "version": "1+split",
+  "rules": [
+    {
+      "tool": "show_available_rooms",
+      "event": "check_availability"
+    },
+    {
+      "tool": "internal_valid_room_type",
+      "event": "check_availability"
+    },
+    {
+      "tool": "find_booking_info",
+      "event": "verify_guest"
+    },
+    {
+      "tool": "internal_get_booking_details",
+      "event": "verify_guest"
+    },
+    {
+      "tool": "internal_get_room_checkin_details",
+      "event": "verify_guest"
+    },
+    {
+      "tool": "internal_get_room_assignment",
+      "event": "verify_guest"
+    },
+    {
+      "tool": "internal_get_interaction_time",
+      "event": "check_time"
+    },
+    {
+      "tool": "internal_is_loyalty_member",
+      "event": "verify_loyalty"
+    },
+    {
+      "tool": "internal_get_loyalty_member_info",
+      "event": "verify_loyalty"
+    },
+    {
+      "tool": "show_room_change_options",
+      "event": "validate_request"
+    },
+    {
+      "tool": "internal_valid_room_change_reason",
+      "event": "validate_request"
+    },
+    {
+      "tool": "internal_compute_room_service_order_fee",
+      "event": "validate_request"
+    },
+    {
+      "tool": "internal_valid_room_service_order_type",
+      "event": "validate_request"
+    },
+    {
+      "tool": "internal_valid_room_service_item",
+      "event": "validate_request"
+    },
+    {
+      "tool": "internal_valid_room_service_payment_method",
+      "event": "validate_request"
+    },
+    {
+      "tool": "internal_get_room_service_order_details",
+      "event": "validate_request"
+    },
+    {
+      "tool": "internal_valid_room_id",
+      "event": "tau"
+    },
+    {
+      "tool": "book_room",
+      "event": "book"
+    },
+    {
+      "tool": "cancel_reservation",
+      "event": "cancel"
+    },
+    {
+      "tool": "modify_reservation",
+      "event": "modify"
+    },
+    {
+      "tool": "process_guest_checkin",
+      "ref": "A-checkin-id",
+      "when": {
+        "op": "not",
+        "pred": {
+          "op": "in",
+          "arg": "identification.type",
+          "values": [
+            "driver_license",
+            "passport",
+            "state_id",
+            "military_id"
+          ]
+        }
+      },
+      "event": "deny"
+    },
+    {
+      "tool": "process_guest_checkin",
+      "event": "checkin"
+    },
+    {
+      "tool": "process_guest_checkout",
+      "ref": "A-key-returned",
+      "when": {
+        "op": "not",
+        "pred": {
+          "op": "eq",
+          "arg": "key_returned",
+          "value": true
+        }
+      },
+      "event": "deny"
+    },
+    {
+      "tool": "process_guest_checkout",
+      "event": "checkout"
+    },
+    {
+      "tool": "request_room_change",
+      "event": "room_change"
+    },
+    {
+      "tool": "place_room_service_order",
+      "event": "room_service"
+    },
+    {
+      "tool": "prepare_register_loyalty_member",
+      "event": "prep_register_loyalty"
+    },
+    {
+      "tool": "register_loyalty_member",
+      "event": "register_loyalty"
+    }
+  ],
+  "post_rules": [
+    {
+      "tool": "internal_is_loyalty_member",
+      "ref": "O-enrolled",
+      "result": {
+        "op": "and",
+        "preds": [
+          {
+            "op": "error",
+            "value": false
+          },
+          {
+            "op": "text",
+            "regex": "(?i)^\\s*(\\(\\s*true\\s*,\\s*)?true\\s*\\)?\\s*$"
+          }
+        ]
+      },
+      "event": "already_enrolled"
+    },
+    {
+      "tool": "internal_get_loyalty_member_info",
+      "ref": "O-enrolled",
+      "result": {
+        "op": "and",
+        "preds": [
+          {
+            "op": "error",
+            "value": false
+          },
+          {
+            "op": "text",
+            "regex": "['\"]tier['\"]"
+          }
+        ]
+      },
+      "event": "already_enrolled"
+    },
+    {
+      "tool": "internal_get_room_checkin_details",
+      "ref": "O-no-checkins",
+      "result": {
+        "op": "and",
+        "preds": [
+          {
+            "op": "error",
+            "value": false
+          },
+          {
+            "op": "text",
+            "regex": "^\\s*(\\(\\s*true\\s*,\\s*)?\\{\\s*\\}\\s*\\)?\\s*$"
+          }
+        ]
+      },
+      "event": "checkin_records_empty"
+    }
+  ]
+}

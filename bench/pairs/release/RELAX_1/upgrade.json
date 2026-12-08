@@ -1,0 +1,9 @@
+{
+  "name": "release: RELAX (condition)",
+  "from": "../../../domains/release/v1",
+  "to": ".",
+  "note": "remove condition test -> approve",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

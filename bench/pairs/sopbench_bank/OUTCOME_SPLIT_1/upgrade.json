@@ -1,0 +1,22 @@
+{
+  "name": "sopbench_bank: OUTCOME_SPLIT (no_carrier)",
+  "from": "../../../domains/sopbench_bank/v1",
+  "to": ".",
+  "note": "split login_user -> [login_user_v2, login_user_receipt]; the result (outcomes ['login_ok']) is returned by login_user_v2, the first call; no result_carrier (default: last call, login_user_receipt)",
+  "rho": [
+    {
+      "type": "split",
+      "from": "login_user",
+      "to": [
+        {
+          "tool": "login_user_v2"
+        },
+        {
+          "tool": "login_user_receipt"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

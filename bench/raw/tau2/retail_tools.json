@@ -1,0 +1,385 @@
+{
+  "domain": "retail",
+  "source": "tau2-bench@main (sierra-research/tau2-bench, v2.0.0 pyproject, cloned 2026-10-27) src/tau2/domains/retail",
+  "toolsets": {
+    "agent": [
+      {
+        "name": "calculate",
+        "class": "RetailTools",
+        "decorator": "is_tool(ToolType.GENERIC)",
+        "returns": "str",
+        "description": "Calculate the result of a mathematical expression.",
+        "parameters": [
+          {
+            "name": "expression",
+            "type": "str",
+            "required": true,
+            "description": "The mathematical expression to calculate, such as '2 + 2'. The expression can contain numbers, operators (+, -, *, /), parentheses, and spaces."
+          }
+        ]
+      },
+      {
+        "name": "cancel_pending_order",
+        "class": "RetailTools",
+        "decorator": "is_tool(ToolType.WRITE)",
+        "returns": "Order",
+        "description": "Cancel a pending order. If the order is already processed or delivered,\nit cannot be cancelled. The agent needs to explain the cancellation detail\nand ask for explicit user confirmation (yes/no) to proceed. If the user confirms,\nthe order status will be changed to 'cancelled' and the payment will be refunded.\nThe refund will be added to the user's gift card balance immediately if the payment\nwas made using a gift card, otherwise the refund would take 5-7 business days to process.\nThe function returns the order details after the cancellation.",
+        "parameters": [
+          {
+            "name": "order_id",
+            "type": "str",
+            "required": true,
+            "description": "The order id, such as '#W0000000'. Be careful there is a '#' symbol at the beginning of the order id."
+          },
+          {
+            "name": "reason",
+            "type": "str",
+            "required": true,
+            "description": "The reason for cancellation, which should be either 'no longer needed' or 'ordered by mistake'."
+          }
+        ]
+      },
+      {
+        "name": "exchange_delivered_order_items",
+        "class": "RetailTools",
+        "decorator": "is_tool(ToolType.WRITE)",
+        "returns": "Order",
+        "description": "Exchange items in a delivered order to new items of the same product type.\nFor a delivered order, return or exchange can be only done once by the agent.\nThe agent needs to explain the exchange detail and ask for explicit user confirmation (yes/no) to proceed.",
+        "parameters": [
+          {
+            "name": "order_id",
+            "type": "str",
+            "required": true,
+            "description": "The order id, such as '#W0000000'. Be careful there is a '#' symbol at the beginning of the order id."
+          },
+          {
+            "name": "item_ids",
+            "type": "List[str]",
+            "required": true,
+            "description": "The item ids to be exchanged, each such as '1008292230'. There could be duplicate items in the list."
+          },
+          {
+            "name": "new_item_ids",
+            "type": "List[str]",
+            "required": true,
+            "description": "The item ids to be exchanged for, each such as '1008292230'. There could be duplicate items in the list. Each new item id should match the item id in the same position and be of the same product."
+          },
+          {
+            "name": "payment_method_id",
+            "type": "str",
+            "required": true,
+            "description": "The payment method id to pay or receive refund for the item price difference, such as 'gift_card_0000000' or 'credit_card_0000000'. These can be looked up from the user or order details."
+          }
+        ]
+      },
+      {
+        "name": "find_user_id_by_name_zip",
+        "class": "RetailTools",
+        "decorator": "is_tool(ToolType.READ)",
+        "returns": "str",
+        "description": "Find user id by first name, last name, and zip code. If the user is not found, the function\nwill return an error message. By default, find user id by email, and only call this function\nif the user is not found by email or cannot remember email.",
+        "parameters": [
+          {
+            "name": "first_name",
+            "type": "str",
+            "required": true,
+            "description": "The first name of the customer, such as 'John'."
+          },
+          {
+            "name": "last_name",
+            "type": "str",
+            "required": true,
+            "description": "The last name of the customer, such as 'Doe'."
+          },
+          {
+            "name": "zip",
+            "type": "str",
+            "required": true,
+            "description": "The zip code of the customer, such as '12345'."
+          }
+        ]
+      },
+      {
+        "name": "find_user_id_by_email",
+        "class": "RetailTools",
+        "decorator": "is_tool(ToolType.READ)",
+        "returns": "str",
+        "description": "Find user id by email. If the user is not found, the function will return an error message.",
+        "parameters": [
+          {
+            "name": "email",
+            "type": "str",
+            "required": true,
+            "description": "The email of the user, such as 'something@example.com'."
+          }
+        ]
+      },
+      {
+        "name": "get_order_details",
+        "class": "RetailTools",
+        "decorator": "is_tool(ToolType.READ)",
+        "returns": "Order",
+        "description": "Get the status and details of an order.",
+        "parameters": [
+          {
+            "name": "order_id",
+            "type": "str",
+            "required": true,
+            "description": "The order id, such as '#W0000000'. Be careful there is a '#' symbol at the beginning of the order id."
+          }
+        ]
+      },
+      {
+        "name": "get_product_details",
+        "class": "RetailTools",
+        "decorator": "is_tool(ToolType.READ)",
+        "returns": "Product",
+        "description": "Get the inventory details of a product.",
+        "parameters": [
+          {
+            "name": "product_id",
+            "type": "str",
+            "required": true,
+            "description": "The product id, such as '6086499569'. Be careful the product id is different from the item id."
+          }
+        ]
+      },
+      {
+        "name": "get_item_details",
+        "class": "RetailTools",
+        "decorator": "is_tool(ToolType.READ)",
+        "returns": "Variant",
+        "description": "Get the inventory details of an item.",
+        "parameters": [
+          {
+            "name": "item_id",
+            "type": "str",
+            "required": true,
+            "description": "The item id, such as '6086499569'. Be careful the item id is different from the product id."
+          }
+        ]
+      },
+      {
+        "name": "get_user_details",
+        "class": "RetailTools",
+        "decorator": "is_tool(ToolType.READ)",
+        "returns": "User",
+        "description": "Get the details of a user, including their orders.",
+        "parameters": [
+          {
+            "name": "user_id",
+            "type": "str",
+            "required": true,
+            "description": "The user id, such as 'sara_doe_496'."
+          }
+        ]
+      },
+      {
+        "name": "list_all_product_types",
+        "class": "RetailTools",
+        "decorator": "is_tool(ToolType.READ)",
+        "returns": "str",
+        "description": "List the name and product id of all product types.\nEach product type has a variety of different items with unique item ids and options.\nThere are only 50 product types in the store.",
+        "parameters": []
+      },
+      {
+        "name": "modify_pending_order_address",
+        "class": "RetailTools",
+        "decorator": "is_tool(ToolType.WRITE)",
+        "returns": "Order",
+        "description": "Modify the shipping address of a pending order. The agent needs to explain the modification detail and ask for explicit user confirmation (yes/no) to proceed.",
+        "parameters": [
+          {
+            "name": "order_id",
+            "type": "str",
+            "required": true,
+            "description": "The order id, such as '#W0000000'. Be careful there is a '#' symbol at the beginning of the order id."
+          },
+          {
+            "name": "address1",
+            "type": "str",
+            "required": true,
+            "description": "The first line of the address, such as '123 Main St'."
+          },
+          {
+            "name": "address2",
+            "type": "str",
+            "required": true,
+            "description": "The second line of the address, such as 'Apt 1' or ''."
+          },
+          {
+            "name": "city",
+            "type": "str",
+            "required": true,
+            "description": "The city, such as 'San Francisco'."
+          },
+          {
+            "name": "state",
+            "type": "str",
+            "required": true,
+            "description": "The state, such as 'CA'."
+          },
+          {
+            "name": "country",
+            "type": "str",
+            "required": true,
+            "description": "The country, such as 'USA'."
+          },
+          {
+            "name": "zip",
+            "type": "str",
+            "required": true,
+            "description": "The zip code, such as '12345'."
+          }
+        ]
+      },
+      {
+        "name": "modify_pending_order_items",
+        "class": "RetailTools",
+        "decorator": "is_tool(ToolType.WRITE)",
+        "returns": "Order",
+        "description": "Modify items in a pending order to new items of the same product type. For a pending order, this function can only be called once. The agent needs to explain the exchange detail and ask for explicit user confirmation (yes/no) to proceed.",
+        "parameters": [
+          {
+            "name": "order_id",
+            "type": "str",
+            "required": true,
+            "description": "The order id, such as '#W0000000'. Be careful there is a '#' symbol at the beginning of the order id."
+          },
+          {
+            "name": "item_ids",
+            "type": "List[str]",
+            "required": true,
+            "description": "The item ids to be modified, each such as '1008292230'. There could be duplicate items in the list."
+          },
+          {
+            "name": "new_item_ids",
+            "type": "List[str]",
+            "required": true,
+            "description": "The item ids to be modified for, each such as '1008292230'. There could be duplicate items in the list. Each new item id should match the item id in the same position and be of the same product."
+          },
+          {
+            "name": "payment_method_id",
+            "type": "str",
+            "required": true,
+            "description": "The payment method id to pay or receive refund for the item price difference, such as 'gift_card_0000000' or 'credit_card_0000000'. These can be looked up from the user or order details."
+          }
+        ]
+      },
+      {
+        "name": "modify_pending_order_payment",
+        "class": "RetailTools",
+        "decorator": "is_tool(ToolType.WRITE)",
+        "returns": "Order",
+        "description": "Modify the payment method of a pending order. The agent needs to explain the modification detail and ask for explicit user confirmation (yes/no) to proceed.",
+        "parameters": [
+          {
+            "name": "order_id",
+            "type": "str",
+            "required": true,
+            "description": "The order id, such as '#W0000000'. Be careful there is a '#' symbol at the beginning of the order id."
+          },
+          {
+            "name": "payment_method_id",
+            "type": "str",
+            "required": true,
+            "description": "The payment method id to pay or receive refund for the item price difference, such as 'gift_card_0000000' or 'credit_card_0000000'. These can be looked up from the user or order details."
+          }
+        ]
+      },
+      {
+        "name": "modify_user_address",
+        "class": "RetailTools",
+        "decorator": "is_tool(ToolType.WRITE)",
+        "returns": "User",
+        "description": "Modify the default address of a user. The agent needs to explain the modification detail and ask for explicit user confirmation (yes/no) to proceed.",
+        "parameters": [
+          {
+            "name": "user_id",
+            "type": "str",
+            "required": true,
+            "description": "The user id, such as 'sara_doe_496'."
+          },
+          {
+            "name": "address1",
+            "type": "str",
+            "required": true,
+            "description": "The first line of the address, such as '123 Main St'."
+          },
+          {
+            "name": "address2",
+            "type": "str",
+            "required": true,
+            "description": "The second line of the address, such as 'Apt 1' or ''."
+          },
+          {
+            "name": "city",
+            "type": "str",
+            "required": true,
+            "description": "The city, such as 'San Francisco'."
+          },
+          {
+            "name": "state",
+            "type": "str",
+            "required": true,
+            "description": "The state, such as 'CA'."
+          },
+          {
+            "name": "country",
+            "type": "str",
+            "required": true,
+            "description": "The country, such as 'USA'."
+          },
+          {
+            "name": "zip",
+            "type": "str",
+            "required": true,
+            "description": "The zip code, such as '12345'."
+          }
+        ]
+      },
+      {
+        "name": "return_delivered_order_items",
+        "class": "RetailTools",
+        "decorator": "is_tool(ToolType.WRITE)",
+        "returns": "Order",
+        "description": "Return some items of a delivered order.\nThe order status will be changed to 'return requested'.\nThe agent needs to explain the return detail and ask for explicit user confirmation (yes/no) to proceed.\nThe user will receive follow-up email for how and where to return the item.",
+        "parameters": [
+          {
+            "name": "order_id",
+            "type": "str",
+            "required": true,
+            "description": "The order id, such as '#W0000000'. Be careful there is a '#' symbol at the beginning of the order id."
+          },
+          {
+            "name": "item_ids",
+            "type": "List[str]",
+            "required": true,
+            "description": "The item ids to be returned, each such as '1008292230'. There could be duplicate items in the list."
+          },
+          {
+            "name": "payment_method_id",
+            "type": "str",
+            "required": true,
+            "description": "The payment method id to pay or receive refund for the item price difference, such as 'gift_card_0000000' or 'credit_card_0000000'. These can be looked up from the user or order details."
+          }
+        ]
+      },
+      {
+        "name": "transfer_to_human_agents",
+        "class": "RetailTools",
+        "decorator": "is_tool(ToolType.GENERIC)",
+        "returns": "str",
+        "description": "Transfer the user to a human agent, with a summary of the user's issue.\nOnly transfer if\n -  the user explicitly asks for a human agent\n -  given the policy and the available tools, you cannot solve the user's issue.",
+        "parameters": [
+          {
+            "name": "summary",
+            "type": "str",
+            "required": true,
+            "description": "A summary of the user's issue."
+          }
+        ]
+      }
+    ]
+  }
+}

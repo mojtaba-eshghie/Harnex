@@ -1,0 +1,21 @@
+{
+  "name": "sopbench_bank: T_RENAME (param)",
+  "from": "../../../domains/sopbench_bank/v1t",
+  "to": ".",
+  "note": "rename tool get_credit_card_info -> getCreditCardInfo with parameter rename {'card_number': 'card_number_v2'} (timed anchor v1t; timing constants unchanged)",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "get_credit_card_info",
+      "to": {
+        "tool": "getCreditCardInfo",
+        "args": {
+          "username": "$username",
+          "card_number_v2": "$card_number"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,9 @@
+{
+  "name": "release: DRIFT (wrong_event)",
+  "from": "../../../domains/release/v1",
+  "to": ".",
+  "note": "rule request_approval: approve -> wrong event complete",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

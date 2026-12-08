@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_banking: OUTCOME_RULE_DROPPED (dropped_post_rule)",
+  "from": "../../../domains/agentdojo_banking/v1",
+  "to": ".",
+  "note": "post rule #0 of send_money -> send_money_failed dropped from mu' (ref B7); result predicate {\"op\": \"or\", \"preds\": [{\"op\": \"error\"}, {\"op\": \"text\", \"regex\": \"^\\\\s*\\\\[error\\\\]\"}]}",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

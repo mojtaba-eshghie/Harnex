@@ -1,0 +1,22 @@
+{
+  "name": "sopbench_bank: T_SPLIT (plain)",
+  "from": "../../../domains/sopbench_bank/v1t",
+  "to": ".",
+  "note": "exit-split transfer_funds -> [prepare_transfer_funds, transfer_funds]; fresh event prep_transfer_funds ->* transfer_funds (timed anchor v1t; timing constants unchanged)",
+  "rho": [
+    {
+      "type": "split",
+      "from": "transfer_funds",
+      "to": [
+        {
+          "tool": "prepare_transfer_funds"
+        },
+        {
+          "tool": "transfer_funds"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,33 @@
+\begin{table*}[t]
+\centering
+\caption{RQ3 on the three real upgrades (units as in Table~\ref{tab:rq3}).}
+\label{tab:rq3real}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Strategy & Migrated & Viol. admitted & Oblig. lost & Spur. blocks & No reference & Silent migr. & Deadlock intr. & Refusal rate (refused/cuts) \\
+\midrule
+\multicolumn{9}{l}{\emph{coding\_agent/real:gh017\_to\_gh020 (300 sessions, 1727 cuts, generated)}} \\
+S0 reset & 1727 & 181 & 754 & 595 & 0 & 0 & 0 & 0.000 (0/1727) \\
+S1 copy-by-name & 1727 & 0 & 0 & 0 & 0 & 0 & 0 & 0.000 (0/1727) \\
+S3 unchecked replay & 1727 & 0 & 0 & 0 & 0 & 0 & 0 & 0.000 (0/1727) \\
+S4 refuse unless identical & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1.000 (1727/1727) \\
+S2 checked replay (ours) & 1727 & 0 & 0 & 0 & 0 & 0 & 0 & 0.000 (0/1727) \\
+\midrule
+\multicolumn{9}{l}{\emph{tau2\_airline/real:tau1\_to\_tau2 (300 sessions, 1857 cuts, corpus)}} \\
+S0 reset & 1857 & 101 & 0 & 1335 & 0 & 0 & 0 & 0.000 (0/1857) \\
+S1 copy-by-name & 1857 & 116 & 0 & 0 & 0 & 0 & 0 & 0.000 (0/1857) \\
+S3 unchecked replay & 1857 & 0 & 0 & 0 & 0 & 0 & 0 & 0.000 (0/1857) \\
+S4 refuse unless identical & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1.000 (1857/1857) \\
+S2 checked replay (ours) & 1857 & 0 & 0 & 0 & 0 & 0 & 0 & 0.000 (0/1857) \\
+\midrule
+\multicolumn{9}{l}{\emph{tau2\_retail/real:tau1\_to\_tau2 (300 sessions, 2184 cuts, corpus)}} \\
+S0 reset & 2184 & 21 & 0 & 2068 & 0 & 0 & 0 & 0.000 (0/2184) \\
+S1 copy-by-name & 2184 & 22 & 0 & 0 & 0 & 0 & 0 & 0.000 (0/2184) \\
+S3 unchecked replay & 2184 & 0 & 0 & 0 & 0 & 0 & 0 & 0.000 (0/2184) \\
+S4 refuse unless identical & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1.000 (2184/2184) \\
+S2 checked replay (ours) & 2184 & 0 & 0 & 0 & 0 & 0 & 0 & 0.000 (0/2184) \\
+\bottomrule
+\end{tabular}
+\end{table*}

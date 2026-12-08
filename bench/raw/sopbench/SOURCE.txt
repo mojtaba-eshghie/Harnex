@@ -1,0 +1,1 @@
+SOPBench (Leezekun/SOPBench, cloned 2026-10-27). Code MIT, data CC BY 4.0. Files: <domain>_tools.json = reference/schemas (OpenAI function schemas); <domain>_sop.md = reference/domains (service functions, constraint composition, helper functions, constraints); <domain>_system_prompt.md = reference/prompts.

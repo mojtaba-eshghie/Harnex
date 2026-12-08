@@ -1,0 +1,27 @@
+{
+  "name": "sopbench_hotel: BREAK_SUBPROCESS (dropped_condition)",
+  "from": "../../../domains/sopbench_hotel/v1",
+  "to": ".",
+  "note": "modify refined to sub-graph modify_begin ->* modify_check ->* modify_exit (exit renamed, eta {'modify_exit': 'modify'}); condition verify_guest ->* modify dropped from the exit event",
+  "rho": [
+    {
+      "type": "split",
+      "from": "modify_reservation",
+      "to": [
+        {
+          "tool": "begin_modify_reservation"
+        },
+        {
+          "tool": "check_modify_reservation"
+        },
+        {
+          "tool": "modify_reservation"
+        }
+      ]
+    }
+  ],
+  "eta": {
+    "modify_exit": "modify"
+  },
+  "require_liveness": true
+}

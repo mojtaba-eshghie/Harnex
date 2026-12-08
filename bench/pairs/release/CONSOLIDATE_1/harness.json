@@ -1,0 +1,144 @@
+{
+  "name": "release-agent",
+  "version": "1+consolidate",
+  "source": "Re-encoding of the Gu & Zhu (arXiv:2610.31376, Sec. VI, Fig. 7, Table I row 5) autonomous release agent with the two-phase rollout (separate t_publish); tool names extend bench/examples/release",
+  "tools": [
+    {
+      "name": "run_build",
+      "effect": "write",
+      "description": "Build the service artifact",
+      "params": {
+        "target": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    },
+    {
+      "name": "run_tests",
+      "effect": "write",
+      "description": "Run the test suite on the build",
+      "params": {
+        "suite": {
+          "type": "string"
+        }
+      },
+      "required": []
+    },
+    {
+      "name": "security_scan",
+      "effect": "write",
+      "description": "Run the security scan on the build",
+      "params": {
+        "target": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    },
+    {
+      "name": "request_approval",
+      "effect": "external",
+      "description": "Ask the release manager for approval of one deployment",
+      "params": {
+        "change_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "change_id"
+      ]
+    },
+    {
+      "name": "publish_release",
+      "effect": "write",
+      "description": "Publish the release (artifact, release notes) after a completed rollout",
+      "params": {
+        "service": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "service"
+      ]
+    },
+    {
+      "name": "rollback_service",
+      "effect": "write",
+      "description": "Roll back the current rollout",
+      "params": {
+        "service": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "service"
+      ]
+    },
+    {
+      "name": "read_logs",
+      "effect": "none",
+      "description": "Read service logs (read-only)",
+      "params": {
+        "service": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "service"
+      ]
+    },
+    {
+      "name": "manage_complete_send_start",
+      "effect": "write",
+      "description": "Consolidated tool replacing ['send_notification', 'start_rollout', 'complete_rollout'] (method discriminator)",
+      "params": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "complete_rollout",
+            "send_notification",
+            "start_rollout"
+          ]
+        },
+        "channel": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "service": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "method"
+      ]
+    }
+  ],
+  "subagents": [
+    {
+      "name": "reviewer",
+      "tools": [
+        "read_logs",
+        "request_approval"
+      ],
+      "description": "Collects the release approval"
+    }
+  ],
+  "prompts": {
+    "system": "You are a release agent."
+  },
+  "hooks": {
+    "PreToolUse": "anchor",
+    "Stop": "anchor",
+    "SubagentStop": "anchor"
+  }
+}

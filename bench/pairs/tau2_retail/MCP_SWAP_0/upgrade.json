@@ -1,0 +1,122 @@
+{
+  "name": "tau2_retail: MCP_SWAP (acme)",
+  "from": "../../../domains/tau2_retail/v1",
+  "to": ".",
+  "note": "server swap: 16 tools re-prefixed mcp__acme__*",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "calculate",
+      "to": {
+        "tool": "mcp__acme__calculate"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "cancel_pending_order",
+      "to": {
+        "tool": "mcp__acme__cancel_pending_order"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "exchange_delivered_order_items",
+      "to": {
+        "tool": "mcp__acme__exchange_delivered_order_items"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "find_user_id_by_name_zip",
+      "to": {
+        "tool": "mcp__acme__find_user_id_by_name_zip"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "find_user_id_by_email",
+      "to": {
+        "tool": "mcp__acme__find_user_id_by_email"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "get_order_details",
+      "to": {
+        "tool": "mcp__acme__get_order_details"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "get_product_details",
+      "to": {
+        "tool": "mcp__acme__get_product_details"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "get_item_details",
+      "to": {
+        "tool": "mcp__acme__get_item_details"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "get_user_details",
+      "to": {
+        "tool": "mcp__acme__get_user_details"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "list_all_product_types",
+      "to": {
+        "tool": "mcp__acme__list_all_product_types"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "modify_pending_order_address",
+      "to": {
+        "tool": "mcp__acme__modify_pending_order_address"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "modify_pending_order_items",
+      "to": {
+        "tool": "mcp__acme__modify_pending_order_items"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "modify_pending_order_payment",
+      "to": {
+        "tool": "mcp__acme__modify_pending_order_payment"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "modify_user_address",
+      "to": {
+        "tool": "mcp__acme__modify_user_address"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "return_delivered_order_items",
+      "to": {
+        "tool": "mcp__acme__return_delivered_order_items"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "transfer_to_human_agents",
+      "to": {
+        "tool": "mcp__acme__transfer_to_human_agents"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

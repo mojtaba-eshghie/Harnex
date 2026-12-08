@@ -1,0 +1,17 @@
+{
+  "name": "sopbench_bank: DRIFT (stale_name)",
+  "from": "../../../domains/sopbench_bank/v1",
+  "to": ".",
+  "note": "tool renamed set_safety_box -> box_safety_set in harness and rho, mapping still uses set_safety_box",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "set_safety_box",
+      "to": {
+        "tool": "box_safety_set"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

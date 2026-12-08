@@ -1,0 +1,88 @@
+{
+  "operator": "OUTCOME_RULE_DROPPED",
+  "variant": "dropped_post_rule",
+  "description": "post rule #4 of mcp__github__push_files -> push_ok dropped from mu' (ref C9); result predicate {\"op\": \"error\", \"value\": false}",
+  "expected_class": "refused",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "O2 mapping consistency: eta(alpha_mu'(rho(a, r))) = ['push'] but alpha_mu(a, r) = ['push', 'push_ok'] with result [{'result': None, 'error': False}] (old outcome ['push_ok'], new outcome tau)",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O2",
+    "actions": [
+      "mcp__github__push_files"
+    ],
+    "args": [
+      {
+        "owner": "",
+        "repo": "",
+        "branch": "main_other",
+        "files": [],
+        "message": ""
+      }
+    ],
+    "principal": "main",
+    "translated": [
+      "mcp__github__push_files"
+    ],
+    "violation": "eta(alpha_mu'(rho(a, r))) = ['push'] but alpha_mu(a, r) = ['push', 'push_ok'] with result [{'result': None, 'error': False}] (old outcome ['push_ok'], new outcome tau)"
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": false,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 275697,
+    "live": true,
+    "seconds": 7.0537
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "(O): identity on 'mcp__github__push_files': post rules of 'mcp__github__push_files' do not list those of 'mcp__github__push_files'"
+  },
+  "stats": {
+    "events_old": 15,
+    "events_new": 15,
+    "relations_old": 20,
+    "relations_new": 20,
+    "reach_old": 23008,
+    "reach_new": 23008,
+    "product_size": 23008,
+    "relax_product_size": null,
+    "rules_old": 23,
+    "rules_new": 23,
+    "rho_rules": 0,
+    "seconds_total": 1.0815518000163138
+  },
+  "cli_seconds": 1.212,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "Bash.command: infinite domain observed by predicates; sampled",
+    "O2 with results decided on sampled results (post rules do not agree syntactically) for ['mcp__github__push_files']",
+    "mcp__github__create_or_update_file.branch: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 13,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 215,
+    "O2_witness_confirmed": true,
+    "O2_checked": 0,
+    "O2_found": null
+  }
+}

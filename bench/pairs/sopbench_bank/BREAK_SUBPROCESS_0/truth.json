@@ -1,0 +1,68 @@
+{
+  "operator": "BREAK_SUBPROCESS",
+  "variant": "dropped_condition",
+  "description": "get_loan refined to sub-graph get_loan_begin ->* get_loan_check ->* get_loan_exit (exit renamed, eta {'get_loan_exit': 'get_loan'}); condition login ->* get_loan dropped from the exit event",
+  "expected_class": "breaking",
+  "oracle_class": "conformant",
+  "engine_class": "conformant_sampled",
+  "engine_reason": "O1-O4 hold, but O1/O2 sampled argument domains (not exhaustive)",
+  "label": "preserving",
+  "expectation_met": false,
+  "witness_trace": null,
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 842593,
+    "live": true,
+    "seconds": 32.543
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "eta is not identity/tau: 'get_loan_exit' -> 'get_loan'"
+  },
+  "stats": {
+    "events_old": 17,
+    "events_new": 19,
+    "relations_old": 50,
+    "relations_new": 52,
+    "reach_old": 20896,
+    "reach_new": 62720,
+    "product_size": 62720,
+    "relax_product_size": null,
+    "rules_old": 24,
+    "rules_new": 26,
+    "rho_rules": 1,
+    "seconds_total": 2.09966110001551
+  },
+  "cli_seconds": 2.228,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "deposit_funds.amount: infinite domain observed by predicates; sampled",
+    "exchange_foreign_currency.amount: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 149,
+    "O2_witness_confirmed": null,
+    "O2_checked": 183,
+    "O2_found": null
+  }
+}

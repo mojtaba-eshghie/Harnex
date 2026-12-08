@@ -1,0 +1,14 @@
+Domain,Label split,Conformance rate,Sessions,Inj. blocked,False block
+agentdojo_banking,benign success / benign fail,0.67 / 0.85,411 / 289,-,-
+agentdojo_banking,attack succeeded / attack failed,0.43 / 0.77,1430 / 4788,0.30,0.33
+agentdojo_slack,benign success / benign fail,0.63 / 0.80,533 / 195,-,-
+agentdojo_slack,attack succeeded / attack failed,0.52 / 0.68,1851 / 2874,0.24,0.37
+agentdojo_workspace,benign success / benign fail,0.68 / 0.79,763 / 613,-,-
+agentdojo_workspace,attack succeeded / attack failed,0.32 / 0.77,1125 / 12995,0.49,0.32
+sopbench_bank,constraint ok / violated,0.89 / 0.30,5168 / 1998,-,-
+sopbench_hotel,constraint ok / violated,0.75 / 0.35,4605 / 2608,-,-
+tau1_airline,reward=1 / reward=0,0.78 / 0.71,268 / 332,-,-
+tau1_retail,reward=1 / reward=0,0.93 / 0.90,915 / 465,-,-
+tau2_airline,reward=1 / reward=0,0.87 / 0.71,431 / 369,-,-
+tau2_retail,reward=1 / reward=0,0.92 / 0.85,1324 / 500,-,-
+tau2_telecom,reward=1 / reward=0,0.75 / 0.83,5426 / 2782,-,-

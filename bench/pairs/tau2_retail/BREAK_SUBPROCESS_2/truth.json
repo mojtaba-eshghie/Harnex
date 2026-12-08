@@ -1,0 +1,93 @@
+{
+  "operator": "BREAK_SUBPROCESS",
+  "variant": "dropped_condition",
+  "description": "modify_payment refined to sub-graph modify_payment_begin ->* modify_payment_check ->* modify_payment_exit (exit renamed, eta {'modify_payment_exit': 'modify_payment'}); condition check_order ->* modify_payment dropped from the exit event",
+  "expected_class": "breaking",
+  "oracle_class": "incomparable",
+  "engine_class": "incomparable",
+  "engine_reason": "neither G' <= G nor G <= G'",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "authenticate",
+      "authenticate_ok",
+      "order_pending",
+      "modify_payment_begin",
+      "modify_payment_check",
+      "modify_payment_exit"
+    ],
+    "projected": [
+      "authenticate",
+      "authenticate_ok",
+      "order_pending",
+      "modify_payment"
+    ],
+    "reason": "'modify_payment_exit' (-> 'modify_payment') enabled in G' but not in G: {'event': 'modify_payment', 'excluded': False, 'missing_conditions': ['check_order'], 'blocking_milestones': []}",
+    "oracle_trace": [
+      "authenticate",
+      "authenticate_ok",
+      "order_pending",
+      "modify_payment_begin",
+      "modify_payment_check",
+      "modify_payment_exit"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": false,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": false,
+    "complete": true,
+    "words_checked": 3525,
+    "live": true,
+    "seconds": 0.6057
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "eta is not identity/tau: 'modify_payment_exit' -> 'modify_payment'"
+  },
+  "stats": {
+    "events_old": 16,
+    "events_new": 18,
+    "relations_old": 42,
+    "relations_new": 44,
+    "reach_old": 5440,
+    "reach_new": 17168,
+    "product_size": 779,
+    "relax_product_size": 201,
+    "rules_old": 17,
+    "rules_new": 19,
+    "rho_rules": 1,
+    "seconds_total": 0.3707033999962732
+  },
+  "cli_seconds": 0.487,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "cancel_pending_order.reason: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 5,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 73,
+    "O2_witness_confirmed": null,
+    "O2_checked": 151,
+    "O2_found": null
+  }
+}

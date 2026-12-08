@@ -1,0 +1,9 @@
+{
+  "name": "sopbench_bank: DRIFT (dropped_rule)",
+  "from": "../../../domains/sopbench_bank/v1",
+  "to": ".",
+  "note": "mapping rule(s) of get_loan dropped",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

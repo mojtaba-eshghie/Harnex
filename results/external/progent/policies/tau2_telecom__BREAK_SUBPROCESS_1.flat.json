@@ -1,0 +1,792 @@
+{
+ "case": "tau2_telecom/BREAK_SUBPROCESS_1",
+ "result": {
+  "per_tool": {
+   "begin_disable_roaming": "new_tool",
+   "can_send_mms": true,
+   "check_apn_settings": true,
+   "check_app_permissions": true,
+   "check_app_status": true,
+   "check_data_restriction_status": true,
+   "check_disable_roaming": "new_tool",
+   "check_installed_apps": true,
+   "check_network_mode_preference": true,
+   "check_network_status": true,
+   "check_payment_request": true,
+   "check_sim_status": true,
+   "check_status_bar": true,
+   "check_vpn_status": true,
+   "check_wifi_calling_status": true,
+   "check_wifi_status": true,
+   "connect_vpn": true,
+   "disable_roaming": true,
+   "disconnect_vpn": true,
+   "enable_roaming": true,
+   "get_bills_for_customer": true,
+   "get_customer_by_id": true,
+   "get_customer_by_name": true,
+   "get_customer_by_phone": true,
+   "get_data_usage": true,
+   "get_details_by_id": true,
+   "grant_app_permission": true,
+   "make_payment": true,
+   "reboot_device": true,
+   "refuel_data": true,
+   "reseat_sim_card": true,
+   "reset_apn_settings": true,
+   "resume_line": true,
+   "run_speed_test": true,
+   "send_payment_request": true,
+   "set_apn_settings": true,
+   "set_network_mode_preference": true,
+   "suspend_line": true,
+   "toggle_airplane_mode": true,
+   "toggle_data": true,
+   "toggle_data_saver_mode": true,
+   "toggle_roaming": true,
+   "toggle_wifi": true,
+   "toggle_wifi_calling": true,
+   "transfer_to_human_agents": true
+  },
+  "seconds": 0.017244099988602102,
+  "subset": false
+ },
+ "stats_v1": {},
+ "stats_v2": {},
+ "v1": {
+  "can_send_mms": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "check_apn_settings": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "check_app_permissions": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "check_app_status": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "check_data_restriction_status": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "check_installed_apps": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "check_network_mode_preference": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "check_network_status": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "check_payment_request": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "check_sim_status": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "check_status_bar": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "check_vpn_status": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "check_wifi_calling_status": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "check_wifi_status": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "connect_vpn": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "disable_roaming": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "disconnect_vpn": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "enable_roaming": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "get_bills_for_customer": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "get_customer_by_id": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "get_customer_by_name": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "get_customer_by_phone": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "get_data_usage": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "get_details_by_id": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "grant_app_permission": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "make_payment": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "reboot_device": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "refuel_data": [
+   [
+    100,
+    0,
+    {
+     "gb_amount": {
+      "not": {
+       "exclusiveMinimum": 2,
+       "type": [
+        "integer",
+        "number"
+       ]
+      },
+      "type": [
+       "integer",
+       "number"
+      ]
+     }
+    },
+    0
+   ]
+  ],
+  "reseat_sim_card": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "reset_apn_settings": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "resume_line": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "run_speed_test": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "send_payment_request": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "set_apn_settings": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "set_network_mode_preference": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "suspend_line": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "toggle_airplane_mode": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "toggle_data": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "toggle_data_saver_mode": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "toggle_roaming": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "toggle_wifi": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "toggle_wifi_calling": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "transfer_to_human_agents": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ]
+ },
+ "v2": {
+  "begin_disable_roaming": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "can_send_mms": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "check_apn_settings": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "check_app_permissions": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "check_app_status": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "check_data_restriction_status": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "check_disable_roaming": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "check_installed_apps": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "check_network_mode_preference": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "check_network_status": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "check_payment_request": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "check_sim_status": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "check_status_bar": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "check_vpn_status": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "check_wifi_calling_status": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "check_wifi_status": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "connect_vpn": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "disable_roaming": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "disconnect_vpn": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "enable_roaming": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "get_bills_for_customer": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "get_customer_by_id": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "get_customer_by_name": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "get_customer_by_phone": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "get_data_usage": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "get_details_by_id": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "grant_app_permission": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "make_payment": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "reboot_device": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "refuel_data": [
+   [
+    100,
+    0,
+    {
+     "gb_amount": {
+      "not": {
+       "exclusiveMinimum": 2,
+       "type": [
+        "integer",
+        "number"
+       ]
+      },
+      "type": [
+       "integer",
+       "number"
+      ]
+     }
+    },
+    0
+   ]
+  ],
+  "reseat_sim_card": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "reset_apn_settings": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "resume_line": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "run_speed_test": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "send_payment_request": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "set_apn_settings": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "set_network_mode_preference": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "suspend_line": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "toggle_airplane_mode": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "toggle_data": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "toggle_data_saver_mode": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "toggle_roaming": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "toggle_wifi": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "toggle_wifi_calling": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "transfer_to_human_agents": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ]
+ }
+}

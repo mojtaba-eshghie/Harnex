@@ -1,0 +1,80 @@
+{
+  "operator": "RELAX",
+  "variant": "condition",
+  "description": "remove condition verify_loyalty -> already_enrolled",
+  "expected_class": "relaxation",
+  "oracle_class": "relaxation",
+  "engine_class": "relaxation",
+  "engine_reason": "G' is strictly more permissive (requires explicit approval)",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "already_enrolled"
+    ],
+    "projected": [
+      "already_enrolled"
+    ],
+    "reason": "'already_enrolled' (-> 'already_enrolled') enabled in G' but not in G: {'event': 'already_enrolled', 'excluded': False, 'missing_conditions': ['verify_loyalty'], 'blocking_milestones': []}",
+    "oracle_trace": [
+      "already_enrolled"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": true,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": true,
+    "complete": true,
+    "words_checked": 7,
+    "live": true,
+    "seconds": 0.86
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "relations among old events changed (added [], removed [('condition', 'verify_loyalty', 'already_enrolled', 0)])"
+  },
+  "stats": {
+    "events_old": 15,
+    "events_new": 15,
+    "relations_old": 30,
+    "relations_new": 29,
+    "reach_old": 3220,
+    "reach_new": 3864,
+    "product_size": 6,
+    "relax_product_size": 3220,
+    "rules_old": 27,
+    "rules_new": 27,
+    "rho_rules": 0,
+    "seconds_total": 0.1114839999936521
+  },
+  "cli_seconds": 0.247,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "process_guest_checkin.identification: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 72,
+    "O2_witness_confirmed": null,
+    "O2_checked": 126,
+    "O2_found": null
+  }
+}

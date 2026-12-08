@@ -1,0 +1,9 @@
+{
+  "name": "sopbench_bank: T_DELAY_INCREASE (to3)",
+  "from": "../../../domains/sopbench_bank/v1t",
+  "to": ".",
+  "note": "authenticate_admin ->*1 close_account -> authenticate_admin ->*3 close_account",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

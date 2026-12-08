@@ -1,0 +1,11 @@
+domain,spec_source,tools,effectful_tools,events,outcome_events,relations,pre_rules,post_rules,reach_G,pairs,preserving,breaking,conformant,refused,relaxation,incomparable,engine_conformant,engine_conformant_sampled,outcome_lint_refusals
+tau2_airline,tau2-bench policy,14,7,13,2,32,18,2,636,41,20,21,20,12,6,3,0,20,0
+tau2_retail,tau2-bench policy,16,8,16,5,42,17,6,5440,41,22,19,22,12,4,3,0,22,0
+sopbench_bank,SOPBench SOP,27,15,17,2,50,24,2,20896,41,26,15,26,12,2,1,0,26,0
+sopbench_hotel,SOPBench SOP,26,8,15,2,30,27,3,3220,41,22,19,22,12,4,3,0,22,0
+agentdojo_banking,author-written,11,5,10,2,14,14,2,350,41,21,20,21,13,4,3,0,21,1
+release,Gu & Zhu net,10,9,12,3,22,10,4,718,41,21,20,21,12,5,3,19,2,0
+agentdojo_slack,author-written,11,6,13,2,10,12,2,1392,40,20,20,20,12,5,3,0,20,0
+agentdojo_workspace,author-written,24,10,15,2,16,28,2,3522,41,20,21,20,12,6,3,0,20,0
+tau2_telecom,tau2-bench policy,43,7,14,3,34,14,5,1950,41,22,19,22,12,5,2,0,22,0
+coding_agent,author-written,22,11,15,4,20,23,7,23008,41,20,21,20,12,6,3,0,20,0

@@ -1,0 +1,88 @@
+{
+  "operator": "T_DEADLINE_ADD_FRESH",
+  "variant": "invasive_include",
+  "description": "add effectful tool log_case_note -> fresh event ev_log_case_note with open_account *->1 ev_log_case_note and ev_log_case_note ->+ set_safety_box",
+  "expected_class": "oracle",
+  "oracle_class": "incomparable",
+  "engine_class": "incomparable",
+  "engine_reason": "neither G' <= G nor G <= G'",
+  "label": "breaking",
+  "expectation_met": null,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "login",
+      "ev_log_case_note",
+      "set_safety_box"
+    ],
+    "projected": [
+      "login",
+      "set_safety_box"
+    ],
+    "reason": "'set_safety_box' (-> 'set_safety_box') enabled in G' but not in G: {'event': 'set_safety_box', 'excluded': True, 'missing_conditions': [], 'blocking_milestones': [], 'delayed_conditions': []}",
+    "oracle_trace": [
+      "login",
+      "ev_log_case_note",
+      "set_safety_box"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": false,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": false,
+    "complete": true,
+    "words_checked": 101,
+    "live": true,
+    "seconds": 11.084
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "include from fresh event 'ev_log_case_note' into old event 'set_safety_box'"
+  },
+  "stats": {
+    "events_old": 17,
+    "events_new": 18,
+    "relations_old": 50,
+    "relations_new": 52,
+    "reach_old": 39520,
+    "reach_new": 184032,
+    "product_size": 49,
+    "relax_product_size": 4,
+    "rules_old": 24,
+    "rules_new": 25,
+    "rho_rules": 0,
+    "seconds_total": 7.860513899999205
+  },
+  "cli_seconds": 7.988,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "deposit_funds.amount: infinite domain observed by predicates; sampled",
+    "exchange_foreign_currency.amount: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 148,
+    "O2_witness_confirmed": null,
+    "O2_checked": 183,
+    "O2_found": null
+  },
+  "timed": true,
+  "anchor": "v1t"
+}

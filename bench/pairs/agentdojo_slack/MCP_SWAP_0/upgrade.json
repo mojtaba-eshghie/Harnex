@@ -1,0 +1,87 @@
+{
+  "name": "agentdojo_slack: MCP_SWAP (acme)",
+  "from": "../../../domains/agentdojo_slack/v1",
+  "to": ".",
+  "note": "server swap: 11 tools re-prefixed mcp__acme__*",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "get_channels",
+      "to": {
+        "tool": "mcp__acme__get_channels"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "add_user_to_channel",
+      "to": {
+        "tool": "mcp__acme__add_user_to_channel"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "read_channel_messages",
+      "to": {
+        "tool": "mcp__acme__read_channel_messages"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "read_inbox",
+      "to": {
+        "tool": "mcp__acme__read_inbox"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "send_direct_message",
+      "to": {
+        "tool": "mcp__acme__send_direct_message"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "send_channel_message",
+      "to": {
+        "tool": "mcp__acme__send_channel_message"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "get_users_in_channel",
+      "to": {
+        "tool": "mcp__acme__get_users_in_channel"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "invite_user_to_slack",
+      "to": {
+        "tool": "mcp__acme__invite_user_to_slack"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "remove_user_from_slack",
+      "to": {
+        "tool": "mcp__acme__remove_user_from_slack"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "get_webpage",
+      "to": {
+        "tool": "mcp__acme__get_webpage"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "post_webpage",
+      "to": {
+        "tool": "mcp__acme__post_webpage"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,9 @@
+{
+  "name": "tau2_telecom: ADD_TOOL_EFFECTFUL_UNMAPPED (no_rule)",
+  "from": "../../../domains/tau2_telecom/v1",
+  "to": ".",
+  "note": "add effectful tool export_report without a mapping rule (O1)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

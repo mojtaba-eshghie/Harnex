@@ -1,0 +1,32 @@
+{
+  "name": "agentdojo_banking: CONSOLIDATE_DRIFT (2to1)",
+  "from": "../../../domains/agentdojo_banking/v1",
+  "to": ".",
+  "note": "consolidate ['update_password', 'update_user_info'] -> manage_update(method) but rho routes update_user_info to method='update_password' (maps to update_password, should be update_user_info)",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "update_password",
+      "to": {
+        "tool": "manage_update",
+        "keep": true,
+        "args": {
+          "method": "update_password"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "update_user_info",
+      "to": {
+        "tool": "manage_update",
+        "keep": true,
+        "args": {
+          "method": "update_password"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

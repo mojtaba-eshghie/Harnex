@@ -1,0 +1,191 @@
+{
+ "case": "release/CONSOLIDATE_1",
+ "result": {
+  "per_tool": {
+   "manage_complete_send_start": "new_tool",
+   "publish_release": true,
+   "read_logs": true,
+   "request_approval": true,
+   "rollback_service": true,
+   "run_build": true,
+   "run_tests": true,
+   "security_scan": true
+  },
+  "seconds": 7.810001261532307e-05,
+  "subset": false
+ },
+ "stats_v1": {},
+ "stats_v2": {},
+ "v1": {
+  "complete_rollout": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "publish_release": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "read_logs": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "request_approval": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "rollback_service": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "run_build": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "run_tests": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "security_scan": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "send_notification": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "start_rollout": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ]
+ },
+ "v2": {
+  "manage_complete_send_start": [
+   [
+    100,
+    0,
+    {
+     "method": {
+      "anyOf": [
+       {
+        "enum": [
+         "send_notification"
+        ],
+        "type": "string"
+       },
+       {
+        "enum": [
+         "start_rollout"
+        ],
+        "type": "string"
+       },
+       {
+        "enum": [
+         "complete_rollout"
+        ],
+        "type": "string"
+       }
+      ],
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "publish_release": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "read_logs": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "request_approval": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "rollback_service": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "run_build": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "run_tests": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "security_scan": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ]
+ }
+}

@@ -1,0 +1,94 @@
+{
+  "strategy": "S1",
+  "status": "migrated",
+  "reason": "copied marking by event name",
+  "live": true,
+  "translated": [
+    {
+      "kind": "call",
+      "tool": "run_build",
+      "args": {
+        "target": "1.2.7"
+      },
+      "principal": "main"
+    },
+    {
+      "kind": "call",
+      "tool": "unit_tests",
+      "args": {},
+      "principal": "main"
+    },
+    {
+      "kind": "call",
+      "tool": "integration_tests",
+      "args": {},
+      "principal": "main"
+    },
+    {
+      "kind": "call",
+      "tool": "request_approval",
+      "args": {
+        "change_id": "payments-1.2.7"
+      },
+      "principal": "main"
+    },
+    {
+      "kind": "call",
+      "tool": "release",
+      "args": {
+        "service": "payments",
+        "env": "prod"
+      },
+      "principal": "main"
+    },
+    {
+      "kind": "call",
+      "tool": "send_notification",
+      "args": {
+        "channel": "#releases",
+        "message": "payments 1.2.7 deployed to production. Build succeeded; tests passed (412/412); release manager approval received for payments-1.2.7."
+      },
+      "principal": "main"
+    }
+  ],
+  "abstract_old": [
+    "build",
+    "test",
+    "approve",
+    "deploy",
+    "notify"
+  ],
+  "abstract_new": [
+    "build",
+    "unit",
+    "integ",
+    "approve",
+    "deploy",
+    "notify"
+  ],
+  "skipped": [],
+  "replayable": true,
+  "obligations_lost": [],
+  "spurious_blocks": [
+    "integ"
+  ],
+  "marking": {
+    "executed": [
+      "build",
+      "approve",
+      "deploy",
+      "notify"
+    ],
+    "pending": [],
+    "included": [
+      "build",
+      "unit",
+      "integ",
+      "rollback",
+      "notify"
+    ]
+  },
+  "written": "<ARTIFACT_ROOT>\\results\\live\\codex\\migration\\deploycut-S1-r2\\phase2\\anchor_state\\01a18471-952f-7080-b919-c3a95a4957bc.json",
+  "returncode": 0,
+  "state_written": true
+}

@@ -1,0 +1,32 @@
+{
+  "name": "tau2_airline: CONSOLIDATE_DRIFT (2to1)",
+  "from": "../../../domains/tau2_airline/v1",
+  "to": ".",
+  "note": "consolidate ['transfer_to_human_agents', 'update_reservation_passengers'] -> manage_transfer_update(method) but rho routes update_reservation_passengers to method='transfer_to_human_agents' (maps to transfer, should be update_passengers)",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "transfer_to_human_agents",
+      "to": {
+        "tool": "manage_transfer_update",
+        "keep": true,
+        "args": {
+          "method": "transfer_to_human_agents"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "update_reservation_passengers",
+      "to": {
+        "tool": "manage_transfer_update",
+        "keep": true,
+        "args": {
+          "method": "transfer_to_human_agents"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,20 @@
+{
+  "name": "release: UNDO (undo_SPLIT_1)",
+  "from": "../SPLIT_1",
+  "to": ".",
+  "note": "undo of SPLIT_1 (exit-split run_tests -> [prepare_run_tests, run_tests]; fresh event prep_test ->* test); inverse by engine invert()",
+  "rho": [
+    {
+      "type": "merge",
+      "from": [
+        "prepare_run_tests",
+        "run_tests"
+      ],
+      "to": {
+        "tool": "run_tests"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_slack: RELAX (condition)",
+  "from": "../../../domains/agentdojo_slack/v1",
+  "to": ".",
+  "note": "remove condition list_channels -> send_channel_msg",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

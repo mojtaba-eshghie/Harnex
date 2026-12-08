@@ -1,0 +1,25 @@
+{
+  "name": "tau2_telecom: BREAK_SUBPROCESS (fresh_includes_old)",
+  "from": "../../../domains/tau2_telecom/v1",
+  "to": ".",
+  "note": "disable_roaming refined to sub-graph disable_roaming_begin ->* disable_roaming_check ->* disable_roaming; disable_roaming_begin ->+ resume_line (fresh includes old)",
+  "rho": [
+    {
+      "type": "split",
+      "from": "disable_roaming",
+      "to": [
+        {
+          "tool": "begin_disable_roaming"
+        },
+        {
+          "tool": "check_disable_roaming"
+        },
+        {
+          "tool": "disable_roaming"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

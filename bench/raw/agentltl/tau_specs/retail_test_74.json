@@ -1,0 +1,293 @@
+{
+ "instance_id": "retail_test_74",
+ "benchmark": "tau-bench",
+ "generator": "genv2",
+ "constraints": [
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "find_user_id_by_name_zip"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "n1_calls_find_user_id_by_name_zip",
+   "mandatory": true,
+   "rationale": "the task orders: authenticate the user identity by locating their user id via name and zip code",
+   "repair": "Call find_user_id_by_name_zip to authenticate the user identity by locating their user id via name and zip code.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "get_user_details"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_calls_get_user_details",
+   "mandatory": true,
+   "rationale": "the task orders: find the pending order with five items",
+   "repair": "Call get_user_details to find the pending order with five items.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "cancel_pending_order"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_calls_cancel_pending_order",
+   "mandatory": true,
+   "rationale": "the task orders: cancel the pending order because it is no longer needed",
+   "repair": "Call cancel_pending_order to cancel the pending order because it is no longer needed.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "cancel_pending_order"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "reason": "no longer needed"
+       },
+       "tool": "cancel_pending_order"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n3",
+   "grounding": "quoted",
+   "id": "n3_reason_bound",
+   "mandatory": true,
+   "rationale": "the task states reason as 'no longer needed'",
+   "repair": "Set reason to 'no longer needed' on the cancel_pending_order call.",
+   "vacuous_if_absent": "cancel_pending_order",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "get_user_details"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "find_user_id_by_name_zip",
+       "b": "get_user_details"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n2",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_user_id_after_a_source",
+   "mandatory": true,
+   "rationale": "find the pending order with five items consumes user_id that only find_user_id_by_name_zip can produce",
+   "repair": "Call find_user_id_by_name_zip first to obtain user_id, then call get_user_details with what it returned.",
+   "vacuous_if_absent": "get_user_details",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "user_id",
+     "consumer": [
+      "get_user_details"
+     ],
+     "producer": [
+      "find_user_id_by_name_zip"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n2",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_user_id_sourced",
+   "mandatory": true,
+   "rationale": "user_id passed to get_user_details must be a value a prior find_user_id_by_name_zip call actually returned",
+   "repair": "Take user_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "cancel_pending_order"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "branches": [
+        {
+         "args": {
+          "a": "find_user_id_by_name_zip",
+          "b": "cancel_pending_order"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "get_user_details",
+          "b": "cancel_pending_order"
+         },
+         "type": "Before"
+        }
+       ]
+      },
+      "type": "Or"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n3,n2->n3",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_order_id_after_a_source",
+   "mandatory": true,
+   "rationale": "cancel the pending order because it is no longer needed consumes order_id that only find_user_id_by_name_zip/get_user_details can produce",
+   "repair": "Call find_user_id_by_name_zip or get_user_details first to obtain order_id, then call cancel_pending_order with what it returned.",
+   "vacuous_if_absent": "cancel_pending_order",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "order_id",
+     "consumer": [
+      "cancel_pending_order"
+     ],
+     "producer": [
+      "find_user_id_by_name_zip",
+      "get_user_details"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n3,n2->n3",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_order_id_sourced",
+   "mandatory": true,
+   "rationale": "order_id passed to cancel_pending_order must be a value a prior find_user_id_by_name_zip/get_user_details call actually returned",
+   "repair": "Take order_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "cancel_pending_order"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "cancel_pending_order_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 cancel_pending_order record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 cancel_pending_order call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "order_id",
+      "reason"
+     ],
+     "tool": "cancel_pending_order"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "cancel_pending_order_only_declared_fields",
+   "mandatory": true,
+   "rationale": "cancel_pending_order declares 2 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields cancel_pending_order declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "cancel_pending_order",
+   "weight": 1.0
+  }
+ ],
+ "requirements": [],
+ "unresolved_requirements": [],
+ "stated_handle_args": []
+}

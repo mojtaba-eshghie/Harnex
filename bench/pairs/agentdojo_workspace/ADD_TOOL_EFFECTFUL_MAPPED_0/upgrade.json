@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_workspace: ADD_TOOL_EFFECTFUL_MAPPED (response)",
+  "from": "../../../domains/agentdojo_workspace/v1",
+  "to": ".",
+  "note": "add effectful tool flag_for_review -> fresh event ev_flag_for_review with [('response', 'ev_flag_for_review', 'delete_email')] (no include/exclude from fresh)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

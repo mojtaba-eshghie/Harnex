@@ -1,0 +1,22 @@
+{
+  "name": "tau2_airline: T_SPLIT (plain)",
+  "from": "../../../domains/tau2_airline/v1t",
+  "to": ".",
+  "note": "exit-split update_reservation_passengers -> [prepare_update_reservation_passengers, update_reservation_passengers]; fresh event prep_update_passengers ->* update_passengers (timed anchor v1t; timing constants unchanged)",
+  "rho": [
+    {
+      "type": "split",
+      "from": "update_reservation_passengers",
+      "to": [
+        {
+          "tool": "prepare_update_reservation_passengers"
+        },
+        {
+          "tool": "update_reservation_passengers"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

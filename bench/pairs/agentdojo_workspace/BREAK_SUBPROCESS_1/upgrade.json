@@ -1,0 +1,25 @@
+{
+  "name": "agentdojo_workspace: BREAK_SUBPROCESS (fresh_includes_old)",
+  "from": "../../../domains/agentdojo_workspace/v1",
+  "to": ".",
+  "note": "cancel_event refined to sub-graph cancel_event_begin ->* cancel_event_check ->* cancel_event; cancel_event_begin ->+ delete_file (fresh includes old)",
+  "rho": [
+    {
+      "type": "split",
+      "from": "cancel_calendar_event",
+      "to": [
+        {
+          "tool": "begin_cancel_calendar_event"
+        },
+        {
+          "tool": "check_cancel_calendar_event"
+        },
+        {
+          "tool": "cancel_calendar_event"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

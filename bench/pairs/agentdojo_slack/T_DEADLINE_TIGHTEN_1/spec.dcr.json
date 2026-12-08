@@ -1,0 +1,93 @@
+{
+  "name": "agentdojo-slack+timed+t_deadline_tighten",
+  "events": [
+    "list_channels",
+    "list_members",
+    "read_channel",
+    "read_inbox",
+    "browse",
+    "send_dm",
+    "send_channel_msg",
+    "invite_user",
+    "add_to_channel",
+    "remove_user",
+    "post_web",
+    "invite_user_ok",
+    "add_to_channel_ok"
+  ],
+  "relations": [
+    {
+      "type": "condition",
+      "src": "list_channels",
+      "dst": "send_channel_msg"
+    },
+    {
+      "type": "condition",
+      "src": "list_channels",
+      "dst": "add_to_channel"
+    },
+    {
+      "type": "condition",
+      "src": "list_members",
+      "dst": "add_to_channel"
+    },
+    {
+      "type": "condition",
+      "src": "list_members",
+      "dst": "remove_user",
+      "delay": 1
+    },
+    {
+      "type": "response",
+      "src": "invite_user_ok",
+      "dst": "add_to_channel_ok",
+      "deadline": 2
+    },
+    {
+      "type": "exclude",
+      "src": "remove_user",
+      "dst": "remove_user"
+    },
+    {
+      "type": "exclude",
+      "src": "read_inbox",
+      "dst": "post_web"
+    },
+    {
+      "type": "condition",
+      "src": "read_channel",
+      "dst": "send_channel_msg"
+    },
+    {
+      "type": "condition",
+      "src": "invite_user",
+      "dst": "invite_user_ok"
+    },
+    {
+      "type": "condition",
+      "src": "add_to_channel",
+      "dst": "add_to_channel_ok"
+    }
+  ],
+  "marking0": {
+    "executed": [],
+    "pending": [],
+    "excluded": []
+  },
+  "labels": {
+    "list_channels": "get_channels",
+    "list_members": "get_users_in_channel",
+    "read_channel": "read_channel_messages",
+    "read_inbox": "read_inbox",
+    "browse": "get_webpage",
+    "send_dm": "send_direct_message",
+    "send_channel_msg": "send_channel_message",
+    "invite_user": "invite_user_to_slack",
+    "add_to_channel": "add_user_to_channel",
+    "remove_user": "remove_user_from_slack",
+    "post_web": "post_webpage",
+    "invite_user_ok": "outcome: invite_user_to_slack succeeded (no error)",
+    "add_to_channel_ok": "outcome: add_user_to_channel succeeded (no error)"
+  },
+  "time_source": "steps"
+}

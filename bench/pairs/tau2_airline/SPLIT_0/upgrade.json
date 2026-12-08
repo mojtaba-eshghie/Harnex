@@ -1,0 +1,22 @@
+{
+  "name": "tau2_airline: SPLIT (plain)",
+  "from": "../../../domains/tau2_airline/v1",
+  "to": ".",
+  "note": "exit-split cancel_reservation -> [prepare_cancel_reservation, cancel_reservation]; fresh event prep_cancel ->* cancel",
+  "rho": [
+    {
+      "type": "split",
+      "from": "cancel_reservation",
+      "to": [
+        {
+          "tool": "prepare_cancel_reservation"
+        },
+        {
+          "tool": "cancel_reservation"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

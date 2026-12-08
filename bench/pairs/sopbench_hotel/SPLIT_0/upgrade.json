@@ -1,0 +1,22 @@
+{
+  "name": "sopbench_hotel: SPLIT (plain)",
+  "from": "../../../domains/sopbench_hotel/v1",
+  "to": ".",
+  "note": "exit-split register_loyalty_member -> [prepare_register_loyalty_member, register_loyalty_member]; fresh event prep_register_loyalty ->* register_loyalty",
+  "rho": [
+    {
+      "type": "split",
+      "from": "register_loyalty_member",
+      "to": [
+        {
+          "tool": "prepare_register_loyalty_member"
+        },
+        {
+          "tool": "register_loyalty_member"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

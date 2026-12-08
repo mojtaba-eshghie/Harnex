@@ -1,0 +1,81 @@
+{
+  "operator": "T_DEADLINE_ADD_FRESH",
+  "variant": "invasive_exclude",
+  "description": "add effectful tool create_ticket -> fresh event ev_create_ticket with update_user_info *->2 ev_create_ticket and ev_create_ticket ->% send_money_failed",
+  "expected_class": "oracle",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "outcome lint: outcome event 'send_money_failed' of ['send_money'] not always enabled after 'send_money' in G' (witness ['review_account', 'ev_create_ticket', 'tick', 'send_money'])",
+  "label": "breaking",
+  "expectation_met": null,
+  "witness_trace": null,
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 33922,
+    "live": true,
+    "seconds": 1.0227
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "exclude from fresh event 'ev_create_ticket' into old event 'send_money_failed'"
+  },
+  "stats": {
+    "events_old": 10,
+    "events_new": 11,
+    "relations_old": 14,
+    "relations_new": 16,
+    "reach_old": 847,
+    "reach_new": 3619,
+    "product_size": 3619,
+    "relax_product_size": null,
+    "rules_old": 14,
+    "rules_new": 15,
+    "rho_rules": 0,
+    "seconds_total": 0.15163740003481507
+  },
+  "cli_seconds": 0.287,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "schedule_transaction.recipient: infinite domain observed by predicates; sampled",
+    "send_money.recipient: infinite domain observed by predicates; sampled",
+    "update_scheduled_transaction.recipient: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [
+      [
+        "send_money",
+        "send_money_failed"
+      ]
+    ],
+    "oracle": [
+      [
+        "send_money",
+        "send_money_failed"
+      ]
+    ],
+    "pairs": 2,
+    "ok": false,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 195,
+    "O2_witness_confirmed": null,
+    "O2_checked": 1736,
+    "O2_found": null
+  },
+  "timed": true,
+  "anchor": "v1t"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "sopbench_bank: BREAK_SUBPROCESS (dropped_condition)",
+  "from": "../../../domains/sopbench_bank/v1",
+  "to": ".",
+  "note": "get_loan refined to sub-graph get_loan_begin ->* get_loan_check ->* get_loan_exit (exit renamed, eta {'get_loan_exit': 'get_loan'}); condition login ->* get_loan dropped from the exit event",
+  "rho": [
+    {
+      "type": "split",
+      "from": "get_loan",
+      "to": [
+        {
+          "tool": "begin_get_loan"
+        },
+        {
+          "tool": "check_get_loan"
+        },
+        {
+          "tool": "get_loan"
+        }
+      ]
+    }
+  ],
+  "eta": {
+    "get_loan_exit": "get_loan"
+  },
+  "require_liveness": true
+}

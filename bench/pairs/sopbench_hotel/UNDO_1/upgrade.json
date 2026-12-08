@@ -1,0 +1,17 @@
+{
+  "name": "sopbench_hotel: UNDO (undo_RENAME_0)",
+  "from": "../RENAME_0",
+  "to": ".",
+  "note": "undo of RENAME_0 (rename tool internal_valid_room_change_reason -> reason_change_room_valid_internal); inverse by engine invert()",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "reason_change_room_valid_internal",
+      "to": {
+        "tool": "internal_valid_room_change_reason"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,80 @@
+{
+  "operator": "RELAX",
+  "variant": "condition",
+  "description": "remove condition list_members -> remove_user",
+  "expected_class": "relaxation",
+  "oracle_class": "relaxation",
+  "engine_class": "relaxation",
+  "engine_reason": "G' is strictly more permissive (requires explicit approval)",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "remove_user"
+    ],
+    "projected": [
+      "remove_user"
+    ],
+    "reason": "'remove_user' (-> 'remove_user') enabled in G' but not in G: {'event': 'remove_user', 'excluded': False, 'missing_conditions': ['list_members'], 'blocking_milestones': []}",
+    "oracle_trace": [
+      "remove_user"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": true,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": true,
+    "complete": true,
+    "words_checked": 9,
+    "live": true,
+    "seconds": 0.1959
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "relations among old events changed (added [], removed [('condition', 'list_members', 'remove_user', 0)])"
+  },
+  "stats": {
+    "events_old": 13,
+    "events_new": 13,
+    "relations_old": 10,
+    "relations_new": 9,
+    "reach_old": 1392,
+    "reach_new": 1632,
+    "product_size": 8,
+    "relax_product_size": 1392,
+    "rules_old": 12,
+    "rules_new": 12,
+    "rho_rules": 0,
+    "seconds_total": 0.03993070003343746
+  },
+  "cli_seconds": 0.144,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "invite_user_to_slack.user_email: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 69,
+    "O2_witness_confirmed": null,
+    "O2_checked": 854,
+    "O2_found": null
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "tau2_retail: MERGE (seq)",
+  "from": "../../../domains/tau2_retail/v1",
+  "to": ".",
+  "note": "merge contiguous [calculate, return_delivered_order_items] -> return_delivered_order_items_checked (return_delivered_order_items removed)",
+  "rho": [
+    {
+      "type": "merge",
+      "from": [
+        "calculate",
+        "return_delivered_order_items"
+      ],
+      "to": {
+        "tool": "return_delivered_order_items_checked"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

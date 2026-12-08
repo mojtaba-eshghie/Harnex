@@ -1,0 +1,9 @@
+{
+  "name": "coding_agent: INVASIVE_ADD (exclude)",
+  "from": "../../../domains/coding_agent/v1",
+  "to": ".",
+  "note": "add effectful tool mcp__github__flag_for_review -> fresh event ev_flag_for_review with ev_flag_for_review ->% open_pr",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

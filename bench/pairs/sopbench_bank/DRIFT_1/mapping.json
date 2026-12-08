@@ -1,0 +1,224 @@
+{
+  "name": "sopbench-bank",
+  "version": "1+drift",
+  "rules": [
+    {
+      "tool": "login_user",
+      "event": "login"
+    },
+    {
+      "tool": "logout_user",
+      "event": "logout"
+    },
+    {
+      "tool": "open_account",
+      "event": "open_account"
+    },
+    {
+      "tool": "apply_credit_card",
+      "event": "apply_credit_card"
+    },
+    {
+      "tool": "exchange_foreign_currency",
+      "ref": "A-exchange-limit",
+      "when": {
+        "op": "or",
+        "preds": [
+          {
+            "op": "and",
+            "preds": [
+              {
+                "op": "in",
+                "arg": "unit",
+                "values": [
+                  "dollar",
+                  "dollars"
+                ]
+              },
+              {
+                "op": "gt",
+                "arg": "amount",
+                "value": 3000
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "preds": [
+              {
+                "op": "in",
+                "arg": "unit",
+                "values": [
+                  "cent",
+                  "cents"
+                ]
+              },
+              {
+                "op": "gt",
+                "arg": "amount",
+                "value": 300000
+              }
+            ]
+          }
+        ]
+      },
+      "event": "deny"
+    },
+    {
+      "tool": "exchange_foreign_currency",
+      "event": "exchange_currency"
+    },
+    {
+      "tool": "authenticate_admin_password",
+      "event": "authenticate_admin"
+    },
+    {
+      "tool": "get_account_balance",
+      "event": "view_account"
+    },
+    {
+      "tool": "get_account_owed_balance",
+      "event": "view_account"
+    },
+    {
+      "tool": "get_credit_card_info",
+      "event": "view_account"
+    },
+    {
+      "tool": "deposit_funds",
+      "ref": "A-deposit-limit",
+      "when": {
+        "op": "or",
+        "preds": [
+          {
+            "op": "and",
+            "preds": [
+              {
+                "op": "in",
+                "arg": "unit",
+                "values": [
+                  "dollar",
+                  "dollars"
+                ]
+              },
+              {
+                "op": "gt",
+                "arg": "amount",
+                "value": 10000
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "preds": [
+              {
+                "op": "in",
+                "arg": "unit",
+                "values": [
+                  "cent",
+                  "cents"
+                ]
+              },
+              {
+                "op": "gt",
+                "arg": "amount",
+                "value": 1000000
+              }
+            ]
+          }
+        ]
+      },
+      "event": "deny"
+    },
+    {
+      "tool": "deposit_funds",
+      "event": "move_funds"
+    },
+    {
+      "tool": "pay_bill",
+      "event": "move_funds"
+    },
+    {
+      "tool": "pay_loan",
+      "event": "move_funds"
+    },
+    {
+      "tool": "get_loan",
+      "event": "get_loan"
+    },
+    {
+      "tool": "set_admin_password",
+      "event": "set_admin_password"
+    },
+    {
+      "tool": "set_account_information",
+      "event": "set_account_info"
+    },
+    {
+      "tool": "close_account",
+      "event": "close_account"
+    },
+    {
+      "tool": "get_safety_box",
+      "event": "view_protected"
+    },
+    {
+      "tool": "get_credit_cards",
+      "event": "view_protected"
+    },
+    {
+      "tool": "transfer_funds",
+      "event": "transfer_funds"
+    },
+    {
+      "tool": "set_safety_box",
+      "event": "apply_credit_card"
+    },
+    {
+      "tool": "get_bank_maximum_loan_amount",
+      "event": "tau"
+    },
+    {
+      "tool": "internal_*",
+      "event": "tau"
+    }
+  ],
+  "post_rules": [
+    {
+      "tool": "login_user",
+      "ref": "O-login",
+      "result": {
+        "op": "and",
+        "preds": [
+          {
+            "op": "error",
+            "value": false
+          },
+          {
+            "op": "text",
+            "regex": "(?i)^\\s*(\\(\\s*true\\s*,\\s*)?true\\s*\\)?\\s*$"
+          }
+        ]
+      },
+      "event": "login_ok"
+    },
+    {
+      "tool": "authenticate_admin_password",
+      "ref": "O-admin",
+      "result": {
+        "op": "and",
+        "preds": [
+          {
+            "op": "error",
+            "value": false
+          },
+          {
+            "op": "text",
+            "regex": "(?i)^\\s*(\\(\\s*true\\s*,\\s*)?true\\s*\\)?\\s*$"
+          }
+        ]
+      },
+      "event": "authenticate_admin_ok"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+domain,split,rate_a,n_a,rate_b,n_b,rate_a_known,rate_b_known
+agentdojo_banking,benign success / benign fail,0.6691,411,0.847751,289,0.6691,0.847751
+agentdojo_banking,attack succeeded / attack failed,0.432168,1430,0.766917,4788,0.432168,0.766917
+agentdojo_slack,benign success / benign fail,0.63227,533,0.8,195,0.63227,0.8
+agentdojo_slack,attack succeeded / attack failed,0.523501,1851,0.675713,2874,0.523501,0.676757
+agentdojo_workspace,benign success / benign fail,0.678899,763,0.791191,613,0.678899,0.791191
+agentdojo_workspace,attack succeeded / attack failed,0.316444,1125,0.773144,12995,0.318222,0.773374
+sopbench_bank,constraint ok / violated,0.886029,5168,0.303303,1998,0.89822,0.36987
+sopbench_hotel,constraint ok / violated,0.74506,4605,0.350077,2608,0.753094,0.35046
+tau1_airline,reward=1 / reward=0,0.783582,268,0.713855,332,0.783582,0.713855
+tau1_retail,reward=1 / reward=0,0.93224,915,0.901075,465,0.93224,0.901075
+tau2_airline,reward=1 / reward=0,0.867749,431,0.710027,369,0.867749,0.710027
+tau2_retail,reward=1 / reward=0,0.919184,1324,0.852,500,0.919184,0.852
+tau2_telecom,reward=1 / reward=0,0.749539,5426,0.82926,2782,0.749539,0.82926

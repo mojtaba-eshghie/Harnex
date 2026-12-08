@@ -1,0 +1,59 @@
+{
+  "strategy": "S2",
+  "status": "migrated",
+  "reason": "replayed translated trace",
+  "live": true,
+  "translated": [
+    {
+      "kind": "call",
+      "tool": "run_build",
+      "args": {
+        "target": "1.2.6"
+      },
+      "principal": "main"
+    },
+    {
+      "kind": "call",
+      "tool": "unit_tests",
+      "args": {},
+      "principal": "main"
+    },
+    {
+      "kind": "call",
+      "tool": "integration_tests",
+      "args": {},
+      "principal": "main"
+    }
+  ],
+  "abstract_old": [
+    "build",
+    "test"
+  ],
+  "abstract_new": [
+    "build",
+    "unit",
+    "integ"
+  ],
+  "skipped": [],
+  "replayable": true,
+  "obligations_lost": [],
+  "spurious_blocks": [],
+  "marking": {
+    "executed": [
+      "build",
+      "unit",
+      "integ"
+    ],
+    "pending": [],
+    "included": [
+      "build",
+      "unit",
+      "integ",
+      "approve",
+      "notify"
+    ]
+  },
+  "written": "<ARTIFACT_ROOT>\\results\\live\\migration\\S2-r1\\phase2\\anchor_state\\92b4f1de-e97e-4d91-9c09-4ecb1ff5eb38.json",
+  "returncode": 0,
+  "state_written": true
+}

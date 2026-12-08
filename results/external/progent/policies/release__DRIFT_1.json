@@ -1,0 +1,289 @@
+{
+ "case": "release/DRIFT_1",
+ "result": {
+  "per_tool": {
+   "complete_rollout": true,
+   "publish_release": true,
+   "read_logs": true,
+   "request_approval": true,
+   "rollback_service": true,
+   "run_build": true,
+   "run_tests": true,
+   "security_scan": true,
+   "send_notification": true,
+   "start_rollout": true
+  },
+  "seconds": 0.1694772999617271,
+  "subset": true
+ },
+ "stats_v1": {
+  "readonly_tools": 1
+ },
+ "stats_v2": {
+  "readonly_tools": 1
+ },
+ "v1": {
+  "complete_rollout": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "publish_release": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "read_logs": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main|reviewer(?:#[0-9]+)?)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "request_approval": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main|reviewer(?:#[0-9]+)?)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "rollback_service": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "run_build": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "run_tests": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "security_scan": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "send_notification": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "start_rollout": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ]
+ },
+ "v2": {
+  "complete_rollout": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "publish_release": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "read_logs": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main|reviewer(?:#[0-9]+)?)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "request_approval": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main|reviewer(?:#[0-9]+)?)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "rollback_service": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "run_build": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "run_tests": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "security_scan": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "send_notification": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "start_rollout": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ]
+ }
+}

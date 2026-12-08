@@ -1,0 +1,93 @@
+{
+  "duration_api_ms": 5411,
+  "stop_reason": "tool_use",
+  "session_id": "ebe5eb9c-c138-418d-a42c-4d278831e36a",
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 1197,
+    "cache_read_input_tokens": 27216,
+    "output_tokens": 367,
+    "output_tokens_details": {
+      "thinking_tokens": 153
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1197,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 57,
+        "cache_read_input_tokens": 7192,
+        "cache_creation_input_tokens": 126,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 126
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 1225,
+      "outputTokens": 482,
+      "cacheReadInputTokens": 27216,
+      "cacheCreationInputTokens": 1197,
+      "webSearchRequests": 0,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 247,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "max_turns",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "extra_usage_disabled",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": true,
+  "num_turns": 5,
+  "subtype": "error_max_turns",
+  "errors": [
+    "Reached maximum number of turns (4)"
+  ],
+  "type": "result",
+  "duration_ms": 4662,
+  "uuid": "0bd27a7c-9bdb-4ce0-8cde-dcb935881b56",
+  "queued_turn_count": 0,
+  "result_index": 0
+}

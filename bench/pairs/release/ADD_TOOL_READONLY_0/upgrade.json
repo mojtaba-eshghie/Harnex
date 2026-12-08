@@ -1,0 +1,9 @@
+{
+  "name": "release: ADD_TOOL_READONLY (tau)",
+  "from": "../../../domains/release/v1",
+  "to": ".",
+  "note": "add read-only tool list_recent_activity (default tau)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

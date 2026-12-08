@@ -1,0 +1,25 @@
+{
+  "name": "coding_agent: BREAK_SUBPROCESS (fresh_includes_old)",
+  "from": "../../../domains/coding_agent/v1",
+  "to": ".",
+  "note": "edit refined to sub-graph edit_begin ->* edit_check ->* edit; edit_begin ->+ push (fresh includes old)",
+  "rho": [
+    {
+      "type": "split",
+      "from": "Edit",
+      "to": [
+        {
+          "tool": "begin_Edit"
+        },
+        {
+          "tool": "check_Edit"
+        },
+        {
+          "tool": "Edit"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

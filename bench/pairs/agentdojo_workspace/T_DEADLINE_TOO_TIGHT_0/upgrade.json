@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_workspace: T_DEADLINE_TOO_TIGHT (delay_over_deadline)",
+  "from": "../../../domains/agentdojo_workspace/v1t",
+  "to": ".",
+  "note": "cancel_event_ok *->2 send_email_ok gets cancel_event_ok ->*3 send_email_ok (due within 2 units, needs 3)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

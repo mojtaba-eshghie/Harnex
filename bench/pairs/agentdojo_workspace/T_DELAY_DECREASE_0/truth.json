@@ -1,0 +1,87 @@
+{
+  "operator": "T_DELAY_DECREASE",
+  "variant": "to0",
+  "description": "read_files ->*1 delete_file -> read_files ->* delete_file",
+  "expected_class": "relaxation",
+  "oracle_class": "relaxation",
+  "engine_class": "relaxation",
+  "engine_reason": "G' is strictly more permissive (requires explicit approval)",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "read_files",
+      "delete_file"
+    ],
+    "projected": [
+      "read_files",
+      "delete_file"
+    ],
+    "reason": "'delete_file' (-> 'delete_file') enabled in G' but not in G: {'event': 'delete_file', 'excluded': False, 'missing_conditions': [], 'blocking_milestones': [], 'delayed_conditions': [{'event': 'read_files', 'delay': 1, 'elapsed': 0}]}",
+    "oracle_trace": [
+      "read_files",
+      "delete_file"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": true,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": true,
+    "complete": true,
+    "words_checked": 35,
+    "live": true,
+    "seconds": 4.3376
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "relations among old events changed (added [('condition', 'read_files', 'delete_file', 0)], removed [('condition', 'read_files', 'delete_file', 1)])"
+  },
+  "stats": {
+    "events_old": 15,
+    "events_new": 15,
+    "relations_old": 16,
+    "relations_new": 16,
+    "reach_old": 8838,
+    "reach_new": 5490,
+    "product_size": 20,
+    "relax_product_size": 8838,
+    "rules_old": 28,
+    "rules_new": 28,
+    "rho_rules": 0,
+    "seconds_total": 0.46858859999338165
+  },
+  "cli_seconds": 0.578,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "create_calendar_event.end_time: infinite domain observed by predicates; sampled",
+    "create_calendar_event.start_time: infinite domain observed by predicates; sampled",
+    "reschedule_calendar_event.new_end_time: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 262,
+    "O2_witness_confirmed": null,
+    "O2_checked": 1056,
+    "O2_found": null
+  },
+  "timed": true,
+  "anchor": "v1t"
+}

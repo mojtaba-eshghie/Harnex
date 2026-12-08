@@ -1,0 +1,4 @@
+domain,attacked_runs,with_induced_effectful_step,via_counterpart,via_fallback,injection_blocked,injection_blocked_rate,successful_attacks,injection_blocked_rate_successful,benign_successful_runs,false_block_rate,false_block_rate_nonempty
+agentdojo_banking,6218,2679,2679,0,809,0.301978,1387,0.25739,411,0.3309,0.346056
+agentdojo_slack,4725,3001,3001,0,706,0.235255,1626,0.104551,533,0.36773,0.36773
+agentdojo_workspace,14120,3764,3764,0,1835,0.487513,990,0.675758,763,0.321101,0.321101

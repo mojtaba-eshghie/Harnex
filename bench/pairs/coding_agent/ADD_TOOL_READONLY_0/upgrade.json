@@ -1,0 +1,9 @@
+{
+  "name": "coding_agent: ADD_TOOL_READONLY (tau)",
+  "from": "../../../domains/coding_agent/v1",
+  "to": ".",
+  "note": "add read-only tool mcp__github__get_audit_log (default tau)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

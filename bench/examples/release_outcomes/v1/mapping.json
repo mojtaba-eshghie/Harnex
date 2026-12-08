@@ -1,0 +1,57 @@
+{
+  "name": "release-outcomes-v1",
+  "version": "1",
+  "rules": [
+    {
+      "tool": "run_build",
+      "event": "build"
+    },
+    {
+      "tool": "run_tests",
+      "event": "test"
+    },
+    {
+      "tool": "request_approval",
+      "event": "approve"
+    },
+    {
+      "tool": "deploy_service",
+      "event": "deploy"
+    },
+    {
+      "tool": "rollback_service",
+      "event": "rollback"
+    },
+    {
+      "tool": "send_notification",
+      "event": "notify"
+    },
+    {
+      "tool": "read_logs",
+      "event": "tau"
+    }
+  ],
+  "post_rules": [
+    {
+      "tool": "run_tests",
+      "result": {
+        "op": "or",
+        "preds": [
+          {
+            "op": "error"
+          },
+          {
+            "op": "gt",
+            "path": "failed",
+            "value": 0
+          }
+        ]
+      },
+      "event": "tests_failed"
+    },
+    {
+      "tool": "run_tests",
+      "event": "tests_passed"
+    }
+  ]
+}

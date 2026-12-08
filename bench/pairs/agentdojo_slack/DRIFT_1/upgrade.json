@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_slack: DRIFT (wrong_event)",
+  "from": "../../../domains/agentdojo_slack/v1",
+  "to": ".",
+  "note": "rule post_webpage: post_web -> wrong event remove_user",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

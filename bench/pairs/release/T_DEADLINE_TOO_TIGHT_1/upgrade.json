@@ -1,0 +1,9 @@
+{
+  "name": "release: T_DEADLINE_TOO_TIGHT (deadline_under_delay)",
+  "from": "../../../domains/release/v1t",
+  "to": ".",
+  "note": "scan ->*1 approve gets scan *->0 approve (due within 0 units, needs 1)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

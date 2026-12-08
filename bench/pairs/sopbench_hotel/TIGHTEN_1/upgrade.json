@@ -1,0 +1,9 @@
+{
+  "name": "sopbench_hotel: TIGHTEN (response)",
+  "from": "../../../domains/sopbench_hotel/v1",
+  "to": ".",
+  "note": "add response validate_request -> book",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

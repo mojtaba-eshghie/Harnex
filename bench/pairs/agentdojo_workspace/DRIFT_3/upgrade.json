@@ -1,0 +1,17 @@
+{
+  "name": "agentdojo_workspace: DRIFT (stale_name)",
+  "from": "../../../domains/agentdojo_workspace/v1",
+  "to": ".",
+  "note": "tool renamed delete_file -> file_delete in harness and rho, mapping still uses delete_file",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "delete_file",
+      "to": {
+        "tool": "file_delete"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

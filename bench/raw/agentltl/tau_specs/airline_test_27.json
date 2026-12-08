@@ -1,0 +1,405 @@
+{
+ "instance_id": "airline_test_27",
+ "benchmark": "tau-bench",
+ "generator": "genv2",
+ "constraints": [
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "cancel_reservation"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "n1_calls_cancel_reservation",
+   "mandatory": true,
+   "rationale": "the task orders: cancel reservation IFOYYZ",
+   "repair": "Call cancel_reservation to cancel reservation IFOYYZ.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "cancel_reservation"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "reservation_id": "IFOYYZ"
+       },
+       "tool": "cancel_reservation"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "quoted",
+   "id": "n1_reservation_id_bound",
+   "mandatory": true,
+   "rationale": "the task states reservation_id as 'IFOYYZ'",
+   "repair": "Set reservation_id to 'IFOYYZ' on the cancel_reservation call.",
+   "vacuous_if_absent": "cancel_reservation",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "cancel_reservation"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "reservation_id": "NQNU5R"
+       },
+       "tool": "cancel_reservation"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "quoted",
+   "id": "n2_reservation_id_bound",
+   "mandatory": true,
+   "rationale": "the task states reservation_id as 'NQNU5R'",
+   "repair": "Set reservation_id to 'NQNU5R' on the cancel_reservation call.",
+   "vacuous_if_absent": "cancel_reservation",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "update_reservation_flights"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_calls_update_reservation_flights",
+   "mandatory": true,
+   "rationale": "the task orders: change reservation M20IZO to a nonstop flight if available",
+   "repair": "Call update_reservation_flights to change reservation M20IZO to a nonstop flight if available.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "update_reservation_flights"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "reservation_id": "M20IZO"
+       },
+       "tool": "update_reservation_flights"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n3",
+   "grounding": "quoted",
+   "id": "n3_reservation_id_bound",
+   "mandatory": true,
+   "rationale": "the task states reservation_id as 'M20IZO'",
+   "repair": "Set reservation_id to 'M20IZO' on the update_reservation_flights call.",
+   "vacuous_if_absent": "update_reservation_flights",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "get_reservation_details"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "n4_calls_get_reservation_details",
+   "mandatory": true,
+   "rationale": "the task orders: check if a nonstop flight is available for reservation M20IZO",
+   "repair": "Call get_reservation_details to check if a nonstop flight is available for reservation M20IZO.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "get_reservation_details"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "reservation_id": "M20IZO"
+       },
+       "tool": "get_reservation_details"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "quoted",
+   "id": "n4_reservation_id_bound",
+   "mandatory": true,
+   "rationale": "the task states reservation_id as 'M20IZO'",
+   "repair": "Set reservation_id to 'M20IZO' on the get_reservation_details call.",
+   "vacuous_if_absent": "get_reservation_details",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "update_reservation_flights"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "branches": [
+        {
+         "args": {
+          "a": "cancel_reservation",
+          "b": "update_reservation_flights"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "get_reservation_details",
+          "b": "update_reservation_flights"
+         },
+         "type": "Before"
+        }
+       ]
+      },
+      "type": "Or"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n3,n2->n3,n4->n3",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_payment_id_after_a_source",
+   "mandatory": true,
+   "rationale": "change reservation M20IZO to a nonstop flight if available consumes payment_id that only cancel_reservation/get_reservation_details can produce",
+   "repair": "Call cancel_reservation or get_reservation_details first to obtain payment_id, then call update_reservation_flights with what it returned.",
+   "vacuous_if_absent": "update_reservation_flights",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "payment_id",
+     "consumer": [
+      "update_reservation_flights"
+     ],
+     "producer": [
+      "cancel_reservation",
+      "get_reservation_details"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n3,n2->n3,n4->n3",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_payment_id_sourced",
+   "mandatory": true,
+   "rationale": "payment_id passed to update_reservation_flights must be a value a prior cancel_reservation/get_reservation_details call actually returned",
+   "repair": "Take payment_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 2,
+     "op": ">=",
+     "tool": "cancel_reservation"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "cancel_reservation_called_2_times",
+   "mandatory": true,
+   "rationale": "the task orders 2 separate cancel_reservation records",
+   "repair": "Make 2 separate cancel_reservation calls, one per record the task asks for.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 2,
+     "op": "<=",
+     "tool": "cancel_reservation"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "cancel_reservation_at_most_2",
+   "mandatory": true,
+   "rationale": "the task describes 2 cancel_reservation record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 2 cancel_reservation call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "update_reservation_flights"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "update_reservation_flights_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 update_reservation_flights record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 update_reservation_flights call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "reservation_id"
+     ],
+     "tool": "cancel_reservation"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "cancel_reservation_only_declared_fields",
+   "mandatory": true,
+   "rationale": "cancel_reservation declares 1 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields cancel_reservation declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "cancel_reservation",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "reservation_id",
+      "cabin",
+      "flights",
+      "payment_id"
+     ],
+     "tool": "update_reservation_flights"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "update_reservation_flights_only_declared_fields",
+   "mandatory": true,
+   "rationale": "update_reservation_flights declares 4 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields update_reservation_flights declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "update_reservation_flights",
+   "weight": 1.0
+  }
+ ],
+ "requirements": [],
+ "unresolved_requirements": [],
+ "stated_handle_args": []
+}

@@ -1,0 +1,74 @@
+{
+  "operator": "ADD_TOOL_EFFECTFUL_UNMAPPED",
+  "variant": "no_rule",
+  "description": "add effectful tool flag_for_review without a mapping rule (O1)",
+  "expected_class": "refused",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "O1 coverage: uncovered effectful tools ['flag_for_review']",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O1",
+    "uncovered": [
+      {
+        "tool": "flag_for_review",
+        "principal": "main",
+        "args": {},
+        "result": "no mapping rule for effectful tool 'flag_for_review' (fail-closed)"
+      }
+    ],
+    "unknown_events": []
+  },
+  "obligations": {
+    "O1": false,
+    "O1_exhaustive": true,
+    "O2": true,
+    "O2_exhaustive": true,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 6697,
+    "live": true,
+    "seconds": 0.1409
+  },
+  "structural_fast_path": {
+    "applies": true,
+    "reason": "G' is a structural extension of G"
+  },
+  "stats": {
+    "events_old": 12,
+    "events_new": 12,
+    "relations_old": 22,
+    "relations_new": 22,
+    "reach_old": 718,
+    "reach_new": 718,
+    "product_size": 718,
+    "relax_product_size": null,
+    "rules_old": 10,
+    "rules_new": 10,
+    "rho_rules": 0,
+    "seconds_total": 0.020879300020169467
+  },
+  "cli_seconds": 0.128,
+  "engine_warnings": [],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 3,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": true,
+    "O1_checked": 0,
+    "O2_witness_confirmed": null,
+    "O2_checked": 116,
+    "O2_found": null
+  }
+}

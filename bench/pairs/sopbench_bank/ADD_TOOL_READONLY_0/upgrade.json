@@ -1,0 +1,9 @@
+{
+  "name": "sopbench_bank: ADD_TOOL_READONLY (tau)",
+  "from": "../../../domains/sopbench_bank/v1",
+  "to": ".",
+  "note": "add read-only tool get_session_summary (default tau)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

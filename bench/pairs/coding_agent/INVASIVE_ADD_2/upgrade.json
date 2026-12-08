@@ -1,0 +1,9 @@
+{
+  "name": "coding_agent: INVASIVE_ADD (exclude)",
+  "from": "../../../domains/coding_agent/v1",
+  "to": ".",
+  "note": "add effectful tool mcp__github__export_report -> fresh event ev_export_report with ev_export_report ->% create_branch",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,27 @@
+{
+  "name": "release: BREAK_SUBPROCESS (dropped_condition)",
+  "from": "../../../domains/release/v1",
+  "to": ".",
+  "note": "approve refined to sub-graph approve_begin ->* approve_check ->* approve_exit (exit renamed, eta {'approve_exit': 'approve'}); condition tests_passed ->* approve dropped from the exit event",
+  "rho": [
+    {
+      "type": "split",
+      "from": "request_approval",
+      "to": [
+        {
+          "tool": "begin_request_approval"
+        },
+        {
+          "tool": "check_request_approval"
+        },
+        {
+          "tool": "request_approval"
+        }
+      ]
+    }
+  ],
+  "eta": {
+    "approve_exit": "approve"
+  },
+  "require_liveness": true
+}

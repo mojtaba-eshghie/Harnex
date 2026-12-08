@@ -1,0 +1,22 @@
+{
+  "name": "coding_agent: SPLIT (rearm)",
+  "from": "../../../domains/coding_agent/v1",
+  "to": ".",
+  "note": "exit-split Edit -> [prepare_Edit, Edit]; fresh event prep_edit ->* edit",
+  "rho": [
+    {
+      "type": "split",
+      "from": "Edit",
+      "to": [
+        {
+          "tool": "prepare_Edit"
+        },
+        {
+          "tool": "Edit"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,22 @@
+{
+  "name": "sopbench_bank: SPLIT (plain)",
+  "from": "../../../domains/sopbench_bank/v1",
+  "to": ".",
+  "note": "exit-split pay_loan -> [prepare_pay_loan, pay_loan]; fresh event prep_move_funds ->* move_funds",
+  "rho": [
+    {
+      "type": "split",
+      "from": "pay_loan",
+      "to": [
+        {
+          "tool": "prepare_pay_loan"
+        },
+        {
+          "tool": "pay_loan"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

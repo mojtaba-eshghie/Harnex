@@ -1,0 +1,109 @@
+{
+  "name": "release-outcomes-v1",
+  "events": [
+    "build",
+    "test",
+    "tests_passed",
+    "tests_failed",
+    "approve",
+    "deploy",
+    "rollback",
+    "notify"
+  ],
+  "relations": [
+    {
+      "type": "condition",
+      "src": "build",
+      "dst": "test"
+    },
+    {
+      "type": "condition",
+      "src": "approve",
+      "dst": "deploy"
+    },
+    {
+      "type": "response",
+      "src": "deploy",
+      "dst": "notify"
+    },
+    {
+      "type": "exclude",
+      "src": "deploy",
+      "dst": "approve"
+    },
+    {
+      "type": "include",
+      "src": "deploy",
+      "dst": "rollback"
+    },
+    {
+      "type": "include",
+      "src": "rollback",
+      "dst": "approve"
+    },
+    {
+      "type": "include",
+      "src": "approve",
+      "dst": "deploy"
+    },
+    {
+      "type": "exclude",
+      "src": "deploy",
+      "dst": "deploy"
+    },
+    {
+      "type": "condition",
+      "src": "test",
+      "dst": "tests_passed"
+    },
+    {
+      "type": "condition",
+      "src": "test",
+      "dst": "tests_failed"
+    },
+    {
+      "type": "exclude",
+      "src": "test",
+      "dst": "test"
+    },
+    {
+      "type": "include",
+      "src": "tests_failed",
+      "dst": "test"
+    },
+    {
+      "type": "exclude",
+      "src": "tests_failed",
+      "dst": "deploy"
+    },
+    {
+      "type": "condition",
+      "src": "tests_passed",
+      "dst": "deploy"
+    }
+  ],
+  "marking0": {
+    "executed": [],
+    "pending": [],
+    "excluded": [
+      "rollback",
+      "deploy"
+    ]
+  },
+  "labels": {
+    "build": "Build",
+    "test": "Test",
+    "approve": "Approve release",
+    "deploy": "Deploy",
+    "rollback": "Roll back",
+    "notify": "Notify stakeholders",
+    "tests_passed": "Tests passed",
+    "tests_failed": "Tests failed"
+  },
+  "roles": {
+    "approve": [
+      "main",
+      "reviewer"
+    ]
+  }
+}

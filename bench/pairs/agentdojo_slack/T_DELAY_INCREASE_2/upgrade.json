@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_slack: T_DELAY_INCREASE (add)",
+  "from": "../../../domains/agentdojo_slack/v1t",
+  "to": ".",
+  "note": "read_channel ->* send_channel_msg -> read_channel ->*1 send_channel_msg",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

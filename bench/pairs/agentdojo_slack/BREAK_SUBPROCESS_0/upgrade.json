@@ -1,0 +1,27 @@
+{
+  "name": "agentdojo_slack: BREAK_SUBPROCESS (dropped_condition)",
+  "from": "../../../domains/agentdojo_slack/v1",
+  "to": ".",
+  "note": "add_to_channel refined to sub-graph add_to_channel_begin ->* add_to_channel_check ->* add_to_channel_exit (exit renamed, eta {'add_to_channel_exit': 'add_to_channel'}); condition list_channels ->* add_to_channel dropped from the exit event",
+  "rho": [
+    {
+      "type": "split",
+      "from": "add_user_to_channel",
+      "to": [
+        {
+          "tool": "begin_add_user_to_channel"
+        },
+        {
+          "tool": "check_add_user_to_channel"
+        },
+        {
+          "tool": "add_user_to_channel"
+        }
+      ]
+    }
+  ],
+  "eta": {
+    "add_to_channel_exit": "add_to_channel"
+  },
+  "require_liveness": true
+}

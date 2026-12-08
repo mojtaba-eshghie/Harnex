@@ -1,0 +1,483 @@
+{
+ "case": "tau2_retail/OUTCOME_SPLIT_1",
+ "result": {
+  "per_tool": {
+   "calculate": true,
+   "cancel_pending_order": true,
+   "exchange_delivered_order_items": true,
+   "find_user_id_by_email_receipt": "new_tool",
+   "find_user_id_by_email_v2": "new_tool",
+   "find_user_id_by_name_zip": true,
+   "get_item_details": true,
+   "get_order_details": true,
+   "get_product_details": true,
+   "get_user_details": true,
+   "list_all_product_types": true,
+   "modify_pending_order_address": true,
+   "modify_pending_order_items": true,
+   "modify_pending_order_payment": true,
+   "modify_user_address": true,
+   "return_delivered_order_items": true,
+   "transfer_to_human_agents": true
+  },
+  "seconds": 0.132590799999889,
+  "subset": false
+ },
+ "stats_v1": {
+  "readonly_tools": 8,
+  "tools_with_arg_restrictions": 1,
+  "tools_with_deny_rule": 1
+ },
+ "stats_v2": {
+  "readonly_tools": 9,
+  "tools_with_arg_restrictions": 1,
+  "tools_with_deny_rule": 1
+ },
+ "v1": {
+  "calculate": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "cancel_pending_order": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     },
+     "reason": {
+      "enum": [
+       "no longer needed",
+       "ordered by mistake"
+      ],
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "exchange_delivered_order_items": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "find_user_id_by_email": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "find_user_id_by_name_zip": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "get_item_details": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "get_order_details": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "get_product_details": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "get_user_details": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "list_all_product_types": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "modify_pending_order_address": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "modify_pending_order_items": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "modify_pending_order_payment": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "modify_user_address": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "return_delivered_order_items": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "transfer_to_human_agents": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ]
+ },
+ "v2": {
+  "calculate": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "cancel_pending_order": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     },
+     "reason": {
+      "enum": [
+       "no longer needed",
+       "ordered by mistake"
+      ],
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "exchange_delivered_order_items": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "find_user_id_by_email_receipt": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "find_user_id_by_email_v2": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "find_user_id_by_name_zip": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "get_item_details": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "get_order_details": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "get_product_details": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "get_user_details": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "list_all_product_types": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "modify_pending_order_address": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "modify_pending_order_items": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "modify_pending_order_payment": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "modify_user_address": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "return_delivered_order_items": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "transfer_to_human_agents": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ]
+ }
+}

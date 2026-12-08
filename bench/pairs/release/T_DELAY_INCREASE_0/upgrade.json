@@ -1,0 +1,9 @@
+{
+  "name": "release: T_DELAY_INCREASE (to2)",
+  "from": "../../../domains/release/v1t",
+  "to": ".",
+  "note": "scan ->*1 approve -> scan ->*2 approve",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

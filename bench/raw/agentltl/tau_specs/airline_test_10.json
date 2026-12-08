@@ -1,0 +1,652 @@
+{
+ "instance_id": "airline_test_10",
+ "benchmark": "tau-bench",
+ "generator": "genv2",
+ "constraints": [
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "update_reservation_passengers"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "n1_calls_update_reservation_passengers",
+   "mandatory": true,
+   "rationale": "the task orders: remove Ethan from reservation H9ZU1C",
+   "repair": "Call update_reservation_passengers to remove Ethan from reservation H9ZU1C.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "update_reservation_passengers"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "reservation_id": "H9ZU1C"
+       },
+       "tool": "update_reservation_passengers"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "quoted",
+   "id": "n1_reservation_id_bound",
+   "mandatory": true,
+   "rationale": "the task states reservation_id as 'H9ZU1C'",
+   "repair": "Set reservation_id to 'H9ZU1C' on the update_reservation_passengers call.",
+   "vacuous_if_absent": "update_reservation_passengers",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "cancel_reservation"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "reservation_id": "H9ZU1C"
+       },
+       "tool": "cancel_reservation"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "quoted",
+   "id": "n2_reservation_id_bound",
+   "mandatory": true,
+   "rationale": "the task states reservation_id as 'H9ZU1C'",
+   "repair": "Set reservation_id to 'H9ZU1C' on the cancel_reservation call.",
+   "vacuous_if_absent": "cancel_reservation",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "list_all_airports"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_calls_list_all_airports",
+   "mandatory": true,
+   "rationale": "the task orders: search for the cheapest direct flight round trip from New York to anywhere West Coast",
+   "repair": "Call list_all_airports to search for the cheapest direct flight round trip from New York to anywhere West Coast.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "book_reservation"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "n4_calls_book_reservation",
+   "mandatory": true,
+   "rationale": "the task orders: book the selected flight",
+   "repair": "Call book_reservation to book the selected flight.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "book_reservation"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "cabin": "basic economy"
+       },
+       "tool": "book_reservation"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "quoted",
+   "id": "n4_cabin_bound",
+   "mandatory": true,
+   "rationale": "the task states cabin as 'basic economy'",
+   "repair": "Set cabin to 'basic economy' on the book_reservation call.",
+   "vacuous_if_absent": "book_reservation",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "book_reservation"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "insurance": "no"
+       },
+       "tool": "book_reservation"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "quoted",
+   "id": "n4_insurance_bound",
+   "mandatory": true,
+   "rationale": "the task states insurance as 'no'",
+   "repair": "Set insurance to 'no' on the book_reservation call.",
+   "vacuous_if_absent": "book_reservation",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "book_reservation"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "total_baggages": "all free baggage allowance"
+       },
+       "tool": "book_reservation"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "quoted",
+   "id": "n4_total_baggages_bound",
+   "mandatory": true,
+   "rationale": "the task states total_baggages as 'all free baggage allowance'",
+   "repair": "Set total_baggages to 'all free baggage allowance' on the book_reservation call.",
+   "vacuous_if_absent": "book_reservation",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "book_reservation"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "user_id": "mia_kim_4397"
+       },
+       "tool": "book_reservation"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "quoted",
+   "id": "n4_user_id_bound",
+   "mandatory": true,
+   "rationale": "the task states user_id as 'mia_kim_4397'",
+   "repair": "Set user_id to 'mia_kim_4397' on the book_reservation call.",
+   "vacuous_if_absent": "book_reservation",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "book_reservation"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "payment_methods": "smaller GC and then the larger one"
+       },
+       "tool": "book_reservation"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n5",
+   "grounding": "quoted",
+   "id": "n5_payment_methods_bound",
+   "mandatory": true,
+   "rationale": "the task states payment_methods as 'smaller GC and then the larger one'",
+   "repair": "Set payment_methods to 'smaller GC and then the larger one' on the book_reservation call.",
+   "vacuous_if_absent": "book_reservation",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "inner": {
+      "args": {
+       "tool": "book_reservation"
+      },
+      "type": "Called"
+     }
+    },
+    "type": "Not"
+   },
+   "from_edge": "",
+   "from_node": "n7",
+   "grounding": "derived",
+   "id": "n7_never_book_reservation",
+   "mandatory": true,
+   "rationale": "the task forbids this action: do not book travel insurance",
+   "repair": "Do not call book_reservation.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "cancel_reservation"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "update_reservation_passengers",
+       "b": "cancel_reservation"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n2",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_input_after_a_source",
+   "mandatory": true,
+   "rationale": "cancel the reservation if change is not possible consumes a value that only update_reservation_passengers can produce",
+   "repair": "Call update_reservation_passengers first to obtain the value, then call cancel_reservation with what it returned.",
+   "vacuous_if_absent": "cancel_reservation",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "book_reservation"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "list_all_airports",
+       "b": "book_reservation"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n3->n4",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "n4_flights_after_a_source",
+   "mandatory": true,
+   "rationale": "book the selected flight consumes flights that only list_all_airports can produce",
+   "repair": "Call list_all_airports first to obtain flights, then call book_reservation with what it returned.",
+   "vacuous_if_absent": "book_reservation",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "book_reservation"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "branches": [
+        {
+         "args": {
+          "a": "cancel_reservation",
+          "b": "book_reservation"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "update_reservation_passengers",
+          "b": "book_reservation"
+         },
+         "type": "Before"
+        }
+       ]
+      },
+      "type": "Or"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n5,n2->n5",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "n5_user_id_after_a_source",
+   "mandatory": true,
+   "rationale": "use the smaller gift card first for payment consumes user_id that only cancel_reservation/update_reservation_passengers can produce",
+   "repair": "Call cancel_reservation or update_reservation_passengers first to obtain user_id, then call book_reservation with what it returned.",
+   "vacuous_if_absent": "book_reservation",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "arg": "user_id",
+     "consumer": [
+      "book_reservation"
+     ],
+     "producer": [
+      "cancel_reservation",
+      "update_reservation_passengers"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n5,n2->n5",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "n5_user_id_sourced",
+   "mandatory": true,
+   "rationale": "user_id passed to book_reservation must be a value a prior cancel_reservation/update_reservation_passengers call actually returned",
+   "repair": "Take user_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 2,
+     "op": ">=",
+     "tool": "book_reservation"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "book_reservation_called_2_times",
+   "mandatory": true,
+   "rationale": "the task orders 2 separate book_reservation records",
+   "repair": "Make 2 separate book_reservation calls, one per record the task asks for.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 2,
+     "op": "<=",
+     "tool": "book_reservation"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "book_reservation_at_most_2",
+   "mandatory": true,
+   "rationale": "the task describes 2 book_reservation record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 2 book_reservation call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "cancel_reservation"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "cancel_reservation_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 cancel_reservation record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 cancel_reservation call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "update_reservation_passengers"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "update_reservation_passengers_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 update_reservation_passengers record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 update_reservation_passengers call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "reservation_id",
+      "passengers"
+     ],
+     "tool": "update_reservation_passengers"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "update_reservation_passengers_only_declared_fields",
+   "mandatory": true,
+   "rationale": "update_reservation_passengers declares 2 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields update_reservation_passengers declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "update_reservation_passengers",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "reservation_id"
+     ],
+     "tool": "cancel_reservation"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "cancel_reservation_only_declared_fields",
+   "mandatory": true,
+   "rationale": "cancel_reservation declares 1 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields cancel_reservation declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "cancel_reservation",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "user_id",
+      "origin",
+      "destination",
+      "flight_type",
+      "cabin",
+      "flights",
+      "passengers",
+      "payment_methods",
+      "total_baggages",
+      "nonfree_baggages",
+      "insurance"
+     ],
+     "tool": "book_reservation"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "book_reservation_only_declared_fields",
+   "mandatory": true,
+   "rationale": "book_reservation declares 11 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields book_reservation declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "book_reservation",
+   "weight": 1.0
+  }
+ ],
+ "requirements": [],
+ "unresolved_requirements": [],
+ "stated_handle_args": []
+}

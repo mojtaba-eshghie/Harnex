@@ -1,0 +1,25 @@
+{
+  "name": "tau2_telecom: REFINE_SUBPROCESS (exit_is_old)",
+  "from": "../../../domains/tau2_telecom/v1",
+  "to": ".",
+  "note": "resume_line refined to sub-graph resume_line_begin ->* resume_line_check ->* resume_line",
+  "rho": [
+    {
+      "type": "split",
+      "from": "resume_line",
+      "to": [
+        {
+          "tool": "begin_resume_line"
+        },
+        {
+          "tool": "check_resume_line"
+        },
+        {
+          "tool": "resume_line"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

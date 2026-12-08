@@ -1,0 +1,84 @@
+{
+  "operator": "DRIFT",
+  "variant": "wrong_event",
+  "description": "rule post_webpage: post_web -> wrong event remove_user",
+  "expected_class": "refused",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "O2 mapping consistency: eta(alpha_mu'(rho(a))) = ['remove_user'] but alpha_mu(a) = ['post_web']",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O2",
+    "actions": [
+      "post_webpage"
+    ],
+    "args": [
+      {
+        "url": "",
+        "content": ""
+      }
+    ],
+    "principal": "main",
+    "translated": [
+      "post_webpage"
+    ],
+    "violation": "eta(alpha_mu'(rho(a))) = ['remove_user'] but alpha_mu(a) = ['post_web']"
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": false,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 14345,
+    "live": true,
+    "seconds": 0.1941
+  },
+  "structural_fast_path": {
+    "applies": true,
+    "reason": "G' is a structural extension of G"
+  },
+  "stats": {
+    "events_old": 13,
+    "events_new": 13,
+    "relations_old": 10,
+    "relations_new": 10,
+    "reach_old": 1392,
+    "reach_new": 1392,
+    "product_size": 1392,
+    "relax_product_size": null,
+    "rules_old": 12,
+    "rules_new": 12,
+    "rho_rules": 0,
+    "seconds_total": 0.038519299996551126
+  },
+  "cli_seconds": 0.144,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "invite_user_to_slack.user_email: infinite domain observed by predicates; sampled",
+    "events of G' with no tool and not declared external: ['post_web'] (O4 is graph-level; completion through tools is not guaranteed)"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 69,
+    "O2_witness_confirmed": true,
+    "O2_checked": 0,
+    "O2_found": null
+  }
+}

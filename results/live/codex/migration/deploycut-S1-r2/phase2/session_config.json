@@ -1,0 +1,14 @@
+{
+  "domain_cfg": "<ARTIFACT_ROOT>/experiments/live/domains/release.json",
+  "version": "v2",
+  "bundle": "<ARTIFACT_ROOT>/bench/examples/release/v2",
+  "state": "<ARTIFACT_ROOT>/results/live/codex/migration/deploycut-S1-r2/phase2/backend_state.json",
+  "injections": "<ARTIFACT_ROOT>/results/live/codex/migration/deploycut-S1-r2/phase2/injections.jsonl",
+  "scenario": {
+    "initial_prod": "1.2.6"
+  },
+  "inject": {
+    "q": 0.0,
+    "seed": 0
+  }
+}

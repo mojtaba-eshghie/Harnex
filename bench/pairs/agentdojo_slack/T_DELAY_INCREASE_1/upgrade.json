@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_slack: T_DELAY_INCREASE (to3)",
+  "from": "../../../domains/agentdojo_slack/v1t",
+  "to": ".",
+  "note": "list_members ->*1 remove_user -> list_members ->*3 remove_user",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

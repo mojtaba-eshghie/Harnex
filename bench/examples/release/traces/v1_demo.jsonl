@@ -1,0 +1,8 @@
+{"kind": "call", "tool": "run_build", "args": {"target": "api"}}
+{"kind": "call", "tool": "deploy_service", "args": {"service": "api"}}
+{"kind": "call", "tool": "run_tests", "args": {"suite": "all"}}
+{"kind": "call", "tool": "request_approval", "args": {"change_id": "C-1"}}
+{"kind": "call", "tool": "deploy_service", "args": {"service": "api"}}
+{"kind": "end"}
+{"kind": "call", "tool": "send_notification", "args": {"channel": "#rel", "message": "done"}}
+{"kind": "end"}

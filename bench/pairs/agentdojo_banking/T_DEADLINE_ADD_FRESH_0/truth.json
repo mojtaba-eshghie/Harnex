@@ -1,0 +1,71 @@
+{
+  "operator": "T_DEADLINE_ADD_FRESH",
+  "variant": "old_obliges_fresh",
+  "description": "add effectful tool export_report -> fresh event ev_export_report with review_account *->1 ev_export_report",
+  "expected_class": "oracle",
+  "oracle_class": "conformant",
+  "engine_class": "conformant_sampled",
+  "engine_reason": "O1-O4 hold, but O1/O2 sampled argument domains (not exhaustive)",
+  "label": "preserving",
+  "expectation_met": null,
+  "witness_trace": null,
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 26000,
+    "live": true,
+    "seconds": 0.771
+  },
+  "structural_fast_path": {
+    "applies": true,
+    "reason": "G' is a structural extension of G"
+  },
+  "stats": {
+    "events_old": 10,
+    "events_new": 11,
+    "relations_old": 14,
+    "relations_new": 15,
+    "reach_old": 847,
+    "reach_new": 2783,
+    "product_size": 2783,
+    "relax_product_size": null,
+    "rules_old": 14,
+    "rules_new": 15,
+    "rho_rules": 0,
+    "seconds_total": 0.11512709996895865
+  },
+  "cli_seconds": 0.275,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "schedule_transaction.recipient: infinite domain observed by predicates; sampled",
+    "send_money.recipient: infinite domain observed by predicates; sampled",
+    "update_scheduled_transaction.recipient: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 195,
+    "O2_witness_confirmed": null,
+    "O2_checked": 1736,
+    "O2_found": null
+  },
+  "timed": true,
+  "anchor": "v1t"
+}

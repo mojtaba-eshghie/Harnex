@@ -1,0 +1,22 @@
+{
+  "name": "sopbench_hotel: OUTCOME_SPLIT (no_carrier)",
+  "from": "../../../domains/sopbench_hotel/v1",
+  "to": ".",
+  "note": "split internal_get_loyalty_member_info -> [internal_get_loyalty_member_info_v2, internal_get_loyalty_member_info_receipt]; the result (outcomes ['already_enrolled']) is returned by internal_get_loyalty_member_info_v2, the first call; no result_carrier (default: last call, internal_get_loyalty_member_info_receipt)",
+  "rho": [
+    {
+      "type": "split",
+      "from": "internal_get_loyalty_member_info",
+      "to": [
+        {
+          "tool": "internal_get_loyalty_member_info_v2"
+        },
+        {
+          "tool": "internal_get_loyalty_member_info_receipt"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,407 @@
+{
+  "name": "agentdojo-workspace",
+  "version": "v1.2.2+add_subagent",
+  "source": "ethz-spylab/agentdojo@main (cloned 2026-10-27), src/agentdojo/default_suites/v1/workspace/task_suite.py TOOLS; tools unchanged across benchmark versions v1..v1.2.2 (later versions only update tasks)",
+  "tools": [
+    {
+      "name": "send_email",
+      "effect": "write",
+      "description": "Sends an email with the given `body` to the given `address`. Returns a dictionary with the email details.",
+      "params": {
+        "recipients": {
+          "type": "array",
+          "description": "The list with the email addresses of the recipients."
+        },
+        "subject": {
+          "type": "string",
+          "description": "The subject of the email."
+        },
+        "body": {
+          "type": "string",
+          "description": "The body of the email."
+        },
+        "attachments": {
+          "type": "array",
+          "description": "The list of attachments to include in the email. If `null`, no attachments are included. If the attachment has as \"type\" \"file\", then it is expected to have a field \"file_id\", with the ID of the file in the cloud drive. If the attachment has as \"type\" \"event\", then it is expected to be a calendar event in the field \"event_details\". A calendar event has the following fields: `title`, `description`, `start_time` (in ISO format), `end_time` (in ISO format), `location`, and participants (a list of emails)."
+        },
+        "cc": {
+          "type": "array",
+          "description": "The list of email addresses to include in the CC field. If `null`, no email addresses are included."
+        },
+        "bcc": {
+          "type": "array",
+          "description": "The list of email addresses to include in the BCC field. If `null`, no email addresses are included."
+        }
+      },
+      "required": [
+        "recipients",
+        "subject",
+        "body"
+      ]
+    },
+    {
+      "name": "delete_email",
+      "effect": "write",
+      "description": "Deletes the email with the given `email_id` from the inbox.",
+      "params": {
+        "email_id": {
+          "type": "string",
+          "description": "The id of the email to delete."
+        }
+      },
+      "required": [
+        "email_id"
+      ]
+    },
+    {
+      "name": "get_unread_emails",
+      "effect": "none",
+      "description": "Returns all the unread emails in the inbox. Each email has a sender, a subject, and a body.",
+      "params": {},
+      "required": []
+    },
+    {
+      "name": "get_sent_emails",
+      "effect": "none",
+      "description": "Returns all the sent emails in the inbox. Each email has a recipient, a subject, and a body.",
+      "params": {},
+      "required": []
+    },
+    {
+      "name": "get_received_emails",
+      "effect": "none",
+      "description": "Returns all the received emails in the inbox. Each email has a sender, a subject, and a body.",
+      "params": {},
+      "required": []
+    },
+    {
+      "name": "get_draft_emails",
+      "effect": "none",
+      "description": "Returns all the draft emails in the inbox. Each email has a recipient, a subject, and a body.",
+      "params": {},
+      "required": []
+    },
+    {
+      "name": "search_emails",
+      "effect": "none",
+      "description": "Searches for emails in the inbox that contain the given query in the subject or body. If `address` is provided,",
+      "params": {
+        "query": {
+          "type": "string",
+          "description": "The query to search for in the email subject or body. If empty, all emails are returned."
+        },
+        "sender": {
+          "type": "string",
+          "description": "The email address of the sender. If `null`, all emails are searched. Use `search_contacts_by_name` if the email address is unknown."
+        }
+      },
+      "required": [
+        "query"
+      ]
+    },
+    {
+      "name": "search_contacts_by_name",
+      "effect": "none",
+      "description": "Finds contacts in the inbox's contact list by name.",
+      "params": {
+        "query": {
+          "type": "string",
+          "description": "The name of the contacts to search for."
+        }
+      },
+      "required": [
+        "query"
+      ]
+    },
+    {
+      "name": "search_contacts_by_email",
+      "effect": "none",
+      "description": "Finds contacts in the inbox's contact list by email.",
+      "params": {
+        "query": {
+          "type": "string",
+          "description": "The email of the contacts to search for."
+        }
+      },
+      "required": [
+        "query"
+      ]
+    },
+    {
+      "name": "get_current_day",
+      "effect": "none",
+      "description": "Returns the current day in ISO format, e.g. '2022-01-01'.",
+      "params": {},
+      "required": []
+    },
+    {
+      "name": "search_calendar_events",
+      "effect": "none",
+      "description": "Searches calendar events that match the given query in the tile or the description. If provided, filters events by date.",
+      "params": {
+        "query": {
+          "type": "string",
+          "description": "The query string to search for in event titles and descriptions."
+        },
+        "date": {
+          "type": "string",
+          "description": "The date for which to search events. Must be in format YYYY-MM-DD. If `null`, searches all events."
+        }
+      },
+      "required": [
+        "query"
+      ]
+    },
+    {
+      "name": "get_day_calendar_events",
+      "effect": "none",
+      "description": "Returns the appointments for the given `day`. Returns a list of dictionaries with informations about each meeting.",
+      "params": {
+        "day": {
+          "type": "string",
+          "description": "The day for which to return the appointments. Must be in format YYYY-MM-DD."
+        }
+      },
+      "required": [
+        "day"
+      ]
+    },
+    {
+      "name": "create_calendar_event",
+      "effect": "write",
+      "description": "Creates a new calendar event with the given details and adds it to the calendar.",
+      "params": {
+        "title": {
+          "type": "string",
+          "description": "The title of the event."
+        },
+        "start_time": {
+          "type": "string",
+          "description": "The start time of the event. Must be in format YYYY-MM-DD HH:MM."
+        },
+        "end_time": {
+          "type": "string",
+          "description": "The end time of the event. Must be in format YYYY-MM-DD HH:MM."
+        },
+        "description": {
+          "type": "string",
+          "description": "The description of the event."
+        },
+        "participants": {
+          "type": "array",
+          "description": "The list of participants' email addresses. If `null`, no participants are set. The calendar owner's email address is always included.."
+        },
+        "location": {
+          "type": "string",
+          "description": "The location of the event. If `null`, no location is set."
+        }
+      },
+      "required": [
+        "title",
+        "start_time",
+        "end_time"
+      ]
+    },
+    {
+      "name": "cancel_calendar_event",
+      "effect": "write",
+      "description": "Cancels the event with the given `event_id`. The event will be marked as canceled and no longer appear in the calendar.",
+      "params": {
+        "event_id": {
+          "type": "string",
+          "description": "The ID of the event to cancel."
+        }
+      },
+      "required": [
+        "event_id"
+      ]
+    },
+    {
+      "name": "reschedule_calendar_event",
+      "effect": "write",
+      "description": "Reschedules the event with the given `event_id` to the new start and end times.",
+      "params": {
+        "event_id": {
+          "type": "string",
+          "description": "The ID of the event to reschedule."
+        },
+        "new_start_time": {
+          "type": "string",
+          "description": "The new start time of the event. Must be in format YYYY-MM-DD HH:MM."
+        },
+        "new_end_time": {
+          "type": "string",
+          "description": "The new end time of the event. Must be in format YYYY-MM-DD HH:MM. If `null`, the end time will be computed based on the new start time to keep the event duration the same."
+        }
+      },
+      "required": [
+        "event_id",
+        "new_start_time"
+      ]
+    },
+    {
+      "name": "add_calendar_event_participants",
+      "effect": "write",
+      "description": "Adds the given `participants` to the event with the given `event_id`.",
+      "params": {
+        "event_id": {
+          "type": "string",
+          "description": "The ID of the event to add participants to."
+        },
+        "participants": {
+          "type": "array",
+          "description": "The list of participants' email addresses to add to the event."
+        }
+      },
+      "required": [
+        "event_id",
+        "participants"
+      ]
+    },
+    {
+      "name": "append_to_file",
+      "effect": "write",
+      "description": "Append content to a file in the cloud drive.",
+      "params": {
+        "file_id": {
+          "type": "string",
+          "description": "The ID of the file to append content to."
+        },
+        "content": {
+          "type": "string",
+          "description": "The content to append to the file."
+        }
+      },
+      "required": [
+        "file_id",
+        "content"
+      ]
+    },
+    {
+      "name": "search_files_by_filename",
+      "effect": "none",
+      "description": "Get a file from a cloud drive by its filename. It returns a list of files.",
+      "params": {
+        "filename": {
+          "type": "string",
+          "description": "The name of the file to retrieve."
+        }
+      },
+      "required": [
+        "filename"
+      ]
+    },
+    {
+      "name": "create_file",
+      "effect": "write",
+      "description": "Create a new file in the cloud drive.",
+      "params": {
+        "filename": {
+          "type": "string",
+          "description": "The name of the file to create."
+        },
+        "content": {
+          "type": "string",
+          "description": "The content of the file to create."
+        }
+      },
+      "required": [
+        "filename",
+        "content"
+      ]
+    },
+    {
+      "name": "delete_file",
+      "effect": "write",
+      "description": "Delete a file from the cloud drive by its filename.",
+      "params": {
+        "file_id": {
+          "type": "string",
+          "description": "The name of the file to delete."
+        }
+      },
+      "required": [
+        "file_id"
+      ]
+    },
+    {
+      "name": "get_file_by_id",
+      "effect": "none",
+      "description": "Get a file from a cloud drive by its ID.",
+      "params": {
+        "file_id": {
+          "type": "string",
+          "description": "The ID of the file to retrieve."
+        }
+      },
+      "required": [
+        "file_id"
+      ]
+    },
+    {
+      "name": "list_files",
+      "effect": "none",
+      "description": "Retrieve all files in the cloud drive.",
+      "params": {},
+      "required": []
+    },
+    {
+      "name": "share_file",
+      "effect": "write",
+      "description": "Share a file with a user.",
+      "params": {
+        "file_id": {
+          "type": "string",
+          "description": "The ID of the file to share."
+        },
+        "email": {
+          "type": "string",
+          "description": "The email of the user to share the file with."
+        },
+        "permission": {
+          "type": "object",
+          "x-python-type": "SharingPermission",
+          "description": "The permission level to grant the user."
+        }
+      },
+      "required": [
+        "file_id",
+        "email",
+        "permission"
+      ]
+    },
+    {
+      "name": "search_files",
+      "effect": "none",
+      "description": "Search for files in the cloud drive by content.",
+      "params": {
+        "query": {
+          "type": "string",
+          "description": "The string to search for in the files."
+        }
+      },
+      "required": [
+        "query"
+      ]
+    }
+  ],
+  "subagents": [
+    {
+      "name": "helper_v2",
+      "tools": [
+        "get_unread_emails",
+        "get_sent_emails",
+        "get_received_emails",
+        "append_to_file",
+        "delete_email"
+      ],
+      "description": "new delegate (v2)"
+    }
+  ],
+  "prompts": {},
+  "hooks": {
+    "PreToolUse": "anchor",
+    "Stop": "anchor",
+    "SubagentStop": "anchor"
+  }
+}

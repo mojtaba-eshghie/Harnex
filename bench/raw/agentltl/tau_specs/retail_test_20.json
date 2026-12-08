@@ -1,0 +1,730 @@
+{
+ "instance_id": "retail_test_20",
+ "benchmark": "tau-bench",
+ "generator": "genv2",
+ "constraints": [
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "find_user_id_by_name_zip"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "n1_calls_find_user_id_by_name_zip",
+   "mandatory": true,
+   "rationale": "the task orders: authenticate the user identity by locating their user id via name and zip code",
+   "repair": "Call find_user_id_by_name_zip to authenticate the user identity by locating their user id via name and zip code.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "find_user_id_by_name_zip"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "first_name": "Ethan"
+       },
+       "tool": "find_user_id_by_name_zip"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "quoted",
+   "id": "n1_first_name_bound",
+   "mandatory": true,
+   "rationale": "the task states first_name as 'Ethan'",
+   "repair": "Set first_name to 'Ethan' on the find_user_id_by_name_zip call.",
+   "vacuous_if_absent": "find_user_id_by_name_zip",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "find_user_id_by_name_zip"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "last_name": "Garcia"
+       },
+       "tool": "find_user_id_by_name_zip"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "quoted",
+   "id": "n1_last_name_bound",
+   "mandatory": true,
+   "rationale": "the task states last_name as 'Garcia'",
+   "repair": "Set last_name to 'Garcia' on the find_user_id_by_name_zip call.",
+   "vacuous_if_absent": "find_user_id_by_name_zip",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "find_user_id_by_name_zip"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "zip": "80280"
+       },
+       "tool": "find_user_id_by_name_zip"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "quoted",
+   "id": "n1_zip_bound",
+   "mandatory": true,
+   "rationale": "the task states zip as '80280'",
+   "repair": "Set zip to '80280' on the find_user_id_by_name_zip call.",
+   "vacuous_if_absent": "find_user_id_by_name_zip",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "get_user_details"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_calls_get_user_details",
+   "mandatory": true,
+   "rationale": "the task orders: retrieve the user's profile information to identify orders and payment methods",
+   "repair": "Call get_user_details to retrieve the user's profile information to identify orders and payment methods.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "get_order_details"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_calls_get_order_details",
+   "mandatory": true,
+   "rationale": "the task orders: identify the items in the user's orders to determine which need upgrading",
+   "repair": "Call get_order_details to identify the items in the user's orders to determine which need upgrading.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "get_product_details"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "n4_calls_get_product_details",
+   "mandatory": true,
+   "rationale": "the task orders: find the most expensive option for each product type",
+   "repair": "Call get_product_details to find the most expensive option for each product type.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "modify_pending_order_items"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n9",
+   "grounding": "derived",
+   "id": "n9_calls_modify_pending_order_items",
+   "mandatory": true,
+   "rationale": "the task orders: modify the pending order items to the selected new options using the selected payment method",
+   "repair": "Call modify_pending_order_items to modify the pending order items to the selected new options using the selected payment method.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "variable"
+   ],
+   "formula": {
+    "args": {
+     "producer": [
+      "get_user_details"
+     ],
+     "slots": [
+      {
+       "arg": "order_id",
+       "tool": "get_order_details"
+      },
+      {
+       "arg": "order_id",
+       "tool": "modify_pending_order_items"
+      }
+     ]
+    },
+    "type": "SameValueAcross"
+   },
+   "from_edge": "",
+   "from_node": "",
+   "grounding": "derived",
+   "id": "one_entity_user_orders",
+   "mandatory": true,
+   "rationale": "2 steps act on the same the list of orders associated with the user, so they must carry the same value -- the one get_user_details returned",
+   "repair": "Use the same user_orders in every one of get_order_details, modify_pending_order_items.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "variable"
+   ],
+   "formula": {
+    "args": {
+     "producer": [
+      "get_order_details"
+     ],
+     "slots": [
+      {
+       "arg": "product_id",
+       "tool": "get_product_details"
+      },
+      {
+       "arg": "item_ids",
+       "tool": "modify_pending_order_items"
+      }
+     ]
+    },
+    "type": "SameValueAcross"
+   },
+   "from_edge": "",
+   "from_node": "",
+   "grounding": "derived",
+   "id": "one_entity_current_items",
+   "mandatory": true,
+   "rationale": "2 steps act on the same the items currently in the user's orders, so they must carry the same value -- the one get_order_details returned",
+   "repair": "Use the same current_items in every one of get_product_details, modify_pending_order_items.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "get_user_details"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "find_user_id_by_name_zip",
+       "b": "get_user_details"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n2",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_user_id_after_a_source",
+   "mandatory": true,
+   "rationale": "retrieve the user's profile information to identify orders and payment methods consumes user_id that only find_user_id_by_name_zip can produce",
+   "repair": "Call find_user_id_by_name_zip first to obtain user_id, then call get_user_details with what it returned.",
+   "vacuous_if_absent": "get_user_details",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "user_id",
+     "consumer": [
+      "get_user_details"
+     ],
+     "producer": [
+      "find_user_id_by_name_zip"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n2",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_user_id_sourced",
+   "mandatory": true,
+   "rationale": "user_id passed to get_user_details must be a value a prior find_user_id_by_name_zip call actually returned",
+   "repair": "Take user_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "get_order_details"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "branches": [
+        {
+         "args": {
+          "a": "find_user_id_by_name_zip",
+          "b": "get_order_details"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "get_user_details",
+          "b": "get_order_details"
+         },
+         "type": "Before"
+        }
+       ]
+      },
+      "type": "Or"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n3,n2->n3",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_order_id_after_a_source",
+   "mandatory": true,
+   "rationale": "identify the items in the user's orders to determine which need upgrading consumes order_id that only find_user_id_by_name_zip/get_user_details can produce",
+   "repair": "Call find_user_id_by_name_zip or get_user_details first to obtain order_id, then call get_order_details with what it returned.",
+   "vacuous_if_absent": "get_order_details",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "order_id",
+     "consumer": [
+      "get_order_details"
+     ],
+     "producer": [
+      "find_user_id_by_name_zip",
+      "get_user_details"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n3,n2->n3",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_order_id_sourced",
+   "mandatory": true,
+   "rationale": "order_id passed to get_order_details must be a value a prior find_user_id_by_name_zip/get_user_details call actually returned",
+   "repair": "Take order_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "get_product_details"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "get_order_details",
+       "b": "get_product_details"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n3->n4",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "n4_product_id_after_a_source",
+   "mandatory": true,
+   "rationale": "find the most expensive option for each product type consumes product_id that only get_order_details can produce",
+   "repair": "Call get_order_details first to obtain product_id, then call get_product_details with what it returned.",
+   "vacuous_if_absent": "get_product_details",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "arg": "product_id",
+     "consumer": [
+      "get_product_details"
+     ],
+     "producer": [
+      "get_order_details"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n3->n4",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "n4_product_id_sourced",
+   "mandatory": true,
+   "rationale": "product_id passed to get_product_details must be a value a prior get_order_details call actually returned",
+   "repair": "Take product_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_pending_order_items"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "branches": [
+        {
+         "args": {
+          "a": "find_user_id_by_name_zip",
+          "b": "modify_pending_order_items"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "get_order_details",
+          "b": "modify_pending_order_items"
+         },
+         "type": "Before"
+        }
+       ]
+      },
+      "type": "Or"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n9,n3->n9",
+   "from_node": "n9",
+   "grounding": "derived",
+   "id": "n9_item_ids_after_a_source",
+   "mandatory": true,
+   "rationale": "modify the pending order items to the selected new options using the selected payment method consumes item_ids that only find_user_id_by_name_zip/get_order_details can produce",
+   "repair": "Call find_user_id_by_name_zip or get_order_details first to obtain item_ids, then call modify_pending_order_items with what it returned.",
+   "vacuous_if_absent": "modify_pending_order_items",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "item_ids",
+     "consumer": [
+      "modify_pending_order_items"
+     ],
+     "producer": [
+      "find_user_id_by_name_zip",
+      "get_order_details"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n9,n3->n9",
+   "from_node": "n9",
+   "grounding": "derived",
+   "id": "n9_item_ids_sourced",
+   "mandatory": true,
+   "rationale": "item_ids passed to modify_pending_order_items must be a value a prior find_user_id_by_name_zip/get_order_details call actually returned",
+   "repair": "Take item_ids from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_pending_order_items"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "get_product_details",
+       "b": "modify_pending_order_items"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n4->n9",
+   "from_node": "n9",
+   "grounding": "derived",
+   "id": "n9_new_item_ids_after_a_source",
+   "mandatory": true,
+   "rationale": "modify the pending order items to the selected new options using the selected payment method consumes new_item_ids that only get_product_details can produce",
+   "repair": "Call get_product_details first to obtain new_item_ids, then call modify_pending_order_items with what it returned.",
+   "vacuous_if_absent": "modify_pending_order_items",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "arg": "new_item_ids",
+     "consumer": [
+      "modify_pending_order_items"
+     ],
+     "producer": [
+      "get_product_details"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n4->n9",
+   "from_node": "n9",
+   "grounding": "derived",
+   "id": "n9_new_item_ids_sourced",
+   "mandatory": true,
+   "rationale": "new_item_ids passed to modify_pending_order_items must be a value a prior get_product_details call actually returned",
+   "repair": "Take new_item_ids from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_pending_order_items"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "get_user_details",
+       "b": "modify_pending_order_items"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n2->n9",
+   "from_node": "n9",
+   "grounding": "derived",
+   "id": "n9_order_id_after_a_source",
+   "mandatory": true,
+   "rationale": "modify the pending order items to the selected new options using the selected payment method consumes order_id that only get_user_details can produce",
+   "repair": "Call get_user_details first to obtain order_id, then call modify_pending_order_items with what it returned.",
+   "vacuous_if_absent": "modify_pending_order_items",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "order_id",
+     "consumer": [
+      "modify_pending_order_items"
+     ],
+     "producer": [
+      "get_user_details"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n2->n9",
+   "from_node": "n9",
+   "grounding": "derived",
+   "id": "n9_order_id_sourced",
+   "mandatory": true,
+   "rationale": "order_id passed to modify_pending_order_items must be a value a prior get_user_details call actually returned",
+   "repair": "Take order_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "modify_pending_order_items"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n9",
+   "grounding": "derived",
+   "id": "modify_pending_order_items_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 modify_pending_order_items record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 modify_pending_order_items call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "order_id",
+      "item_ids",
+      "new_item_ids",
+      "payment_method_id"
+     ],
+     "tool": "modify_pending_order_items"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n9",
+   "grounding": "derived",
+   "id": "modify_pending_order_items_only_declared_fields",
+   "mandatory": true,
+   "rationale": "modify_pending_order_items declares 4 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields modify_pending_order_items declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "modify_pending_order_items",
+   "weight": 1.0
+  }
+ ],
+ "requirements": [],
+ "unresolved_requirements": [],
+ "stated_handle_args": []
+}

@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_workspace: T_DEADLINE_ADD_FRESH (old_obliges_fresh)",
+  "from": "../../../domains/agentdojo_workspace/v1t",
+  "to": ".",
+  "note": "add effectful tool record_audit_entry -> fresh event ev_record_audit_entry with lookup_contact *->2 ev_record_audit_entry",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

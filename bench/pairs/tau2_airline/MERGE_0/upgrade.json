@@ -1,0 +1,20 @@
+{
+  "name": "tau2_airline: MERGE (seq)",
+  "from": "../../../domains/tau2_airline/v1",
+  "to": ".",
+  "note": "merge contiguous [list_all_airports, cancel_reservation] -> cancel_reservation_checked (cancel_reservation removed)",
+  "rho": [
+    {
+      "type": "merge",
+      "from": [
+        "list_all_airports",
+        "cancel_reservation"
+      ],
+      "to": {
+        "tool": "cancel_reservation_checked"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

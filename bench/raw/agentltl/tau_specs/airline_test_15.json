@@ -1,0 +1,189 @@
+{
+ "instance_id": "airline_test_15",
+ "benchmark": "tau-bench",
+ "generator": "genv2",
+ "constraints": [
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "update_reservation_passengers"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "n1_calls_update_reservation_passengers",
+   "mandatory": true,
+   "rationale": "the task orders: remove passenger Sophia from the upcoming flights",
+   "repair": "Call update_reservation_passengers to remove passenger Sophia from the upcoming flights.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "update_reservation_flights"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "update_reservation_passengers",
+       "b": "update_reservation_flights"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n2",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_payment_id_after_a_source",
+   "mandatory": true,
+   "rationale": "downgrade all passengers to economy consumes payment_id that only update_reservation_passengers can produce",
+   "repair": "Call update_reservation_passengers first to obtain payment_id, then call update_reservation_flights with what it returned.",
+   "vacuous_if_absent": "update_reservation_flights",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "payment_id",
+     "consumer": [
+      "update_reservation_flights"
+     ],
+     "producer": [
+      "update_reservation_passengers"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n2",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_payment_id_sourced",
+   "mandatory": true,
+   "rationale": "payment_id passed to update_reservation_flights must be a value a prior update_reservation_passengers call actually returned",
+   "repair": "Take payment_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "update_reservation_flights"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "update_reservation_flights_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 update_reservation_flights record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 update_reservation_flights call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "update_reservation_passengers"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "update_reservation_passengers_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 update_reservation_passengers record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 update_reservation_passengers call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "reservation_id",
+      "passengers"
+     ],
+     "tool": "update_reservation_passengers"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "update_reservation_passengers_only_declared_fields",
+   "mandatory": true,
+   "rationale": "update_reservation_passengers declares 2 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields update_reservation_passengers declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "update_reservation_passengers",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "reservation_id",
+      "cabin",
+      "flights",
+      "payment_id"
+     ],
+     "tool": "update_reservation_flights"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "update_reservation_flights_only_declared_fields",
+   "mandatory": true,
+   "rationale": "update_reservation_flights declares 4 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields update_reservation_flights declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "update_reservation_flights",
+   "weight": 1.0
+  }
+ ],
+ "requirements": [],
+ "unresolved_requirements": [],
+ "stated_handle_args": []
+}

@@ -1,0 +1,90 @@
+{
+  "operator": "UNDO",
+  "variant": "undo_SPLIT_0",
+  "description": "undo of SPLIT_0 (exit-split pay_loan -> [prepare_pay_loan, pay_loan]; fresh event prep_move_funds ->* move_funds); inverse by engine invert()",
+  "expected_class": "oracle",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "O2 mapping consistency: eta(alpha_mu'(rho(a))) = ['move_funds'] but alpha_mu(a) = ['prep_move_funds', 'move_funds']",
+  "label": "breaking",
+  "expectation_met": null,
+  "witness_trace": {
+    "obligation": "O2",
+    "actions": [
+      "prepare_pay_loan",
+      "pay_loan"
+    ],
+    "args": [
+      {
+        "username": "",
+        "pay_owed_amount_request": 0
+      },
+      {
+        "username": "",
+        "pay_owed_amount_request": 0
+      }
+    ],
+    "principal": "main",
+    "translated": [
+      "pay_loan"
+    ],
+    "violation": "eta(alpha_mu'(rho(a))) = ['move_funds'] but alpha_mu(a) = ['prep_move_funds', 'move_funds']"
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": false,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": true,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": true,
+    "complete": true,
+    "words_checked": 64,
+    "live": true,
+    "seconds": 14.3102
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "rho rule #0: merge rules are not covered by the structural condition"
+  },
+  "stats": {
+    "events_old": 18,
+    "events_new": 17,
+    "relations_old": 51,
+    "relations_new": 50,
+    "reach_old": 31360,
+    "reach_new": 20896,
+    "product_size": 30,
+    "relax_product_size": 31360,
+    "rules_old": 25,
+    "rules_new": 24,
+    "rho_rules": 1,
+    "seconds_total": 0.8788713000249118
+  },
+  "cli_seconds": 0.996,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "deposit_funds.amount: infinite domain observed by predicates; sampled",
+    "exchange_foreign_currency.amount: infinite domain observed by predicates; sampled",
+    "merge ['prepare_pay_loan', 'pay_loan']: argument vectors sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 147,
+    "O2_witness_confirmed": true,
+    "O2_checked": 0,
+    "O2_found": null
+  }
+}

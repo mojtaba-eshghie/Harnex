@@ -1,0 +1,71 @@
+{
+  "operator": "T_DEADLINE_TOO_TIGHT",
+  "variant": "delay_over_deadline",
+  "description": "update_password *->2 view_user_info gets update_password ->*3 view_user_info (due within 2 units, needs 3)",
+  "expected_class": "refused",
+  "oracle_class": "conformant",
+  "engine_class": "conformant_sampled",
+  "engine_reason": "O1-O4 hold, but O1/O2 sampled argument domains (not exhaustive)",
+  "label": "preserving",
+  "expectation_met": false,
+  "witness_trace": null,
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 1075,
+    "live": true,
+    "seconds": 0.0222
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "relations among old events changed (added [('condition', 'update_password', 'view_user_info', 3)], removed [])"
+  },
+  "stats": {
+    "events_old": 10,
+    "events_new": 10,
+    "relations_old": 14,
+    "relations_new": 15,
+    "reach_old": 847,
+    "reach_new": 77,
+    "product_size": 77,
+    "relax_product_size": null,
+    "rules_old": 14,
+    "rules_new": 14,
+    "rho_rules": 0,
+    "seconds_total": 0.021919400023762137
+  },
+  "cli_seconds": 0.152,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "schedule_transaction.recipient: infinite domain observed by predicates; sampled",
+    "send_money.recipient: infinite domain observed by predicates; sampled",
+    "update_scheduled_transaction.recipient: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 194,
+    "O2_witness_confirmed": null,
+    "O2_checked": 1736,
+    "O2_found": null
+  },
+  "timed": true,
+  "anchor": "v1t"
+}

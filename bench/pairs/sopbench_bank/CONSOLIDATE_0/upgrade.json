@@ -1,0 +1,32 @@
+{
+  "name": "sopbench_bank: CONSOLIDATE (2to1)",
+  "from": "../../../domains/sopbench_bank/v1",
+  "to": ".",
+  "note": "consolidate ['apply_credit_card', 'transfer_funds'] -> manage_apply_transfer(method in ['apply_credit_card', 'transfer_funds']); method-guarded rules",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "apply_credit_card",
+      "to": {
+        "tool": "manage_apply_transfer",
+        "keep": true,
+        "args": {
+          "method": "apply_credit_card"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "transfer_funds",
+      "to": {
+        "tool": "manage_apply_transfer",
+        "keep": true,
+        "args": {
+          "method": "transfer_funds"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

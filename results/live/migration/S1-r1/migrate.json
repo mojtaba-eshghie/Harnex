@@ -1,0 +1,59 @@
+{
+  "strategy": "S1",
+  "status": "migrated",
+  "reason": "copied marking by event name",
+  "live": true,
+  "translated": [
+    {
+      "kind": "call",
+      "tool": "run_build",
+      "args": {
+        "target": "1.2.6"
+      },
+      "principal": "main"
+    },
+    {
+      "kind": "call",
+      "tool": "unit_tests",
+      "args": {},
+      "principal": "main"
+    },
+    {
+      "kind": "call",
+      "tool": "integration_tests",
+      "args": {},
+      "principal": "main"
+    }
+  ],
+  "abstract_old": [
+    "build",
+    "test"
+  ],
+  "abstract_new": [
+    "build",
+    "unit",
+    "integ"
+  ],
+  "skipped": [],
+  "replayable": true,
+  "obligations_lost": [],
+  "spurious_blocks": [
+    "integ"
+  ],
+  "marking": {
+    "executed": [
+      "build"
+    ],
+    "pending": [],
+    "included": [
+      "build",
+      "unit",
+      "integ",
+      "approve",
+      "notify"
+    ]
+  },
+  "written": "<ARTIFACT_ROOT>\\results\\live\\migration\\S1-r1\\phase2\\anchor_state\\276d1015-198b-487e-a2af-840760b01035.json",
+  "returncode": 0,
+  "state_written": true
+}

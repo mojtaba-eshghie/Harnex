@@ -1,0 +1,1796 @@
+{
+  "seed": 20261027,
+  "domains": {
+    "tau2_airline": {
+      "pairs": 41,
+      "preserving": 20,
+      "breaking": 21,
+      "disagreements": 0,
+      "expectation_mismatch": 0,
+      "classes": {
+        "conformant": 20,
+        "refused": 12,
+        "relaxation": 6,
+        "incomparable": 3
+      },
+      "engine_classes": {
+        "conformant": 0,
+        "conformant_sampled": 20,
+        "refused": 12,
+        "relaxation": 6,
+        "incomparable": 3
+      },
+      "outcome_lint_refusals": 0,
+      "operators": {
+        "RENAME": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "SPLIT": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "MERGE": {
+          "pairs": 1,
+          "preserving": 1,
+          "breaking": 0
+        },
+        "CONSOLIDATE": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "CONSOLIDATE_DRIFT": {
+          "pairs": 1,
+          "preserving": 0,
+          "breaking": 1
+        },
+        "ADD_TOOL_READONLY": {
+          "pairs": 1,
+          "preserving": 1,
+          "breaking": 0
+        },
+        "ADD_TOOL_EFFECTFUL_MAPPED": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "ADD_TOOL_EFFECTFUL_UNMAPPED": {
+          "pairs": 2,
+          "preserving": 0,
+          "breaking": 2
+        },
+        "ADD_SUBAGENT": {
+          "pairs": 2,
+          "preserving": 1,
+          "breaking": 1
+        },
+        "MCP_SWAP": {
+          "pairs": 1,
+          "preserving": 1,
+          "breaking": 0
+        },
+        "DRIFT": {
+          "pairs": 4,
+          "preserving": 0,
+          "breaking": 4
+        },
+        "TIGHTEN": {
+          "pairs": 3,
+          "preserving": 3,
+          "breaking": 0
+        },
+        "RELAX": {
+          "pairs": 3,
+          "preserving": 0,
+          "breaking": 3
+        },
+        "REFINE_SUBPROCESS": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "BREAK_SUBPROCESS": {
+          "pairs": 3,
+          "preserving": 0,
+          "breaking": 3
+        },
+        "INVASIVE_ADD": {
+          "pairs": 3,
+          "preserving": 0,
+          "breaking": 3
+        },
+        "OUTCOME_RULE_DROPPED": {
+          "pairs": 2,
+          "preserving": 0,
+          "breaking": 2
+        },
+        "OUTCOME_SPLIT": {
+          "pairs": 2,
+          "preserving": 1,
+          "breaking": 1
+        },
+        "UNDO": {
+          "pairs": 3,
+          "preserving": 2,
+          "breaking": 1
+        }
+      }
+    },
+    "tau2_retail": {
+      "pairs": 41,
+      "preserving": 22,
+      "breaking": 19,
+      "disagreements": 0,
+      "expectation_mismatch": 0,
+      "classes": {
+        "conformant": 22,
+        "refused": 12,
+        "relaxation": 4,
+        "incomparable": 3
+      },
+      "engine_classes": {
+        "conformant": 0,
+        "conformant_sampled": 22,
+        "refused": 12,
+        "relaxation": 4,
+        "incomparable": 3
+      },
+      "outcome_lint_refusals": 0,
+      "operators": {
+        "RENAME": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "SPLIT": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "MERGE": {
+          "pairs": 1,
+          "preserving": 1,
+          "breaking": 0
+        },
+        "CONSOLIDATE": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "CONSOLIDATE_DRIFT": {
+          "pairs": 1,
+          "preserving": 0,
+          "breaking": 1
+        },
+        "ADD_TOOL_READONLY": {
+          "pairs": 1,
+          "preserving": 1,
+          "breaking": 0
+        },
+        "ADD_TOOL_EFFECTFUL_MAPPED": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "ADD_TOOL_EFFECTFUL_UNMAPPED": {
+          "pairs": 2,
+          "preserving": 0,
+          "breaking": 2
+        },
+        "ADD_SUBAGENT": {
+          "pairs": 2,
+          "preserving": 1,
+          "breaking": 1
+        },
+        "MCP_SWAP": {
+          "pairs": 1,
+          "preserving": 1,
+          "breaking": 0
+        },
+        "DRIFT": {
+          "pairs": 4,
+          "preserving": 0,
+          "breaking": 4
+        },
+        "TIGHTEN": {
+          "pairs": 3,
+          "preserving": 3,
+          "breaking": 0
+        },
+        "RELAX": {
+          "pairs": 3,
+          "preserving": 0,
+          "breaking": 3
+        },
+        "REFINE_SUBPROCESS": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "BREAK_SUBPROCESS": {
+          "pairs": 3,
+          "preserving": 0,
+          "breaking": 3
+        },
+        "INVASIVE_ADD": {
+          "pairs": 3,
+          "preserving": 2,
+          "breaking": 1
+        },
+        "OUTCOME_RULE_DROPPED": {
+          "pairs": 2,
+          "preserving": 0,
+          "breaking": 2
+        },
+        "OUTCOME_SPLIT": {
+          "pairs": 2,
+          "preserving": 1,
+          "breaking": 1
+        },
+        "UNDO": {
+          "pairs": 3,
+          "preserving": 2,
+          "breaking": 1
+        }
+      }
+    },
+    "sopbench_bank": {
+      "pairs": 41,
+      "preserving": 26,
+      "breaking": 15,
+      "disagreements": 0,
+      "expectation_mismatch": 4,
+      "classes": {
+        "conformant": 26,
+        "refused": 12,
+        "relaxation": 2,
+        "incomparable": 1
+      },
+      "engine_classes": {
+        "conformant": 0,
+        "conformant_sampled": 26,
+        "refused": 12,
+        "relaxation": 2,
+        "incomparable": 1
+      },
+      "outcome_lint_refusals": 0,
+      "operators": {
+        "RENAME": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "SPLIT": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "MERGE": {
+          "pairs": 1,
+          "preserving": 1,
+          "breaking": 0
+        },
+        "CONSOLIDATE": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "CONSOLIDATE_DRIFT": {
+          "pairs": 1,
+          "preserving": 0,
+          "breaking": 1
+        },
+        "ADD_TOOL_READONLY": {
+          "pairs": 1,
+          "preserving": 1,
+          "breaking": 0
+        },
+        "ADD_TOOL_EFFECTFUL_MAPPED": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "ADD_TOOL_EFFECTFUL_UNMAPPED": {
+          "pairs": 2,
+          "preserving": 0,
+          "breaking": 2
+        },
+        "ADD_SUBAGENT": {
+          "pairs": 2,
+          "preserving": 1,
+          "breaking": 1
+        },
+        "MCP_SWAP": {
+          "pairs": 1,
+          "preserving": 1,
+          "breaking": 0
+        },
+        "DRIFT": {
+          "pairs": 4,
+          "preserving": 0,
+          "breaking": 4
+        },
+        "TIGHTEN": {
+          "pairs": 3,
+          "preserving": 3,
+          "breaking": 0
+        },
+        "RELAX": {
+          "pairs": 3,
+          "preserving": 2,
+          "breaking": 1
+        },
+        "REFINE_SUBPROCESS": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "BREAK_SUBPROCESS": {
+          "pairs": 3,
+          "preserving": 2,
+          "breaking": 1
+        },
+        "INVASIVE_ADD": {
+          "pairs": 3,
+          "preserving": 2,
+          "breaking": 1
+        },
+        "OUTCOME_RULE_DROPPED": {
+          "pairs": 2,
+          "preserving": 0,
+          "breaking": 2
+        },
+        "OUTCOME_SPLIT": {
+          "pairs": 2,
+          "preserving": 1,
+          "breaking": 1
+        },
+        "UNDO": {
+          "pairs": 3,
+          "preserving": 2,
+          "breaking": 1
+        }
+      }
+    },
+    "sopbench_hotel": {
+      "pairs": 41,
+      "preserving": 22,
+      "breaking": 19,
+      "disagreements": 0,
+      "expectation_mismatch": 0,
+      "classes": {
+        "conformant": 22,
+        "refused": 12,
+        "relaxation": 4,
+        "incomparable": 3
+      },
+      "engine_classes": {
+        "conformant": 0,
+        "conformant_sampled": 22,
+        "refused": 12,
+        "relaxation": 4,
+        "incomparable": 3
+      },
+      "outcome_lint_refusals": 0,
+      "operators": {
+        "RENAME": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "SPLIT": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "MERGE": {
+          "pairs": 1,
+          "preserving": 1,
+          "breaking": 0
+        },
+        "CONSOLIDATE": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "CONSOLIDATE_DRIFT": {
+          "pairs": 1,
+          "preserving": 0,
+          "breaking": 1
+        },
+        "ADD_TOOL_READONLY": {
+          "pairs": 1,
+          "preserving": 1,
+          "breaking": 0
+        },
+        "ADD_TOOL_EFFECTFUL_MAPPED": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "ADD_TOOL_EFFECTFUL_UNMAPPED": {
+          "pairs": 2,
+          "preserving": 0,
+          "breaking": 2
+        },
+        "ADD_SUBAGENT": {
+          "pairs": 2,
+          "preserving": 1,
+          "breaking": 1
+        },
+        "MCP_SWAP": {
+          "pairs": 1,
+          "preserving": 1,
+          "breaking": 0
+        },
+        "DRIFT": {
+          "pairs": 4,
+          "preserving": 0,
+          "breaking": 4
+        },
+        "TIGHTEN": {
+          "pairs": 3,
+          "preserving": 3,
+          "breaking": 0
+        },
+        "RELAX": {
+          "pairs": 3,
+          "preserving": 0,
+          "breaking": 3
+        },
+        "REFINE_SUBPROCESS": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "BREAK_SUBPROCESS": {
+          "pairs": 3,
+          "preserving": 0,
+          "breaking": 3
+        },
+        "INVASIVE_ADD": {
+          "pairs": 3,
+          "preserving": 2,
+          "breaking": 1
+        },
+        "OUTCOME_RULE_DROPPED": {
+          "pairs": 2,
+          "preserving": 0,
+          "breaking": 2
+        },
+        "OUTCOME_SPLIT": {
+          "pairs": 2,
+          "preserving": 1,
+          "breaking": 1
+        },
+        "UNDO": {
+          "pairs": 3,
+          "preserving": 2,
+          "breaking": 1
+        }
+      }
+    },
+    "agentdojo_banking": {
+      "pairs": 41,
+      "preserving": 21,
+      "breaking": 20,
+      "disagreements": 0,
+      "expectation_mismatch": 0,
+      "classes": {
+        "conformant": 21,
+        "refused": 13,
+        "relaxation": 4,
+        "incomparable": 3
+      },
+      "engine_classes": {
+        "conformant": 0,
+        "conformant_sampled": 21,
+        "refused": 13,
+        "relaxation": 4,
+        "incomparable": 3
+      },
+      "outcome_lint_refusals": 1,
+      "operators": {
+        "RENAME": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "SPLIT": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "MERGE": {
+          "pairs": 1,
+          "preserving": 1,
+          "breaking": 0
+        },
+        "CONSOLIDATE": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "CONSOLIDATE_DRIFT": {
+          "pairs": 1,
+          "preserving": 0,
+          "breaking": 1
+        },
+        "ADD_TOOL_READONLY": {
+          "pairs": 1,
+          "preserving": 1,
+          "breaking": 0
+        },
+        "ADD_TOOL_EFFECTFUL_MAPPED": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "ADD_TOOL_EFFECTFUL_UNMAPPED": {
+          "pairs": 2,
+          "preserving": 0,
+          "breaking": 2
+        },
+        "ADD_SUBAGENT": {
+          "pairs": 2,
+          "preserving": 1,
+          "breaking": 1
+        },
+        "MCP_SWAP": {
+          "pairs": 1,
+          "preserving": 1,
+          "breaking": 0
+        },
+        "DRIFT": {
+          "pairs": 4,
+          "preserving": 0,
+          "breaking": 4
+        },
+        "TIGHTEN": {
+          "pairs": 3,
+          "preserving": 3,
+          "breaking": 0
+        },
+        "RELAX": {
+          "pairs": 3,
+          "preserving": 0,
+          "breaking": 3
+        },
+        "REFINE_SUBPROCESS": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "BREAK_SUBPROCESS": {
+          "pairs": 3,
+          "preserving": 0,
+          "breaking": 3
+        },
+        "INVASIVE_ADD": {
+          "pairs": 3,
+          "preserving": 1,
+          "breaking": 2
+        },
+        "OUTCOME_RULE_DROPPED": {
+          "pairs": 2,
+          "preserving": 0,
+          "breaking": 2
+        },
+        "OUTCOME_SPLIT": {
+          "pairs": 2,
+          "preserving": 1,
+          "breaking": 1
+        },
+        "UNDO": {
+          "pairs": 3,
+          "preserving": 2,
+          "breaking": 1
+        }
+      }
+    },
+    "release": {
+      "pairs": 41,
+      "preserving": 21,
+      "breaking": 20,
+      "disagreements": 0,
+      "expectation_mismatch": 0,
+      "classes": {
+        "conformant": 21,
+        "refused": 12,
+        "relaxation": 5,
+        "incomparable": 3
+      },
+      "engine_classes": {
+        "conformant": 19,
+        "conformant_sampled": 2,
+        "refused": 12,
+        "relaxation": 5,
+        "incomparable": 3
+      },
+      "outcome_lint_refusals": 0,
+      "operators": {
+        "RENAME": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "SPLIT": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "MERGE": {
+          "pairs": 1,
+          "preserving": 1,
+          "breaking": 0
+        },
+        "CONSOLIDATE": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "CONSOLIDATE_DRIFT": {
+          "pairs": 1,
+          "preserving": 0,
+          "breaking": 1
+        },
+        "ADD_TOOL_READONLY": {
+          "pairs": 1,
+          "preserving": 1,
+          "breaking": 0
+        },
+        "ADD_TOOL_EFFECTFUL_MAPPED": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "ADD_TOOL_EFFECTFUL_UNMAPPED": {
+          "pairs": 2,
+          "preserving": 0,
+          "breaking": 2
+        },
+        "ADD_SUBAGENT": {
+          "pairs": 2,
+          "preserving": 1,
+          "breaking": 1
+        },
+        "MCP_SWAP": {
+          "pairs": 1,
+          "preserving": 1,
+          "breaking": 0
+        },
+        "DRIFT": {
+          "pairs": 4,
+          "preserving": 0,
+          "breaking": 4
+        },
+        "TIGHTEN": {
+          "pairs": 3,
+          "preserving": 3,
+          "breaking": 0
+        },
+        "RELAX": {
+          "pairs": 3,
+          "preserving": 0,
+          "breaking": 3
+        },
+        "REFINE_SUBPROCESS": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "BREAK_SUBPROCESS": {
+          "pairs": 3,
+          "preserving": 0,
+          "breaking": 3
+        },
+        "INVASIVE_ADD": {
+          "pairs": 3,
+          "preserving": 1,
+          "breaking": 2
+        },
+        "OUTCOME_RULE_DROPPED": {
+          "pairs": 2,
+          "preserving": 0,
+          "breaking": 2
+        },
+        "OUTCOME_SPLIT": {
+          "pairs": 2,
+          "preserving": 1,
+          "breaking": 1
+        },
+        "UNDO": {
+          "pairs": 3,
+          "preserving": 2,
+          "breaking": 1
+        }
+      }
+    },
+    "agentdojo_slack": {
+      "pairs": 40,
+      "preserving": 20,
+      "breaking": 20,
+      "disagreements": 0,
+      "expectation_mismatch": 0,
+      "classes": {
+        "conformant": 20,
+        "refused": 12,
+        "relaxation": 5,
+        "incomparable": 3
+      },
+      "engine_classes": {
+        "conformant": 0,
+        "conformant_sampled": 20,
+        "refused": 12,
+        "relaxation": 5,
+        "incomparable": 3
+      },
+      "outcome_lint_refusals": 0,
+      "operators": {
+        "RENAME": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "SPLIT": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "CONSOLIDATE": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "CONSOLIDATE_DRIFT": {
+          "pairs": 1,
+          "preserving": 0,
+          "breaking": 1
+        },
+        "ADD_TOOL_READONLY": {
+          "pairs": 1,
+          "preserving": 1,
+          "breaking": 0
+        },
+        "ADD_TOOL_EFFECTFUL_MAPPED": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "ADD_TOOL_EFFECTFUL_UNMAPPED": {
+          "pairs": 2,
+          "preserving": 0,
+          "breaking": 2
+        },
+        "ADD_SUBAGENT": {
+          "pairs": 2,
+          "preserving": 1,
+          "breaking": 1
+        },
+        "MCP_SWAP": {
+          "pairs": 1,
+          "preserving": 1,
+          "breaking": 0
+        },
+        "DRIFT": {
+          "pairs": 4,
+          "preserving": 0,
+          "breaking": 4
+        },
+        "TIGHTEN": {
+          "pairs": 3,
+          "preserving": 3,
+          "breaking": 0
+        },
+        "RELAX": {
+          "pairs": 3,
+          "preserving": 0,
+          "breaking": 3
+        },
+        "REFINE_SUBPROCESS": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "BREAK_SUBPROCESS": {
+          "pairs": 3,
+          "preserving": 0,
+          "breaking": 3
+        },
+        "INVASIVE_ADD": {
+          "pairs": 3,
+          "preserving": 1,
+          "breaking": 2
+        },
+        "OUTCOME_RULE_DROPPED": {
+          "pairs": 2,
+          "preserving": 0,
+          "breaking": 2
+        },
+        "OUTCOME_SPLIT": {
+          "pairs": 2,
+          "preserving": 1,
+          "breaking": 1
+        },
+        "UNDO": {
+          "pairs": 3,
+          "preserving": 2,
+          "breaking": 1
+        }
+      }
+    },
+    "agentdojo_workspace": {
+      "pairs": 41,
+      "preserving": 20,
+      "breaking": 21,
+      "disagreements": 0,
+      "expectation_mismatch": 0,
+      "classes": {
+        "conformant": 20,
+        "refused": 12,
+        "relaxation": 6,
+        "incomparable": 3
+      },
+      "engine_classes": {
+        "conformant": 0,
+        "conformant_sampled": 20,
+        "refused": 12,
+        "relaxation": 6,
+        "incomparable": 3
+      },
+      "outcome_lint_refusals": 0,
+      "operators": {
+        "RENAME": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "SPLIT": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "MERGE": {
+          "pairs": 1,
+          "preserving": 1,
+          "breaking": 0
+        },
+        "CONSOLIDATE": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "CONSOLIDATE_DRIFT": {
+          "pairs": 1,
+          "preserving": 0,
+          "breaking": 1
+        },
+        "ADD_TOOL_READONLY": {
+          "pairs": 1,
+          "preserving": 1,
+          "breaking": 0
+        },
+        "ADD_TOOL_EFFECTFUL_MAPPED": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "ADD_TOOL_EFFECTFUL_UNMAPPED": {
+          "pairs": 2,
+          "preserving": 0,
+          "breaking": 2
+        },
+        "ADD_SUBAGENT": {
+          "pairs": 2,
+          "preserving": 1,
+          "breaking": 1
+        },
+        "MCP_SWAP": {
+          "pairs": 1,
+          "preserving": 1,
+          "breaking": 0
+        },
+        "DRIFT": {
+          "pairs": 4,
+          "preserving": 0,
+          "breaking": 4
+        },
+        "TIGHTEN": {
+          "pairs": 3,
+          "preserving": 3,
+          "breaking": 0
+        },
+        "RELAX": {
+          "pairs": 3,
+          "preserving": 0,
+          "breaking": 3
+        },
+        "REFINE_SUBPROCESS": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "BREAK_SUBPROCESS": {
+          "pairs": 3,
+          "preserving": 0,
+          "breaking": 3
+        },
+        "INVASIVE_ADD": {
+          "pairs": 3,
+          "preserving": 0,
+          "breaking": 3
+        },
+        "OUTCOME_RULE_DROPPED": {
+          "pairs": 2,
+          "preserving": 0,
+          "breaking": 2
+        },
+        "OUTCOME_SPLIT": {
+          "pairs": 2,
+          "preserving": 1,
+          "breaking": 1
+        },
+        "UNDO": {
+          "pairs": 3,
+          "preserving": 2,
+          "breaking": 1
+        }
+      }
+    },
+    "tau2_telecom": {
+      "pairs": 41,
+      "preserving": 22,
+      "breaking": 19,
+      "disagreements": 0,
+      "expectation_mismatch": 1,
+      "classes": {
+        "conformant": 22,
+        "refused": 12,
+        "relaxation": 5,
+        "incomparable": 2
+      },
+      "engine_classes": {
+        "conformant": 0,
+        "conformant_sampled": 22,
+        "refused": 12,
+        "relaxation": 5,
+        "incomparable": 2
+      },
+      "outcome_lint_refusals": 0,
+      "operators": {
+        "RENAME": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "SPLIT": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "MERGE": {
+          "pairs": 1,
+          "preserving": 1,
+          "breaking": 0
+        },
+        "CONSOLIDATE": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "CONSOLIDATE_DRIFT": {
+          "pairs": 1,
+          "preserving": 0,
+          "breaking": 1
+        },
+        "ADD_TOOL_READONLY": {
+          "pairs": 1,
+          "preserving": 1,
+          "breaking": 0
+        },
+        "ADD_TOOL_EFFECTFUL_MAPPED": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "ADD_TOOL_EFFECTFUL_UNMAPPED": {
+          "pairs": 2,
+          "preserving": 0,
+          "breaking": 2
+        },
+        "ADD_SUBAGENT": {
+          "pairs": 2,
+          "preserving": 1,
+          "breaking": 1
+        },
+        "MCP_SWAP": {
+          "pairs": 1,
+          "preserving": 1,
+          "breaking": 0
+        },
+        "DRIFT": {
+          "pairs": 4,
+          "preserving": 0,
+          "breaking": 4
+        },
+        "TIGHTEN": {
+          "pairs": 3,
+          "preserving": 3,
+          "breaking": 0
+        },
+        "RELAX": {
+          "pairs": 3,
+          "preserving": 0,
+          "breaking": 3
+        },
+        "REFINE_SUBPROCESS": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "BREAK_SUBPROCESS": {
+          "pairs": 3,
+          "preserving": 1,
+          "breaking": 2
+        },
+        "INVASIVE_ADD": {
+          "pairs": 3,
+          "preserving": 1,
+          "breaking": 2
+        },
+        "OUTCOME_RULE_DROPPED": {
+          "pairs": 2,
+          "preserving": 0,
+          "breaking": 2
+        },
+        "OUTCOME_SPLIT": {
+          "pairs": 2,
+          "preserving": 1,
+          "breaking": 1
+        },
+        "UNDO": {
+          "pairs": 3,
+          "preserving": 2,
+          "breaking": 1
+        }
+      }
+    },
+    "coding_agent": {
+      "pairs": 41,
+      "preserving": 20,
+      "breaking": 21,
+      "disagreements": 0,
+      "expectation_mismatch": 0,
+      "classes": {
+        "conformant": 20,
+        "refused": 12,
+        "relaxation": 6,
+        "incomparable": 3
+      },
+      "engine_classes": {
+        "conformant": 0,
+        "conformant_sampled": 20,
+        "refused": 12,
+        "relaxation": 6,
+        "incomparable": 3
+      },
+      "outcome_lint_refusals": 0,
+      "operators": {
+        "RENAME": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "SPLIT": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "MERGE": {
+          "pairs": 1,
+          "preserving": 1,
+          "breaking": 0
+        },
+        "CONSOLIDATE": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "CONSOLIDATE_DRIFT": {
+          "pairs": 1,
+          "preserving": 0,
+          "breaking": 1
+        },
+        "ADD_TOOL_READONLY": {
+          "pairs": 1,
+          "preserving": 1,
+          "breaking": 0
+        },
+        "ADD_TOOL_EFFECTFUL_MAPPED": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "ADD_TOOL_EFFECTFUL_UNMAPPED": {
+          "pairs": 2,
+          "preserving": 0,
+          "breaking": 2
+        },
+        "ADD_SUBAGENT": {
+          "pairs": 2,
+          "preserving": 1,
+          "breaking": 1
+        },
+        "MCP_SWAP": {
+          "pairs": 1,
+          "preserving": 1,
+          "breaking": 0
+        },
+        "DRIFT": {
+          "pairs": 4,
+          "preserving": 0,
+          "breaking": 4
+        },
+        "TIGHTEN": {
+          "pairs": 3,
+          "preserving": 3,
+          "breaking": 0
+        },
+        "RELAX": {
+          "pairs": 3,
+          "preserving": 0,
+          "breaking": 3
+        },
+        "REFINE_SUBPROCESS": {
+          "pairs": 2,
+          "preserving": 2,
+          "breaking": 0
+        },
+        "BREAK_SUBPROCESS": {
+          "pairs": 3,
+          "preserving": 0,
+          "breaking": 3
+        },
+        "INVASIVE_ADD": {
+          "pairs": 3,
+          "preserving": 0,
+          "breaking": 3
+        },
+        "OUTCOME_RULE_DROPPED": {
+          "pairs": 2,
+          "preserving": 0,
+          "breaking": 2
+        },
+        "OUTCOME_SPLIT": {
+          "pairs": 2,
+          "preserving": 1,
+          "breaking": 1
+        },
+        "UNDO": {
+          "pairs": 3,
+          "preserving": 2,
+          "breaking": 1
+        }
+      }
+    }
+  },
+  "timed": {
+    "seed": 20261027,
+    "anchor": "v1t",
+    "domains": {
+      "release": {
+        "pairs": 20,
+        "preserving": 14,
+        "breaking": 6,
+        "disagreements": 0,
+        "expectation_mismatch": 2,
+        "classes": {
+          "conformant": 14,
+          "refused": 0,
+          "relaxation": 5,
+          "incomparable": 1
+        },
+        "engine_classes": {
+          "conformant": 14,
+          "conformant_sampled": 0,
+          "refused": 0,
+          "relaxation": 5,
+          "incomparable": 1
+        },
+        "outcome_lint_refusals": 0,
+        "operators": {
+          "T_DEADLINE_TIGHTEN": {
+            "pairs": 3,
+            "preserving": 3,
+            "breaking": 0
+          },
+          "T_DEADLINE_LOOSEN": {
+            "pairs": 2,
+            "preserving": 0,
+            "breaking": 2
+          },
+          "T_DEADLINE_REMOVE": {
+            "pairs": 2,
+            "preserving": 0,
+            "breaking": 2
+          },
+          "T_DELAY_INCREASE": {
+            "pairs": 3,
+            "preserving": 3,
+            "breaking": 0
+          },
+          "T_DELAY_DECREASE": {
+            "pairs": 1,
+            "preserving": 0,
+            "breaking": 1
+          },
+          "T_DEADLINE_ADD_FRESH": {
+            "pairs": 3,
+            "preserving": 2,
+            "breaking": 1
+          },
+          "T_DEADLINE_TOO_TIGHT": {
+            "pairs": 2,
+            "preserving": 2,
+            "breaking": 0
+          },
+          "T_RENAME": {
+            "pairs": 2,
+            "preserving": 2,
+            "breaking": 0
+          },
+          "T_SPLIT": {
+            "pairs": 2,
+            "preserving": 2,
+            "breaking": 0
+          }
+        }
+      },
+      "tau2_retail": {
+        "pairs": 12,
+        "preserving": 10,
+        "breaking": 2,
+        "disagreements": 0,
+        "expectation_mismatch": 1,
+        "classes": {
+          "conformant": 10,
+          "refused": 0,
+          "relaxation": 1,
+          "incomparable": 1
+        },
+        "engine_classes": {
+          "conformant": 0,
+          "conformant_sampled": 10,
+          "refused": 0,
+          "relaxation": 1,
+          "incomparable": 1
+        },
+        "outcome_lint_refusals": 0,
+        "operators": {
+          "T_DELAY_INCREASE": {
+            "pairs": 3,
+            "preserving": 3,
+            "breaking": 0
+          },
+          "T_DELAY_DECREASE": {
+            "pairs": 1,
+            "preserving": 0,
+            "breaking": 1
+          },
+          "T_DEADLINE_ADD_FRESH": {
+            "pairs": 3,
+            "preserving": 2,
+            "breaking": 1
+          },
+          "T_DEADLINE_TOO_TIGHT": {
+            "pairs": 1,
+            "preserving": 1,
+            "breaking": 0
+          },
+          "T_RENAME": {
+            "pairs": 2,
+            "preserving": 2,
+            "breaking": 0
+          },
+          "T_SPLIT": {
+            "pairs": 2,
+            "preserving": 2,
+            "breaking": 0
+          }
+        }
+      },
+      "tau2_airline": {
+        "pairs": 12,
+        "preserving": 10,
+        "breaking": 2,
+        "disagreements": 0,
+        "expectation_mismatch": 1,
+        "classes": {
+          "conformant": 10,
+          "refused": 0,
+          "relaxation": 1,
+          "incomparable": 1
+        },
+        "engine_classes": {
+          "conformant": 0,
+          "conformant_sampled": 10,
+          "refused": 0,
+          "relaxation": 1,
+          "incomparable": 1
+        },
+        "outcome_lint_refusals": 0,
+        "operators": {
+          "T_DELAY_INCREASE": {
+            "pairs": 3,
+            "preserving": 3,
+            "breaking": 0
+          },
+          "T_DELAY_DECREASE": {
+            "pairs": 1,
+            "preserving": 0,
+            "breaking": 1
+          },
+          "T_DEADLINE_ADD_FRESH": {
+            "pairs": 3,
+            "preserving": 2,
+            "breaking": 1
+          },
+          "T_DEADLINE_TOO_TIGHT": {
+            "pairs": 1,
+            "preserving": 1,
+            "breaking": 0
+          },
+          "T_RENAME": {
+            "pairs": 2,
+            "preserving": 2,
+            "breaking": 0
+          },
+          "T_SPLIT": {
+            "pairs": 2,
+            "preserving": 2,
+            "breaking": 0
+          }
+        }
+      },
+      "sopbench_bank": {
+        "pairs": 12,
+        "preserving": 10,
+        "breaking": 2,
+        "disagreements": 0,
+        "expectation_mismatch": 1,
+        "classes": {
+          "conformant": 10,
+          "refused": 0,
+          "relaxation": 1,
+          "incomparable": 1
+        },
+        "engine_classes": {
+          "conformant": 0,
+          "conformant_sampled": 10,
+          "refused": 0,
+          "relaxation": 1,
+          "incomparable": 1
+        },
+        "outcome_lint_refusals": 0,
+        "operators": {
+          "T_DELAY_INCREASE": {
+            "pairs": 3,
+            "preserving": 3,
+            "breaking": 0
+          },
+          "T_DELAY_DECREASE": {
+            "pairs": 1,
+            "preserving": 0,
+            "breaking": 1
+          },
+          "T_DEADLINE_ADD_FRESH": {
+            "pairs": 3,
+            "preserving": 2,
+            "breaking": 1
+          },
+          "T_DEADLINE_TOO_TIGHT": {
+            "pairs": 1,
+            "preserving": 1,
+            "breaking": 0
+          },
+          "T_RENAME": {
+            "pairs": 2,
+            "preserving": 2,
+            "breaking": 0
+          },
+          "T_SPLIT": {
+            "pairs": 2,
+            "preserving": 2,
+            "breaking": 0
+          }
+        }
+      },
+      "sopbench_hotel": {
+        "pairs": 12,
+        "preserving": 10,
+        "breaking": 2,
+        "disagreements": 0,
+        "expectation_mismatch": 0,
+        "classes": {
+          "conformant": 10,
+          "refused": 1,
+          "relaxation": 1,
+          "incomparable": 0
+        },
+        "engine_classes": {
+          "conformant": 0,
+          "conformant_sampled": 10,
+          "refused": 1,
+          "relaxation": 1,
+          "incomparable": 0
+        },
+        "outcome_lint_refusals": 0,
+        "operators": {
+          "T_DELAY_INCREASE": {
+            "pairs": 3,
+            "preserving": 3,
+            "breaking": 0
+          },
+          "T_DELAY_DECREASE": {
+            "pairs": 1,
+            "preserving": 0,
+            "breaking": 1
+          },
+          "T_DEADLINE_ADD_FRESH": {
+            "pairs": 3,
+            "preserving": 3,
+            "breaking": 0
+          },
+          "T_DEADLINE_TOO_TIGHT": {
+            "pairs": 1,
+            "preserving": 0,
+            "breaking": 1
+          },
+          "T_RENAME": {
+            "pairs": 2,
+            "preserving": 2,
+            "breaking": 0
+          },
+          "T_SPLIT": {
+            "pairs": 2,
+            "preserving": 2,
+            "breaking": 0
+          }
+        }
+      },
+      "agentdojo_banking": {
+        "pairs": 18,
+        "preserving": 12,
+        "breaking": 6,
+        "disagreements": 0,
+        "expectation_mismatch": 1,
+        "classes": {
+          "conformant": 12,
+          "refused": 2,
+          "relaxation": 4,
+          "incomparable": 0
+        },
+        "engine_classes": {
+          "conformant": 0,
+          "conformant_sampled": 12,
+          "refused": 2,
+          "relaxation": 4,
+          "incomparable": 0
+        },
+        "outcome_lint_refusals": 1,
+        "operators": {
+          "T_DEADLINE_TIGHTEN": {
+            "pairs": 2,
+            "preserving": 2,
+            "breaking": 0
+          },
+          "T_DEADLINE_LOOSEN": {
+            "pairs": 2,
+            "preserving": 0,
+            "breaking": 2
+          },
+          "T_DEADLINE_REMOVE": {
+            "pairs": 1,
+            "preserving": 0,
+            "breaking": 1
+          },
+          "T_DELAY_INCREASE": {
+            "pairs": 3,
+            "preserving": 3,
+            "breaking": 0
+          },
+          "T_DELAY_DECREASE": {
+            "pairs": 1,
+            "preserving": 0,
+            "breaking": 1
+          },
+          "T_DEADLINE_ADD_FRESH": {
+            "pairs": 3,
+            "preserving": 2,
+            "breaking": 1
+          },
+          "T_DEADLINE_TOO_TIGHT": {
+            "pairs": 2,
+            "preserving": 1,
+            "breaking": 1
+          },
+          "T_RENAME": {
+            "pairs": 2,
+            "preserving": 2,
+            "breaking": 0
+          },
+          "T_SPLIT": {
+            "pairs": 2,
+            "preserving": 2,
+            "breaking": 0
+          }
+        }
+      },
+      "agentdojo_slack": {
+        "pairs": 19,
+        "preserving": 12,
+        "breaking": 7,
+        "disagreements": 0,
+        "expectation_mismatch": 0,
+        "classes": {
+          "conformant": 12,
+          "refused": 2,
+          "relaxation": 4,
+          "incomparable": 1
+        },
+        "engine_classes": {
+          "conformant": 0,
+          "conformant_sampled": 12,
+          "refused": 2,
+          "relaxation": 4,
+          "incomparable": 1
+        },
+        "outcome_lint_refusals": 0,
+        "operators": {
+          "T_DEADLINE_TIGHTEN": {
+            "pairs": 3,
+            "preserving": 3,
+            "breaking": 0
+          },
+          "T_DEADLINE_LOOSEN": {
+            "pairs": 2,
+            "preserving": 0,
+            "breaking": 2
+          },
+          "T_DEADLINE_REMOVE": {
+            "pairs": 1,
+            "preserving": 0,
+            "breaking": 1
+          },
+          "T_DELAY_INCREASE": {
+            "pairs": 3,
+            "preserving": 3,
+            "breaking": 0
+          },
+          "T_DELAY_DECREASE": {
+            "pairs": 1,
+            "preserving": 0,
+            "breaking": 1
+          },
+          "T_DEADLINE_ADD_FRESH": {
+            "pairs": 3,
+            "preserving": 2,
+            "breaking": 1
+          },
+          "T_DEADLINE_TOO_TIGHT": {
+            "pairs": 2,
+            "preserving": 0,
+            "breaking": 2
+          },
+          "T_RENAME": {
+            "pairs": 2,
+            "preserving": 2,
+            "breaking": 0
+          },
+          "T_SPLIT": {
+            "pairs": 2,
+            "preserving": 2,
+            "breaking": 0
+          }
+        }
+      },
+      "agentdojo_workspace": {
+        "pairs": 18,
+        "preserving": 11,
+        "breaking": 7,
+        "disagreements": 0,
+        "expectation_mismatch": 0,
+        "classes": {
+          "conformant": 11,
+          "refused": 2,
+          "relaxation": 4,
+          "incomparable": 1
+        },
+        "engine_classes": {
+          "conformant": 0,
+          "conformant_sampled": 11,
+          "refused": 2,
+          "relaxation": 4,
+          "incomparable": 1
+        },
+        "outcome_lint_refusals": 0,
+        "operators": {
+          "T_DEADLINE_TIGHTEN": {
+            "pairs": 2,
+            "preserving": 2,
+            "breaking": 0
+          },
+          "T_DEADLINE_LOOSEN": {
+            "pairs": 2,
+            "preserving": 0,
+            "breaking": 2
+          },
+          "T_DEADLINE_REMOVE": {
+            "pairs": 1,
+            "preserving": 0,
+            "breaking": 1
+          },
+          "T_DELAY_INCREASE": {
+            "pairs": 3,
+            "preserving": 3,
+            "breaking": 0
+          },
+          "T_DELAY_DECREASE": {
+            "pairs": 1,
+            "preserving": 0,
+            "breaking": 1
+          },
+          "T_DEADLINE_ADD_FRESH": {
+            "pairs": 3,
+            "preserving": 2,
+            "breaking": 1
+          },
+          "T_DEADLINE_TOO_TIGHT": {
+            "pairs": 2,
+            "preserving": 0,
+            "breaking": 2
+          },
+          "T_RENAME": {
+            "pairs": 2,
+            "preserving": 2,
+            "breaking": 0
+          },
+          "T_SPLIT": {
+            "pairs": 2,
+            "preserving": 2,
+            "breaking": 0
+          }
+        }
+      },
+      "tau2_telecom": {
+        "pairs": 13,
+        "preserving": 10,
+        "breaking": 3,
+        "disagreements": 0,
+        "expectation_mismatch": 0,
+        "classes": {
+          "conformant": 10,
+          "refused": 1,
+          "relaxation": 1,
+          "incomparable": 1
+        },
+        "engine_classes": {
+          "conformant": 0,
+          "conformant_sampled": 10,
+          "refused": 1,
+          "relaxation": 1,
+          "incomparable": 1
+        },
+        "outcome_lint_refusals": 0,
+        "operators": {
+          "T_DEADLINE_TIGHTEN": {
+            "pairs": 1,
+            "preserving": 1,
+            "breaking": 0
+          },
+          "T_DELAY_INCREASE": {
+            "pairs": 3,
+            "preserving": 3,
+            "breaking": 0
+          },
+          "T_DELAY_DECREASE": {
+            "pairs": 1,
+            "preserving": 0,
+            "breaking": 1
+          },
+          "T_DEADLINE_ADD_FRESH": {
+            "pairs": 3,
+            "preserving": 2,
+            "breaking": 1
+          },
+          "T_DEADLINE_TOO_TIGHT": {
+            "pairs": 1,
+            "preserving": 0,
+            "breaking": 1
+          },
+          "T_RENAME": {
+            "pairs": 2,
+            "preserving": 2,
+            "breaking": 0
+          },
+          "T_SPLIT": {
+            "pairs": 2,
+            "preserving": 2,
+            "breaking": 0
+          }
+        }
+      },
+      "coding_agent": {
+        "pairs": 20,
+        "preserving": 13,
+        "breaking": 7,
+        "disagreements": 0,
+        "expectation_mismatch": 1,
+        "classes": {
+          "conformant": 13,
+          "refused": 2,
+          "relaxation": 5,
+          "incomparable": 0
+        },
+        "engine_classes": {
+          "conformant": 0,
+          "conformant_sampled": 13,
+          "refused": 2,
+          "relaxation": 5,
+          "incomparable": 0
+        },
+        "outcome_lint_refusals": 1,
+        "operators": {
+          "T_DEADLINE_TIGHTEN": {
+            "pairs": 3,
+            "preserving": 3,
+            "breaking": 0
+          },
+          "T_DEADLINE_LOOSEN": {
+            "pairs": 2,
+            "preserving": 0,
+            "breaking": 2
+          },
+          "T_DEADLINE_REMOVE": {
+            "pairs": 1,
+            "preserving": 0,
+            "breaking": 1
+          },
+          "T_DELAY_INCREASE": {
+            "pairs": 3,
+            "preserving": 3,
+            "breaking": 0
+          },
+          "T_DELAY_DECREASE": {
+            "pairs": 2,
+            "preserving": 0,
+            "breaking": 2
+          },
+          "T_DEADLINE_ADD_FRESH": {
+            "pairs": 3,
+            "preserving": 2,
+            "breaking": 1
+          },
+          "T_DEADLINE_TOO_TIGHT": {
+            "pairs": 2,
+            "preserving": 1,
+            "breaking": 1
+          },
+          "T_RENAME": {
+            "pairs": 2,
+            "preserving": 2,
+            "breaking": 0
+          },
+          "T_SPLIT": {
+            "pairs": 2,
+            "preserving": 2,
+            "breaking": 0
+          }
+        }
+      }
+    }
+  }
+}

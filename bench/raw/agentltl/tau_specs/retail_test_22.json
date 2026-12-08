@@ -1,0 +1,322 @@
+{
+ "instance_id": "retail_test_22",
+ "benchmark": "tau-bench",
+ "generator": "genv2",
+ "constraints": [
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "modify_user_address"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "n1_calls_modify_user_address",
+   "mandatory": true,
+   "rationale": "the task orders: change your user address to be 101 Highway, New York, 10001",
+   "repair": "Call modify_user_address to change your user address to be 101 Highway, New York, 10001.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "modify_pending_order_address"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_calls_modify_pending_order_address",
+   "mandatory": true,
+   "rationale": "the task orders: change all possible order addresses to be 101 Highway, New York, 10001",
+   "repair": "Call modify_pending_order_address to change all possible order addresses to be 101 Highway, New York, 10001.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_pending_order_address"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "address1": "101 Highway"
+       },
+       "tool": "modify_pending_order_address"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "quoted",
+   "id": "n2_address1_bound",
+   "mandatory": true,
+   "rationale": "the task states address1 as '101 Highway'",
+   "repair": "Set address1 to '101 Highway' on the modify_pending_order_address call.",
+   "vacuous_if_absent": "modify_pending_order_address",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_pending_order_address"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "city": "New York"
+       },
+       "tool": "modify_pending_order_address"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "quoted",
+   "id": "n2_city_bound",
+   "mandatory": true,
+   "rationale": "the task states city as 'New York'",
+   "repair": "Set city to 'New York' on the modify_pending_order_address call.",
+   "vacuous_if_absent": "modify_pending_order_address",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_pending_order_address"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "zip": "10001"
+       },
+       "tool": "modify_pending_order_address"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "quoted",
+   "id": "n2_zip_bound",
+   "mandatory": true,
+   "rationale": "the task states zip as '10001'",
+   "repair": "Set zip to '10001' on the modify_pending_order_address call.",
+   "vacuous_if_absent": "modify_pending_order_address",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_pending_order_address"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "modify_user_address",
+       "b": "modify_pending_order_address"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n2",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_order_id_after_a_source",
+   "mandatory": true,
+   "rationale": "change all possible order addresses to be 101 Highway, New York, 10001 consumes order_id that only modify_user_address can produce",
+   "repair": "Call modify_user_address first to obtain order_id, then call modify_pending_order_address with what it returned.",
+   "vacuous_if_absent": "modify_pending_order_address",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "order_id",
+     "consumer": [
+      "modify_pending_order_address"
+     ],
+     "producer": [
+      "modify_user_address"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n2",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_order_id_sourced",
+   "mandatory": true,
+   "rationale": "order_id passed to modify_pending_order_address must be a value a prior modify_user_address call actually returned",
+   "repair": "Take order_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "modify_pending_order_address"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "modify_pending_order_address_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 modify_pending_order_address record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 modify_pending_order_address call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "modify_user_address"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "modify_user_address_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 modify_user_address record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 modify_user_address call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "user_id",
+      "address1",
+      "address2",
+      "city",
+      "state",
+      "country",
+      "zip"
+     ],
+     "tool": "modify_user_address"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "modify_user_address_only_declared_fields",
+   "mandatory": true,
+   "rationale": "modify_user_address declares 7 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields modify_user_address declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "modify_user_address",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "order_id",
+      "address1",
+      "address2",
+      "city",
+      "state",
+      "country",
+      "zip"
+     ],
+     "tool": "modify_pending_order_address"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "modify_pending_order_address_only_declared_fields",
+   "mandatory": true,
+   "rationale": "modify_pending_order_address declares 7 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields modify_pending_order_address declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "modify_pending_order_address",
+   "weight": 1.0
+  }
+ ],
+ "requirements": [],
+ "unresolved_requirements": [],
+ "stated_handle_args": []
+}

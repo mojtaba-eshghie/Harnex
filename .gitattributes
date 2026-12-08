@@ -1,0 +1,2 @@
+# Keep every file byte-for-byte as committed (bundles, recorded logs and result files are compared by hash).
+* -text

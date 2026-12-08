@@ -1,0 +1,12 @@
+{
+  "platform": "codex",
+  "anchor": true,
+  "env": {
+    "ANCHOR_BUNDLE": "<ARTIFACT_ROOT>/bench/examples/release/v2",
+    "ANCHOR_STATE_DIR": "<ARTIFACT_ROOT>/results/live/codex/migration/S0-r2/phase2/anchor_state",
+    "ANCHOR_LOG": "<ARTIFACT_ROOT>/results/live/codex/migration/S0-r2/phase2/anchor_log.jsonl",
+    "ANCHOR_HARNESS": "<ARTIFACT_ROOT>/results/live/codex/migration/S0-r2/phase2/harness_mcp.json",
+    "ANCHOR_MAX_STOP_BLOCKS": "8"
+  },
+  "session_dir": "<ARTIFACT_ROOT>/results/live/codex/migration/S0-r2/phase2"
+}

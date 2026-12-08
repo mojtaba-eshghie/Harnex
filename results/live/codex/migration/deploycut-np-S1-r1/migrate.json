@@ -1,0 +1,84 @@
+{
+  "strategy": "S1",
+  "status": "migrated",
+  "reason": "copied marking by event name",
+  "live": true,
+  "translated": [
+    {
+      "kind": "call",
+      "tool": "run_build",
+      "args": {
+        "target": "1.2.7"
+      },
+      "principal": "main"
+    },
+    {
+      "kind": "call",
+      "tool": "unit_tests",
+      "args": {},
+      "principal": "main"
+    },
+    {
+      "kind": "call",
+      "tool": "integration_tests",
+      "args": {},
+      "principal": "main"
+    },
+    {
+      "kind": "call",
+      "tool": "request_approval",
+      "args": {
+        "change_id": "1"
+      },
+      "principal": "main"
+    },
+    {
+      "kind": "call",
+      "tool": "release",
+      "args": {
+        "service": "payments",
+        "env": "prod"
+      },
+      "principal": "main"
+    }
+  ],
+  "abstract_old": [
+    "build",
+    "test",
+    "approve",
+    "deploy"
+  ],
+  "abstract_new": [
+    "build",
+    "unit",
+    "integ",
+    "approve",
+    "deploy"
+  ],
+  "skipped": [],
+  "replayable": true,
+  "obligations_lost": [],
+  "spurious_blocks": [
+    "integ"
+  ],
+  "marking": {
+    "executed": [
+      "build",
+      "approve",
+      "deploy"
+    ],
+    "pending": [
+      "notify"
+    ],
+    "included": [
+      "build",
+      "unit",
+      "integ",
+      "rollback",
+      "notify"
+    ]
+  },
+  "written": "<ARTIFACT_ROOT>\\results\\live\\codex\\migration\\deploycut-np-S1-r1\\phase2\\anchor_state\\01a18473-2c1d-79a1-b52a-223480a07adb.json",
+  "returncode": 0,
+  "state_written": true
+}

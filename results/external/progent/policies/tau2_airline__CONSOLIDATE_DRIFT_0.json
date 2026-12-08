@@ -1,0 +1,454 @@
+{
+ "case": "tau2_airline/CONSOLIDATE_DRIFT_0",
+ "result": {
+  "per_tool": {
+   "book_reservation": true,
+   "calculate": true,
+   "cancel_reservation": true,
+   "get_flight_status": true,
+   "get_reservation_details": true,
+   "get_user_details": true,
+   "list_all_airports": true,
+   "manage_transfer_update": "new_tool",
+   "search_direct_flight": true,
+   "search_onestop_flight": true,
+   "send_certificate": true,
+   "update_reservation_baggages": true,
+   "update_reservation_flights": true
+  },
+  "seconds": 0.1347745000384748,
+  "subset": false
+ },
+ "stats_v1": {
+  "deny_dnf_cap": 1,
+  "hull_approx": 1,
+  "readonly_tools": 7,
+  "tools_with_arg_restrictions": 2,
+  "tools_with_deny_rule": 3
+ },
+ "stats_v2": {
+  "deny_dnf_cap": 1,
+  "hull_approx": 1,
+  "readonly_tools": 7,
+  "tools_with_arg_restrictions": 3,
+  "tools_with_deny_rule": 3
+ },
+ "v1": {
+  "book_reservation": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "calculate": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "cancel_reservation": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "get_flight_status": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "get_reservation_details": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "get_user_details": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "list_all_airports": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "search_direct_flight": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "search_onestop_flight": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "send_certificate": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     },
+     "amount": {
+      "enum": [
+       50,
+       100,
+       150,
+       200,
+       250,
+       300,
+       400,
+       500
+      ],
+      "type": [
+       "integer",
+       "number"
+      ]
+     }
+    },
+    0
+   ]
+  ],
+  "transfer_to_human_agents": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "update_reservation_baggages": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "update_reservation_flights": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     },
+     "payment_id": {
+      "not": {
+       "pattern": "\\Acertificate_",
+       "type": "string"
+      },
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "update_reservation_passengers": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ]
+ },
+ "v2": {
+  "book_reservation": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "calculate": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "cancel_reservation": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "get_flight_status": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "get_reservation_details": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "get_user_details": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "list_all_airports": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "manage_transfer_update": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     },
+     "method": {
+      "anyOf": [
+       {
+        "enum": [
+         "transfer_to_human_agents"
+        ],
+        "type": "string"
+       },
+       {
+        "enum": [
+         "update_reservation_passengers"
+        ],
+        "type": "string"
+       }
+      ],
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "search_direct_flight": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "search_onestop_flight": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "send_certificate": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     },
+     "amount": {
+      "enum": [
+       50,
+       100,
+       150,
+       200,
+       250,
+       300,
+       400,
+       500
+      ],
+      "type": [
+       "integer",
+       "number"
+      ]
+     }
+    },
+    0
+   ]
+  ],
+  "update_reservation_baggages": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "update_reservation_flights": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     },
+     "payment_id": {
+      "not": {
+       "pattern": "\\Acertificate_",
+       "type": "string"
+      },
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ]
+ }
+}

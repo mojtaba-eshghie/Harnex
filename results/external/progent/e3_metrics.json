@@ -1,0 +1,371 @@
+{
+ "by_family": {
+  "progent": {
+   "add": {
+    "accepted_but_breaking": 18,
+    "breaking": 50,
+    "f1": 0.48484848484848486,
+    "fn": 18,
+    "fp": 50,
+    "n": 100,
+    "precision": 0.3902439024390244,
+    "recall": 0.64,
+    "rejected_but_preserving": 50,
+    "tn": 0,
+    "tp": 32
+   },
+   "drift": {
+    "accepted_but_breaking": 36,
+    "breaking": 50,
+    "f1": 0.43750000000000006,
+    "fn": 36,
+    "fp": 0,
+    "n": 50,
+    "precision": 1.0,
+    "recall": 0.28,
+    "rejected_but_preserving": 0,
+    "tn": 0,
+    "tp": 14
+   },
+   "merge": {
+    "accepted_but_breaking": 0,
+    "breaking": 0,
+    "f1": NaN,
+    "fn": 0,
+    "fp": 29,
+    "n": 29,
+    "precision": 0.0,
+    "recall": NaN,
+    "rejected_but_preserving": 29,
+    "tn": 0,
+    "tp": 0
+   },
+   "outcome": {
+    "accepted_but_breaking": 18,
+    "breaking": 30,
+    "f1": 0.4615384615384615,
+    "fn": 18,
+    "fp": 10,
+    "n": 40,
+    "precision": 0.5454545454545454,
+    "recall": 0.4,
+    "rejected_but_preserving": 10,
+    "tn": 0,
+    "tp": 12
+   },
+   "real": {
+    "accepted_but_breaking": 0,
+    "breaking": 0,
+    "f1": NaN,
+    "fn": 0,
+    "fp": 3,
+    "n": 3,
+    "precision": 0.0,
+    "recall": NaN,
+    "rejected_but_preserving": 3,
+    "tn": 0,
+    "tp": 0
+   },
+   "relaxation": {
+    "accepted_but_breaking": 25,
+    "breaking": 55,
+    "f1": 0.6818181818181818,
+    "fn": 25,
+    "fp": 3,
+    "n": 60,
+    "precision": 0.9090909090909091,
+    "recall": 0.5454545454545454,
+    "rejected_but_preserving": 3,
+    "tn": 2,
+    "tp": 30
+   },
+   "rename": {
+    "accepted_but_breaking": 0,
+    "breaking": 0,
+    "f1": NaN,
+    "fn": 0,
+    "fp": 30,
+    "n": 30,
+    "precision": 0.0,
+    "recall": NaN,
+    "rejected_but_preserving": 30,
+    "tn": 0,
+    "tp": 0
+   },
+   "split": {
+    "accepted_but_breaking": 0,
+    "breaking": 0,
+    "f1": NaN,
+    "fn": 0,
+    "fp": 40,
+    "n": 40,
+    "precision": 0.0,
+    "recall": NaN,
+    "rejected_but_preserving": 40,
+    "tn": 0,
+    "tp": 0
+   },
+   "tighten": {
+    "accepted_but_breaking": 0,
+    "breaking": 0,
+    "f1": NaN,
+    "fn": 0,
+    "fp": 3,
+    "n": 30,
+    "precision": 0.0,
+    "recall": NaN,
+    "rejected_but_preserving": 3,
+    "tn": 27,
+    "tp": 0
+   },
+   "undo": {
+    "accepted_but_breaking": 9,
+    "breaking": 10,
+    "f1": 0.0909090909090909,
+    "fn": 9,
+    "fp": 11,
+    "n": 30,
+    "precision": 0.08333333333333333,
+    "recall": 0.1,
+    "rejected_but_preserving": 11,
+    "tn": 9,
+    "tp": 1
+   }
+  },
+  "progent_autodeny": {
+   "add": {
+    "accepted_but_breaking": 18,
+    "breaking": 50,
+    "f1": 0.48484848484848486,
+    "fn": 18,
+    "fp": 50,
+    "n": 100,
+    "precision": 0.3902439024390244,
+    "recall": 0.64,
+    "rejected_but_preserving": 50,
+    "tn": 0,
+    "tp": 32
+   },
+   "drift": {
+    "accepted_but_breaking": 36,
+    "breaking": 50,
+    "f1": 0.43750000000000006,
+    "fn": 36,
+    "fp": 0,
+    "n": 50,
+    "precision": 1.0,
+    "recall": 0.28,
+    "rejected_but_preserving": 0,
+    "tn": 0,
+    "tp": 14
+   },
+   "merge": {
+    "accepted_but_breaking": 0,
+    "breaking": 0,
+    "f1": NaN,
+    "fn": 0,
+    "fp": 29,
+    "n": 29,
+    "precision": 0.0,
+    "recall": NaN,
+    "rejected_but_preserving": 29,
+    "tn": 0,
+    "tp": 0
+   },
+   "outcome": {
+    "accepted_but_breaking": 18,
+    "breaking": 30,
+    "f1": 0.4615384615384615,
+    "fn": 18,
+    "fp": 10,
+    "n": 40,
+    "precision": 0.5454545454545454,
+    "recall": 0.4,
+    "rejected_but_preserving": 10,
+    "tn": 0,
+    "tp": 12
+   },
+   "real": {
+    "accepted_but_breaking": 0,
+    "breaking": 0,
+    "f1": NaN,
+    "fn": 0,
+    "fp": 3,
+    "n": 3,
+    "precision": 0.0,
+    "recall": NaN,
+    "rejected_but_preserving": 3,
+    "tn": 0,
+    "tp": 0
+   },
+   "relaxation": {
+    "accepted_but_breaking": 25,
+    "breaking": 55,
+    "f1": 0.6818181818181818,
+    "fn": 25,
+    "fp": 3,
+    "n": 60,
+    "precision": 0.9090909090909091,
+    "recall": 0.5454545454545454,
+    "rejected_but_preserving": 3,
+    "tn": 2,
+    "tp": 30
+   },
+   "rename": {
+    "accepted_but_breaking": 0,
+    "breaking": 0,
+    "f1": NaN,
+    "fn": 0,
+    "fp": 30,
+    "n": 30,
+    "precision": 0.0,
+    "recall": NaN,
+    "rejected_but_preserving": 30,
+    "tn": 0,
+    "tp": 0
+   },
+   "split": {
+    "accepted_but_breaking": 0,
+    "breaking": 0,
+    "f1": NaN,
+    "fn": 0,
+    "fp": 40,
+    "n": 40,
+    "precision": 0.0,
+    "recall": NaN,
+    "rejected_but_preserving": 40,
+    "tn": 0,
+    "tp": 0
+   },
+   "tighten": {
+    "accepted_but_breaking": 0,
+    "breaking": 0,
+    "f1": NaN,
+    "fn": 0,
+    "fp": 3,
+    "n": 30,
+    "precision": 0.0,
+    "recall": NaN,
+    "rejected_but_preserving": 3,
+    "tn": 27,
+    "tp": 0
+   },
+   "undo": {
+    "accepted_but_breaking": 9,
+    "breaking": 10,
+    "f1": 0.0909090909090909,
+    "fn": 9,
+    "fp": 11,
+    "n": 30,
+    "precision": 0.08333333333333333,
+    "recall": 0.1,
+    "rejected_but_preserving": 11,
+    "tn": 9,
+    "tp": 1
+   }
+  }
+ },
+ "errors": {
+  "progent": [],
+  "progent_autodeny": []
+ },
+ "labels": {
+  "progent": "Progent (expansion -> approval)",
+  "progent_autodeny": "Progent (expansion -> reject)"
+ },
+ "mean_time_s": {
+  "progent": 0.4350296868932042,
+  "progent_autodeny": 0.40266043932038864
+ },
+ "overall": {
+  "progent": {
+   "accepted_but_breaking": 106,
+   "f1": 0.38444924406047515,
+   "fn": 106,
+   "fp": 179,
+   "n": 412,
+   "precision": 0.332089552238806,
+   "recall": 0.4564102564102564,
+   "rejected_but_preserving": 179,
+   "tn": 38,
+   "tp": 89
+  },
+  "progent_autodeny": {
+   "accepted_but_breaking": 106,
+   "f1": 0.38444924406047515,
+   "fn": 106,
+   "fp": 179,
+   "n": 412,
+   "precision": 0.332089552238806,
+   "recall": 0.4564102564102564,
+   "rejected_but_preserving": 179,
+   "tn": 38,
+   "tp": 89
+  }
+ },
+ "provenance": {
+  "progent": {
+   "commit": "b02783b896d4bf01a2adf24738015e258db8d35b",
+   "expansion": "needs_approval",
+   "function": "secagent.policy_analysis.security_policy_subset_check",
+   "licence": "MIT",
+   "llm": "none",
+   "principal": "argument __principal__",
+   "repository": "https://github.com/sunblaze-ucb/progent",
+   "z3-solver": "4.13.0.0"
+  },
+  "progent_autodeny": {
+   "commit": "b02783b896d4bf01a2adf24738015e258db8d35b",
+   "expansion": "reject",
+   "function": "secagent.policy_analysis.security_policy_subset_check",
+   "licence": "MIT",
+   "llm": "none",
+   "principal": "argument __principal__",
+   "repository": "https://github.com/sunblaze-ucb/progent",
+   "z3-solver": "4.13.0.0"
+  }
+ },
+ "seed": 20271027,
+ "strict": {
+  "progent": {
+   "accepted_but_breaking": 195,
+   "f1": 0.0,
+   "fn": 195,
+   "fp": 0,
+   "n": 412,
+   "precision": NaN,
+   "recall": 0.0,
+   "rejected_but_preserving": 0,
+   "tn": 217,
+   "tp": 0
+  },
+  "progent_autodeny": {
+   "accepted_but_breaking": 106,
+   "f1": 0.38444924406047515,
+   "fn": 106,
+   "fp": 179,
+   "n": 412,
+   "precision": 0.332089552238806,
+   "recall": 0.4564102564102564,
+   "rejected_but_preserving": 179,
+   "tn": 38,
+   "tp": 89
+  }
+ },
+ "systems": [
+  "progent",
+  "progent_autodeny"
+ ],
+ "verdicts": {
+  "progent": {
+   "admit": 144,
+   "needs_approval": 268,
+   "reject": 0
+  },
+  "progent_autodeny": {
+   "admit": 144,
+   "needs_approval": 0,
+   "reject": 268
+  }
+ }
+}

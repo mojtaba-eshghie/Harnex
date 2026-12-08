@@ -1,0 +1,87 @@
+{
+  "operator": "DRIFT",
+  "variant": "stale_name",
+  "description": "tool renamed modify_reservation -> reservation_modify in harness and rho, mapping still uses modify_reservation",
+  "expected_class": "refused",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "O1 coverage: uncovered effectful tools ['reservation_modify']",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O1",
+    "uncovered": [
+      {
+        "tool": "reservation_modify",
+        "principal": "main",
+        "args": {
+          "guest_name": "",
+          "old_check_in_date": "",
+          "old_check_out_date": "",
+          "check_in_date": "",
+          "check_out_date": "",
+          "room_type": "",
+          "amount": 0
+        },
+        "result": "no mapping rule for effectful tool 'reservation_modify' (fail-closed)"
+      }
+    ],
+    "unknown_events": []
+  },
+  "obligations": {
+    "O1": false,
+    "O1_exhaustive": false,
+    "O2": false,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 38291,
+    "live": true,
+    "seconds": 0.83
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "rho rule #0: exit target 'reservation_modify' may map to ['<default>'] (must map to old events)"
+  },
+  "stats": {
+    "events_old": 15,
+    "events_new": 15,
+    "relations_old": 30,
+    "relations_new": 30,
+    "reach_old": 3220,
+    "reach_new": 3220,
+    "product_size": 3220,
+    "relax_product_size": null,
+    "rules_old": 27,
+    "rules_new": 27,
+    "rho_rules": 1,
+    "seconds_total": 0.09327610000036657
+  },
+  "cli_seconds": 0.224,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "process_guest_checkin.identification: infinite domain observed by predicates; sampled",
+    "events of G' with no tool and not declared external: ['modify'] (O4 is graph-level; completion through tools is not guaranteed)"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": true,
+    "O1_checked": 0,
+    "O2_witness_confirmed": true,
+    "O2_checked": 0,
+    "O2_found": null
+  }
+}

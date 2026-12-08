@@ -1,0 +1,84 @@
+{
+  "operator": "OUTCOME_RULE_DROPPED",
+  "variant": "dropped_post_rule",
+  "description": "post rule #2 of get_customer_by_name -> identify_ok dropped from mu' (ref T8); result predicate {\"op\": \"and\", \"preds\": [{\"op\": \"error\", \"value\": false}, {\"op\": \"not\", \"pred\": {\"op\": \"text\", \"regex\": \"^\\\\s*Error\"}}]}",
+  "expected_class": "refused",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "O2 mapping consistency: eta(alpha_mu'(rho(a, r))) = ['identify'] but alpha_mu(a, r) = ['identify', 'identify_ok'] with result [{'result': None, 'error': False}] (old outcome ['identify_ok'], new outcome tau)",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O2",
+    "actions": [
+      "get_customer_by_name"
+    ],
+    "args": [
+      {
+        "full_name": "",
+        "dob": ""
+      }
+    ],
+    "principal": "main",
+    "translated": [
+      "get_customer_by_name"
+    ],
+    "violation": "eta(alpha_mu'(rho(a, r))) = ['identify'] but alpha_mu(a, r) = ['identify', 'identify_ok'] with result [{'result': None, 'error': False}] (old outcome ['identify_ok'], new outcome tau)"
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": false,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 17325,
+    "live": true,
+    "seconds": 0.3744
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "(O): identity on 'get_customer_by_name': post rules of 'get_customer_by_name' do not list those of 'get_customer_by_name'"
+  },
+  "stats": {
+    "events_old": 14,
+    "events_new": 14,
+    "relations_old": 34,
+    "relations_new": 34,
+    "reach_old": 1950,
+    "reach_new": 1950,
+    "product_size": 1950,
+    "relax_product_size": null,
+    "rules_old": 14,
+    "rules_new": 14,
+    "rho_rules": 0,
+    "seconds_total": 0.05202609999105334
+  },
+  "cli_seconds": 0.16,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "O2 with results decided on sampled results (post rules do not agree syntactically) for ['get_customer_by_name']",
+    "refuel_data.gb_amount: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 3,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 70,
+    "O2_witness_confirmed": true,
+    "O2_checked": 0,
+    "O2_found": null
+  }
+}

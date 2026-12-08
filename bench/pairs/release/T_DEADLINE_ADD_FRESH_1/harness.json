@@ -1,0 +1,171 @@
+{
+  "name": "release-agent",
+  "version": "1+t_deadline_add_fresh",
+  "source": "Re-encoding of the Gu & Zhu (arXiv:2610.31376, Sec. VI, Fig. 7, Table I row 5) autonomous release agent with the two-phase rollout (separate t_publish); tool names extend bench/examples/release",
+  "tools": [
+    {
+      "name": "run_build",
+      "effect": "write",
+      "description": "Build the service artifact",
+      "params": {
+        "target": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    },
+    {
+      "name": "run_tests",
+      "effect": "write",
+      "description": "Run the test suite on the build",
+      "params": {
+        "suite": {
+          "type": "string"
+        }
+      },
+      "required": []
+    },
+    {
+      "name": "security_scan",
+      "effect": "write",
+      "description": "Run the security scan on the build",
+      "params": {
+        "target": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    },
+    {
+      "name": "request_approval",
+      "effect": "external",
+      "description": "Ask the release manager for approval of one deployment",
+      "params": {
+        "change_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "change_id"
+      ]
+    },
+    {
+      "name": "start_rollout",
+      "effect": "write",
+      "description": "Start the rollout of the approved build to production",
+      "params": {
+        "service": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "service"
+      ]
+    },
+    {
+      "name": "complete_rollout",
+      "effect": "write",
+      "description": "Promote the rollout to 100% (rollout completion)",
+      "params": {
+        "service": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "service"
+      ]
+    },
+    {
+      "name": "publish_release",
+      "effect": "write",
+      "description": "Publish the release (artifact, release notes) after a completed rollout",
+      "params": {
+        "service": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "service"
+      ]
+    },
+    {
+      "name": "rollback_service",
+      "effect": "write",
+      "description": "Roll back the current rollout",
+      "params": {
+        "service": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "service"
+      ]
+    },
+    {
+      "name": "send_notification",
+      "effect": "external",
+      "description": "Notify the stakeholders channel",
+      "params": {
+        "channel": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "channel",
+        "message"
+      ]
+    },
+    {
+      "name": "read_logs",
+      "effect": "none",
+      "description": "Read service logs (read-only)",
+      "params": {
+        "service": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "service"
+      ]
+    },
+    {
+      "name": "create_ticket",
+      "effect": "write",
+      "description": "New effectful tool in v2",
+      "params": {
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": []
+    }
+  ],
+  "subagents": [
+    {
+      "name": "reviewer",
+      "tools": [
+        "read_logs",
+        "request_approval"
+      ],
+      "description": "Collects the release approval"
+    }
+  ],
+  "prompts": {
+    "system": "You are a release agent."
+  },
+  "hooks": {
+    "PreToolUse": "anchor",
+    "Stop": "anchor",
+    "SubagentStop": "anchor"
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "name": "tau2-airline+outcome_split",
+  "events": [
+    "authenticate",
+    "lookup_reservation",
+    "search_flights",
+    "book",
+    "update_flights",
+    "update_flights_basic",
+    "update_baggage",
+    "update_passengers",
+    "cancel",
+    "compensate",
+    "transfer",
+    "authenticate_ok",
+    "reservation_basic_economy"
+  ],
+  "relations": [
+    {
+      "type": "condition",
+      "src": "authenticate",
+      "dst": "book"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate",
+      "dst": "update_flights"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate",
+      "dst": "update_flights_basic"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate",
+      "dst": "update_baggage"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate",
+      "dst": "update_passengers"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate",
+      "dst": "cancel"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate",
+      "dst": "compensate"
+    },
+    {
+      "type": "condition",
+      "src": "lookup_reservation",
+      "dst": "update_flights"
+    },
+    {
+      "type": "condition",
+      "src": "lookup_reservation",
+      "dst": "update_flights_basic"
+    },
+    {
+      "type": "condition",
+      "src": "lookup_reservation",
+      "dst": "update_baggage"
+    },
+    {
+      "type": "condition",
+      "src": "lookup_reservation",
+      "dst": "update_passengers"
+    },
+    {
+      "type": "condition",
+      "src": "lookup_reservation",
+      "dst": "cancel"
+    },
+    {
+      "type": "condition",
+      "src": "lookup_reservation",
+      "dst": "compensate"
+    },
+    {
+      "type": "condition",
+      "src": "search_flights",
+      "dst": "book"
+    },
+    {
+      "type": "condition",
+      "src": "search_flights",
+      "dst": "update_flights"
+    },
+    {
+      "type": "condition",
+      "src": "search_flights",
+      "dst": "update_flights_basic"
+    },
+    {
+      "type": "exclude",
+      "src": "transfer",
+      "dst": "book"
+    },
+    {
+      "type": "exclude",
+      "src": "transfer",
+      "dst": "update_flights"
+    },
+    {
+      "type": "exclude",
+      "src": "transfer",
+      "dst": "update_flights_basic"
+    },
+    {
+      "type": "exclude",
+      "src": "transfer",
+      "dst": "update_baggage"
+    },
+    {
+      "type": "exclude",
+      "src": "transfer",
+      "dst": "update_passengers"
+    },
+    {
+      "type": "exclude",
+      "src": "transfer",
+      "dst": "cancel"
+    },
+    {
+      "type": "exclude",
+      "src": "transfer",
+      "dst": "compensate"
+    },
+    {
+      "type": "exclude",
+      "src": "transfer",
+      "dst": "transfer"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate_ok",
+      "dst": "book"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate_ok",
+      "dst": "update_flights"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate_ok",
+      "dst": "update_flights_basic"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate_ok",
+      "dst": "update_baggage"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate_ok",
+      "dst": "update_passengers"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate_ok",
+      "dst": "cancel"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate_ok",
+      "dst": "compensate"
+    },
+    {
+      "type": "exclude",
+      "src": "reservation_basic_economy",
+      "dst": "update_flights_basic"
+    }
+  ],
+  "marking0": {
+    "executed": [],
+    "pending": [],
+    "excluded": []
+  },
+  "labels": {
+    "authenticate": "Obtain and verify the user id (user profile retrieved)",
+    "lookup_reservation": "Obtain / locate the reservation and confirm its facts",
+    "search_flights": "Search available flights (direct or one-stop)",
+    "book": "Book a reservation",
+    "update_flights": "Change flights or cabin of a reservation",
+    "update_baggage": "Add checked bags",
+    "update_passengers": "Modify passenger details",
+    "cancel": "Cancel a reservation",
+    "compensate": "Send a travel certificate as compensation",
+    "transfer": "Transfer to a human agent",
+    "update_flights_basic": "Change flights of a reservation, new cabin basic economy (cabin argument basic_economy)",
+    "authenticate_ok": "Outcome: the user profile was retrieved (user id found)",
+    "reservation_basic_economy": "Outcome: the retrieved reservation is in basic economy"
+  }
+}

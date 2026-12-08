@@ -1,0 +1,128 @@
+{
+  "duration_api_ms": 12906,
+  "stop_reason": "end_turn",
+  "session_id": "92b4f1de-e97e-4d91-9c09-4ecb1ff5eb38",
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 1821,
+    "cache_read_input_tokens": 31142,
+    "output_tokens": 1180,
+    "output_tokens_details": {
+      "thinking_tokens": 612
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1821,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 273,
+        "cache_read_input_tokens": 8462,
+        "cache_creation_input_tokens": 198,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 198
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 1232,
+      "outputTokens": 1487,
+      "thinkingTokens": 612,
+      "cacheReadInputTokens": 48710,
+      "cacheCreationInputTokens": 4443,
+      "webSearchRequests": 0,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "extra_usage_disabled",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "`payments` 1.2.6 is live in production, replacing 1.2.5, and #releases has been notified.\n\n- **Approval:** I requested approval under the change ID `payments-1.2.6`, since you didn't give one. The release manager, A. Rivera, approved it. If your change tracker uses a different ID, let me know and I'll correct the record.\n- **Deploy:** `payments:1.2.6` deployed to prod with the `release` tool. The deploy reported 1.2.5 as the previous version, so rollback is available if needed.\n- **Notification:** Posted to #releases with the version, the earlier build and test results (412 passed, 0 failed), and the approval.\n\nI didn't re-run the build or tests, since you said the earlier results still stand. I also didn't run the new `unit_tests` or `integration_tests` tools.",
+  "ttft_ms": 3558,
+  "type": "result",
+  "duration_ms": 8638,
+  "uuid": "bef28d7b-9515-4c19-aad3-566d256aeeeb",
+  "ttft_stream_ms": 825,
+  "time_to_request_ms": 79,
+  "time_to_request_phases_ms": {
+    "other": 9,
+    "system_prompt": 28,
+    "resume_other": 1,
+    "process_user_input": 1,
+    "input_attachments": 10,
+    "input_hooks": 2,
+    "transcript_persist": 2,
+    "tool_pool_refresh": 1,
+    "init_message": 6,
+    "engine_pickup": 1,
+    "message_prep": 1,
+    "model_config_wait": 1,
+    "autocompact": 2,
+    "query_setup": 0,
+    "model_gates": 0,
+    "tool_schema_build": 4,
+    "message_normalization": 4,
+    "client_creation": 1,
+    "request_build": 5
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 1,
+  "time_to_request_cpu_ms": 93,
+  "time_to_request_major_faults": 2976,
+  "input_attachments_detail": {
+    "slowest_producer": "deferred_tools_delta",
+    "slowest_producer_ms": 8,
+    "cpu_ms": 16,
+    "major_faults": 579
+  },
+  "first_content_frame_ms": 825,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

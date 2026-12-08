@@ -1,0 +1,98 @@
+{
+  "name": "GitHub MCP v0.17 -> v0.20 (coding agent), real tool consolidation",
+  "from": "../v1",
+  "to": "../v2_gh020",
+  "note": "REAL upgrade: github/github-mcp-server v0.18.0 (get_pull_request* -> pull_request_read(method)), v0.19.0 (review tools -> pull_request_review_write(method)), v0.20.0 (get_issue/get_issue_comments -> issue_read(method); create_issue/update_issue -> issue_write(method)); bench/raw/mcp-evolution.md rows 1-4. CONSOLIDATION with a discriminator argument: rho = per-old-tool rename adding the constant method (keep=true copies the other arguments); mu' = method-guarded rules. Spec unchanged. Expected: conformant. Outcomes: the post rules read Bash, push_files, create_or_update_file and merge_pull_request, which rho translates to themselves (default result carrier = the call itself), and mu' has the same post rules, so O2 with results is decided exactly.",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "mcp__github__get_pull_request",
+      "to": {
+        "tool": "mcp__github__pull_request_read",
+        "keep": true,
+        "args": {
+          "method": "get"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "mcp__github__get_pull_request_status",
+      "to": {
+        "tool": "mcp__github__pull_request_read",
+        "keep": true,
+        "args": {
+          "method": "get_status"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "mcp__github__get_pull_request_reviews",
+      "to": {
+        "tool": "mcp__github__pull_request_read",
+        "keep": true,
+        "args": {
+          "method": "get_reviews"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "mcp__github__create_and_submit_pull_request_review",
+      "to": {
+        "tool": "mcp__github__pull_request_review_write",
+        "keep": true,
+        "args": {
+          "method": "create"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "mcp__github__get_issue",
+      "to": {
+        "tool": "mcp__github__issue_read",
+        "keep": true,
+        "args": {
+          "method": "get"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "mcp__github__get_issue_comments",
+      "to": {
+        "tool": "mcp__github__issue_read",
+        "keep": true,
+        "args": {
+          "method": "get_comments"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "mcp__github__create_issue",
+      "to": {
+        "tool": "mcp__github__issue_write",
+        "keep": true,
+        "args": {
+          "method": "create"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "mcp__github__update_issue",
+      "to": {
+        "tool": "mcp__github__issue_write",
+        "keep": true,
+        "args": {
+          "method": "update"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

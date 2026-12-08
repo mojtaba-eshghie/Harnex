@@ -1,0 +1,69 @@
+{
+  "operator": "REFINE_SUBPROCESS",
+  "variant": "renamed_exit",
+  "description": "cancel refined to sub-graph cancel_begin ->* cancel_check ->* cancel_exit (exit renamed, eta {'cancel_exit': 'cancel'})",
+  "expected_class": "conformant",
+  "oracle_class": "conformant",
+  "engine_class": "conformant_sampled",
+  "engine_reason": "O1-O4 hold, but O1/O2 sampled argument domains (not exhaustive)",
+  "label": "preserving",
+  "expectation_met": true,
+  "witness_trace": null,
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 19517,
+    "live": true,
+    "seconds": 0.355
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "eta is not identity/tau: 'cancel_exit' -> 'cancel'"
+  },
+  "stats": {
+    "events_old": 13,
+    "events_new": 15,
+    "relations_old": 32,
+    "relations_new": 35,
+    "reach_old": 636,
+    "reach_new": 1968,
+    "product_size": 1968,
+    "relax_product_size": null,
+    "rules_old": 18,
+    "rules_new": 20,
+    "rho_rules": 1,
+    "seconds_total": 0.19644079997669905
+  },
+  "cli_seconds": 0.308,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "book_reservation.passengers: infinite domain observed by predicates; sampled",
+    "book_reservation.payment_methods: infinite domain observed by predicates; sampled",
+    "book_reservation: 3456 combinations > 2048; random sample"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 198,
+    "O2_witness_confirmed": null,
+    "O2_checked": 233,
+    "O2_found": null
+  }
+}

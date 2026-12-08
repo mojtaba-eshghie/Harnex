@@ -1,0 +1,85 @@
+{
+  "operator": "DRIFT",
+  "variant": "wrong_event",
+  "description": "rule suspend_line: suspend_line -> wrong event check_bills",
+  "expected_class": "refused",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "O2 mapping consistency: eta(alpha_mu'(rho(a))) = ['check_bills'] but alpha_mu(a) = ['suspend_line']",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O2",
+    "actions": [
+      "suspend_line"
+    ],
+    "args": [
+      {
+        "customer_id": "",
+        "line_id": "",
+        "reason": ""
+      }
+    ],
+    "principal": "main",
+    "translated": [
+      "suspend_line"
+    ],
+    "violation": "eta(alpha_mu'(rho(a))) = ['check_bills'] but alpha_mu(a) = ['suspend_line']"
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": false,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 17325,
+    "live": true,
+    "seconds": 0.3663
+  },
+  "structural_fast_path": {
+    "applies": true,
+    "reason": "G' is a structural extension of G"
+  },
+  "stats": {
+    "events_old": 14,
+    "events_new": 14,
+    "relations_old": 34,
+    "relations_new": 34,
+    "reach_old": 1950,
+    "reach_new": 1950,
+    "product_size": 1950,
+    "relax_product_size": null,
+    "rules_old": 14,
+    "rules_new": 14,
+    "rho_rules": 0,
+    "seconds_total": 0.052735500037670135
+  },
+  "cli_seconds": 0.159,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "refuel_data.gb_amount: infinite domain observed by predicates; sampled",
+    "events of G' with no tool and not declared external: ['suspend_line'] (O4 is graph-level; completion through tools is not guaranteed)"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 3,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 70,
+    "O2_witness_confirmed": true,
+    "O2_checked": 0,
+    "O2_found": null
+  }
+}

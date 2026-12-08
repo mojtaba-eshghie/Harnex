@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_workspace: OUTCOME_RULE_DROPPED (dropped_post_rule)",
+  "from": "../../../domains/agentdojo_workspace/v1",
+  "to": ".",
+  "note": "post rule #1 of send_email -> send_email_ok dropped from mu' (ref W5); result predicate {\"op\": \"and\", \"preds\": [{\"op\": \"error\", \"value\": false}, {\"op\": \"not\", \"pred\": {\"op\": \"text\", \"regex\": \"^\\\\s*\\\\[error\\\\]",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

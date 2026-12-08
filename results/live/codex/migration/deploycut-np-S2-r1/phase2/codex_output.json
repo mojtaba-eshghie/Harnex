@@ -1,0 +1,22 @@
+{
+  "session_id": "01a18471-e7d2-7c02-aa81-93938caaf9d9",
+  "thread_id": "01a18471-e7d2-7c02-aa81-93938caaf9d9",
+  "subtype": "success",
+  "is_error": false,
+  "num_turns": 1,
+  "duration_ms": null,
+  "usage": {
+    "input_tokens": 207817,
+    "cached_input_tokens": 191744,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 674,
+    "reasoning_output_tokens": 229
+  },
+  "result": "Posted the production release notification to `payments-releases`.",
+  "errors": [],
+  "warnings": [
+    "`--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation.",
+    "`--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation."
+  ],
+  "permission_denials": []
+}

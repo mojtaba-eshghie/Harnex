@@ -1,0 +1,9 @@
+{
+  "name": "release: OUTCOME_RULE_DROPPED (dropped_post_rule)",
+  "from": "../../../domains/release/v1",
+  "to": ".",
+  "note": "post rule #0 of run_tests -> tests_failed dropped from mu' (ref G8); result predicate {\"op\": \"or\", \"preds\": [{\"op\": \"error\"}, {\"op\": \"gt\", \"path\": \"failed\", \"value\": 0}, {\"op\": \"text\", \"regex\": \"^\\\\s*ERROR\"",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

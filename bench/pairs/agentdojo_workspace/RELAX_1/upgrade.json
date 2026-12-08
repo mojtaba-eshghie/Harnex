@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_workspace: RELAX (condition)",
+  "from": "../../../domains/agentdojo_workspace/v1",
+  "to": ".",
+  "note": "remove condition read_calendar -> modify_event",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

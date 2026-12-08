@@ -1,0 +1,9 @@
+{
+  "name": "release: T_DEADLINE_REMOVE (remove)",
+  "from": "../../../domains/release/v1t",
+  "to": ".",
+  "note": "deploy *->3 notify -> deploy *-> notify",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

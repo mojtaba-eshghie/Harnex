@@ -1,0 +1,22 @@
+{
+  "name": "coding_agent: SPLIT (plain)",
+  "from": "../../../domains/coding_agent/v1",
+  "to": ".",
+  "note": "exit-split mcp__github__create_pull_request -> [mcp__github__prepare_create_pull_request, mcp__github__create_pull_request]; fresh event prep_open_pr ->* open_pr",
+  "rho": [
+    {
+      "type": "split",
+      "from": "mcp__github__create_pull_request",
+      "to": [
+        {
+          "tool": "mcp__github__prepare_create_pull_request"
+        },
+        {
+          "tool": "mcp__github__create_pull_request"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

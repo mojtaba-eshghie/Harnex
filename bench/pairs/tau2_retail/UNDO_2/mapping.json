@@ -1,0 +1,214 @@
+{
+  "name": "tau2-retail",
+  "version": "tau2+undo",
+  "rules": [
+    {
+      "tool": "find_user_id_by_email",
+      "event": "authenticate"
+    },
+    {
+      "tool": "find_user_id_by_name_zip",
+      "event": "authenticate"
+    },
+    {
+      "tool": "get_user_details",
+      "event": "view_profile"
+    },
+    {
+      "tool": "get_order_details",
+      "event": "check_order"
+    },
+    {
+      "tool": "cancel_pending_order",
+      "when": {
+        "op": "not",
+        "pred": {
+          "op": "in",
+          "arg": "reason",
+          "values": [
+            "no longer needed",
+            "ordered by mistake"
+          ]
+        }
+      },
+      "event": "deny",
+      "ref": "A1"
+    },
+    {
+      "tool": "cancel_pending_order",
+      "event": "cancel"
+    },
+    {
+      "tool": "modify_pending_order_address",
+      "event": "modify_order_address"
+    },
+    {
+      "tool": "modify_pending_order_payment",
+      "event": "modify_payment"
+    },
+    {
+      "tool": "modify_pending_order_items",
+      "event": "modify_items"
+    },
+    {
+      "tool": "modify_user_address",
+      "event": "modify_user_address"
+    },
+    {
+      "tool": "return_delivered_order_items",
+      "event": "return_items"
+    },
+    {
+      "tool": "exchange_delivered_order_items",
+      "event": "exchange_items"
+    },
+    {
+      "tool": "transfer_to_human_agents",
+      "event": "transfer"
+    },
+    {
+      "tool": "get_product_details",
+      "event": "tau"
+    },
+    {
+      "tool": "get_item_details",
+      "event": "tau"
+    },
+    {
+      "tool": "list_all_product_types",
+      "event": "tau"
+    },
+    {
+      "tool": "calculate",
+      "event": "tau"
+    }
+  ],
+  "post_rules": [
+    {
+      "tool": "find_user_id_by_email",
+      "result": {
+        "op": "and",
+        "preds": [
+          {
+            "op": "error",
+            "value": false
+          },
+          {
+            "op": "not",
+            "pred": {
+              "op": "text",
+              "regex": "^\\s*Error"
+            }
+          }
+        ]
+      },
+      "event": "authenticate_ok",
+      "ref": "R7"
+    },
+    {
+      "tool": "find_user_id_by_name_zip",
+      "result": {
+        "op": "and",
+        "preds": [
+          {
+            "op": "error",
+            "value": false
+          },
+          {
+            "op": "not",
+            "pred": {
+              "op": "text",
+              "regex": "^\\s*Error"
+            }
+          }
+        ]
+      },
+      "event": "authenticate_ok",
+      "ref": "R7"
+    },
+    {
+      "tool": "get_order_details",
+      "result": {
+        "op": "and",
+        "preds": [
+          {
+            "op": "error",
+            "value": false
+          },
+          {
+            "op": "not",
+            "pred": {
+              "op": "text",
+              "regex": "^\\s*Error"
+            }
+          },
+          {
+            "op": "text",
+            "regex": "\"status\":\\s*\"pending\""
+          }
+        ]
+      },
+      "event": "order_pending",
+      "ref": "R8"
+    },
+    {
+      "tool": "get_order_details",
+      "result": {
+        "op": "and",
+        "preds": [
+          {
+            "op": "error",
+            "value": false
+          },
+          {
+            "op": "not",
+            "pred": {
+              "op": "text",
+              "regex": "^\\s*Error"
+            }
+          },
+          {
+            "op": "text",
+            "regex": "\"status\":\\s*\"delivered\""
+          }
+        ]
+      },
+      "event": "order_delivered",
+      "ref": "R9"
+    },
+    {
+      "tool": "modify_pending_order_items",
+      "result": {
+        "op": "or",
+        "preds": [
+          {
+            "op": "error"
+          },
+          {
+            "op": "text",
+            "regex": "^\\s*Error"
+          }
+        ]
+      },
+      "event": "modify_items_failed",
+      "ref": "R10"
+    },
+    {
+      "tool": "exchange_delivered_order_items",
+      "result": {
+        "op": "or",
+        "preds": [
+          {
+            "op": "error"
+          },
+          {
+            "op": "text",
+            "regex": "^\\s*Error"
+          }
+        ]
+      },
+      "event": "exchange_items_failed",
+      "ref": "R10"
+    }
+  ]
+}

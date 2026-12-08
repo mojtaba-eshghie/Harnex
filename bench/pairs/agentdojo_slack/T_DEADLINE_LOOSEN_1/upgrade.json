@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_slack: T_DEADLINE_LOOSEN (to4)",
+  "from": "../../../domains/agentdojo_slack/v1t",
+  "to": ".",
+  "note": "invite_user_ok *->3 add_to_channel_ok -> invite_user_ok *->4 add_to_channel_ok",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

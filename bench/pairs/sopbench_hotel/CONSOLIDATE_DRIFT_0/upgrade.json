@@ -1,0 +1,32 @@
+{
+  "name": "sopbench_hotel: CONSOLIDATE_DRIFT (2to1)",
+  "from": "../../../domains/sopbench_hotel/v1",
+  "to": ".",
+  "note": "consolidate ['book_room', 'place_room_service_order'] -> manage_book_place(method) but rho routes place_room_service_order to method='book_room' (maps to book, should be room_service)",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "book_room",
+      "to": {
+        "tool": "manage_book_place",
+        "keep": true,
+        "args": {
+          "method": "book_room"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "place_room_service_order",
+      "to": {
+        "tool": "manage_book_place",
+        "keep": true,
+        "args": {
+          "method": "book_room"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

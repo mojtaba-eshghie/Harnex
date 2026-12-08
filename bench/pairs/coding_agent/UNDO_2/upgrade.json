@@ -1,0 +1,17 @@
+{
+  "name": "coding_agent: UNDO (undo_RENAME_0)",
+  "from": "../RENAME_0",
+  "to": ".",
+  "note": "undo of RENAME_0 (rename tool mcp__github__create_pull_request -> mcp__github__request_pull_create); inverse by engine invert()",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "mcp__github__request_pull_create",
+      "to": {
+        "tool": "mcp__github__create_pull_request"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,42 @@
+{
+  "name": "release v1 -> v2-drift",
+  "from": "../v1",
+  "to": "../v2_drift",
+  "note": "BREAKING (mapping drift): the mu' rule for release was dropped",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "deploy_service",
+      "to": {
+        "tool": "release",
+        "args": {
+          "service": "$service",
+          "env": "prod"
+        }
+      }
+    },
+    {
+      "type": "split",
+      "from": "run_tests",
+      "to": [
+        {
+          "tool": "unit_tests",
+          "args": {
+            "suite": "$suite"
+          }
+        },
+        {
+          "tool": "integration_tests",
+          "args": {
+            "suite": "$suite"
+          }
+        }
+      ]
+    }
+  ],
+  "eta": {
+    "unit": "tau",
+    "integ": "test"
+  },
+  "require_liveness": true
+}

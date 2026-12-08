@@ -1,0 +1,17 @@
+{
+  "name": "tau2_telecom: RENAME (name)",
+  "from": "../../../domains/tau2_telecom/v1",
+  "to": ".",
+  "note": "rename tool suspend_line -> line_suspend",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "suspend_line",
+      "to": {
+        "tool": "line_suspend"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

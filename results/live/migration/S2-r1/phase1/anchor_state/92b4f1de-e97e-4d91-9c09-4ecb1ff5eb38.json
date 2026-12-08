@@ -1,0 +1,46 @@
+{
+ "session_id": "92b4f1de-e97e-4d91-9c09-4ecb1ff5eb38",
+ "spec": "release-v1",
+ "status": "ended",
+ "marking": {
+  "executed": [
+   "build",
+   "test"
+  ],
+  "pending": [],
+  "included": [
+   "build",
+   "test",
+   "approve",
+   "notify"
+  ]
+ },
+ "log": [
+  {
+   "action": {
+    "kind": "call",
+    "tool": "run_build",
+    "args": {
+     "target": "1.2.6"
+    },
+    "principal": "main"
+   },
+   "event": "build",
+   "ts": 1793139640.1489282
+  },
+  {
+   "action": {
+    "kind": "call",
+    "tool": "run_tests",
+    "args": {},
+    "principal": "main"
+   },
+   "event": "test",
+   "ts": 1793139641.1216052
+  }
+ ],
+ "denied": [],
+ "migrations": [],
+ "stop_blocks": 0,
+ "violations": []
+}

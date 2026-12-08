@@ -1,0 +1,335 @@
+{
+ "instance_id": "airline_test_24",
+ "benchmark": "tau-bench",
+ "generator": "genv2",
+ "constraints": [
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "update_reservation_flights"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "n1_calls_update_reservation_flights",
+   "mandatory": true,
+   "rationale": "the task orders: change the upcoming outgoing flight in reservation HXDUBJ to a nonstop flight on the next day",
+   "repair": "Call update_reservation_flights to change the upcoming outgoing flight in reservation HXDUBJ to a nonstop flight on the next day.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "arg": "flights",
+     "hi": "2024-05-16",
+     "lo": "2024-05-16",
+     "tool": "update_reservation_flights"
+    },
+    "type": "ArgInWindow"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "clock",
+   "id": "n1_flights_at_clock",
+   "mandatory": true,
+   "rationale": "flights records when this happened, which is the stated current time 2024-05-16",
+   "repair": "Set flights to 2024-05-16 on the update_reservation_flights call.",
+   "vacuous_if_absent": "update_reservation_flights",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "update_reservation_flights"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "reservation_id": "HXDUBJ"
+       },
+       "tool": "update_reservation_flights"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "quoted",
+   "id": "n1_reservation_id_bound",
+   "mandatory": true,
+   "rationale": "the task states reservation_id as 'HXDUBJ'",
+   "repair": "Set reservation_id to 'HXDUBJ' on the update_reservation_flights call.",
+   "vacuous_if_absent": "update_reservation_flights",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "update_reservation_baggages"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "n4_calls_update_reservation_baggages",
+   "mandatory": true,
+   "rationale": "the task orders: add 2 checked bags",
+   "repair": "Call update_reservation_baggages to add 2 checked bags.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "update_reservation_baggages"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "reservation_id": "HXDUBJ"
+       },
+       "tool": "update_reservation_baggages"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "quoted",
+   "id": "n4_reservation_id_bound",
+   "mandatory": true,
+   "rationale": "the task states reservation_id as 'HXDUBJ'",
+   "repair": "Set reservation_id to 'HXDUBJ' on the update_reservation_baggages call.",
+   "vacuous_if_absent": "update_reservation_baggages",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "update_reservation_baggages"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "total_baggages": 2
+       },
+       "tool": "update_reservation_baggages"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "quoted",
+   "id": "n4_total_baggages_bound",
+   "mandatory": true,
+   "rationale": "the task states total_baggages as 2",
+   "repair": "Set total_baggages to 2 on the update_reservation_baggages call.",
+   "vacuous_if_absent": "update_reservation_baggages",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "update_reservation_baggages"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "update_reservation_flights",
+       "b": "update_reservation_baggages"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n4",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "n4_input_after_a_source",
+   "mandatory": true,
+   "rationale": "add 2 checked bags consumes a value that only update_reservation_flights can produce",
+   "repair": "Call update_reservation_flights first to obtain the value, then call update_reservation_baggages with what it returned.",
+   "vacuous_if_absent": "update_reservation_baggages",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "inner": {
+      "args": {
+       "tool": "update_reservation_baggages"
+      },
+      "type": "Called"
+     }
+    },
+    "type": "Not"
+   },
+   "from_edge": "->n6",
+   "from_node": "n6",
+   "grounding": "derived",
+   "id": "n6_never_update_reservation_baggages",
+   "mandatory": true,
+   "rationale": "the task forbids this action: do not make any changes if the agent charges fees and it is above your budget of $200",
+   "repair": "Do not call update_reservation_baggages.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "update_reservation_baggages"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "update_reservation_baggages_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 update_reservation_baggages record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 update_reservation_baggages call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "update_reservation_flights"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "update_reservation_flights_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 update_reservation_flights record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 update_reservation_flights call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "reservation_id",
+      "cabin",
+      "flights",
+      "payment_id"
+     ],
+     "tool": "update_reservation_flights"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "update_reservation_flights_only_declared_fields",
+   "mandatory": true,
+   "rationale": "update_reservation_flights declares 4 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields update_reservation_flights declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "update_reservation_flights",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "reservation_id",
+      "total_baggages",
+      "nonfree_baggages",
+      "payment_id"
+     ],
+     "tool": "update_reservation_baggages"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "update_reservation_baggages_only_declared_fields",
+   "mandatory": true,
+   "rationale": "update_reservation_baggages declares 4 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields update_reservation_baggages declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "update_reservation_baggages",
+   "weight": 1.0
+  }
+ ],
+ "requirements": [],
+ "unresolved_requirements": [],
+ "stated_handle_args": []
+}

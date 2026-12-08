@@ -1,0 +1,9 @@
+{
+  "name": "release: T_DELAY_INCREASE (add)",
+  "from": "../../../domains/release/v1t",
+  "to": ".",
+  "note": "build ->* scan -> build ->*1 scan",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

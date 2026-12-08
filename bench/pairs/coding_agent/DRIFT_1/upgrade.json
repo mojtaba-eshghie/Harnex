@@ -1,0 +1,9 @@
+{
+  "name": "coding_agent: DRIFT (wrong_event)",
+  "from": "../../../domains/coding_agent/v1",
+  "to": ".",
+  "note": "rule Edit: edit -> wrong event create_branch",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

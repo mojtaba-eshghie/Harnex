@@ -1,0 +1,23 @@
+{
+  "name": "tau2_airline: OUTCOME_SPLIT (carrier)",
+  "from": "../../../domains/tau2_airline/v1",
+  "to": ".",
+  "note": "split get_reservation_details -> [get_reservation_details_v2, get_reservation_details_receipt]; the result (outcomes ['reservation_basic_economy']) is returned by get_reservation_details_v2, the first call; result_carrier = get_reservation_details_v2",
+  "rho": [
+    {
+      "type": "split",
+      "from": "get_reservation_details",
+      "to": [
+        {
+          "tool": "get_reservation_details_v2"
+        },
+        {
+          "tool": "get_reservation_details_receipt"
+        }
+      ],
+      "result_carrier": "get_reservation_details_v2"
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

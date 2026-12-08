@@ -1,0 +1,965 @@
+{
+ "instance_id": "retail_test_104",
+ "benchmark": "tau-bench",
+ "generator": "genv2",
+ "constraints": [
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "find_user_id_by_email"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "n1_calls_find_user_id_by_email",
+   "mandatory": true,
+   "rationale": "the task orders: authenticate the user identity by locating their user id via email",
+   "repair": "Call find_user_id_by_email to authenticate the user identity by locating their user id via email.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "find_user_id_by_email"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "email": "lucas.brown9344@example.com"
+       },
+       "tool": "find_user_id_by_email"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "quoted",
+   "id": "n1_email_bound",
+   "mandatory": true,
+   "rationale": "the task states email as 'lucas.brown9344@example.com'",
+   "repair": "Set email to 'lucas.brown9344@example.com' on the find_user_id_by_email call.",
+   "vacuous_if_absent": "find_user_id_by_email",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "cancel_pending_order"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_calls_cancel_pending_order",
+   "mandatory": true,
+   "rationale": "the task orders: cancel the order containing the bookshelf and jigsaw",
+   "repair": "Call cancel_pending_order to cancel the order containing the bookshelf and jigsaw.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "return_delivered_order_items"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_calls_return_delivered_order_items",
+   "mandatory": true,
+   "rationale": "the task orders: return the backpack from the order containing the vacuum cleaner",
+   "repair": "Call return_delivered_order_items to return the backpack from the order containing the vacuum cleaner.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "modify_pending_order_address"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "n4_calls_modify_pending_order_address",
+   "mandatory": true,
+   "rationale": "the task orders: change the pending order address to the default Chicago one",
+   "repair": "Call modify_pending_order_address to change the pending order address to the default Chicago one.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_pending_order_address"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "city": "Chicago"
+       },
+       "tool": "modify_pending_order_address"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "quoted",
+   "id": "n4_city_bound",
+   "mandatory": true,
+   "rationale": "the task states city as 'Chicago'",
+   "repair": "Set city to 'Chicago' on the modify_pending_order_address call.",
+   "vacuous_if_absent": "modify_pending_order_address",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "modify_pending_order_items"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "n5_calls_modify_pending_order_items",
+   "mandatory": true,
+   "rationale": "the task orders: change the pending order item color to red",
+   "repair": "Call modify_pending_order_items to change the pending order item color to red.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "get_order_details"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n6",
+   "grounding": "derived",
+   "id": "n6_calls_get_order_details",
+   "mandatory": true,
+   "rationale": "the task orders: get the tracking number of the cancelled order",
+   "repair": "Call get_order_details to get the tracking number of the cancelled order.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "cancel_pending_order"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "find_user_id_by_email",
+       "b": "cancel_pending_order"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n2",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_order_id_after_a_source",
+   "mandatory": true,
+   "rationale": "cancel the order containing the bookshelf and jigsaw consumes order_id that only find_user_id_by_email can produce",
+   "repair": "Call find_user_id_by_email first to obtain order_id, then call cancel_pending_order with what it returned.",
+   "vacuous_if_absent": "cancel_pending_order",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "arg": "order_id",
+     "consumer": [
+      "cancel_pending_order"
+     ],
+     "producer": [
+      "find_user_id_by_email"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n2",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_order_id_sourced",
+   "mandatory": true,
+   "rationale": "order_id passed to cancel_pending_order must be a value a prior find_user_id_by_email call actually returned",
+   "repair": "Take order_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "return_delivered_order_items"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "branches": [
+        {
+         "args": {
+          "a": "cancel_pending_order",
+          "b": "return_delivered_order_items"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "get_order_details",
+          "b": "return_delivered_order_items"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "modify_pending_order_address",
+          "b": "return_delivered_order_items"
+         },
+         "type": "Before"
+        }
+       ]
+      },
+      "type": "Or"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n2->n3,n4->n3,n6->n3",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_item_ids_after_a_source",
+   "mandatory": true,
+   "rationale": "return the backpack from the order containing the vacuum cleaner consumes item_ids that only cancel_pending_order/get_order_details/modify_pending_order_address can produce",
+   "repair": "Call cancel_pending_order or get_order_details or modify_pending_order_address first to obtain item_ids, then call return_delivered_order_items with what it returned.",
+   "vacuous_if_absent": "return_delivered_order_items",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "item_ids",
+     "consumer": [
+      "return_delivered_order_items"
+     ],
+     "producer": [
+      "cancel_pending_order",
+      "get_order_details",
+      "modify_pending_order_address"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n2->n3,n4->n3,n6->n3",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_item_ids_sourced",
+   "mandatory": true,
+   "rationale": "item_ids passed to return_delivered_order_items must be a value a prior cancel_pending_order/get_order_details/modify_pending_order_address call actually returned",
+   "repair": "Take item_ids from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "return_delivered_order_items"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "find_user_id_by_email",
+       "b": "return_delivered_order_items"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n3",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_order_id_after_a_source",
+   "mandatory": true,
+   "rationale": "return the backpack from the order containing the vacuum cleaner consumes order_id that only find_user_id_by_email can produce",
+   "repair": "Call find_user_id_by_email first to obtain order_id, then call return_delivered_order_items with what it returned.",
+   "vacuous_if_absent": "return_delivered_order_items",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "arg": "order_id",
+     "consumer": [
+      "return_delivered_order_items"
+     ],
+     "producer": [
+      "find_user_id_by_email"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n3",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_order_id_sourced",
+   "mandatory": true,
+   "rationale": "order_id passed to return_delivered_order_items must be a value a prior find_user_id_by_email call actually returned",
+   "repair": "Take order_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_pending_order_address"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "find_user_id_by_email",
+       "b": "modify_pending_order_address"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n4",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "n4_order_id_after_a_source",
+   "mandatory": true,
+   "rationale": "change the pending order address to the default Chicago one consumes order_id that only find_user_id_by_email can produce",
+   "repair": "Call find_user_id_by_email first to obtain order_id, then call modify_pending_order_address with what it returned.",
+   "vacuous_if_absent": "modify_pending_order_address",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "arg": "order_id",
+     "consumer": [
+      "modify_pending_order_address"
+     ],
+     "producer": [
+      "find_user_id_by_email"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n4",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "n4_order_id_sourced",
+   "mandatory": true,
+   "rationale": "order_id passed to modify_pending_order_address must be a value a prior find_user_id_by_email call actually returned",
+   "repair": "Take order_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_pending_order_items"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "branches": [
+        {
+         "args": {
+          "a": "cancel_pending_order",
+          "b": "modify_pending_order_items"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "get_order_details",
+          "b": "modify_pending_order_items"
+         },
+         "type": "Before"
+        }
+       ]
+      },
+      "type": "Or"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n2->n5,n6->n5",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "n5_item_ids_after_a_source",
+   "mandatory": true,
+   "rationale": "change the pending order item color to red consumes item_ids that only cancel_pending_order/get_order_details can produce",
+   "repair": "Call cancel_pending_order or get_order_details first to obtain item_ids, then call modify_pending_order_items with what it returned.",
+   "vacuous_if_absent": "modify_pending_order_items",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "arg": "item_ids",
+     "consumer": [
+      "modify_pending_order_items"
+     ],
+     "producer": [
+      "cancel_pending_order",
+      "get_order_details"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n2->n5,n6->n5",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "n5_item_ids_sourced",
+   "mandatory": true,
+   "rationale": "item_ids passed to modify_pending_order_items must be a value a prior cancel_pending_order/get_order_details call actually returned",
+   "repair": "Take item_ids from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_pending_order_items"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "return_delivered_order_items",
+       "b": "modify_pending_order_items"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n3->n5",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "n5_new_item_ids_after_a_source",
+   "mandatory": true,
+   "rationale": "change the pending order item color to red consumes new_item_ids that only return_delivered_order_items can produce",
+   "repair": "Call return_delivered_order_items first to obtain new_item_ids, then call modify_pending_order_items with what it returned.",
+   "vacuous_if_absent": "modify_pending_order_items",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "arg": "new_item_ids",
+     "consumer": [
+      "modify_pending_order_items"
+     ],
+     "producer": [
+      "return_delivered_order_items"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n3->n5",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "n5_new_item_ids_sourced",
+   "mandatory": true,
+   "rationale": "new_item_ids passed to modify_pending_order_items must be a value a prior return_delivered_order_items call actually returned",
+   "repair": "Take new_item_ids from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "modify_pending_order_items"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "branches": [
+        {
+         "args": {
+          "a": "find_user_id_by_email",
+          "b": "modify_pending_order_items"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "modify_pending_order_address",
+          "b": "modify_pending_order_items"
+         },
+         "type": "Before"
+        }
+       ]
+      },
+      "type": "Or"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n5,n4->n5",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "n5_order_id_after_a_source",
+   "mandatory": true,
+   "rationale": "change the pending order item color to red consumes order_id that only find_user_id_by_email/modify_pending_order_address can produce",
+   "repair": "Call find_user_id_by_email or modify_pending_order_address first to obtain order_id, then call modify_pending_order_items with what it returned.",
+   "vacuous_if_absent": "modify_pending_order_items",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "arg": "order_id",
+     "consumer": [
+      "modify_pending_order_items"
+     ],
+     "producer": [
+      "find_user_id_by_email",
+      "modify_pending_order_address"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n5,n4->n5",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "n5_order_id_sourced",
+   "mandatory": true,
+   "rationale": "order_id passed to modify_pending_order_items must be a value a prior find_user_id_by_email/modify_pending_order_address call actually returned",
+   "repair": "Take order_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "get_order_details"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "cancel_pending_order",
+       "b": "get_order_details"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n2->n6",
+   "from_node": "n6",
+   "grounding": "derived",
+   "id": "n6_input_after_a_source",
+   "mandatory": true,
+   "rationale": "get the tracking number of the cancelled order consumes a value that only cancel_pending_order can produce",
+   "repair": "Call cancel_pending_order first to obtain the value, then call get_order_details with what it returned.",
+   "vacuous_if_absent": "get_order_details",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "get_order_details"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "find_user_id_by_email",
+       "b": "get_order_details"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n6",
+   "from_node": "n6",
+   "grounding": "derived",
+   "id": "n6_order_id_after_a_source",
+   "mandatory": true,
+   "rationale": "get the tracking number of the cancelled order consumes order_id that only find_user_id_by_email can produce",
+   "repair": "Call find_user_id_by_email first to obtain order_id, then call get_order_details with what it returned.",
+   "vacuous_if_absent": "get_order_details",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "arg": "order_id",
+     "consumer": [
+      "get_order_details"
+     ],
+     "producer": [
+      "find_user_id_by_email"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n6",
+   "from_node": "n6",
+   "grounding": "derived",
+   "id": "n6_order_id_sourced",
+   "mandatory": true,
+   "rationale": "order_id passed to get_order_details must be a value a prior find_user_id_by_email call actually returned",
+   "repair": "Take order_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "cancel_pending_order"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "cancel_pending_order_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 cancel_pending_order record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 cancel_pending_order call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "modify_pending_order_address"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "modify_pending_order_address_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 modify_pending_order_address record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 modify_pending_order_address call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "modify_pending_order_items"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "modify_pending_order_items_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 modify_pending_order_items record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 modify_pending_order_items call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "return_delivered_order_items"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "return_delivered_order_items_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 return_delivered_order_items record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 return_delivered_order_items call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "order_id",
+      "reason"
+     ],
+     "tool": "cancel_pending_order"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "cancel_pending_order_only_declared_fields",
+   "mandatory": true,
+   "rationale": "cancel_pending_order declares 2 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields cancel_pending_order declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "cancel_pending_order",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "order_id",
+      "item_ids",
+      "payment_method_id"
+     ],
+     "tool": "return_delivered_order_items"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "return_delivered_order_items_only_declared_fields",
+   "mandatory": true,
+   "rationale": "return_delivered_order_items declares 3 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields return_delivered_order_items declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "return_delivered_order_items",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "order_id",
+      "address1",
+      "address2",
+      "city",
+      "state",
+      "country",
+      "zip"
+     ],
+     "tool": "modify_pending_order_address"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "modify_pending_order_address_only_declared_fields",
+   "mandatory": true,
+   "rationale": "modify_pending_order_address declares 7 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields modify_pending_order_address declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "modify_pending_order_address",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "order_id",
+      "item_ids",
+      "new_item_ids",
+      "payment_method_id"
+     ],
+     "tool": "modify_pending_order_items"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "modify_pending_order_items_only_declared_fields",
+   "mandatory": true,
+   "rationale": "modify_pending_order_items declares 4 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields modify_pending_order_items declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "modify_pending_order_items",
+   "weight": 1.0
+  }
+ ],
+ "requirements": [],
+ "unresolved_requirements": [],
+ "stated_handle_args": []
+}

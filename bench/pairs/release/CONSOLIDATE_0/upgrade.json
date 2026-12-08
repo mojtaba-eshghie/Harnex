@@ -1,0 +1,32 @@
+{
+  "name": "release: CONSOLIDATE (2to1)",
+  "from": "../../../domains/release/v1",
+  "to": ".",
+  "note": "consolidate ['request_approval', 'security_scan'] -> manage_request_security(method in ['request_approval', 'security_scan']); method-guarded rules",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "request_approval",
+      "to": {
+        "tool": "manage_request_security",
+        "keep": true,
+        "args": {
+          "method": "request_approval"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "security_scan",
+      "to": {
+        "tool": "manage_request_security",
+        "keep": true,
+        "args": {
+          "method": "security_scan"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

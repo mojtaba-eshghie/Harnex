@@ -1,0 +1,27 @@
+{
+  "name": "agentdojo_slack: REFINE_SUBPROCESS (renamed_exit)",
+  "from": "../../../domains/agentdojo_slack/v1",
+  "to": ".",
+  "note": "send_channel_msg refined to sub-graph send_channel_msg_begin ->* send_channel_msg_check ->* send_channel_msg_exit (exit renamed, eta {'send_channel_msg_exit': 'send_channel_msg'})",
+  "rho": [
+    {
+      "type": "split",
+      "from": "send_channel_message",
+      "to": [
+        {
+          "tool": "begin_send_channel_message"
+        },
+        {
+          "tool": "check_send_channel_message"
+        },
+        {
+          "tool": "send_channel_message"
+        }
+      ]
+    }
+  ],
+  "eta": {
+    "send_channel_msg_exit": "send_channel_msg"
+  },
+  "require_liveness": true
+}

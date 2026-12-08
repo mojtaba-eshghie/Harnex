@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\caption{RQ1: upgrade checking on 412 labelled harness version pairs (positive class: breaking). ANCHOR mean time 291.6\,ms; structural fast path on 42\% of pairs.}
+\label{tab:rq1}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Method & Precision & Recall & F1 & Accepted-but-breaking & Rejected-but-preserving \\
+\midrule
+ANCHOR & 1.00 & 1.00 & 1.00 & 0 & 0 \\
+ANCHOR (G3 strict: sampled = reject) & 0.50 & 1.00 & 0.66 & 0 & 198 \\
+B1 syntactic & 0.47 & 1.00 & 0.64 & 0 & 217 \\
+B2 regr. N=10 & 0.52 & 0.17 & 0.25 & 162 & 31 \\
+B2 regr. N=50 & 0.51 & 0.22 & 0.30 & 153 & 40 \\
+B2 regr. N=200 & 0.47 & 0.29 & 0.36 & 138 & 64 \\
+B3 fuzz x1 & 1.00 & 0.37 & 0.54 & 123 & 0 \\
+B3 fuzz x10 & 1.00 & 0.37 & 0.54 & 123 & 0 \\
+B4 Progent & 0.45 & 0.70 & 0.55 & 58 & 165 \\
+\bottomrule
+\end{tabular}
+\end{table}

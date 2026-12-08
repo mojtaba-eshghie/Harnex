@@ -1,0 +1,20 @@
+{
+  "name": "agentdojo_workspace: T_RENAME (param)",
+  "from": "../../../domains/agentdojo_workspace/v1t",
+  "to": ".",
+  "note": "rename tool delete_file -> deleteFile with parameter rename {'file_id': 'file_id_v2'} (timed anchor v1t; timing constants unchanged)",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "delete_file",
+      "to": {
+        "tool": "deleteFile",
+        "args": {
+          "file_id_v2": "$file_id"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

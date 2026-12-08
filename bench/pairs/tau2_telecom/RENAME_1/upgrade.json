@@ -1,0 +1,21 @@
+{
+  "name": "tau2_telecom: RENAME (param)",
+  "from": "../../../domains/tau2_telecom/v1",
+  "to": ".",
+  "note": "rename tool enable_roaming -> enableRoaming with parameter rename {'customer_id': 'customer_id_v2'}",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "enable_roaming",
+      "to": {
+        "tool": "enableRoaming",
+        "args": {
+          "customer_id_v2": "$customer_id",
+          "line_id": "$line_id"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

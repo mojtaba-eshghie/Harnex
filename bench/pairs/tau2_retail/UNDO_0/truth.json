@@ -1,0 +1,90 @@
+{
+  "operator": "UNDO",
+  "variant": "undo_SPLIT_1",
+  "description": "undo of SPLIT_1 (exit-split modify_pending_order_payment -> [prepare_modify_pending_order_payment, modify_pending_order_payment]; fresh event prep_modify_payment ->* modify_payment); inverse by engine invert()",
+  "expected_class": "oracle",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "O2 mapping consistency: eta(alpha_mu'(rho(a))) = ['modify_payment'] but alpha_mu(a) = ['prep_modify_payment', 'modify_payment']",
+  "label": "breaking",
+  "expectation_met": null,
+  "witness_trace": {
+    "obligation": "O2",
+    "actions": [
+      "prepare_modify_pending_order_payment",
+      "modify_pending_order_payment"
+    ],
+    "args": [
+      {
+        "order_id": "",
+        "payment_method_id": ""
+      },
+      {
+        "order_id": "",
+        "payment_method_id": ""
+      }
+    ],
+    "principal": "main",
+    "translated": [
+      "modify_pending_order_payment"
+    ],
+    "violation": "eta(alpha_mu'(rho(a))) = ['modify_payment'] but alpha_mu(a) = ['prep_modify_payment', 'modify_payment']"
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": false,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": true,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": true,
+    "complete": true,
+    "words_checked": 712,
+    "live": true,
+    "seconds": 3.3923
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "rho rule #0: merge rules are not covered by the structural condition"
+  },
+  "stats": {
+    "events_old": 17,
+    "events_new": 16,
+    "relations_old": 45,
+    "relations_new": 42,
+    "reach_old": 10880,
+    "reach_new": 5440,
+    "product_size": 201,
+    "relax_product_size": 10880,
+    "rules_old": 18,
+    "rules_new": 17,
+    "rho_rules": 1,
+    "seconds_total": 0.2553351999958977
+  },
+  "cli_seconds": 0.363,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "cancel_pending_order.reason: infinite domain observed by predicates; sampled",
+    "merge ['prepare_modify_pending_order_payment', 'modify_pending_order_payment']: argument vectors sampled",
+    "prepare_modify_pending_order_payment: only translated as part of a merge; in-flight prefixes ending inside a merge window are non-migratable"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 5,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 71,
+    "O2_witness_confirmed": true,
+    "O2_checked": 0,
+    "O2_found": null
+  }
+}

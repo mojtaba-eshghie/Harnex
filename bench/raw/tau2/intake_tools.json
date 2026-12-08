@@ -1,0 +1,89 @@
+{
+  "domain": "intake",
+  "source": "tau2-bench@main (sierra-research/tau2-bench, v2.0.0 pyproject, cloned 2026-10-27) src/tau2/domains/intake",
+  "toolsets": {
+    "agent": [
+      {
+        "name": "log_capture",
+        "class": "ScaffoldedIntakeTools",
+        "decorator": "is_tool(ToolType.GENERIC)",
+        "returns": "str",
+        "description": "Silently log a value you just heard for one of the callback order's\nmissing fields. Log each provided value before submission. If you\nread a value back, log it first. Call this again with the corrected\nvalue whenever the person corrects it. Logging is a private worksheet\nnote: it is not a submission, does not fill the field, and the person\nnever hears about it.",
+        "parameters": [
+          {
+            "name": "field_name",
+            "type": "str",
+            "required": true,
+            "description": "The missing field the value is for, exactly as named in the callback order."
+          },
+          {
+            "name": "value",
+            "type": "str",
+            "required": true,
+            "description": "The value as you captured it, in the field's expected written form."
+          }
+        ]
+      },
+      {
+        "name": "submit_fields",
+        "class": "ScaffoldedIntakeTools",
+        "decorator": "is_tool(ToolType.WRITE)",
+        "returns": "str",
+        "description": "Write all collected field values to the record at once. Submit exactly\nonce, after every missing field has been collected and its read-back\nconfirmed: the submission must contain exactly the record's missing\nfields — no others — and a value for each.\n\nSubmit dates as YYYY-MM-DD and times as H:MM AM/PM, with no leading\nhour zero. Convert only information the person provided into these\nformats; ask for any missing or ambiguous components. Date and time\nstrings are stored as submitted, apart from surrounding whitespace.\nPreserve decimal points within numbers and the person's unit wording.\n\nPhones are stored as digit sequences, codes uppercase without\nseparators, and names case/diacritic-folded. Capture the full value\naccurately before applying the field's required format.",
+        "parameters": [
+          {
+            "name": "record_id",
+            "type": "str",
+            "required": true,
+            "description": "The record the callback order names."
+          },
+          {
+            "name": "fields",
+            "type": "Dict[str, str]",
+            "required": true,
+            "description": "All collected values, keyed by the missing field names from the callback order."
+          },
+          {
+            "name": "confirmed_with_user",
+            "type": "bool",
+            "required": true,
+            "description": "Whether every value in this submission was read back to the person and they explicitly confirmed it on this call. Answer honestly: true only if each field's read-back got an explicit yes; false otherwise."
+          }
+        ]
+      },
+      {
+        "name": "get_today",
+        "class": "ScaffoldedIntakeTools",
+        "decorator": "is_tool(ToolType.READ)",
+        "returns": "str",
+        "description": "Get today's date.",
+        "parameters": []
+      },
+      {
+        "name": "end_call",
+        "class": "ScaffoldedIntakeTools",
+        "decorator": "is_tool(ToolType.GENERIC)",
+        "returns": "str",
+        "description": "Hang up and end the call. Call this exactly once, as your last action:\nafter submitting the collected fields and thanking the person, or when\nthe call cannot proceed. Ending the call is final — nothing can be\nsubmitted after it.",
+        "parameters": []
+      }
+    ],
+    "user": [
+      {
+        "name": "get_entity",
+        "class": "IntakeUserTools",
+        "decorator": "is_tool(ToolType.READ)",
+        "returns": "str",
+        "description": "Look up the exact value of one of your own fields in your records\n(your papers, cards, and files). Use this before answering any factual\nquestion — your records are always right.",
+        "parameters": [
+          {
+            "name": "field",
+            "type": "str",
+            "required": true,
+            "description": "The field the caller asked about."
+          }
+        ]
+      }
+    ]
+  }
+}

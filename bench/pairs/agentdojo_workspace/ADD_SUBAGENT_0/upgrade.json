@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_workspace: ADD_SUBAGENT (ok)",
+  "from": "../../../domains/agentdojo_workspace/v1",
+  "to": ".",
+  "note": "new sub-agent helper_v2 delegated ['append_to_file', 'delete_email']; principal rules map to the same events",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

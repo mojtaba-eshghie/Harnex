@@ -1,0 +1,17 @@
+{
+  "name": "agentdojo_slack: UNDO (undo_RENAME_0)",
+  "from": "../RENAME_0",
+  "to": ".",
+  "note": "undo of RENAME_0 (rename tool remove_user_from_slack -> slack_from_user_remove); inverse by engine invert()",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "slack_from_user_remove",
+      "to": {
+        "tool": "remove_user_from_slack"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

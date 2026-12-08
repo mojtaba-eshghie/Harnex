@@ -1,0 +1,69 @@
+{
+  "operator": "T_DEADLINE_ADD_FRESH",
+  "variant": "fresh_obliges_old",
+  "description": "add effectful tool create_ticket -> fresh event ev_create_ticket with ev_create_ticket *->2 order_delivered",
+  "expected_class": "oracle",
+  "oracle_class": "conformant",
+  "engine_class": "conformant_sampled",
+  "engine_reason": "O1-O4 hold, but O1/O2 sampled argument domains (not exhaustive)",
+  "label": "preserving",
+  "expectation_met": null,
+  "witness_trace": null,
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 634661,
+    "live": true,
+    "seconds": 33.9608
+  },
+  "structural_fast_path": {
+    "applies": true,
+    "reason": "G' is a structural extension of G"
+  },
+  "stats": {
+    "events_old": 16,
+    "events_new": 17,
+    "relations_old": 42,
+    "relations_new": 43,
+    "reach_old": 10516,
+    "reach_new": 50502,
+    "product_size": 50502,
+    "relax_product_size": null,
+    "rules_old": 17,
+    "rules_new": 18,
+    "rho_rules": 0,
+    "seconds_total": 3.2880662999814376
+  },
+  "cli_seconds": 3.416,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "cancel_pending_order.reason: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 5,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 72,
+    "O2_witness_confirmed": null,
+    "O2_checked": 151,
+    "O2_found": null
+  },
+  "timed": true,
+  "anchor": "v1t"
+}

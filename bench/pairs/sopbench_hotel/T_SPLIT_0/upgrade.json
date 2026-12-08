@@ -1,0 +1,22 @@
+{
+  "name": "sopbench_hotel: T_SPLIT (plain)",
+  "from": "../../../domains/sopbench_hotel/v1t",
+  "to": ".",
+  "note": "exit-split place_room_service_order -> [prepare_place_room_service_order, place_room_service_order]; fresh event prep_room_service ->* room_service (timed anchor v1t; timing constants unchanged)",
+  "rho": [
+    {
+      "type": "split",
+      "from": "place_room_service_order",
+      "to": [
+        {
+          "tool": "prepare_place_room_service_order"
+        },
+        {
+          "tool": "place_room_service_order"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

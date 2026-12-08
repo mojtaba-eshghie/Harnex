@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_banking: DRIFT (dropped_rule)",
+  "from": "../../../domains/agentdojo_banking/v1",
+  "to": ".",
+  "note": "mapping rule(s) of update_scheduled_transaction dropped (with its 1 post rule(s))",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

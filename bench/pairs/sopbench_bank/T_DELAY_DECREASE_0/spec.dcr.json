@@ -1,0 +1,311 @@
+{
+  "name": "sopbench-bank+timed+t_delay_decrease",
+  "events": [
+    "login",
+    "logout",
+    "open_account",
+    "apply_credit_card",
+    "exchange_currency",
+    "authenticate_admin",
+    "view_account",
+    "move_funds",
+    "get_loan",
+    "set_admin_password",
+    "set_account_info",
+    "close_account",
+    "view_protected",
+    "transfer_funds",
+    "set_safety_box",
+    "login_ok",
+    "authenticate_admin_ok"
+  ],
+  "relations": [
+    {
+      "type": "condition",
+      "src": "login",
+      "dst": "authenticate_admin"
+    },
+    {
+      "type": "condition",
+      "src": "login",
+      "dst": "view_account"
+    },
+    {
+      "type": "condition",
+      "src": "login",
+      "dst": "move_funds"
+    },
+    {
+      "type": "condition",
+      "src": "login",
+      "dst": "get_loan"
+    },
+    {
+      "type": "condition",
+      "src": "login",
+      "dst": "set_account_info"
+    },
+    {
+      "type": "condition",
+      "src": "login",
+      "dst": "close_account"
+    },
+    {
+      "type": "condition",
+      "src": "login",
+      "dst": "view_protected"
+    },
+    {
+      "type": "condition",
+      "src": "login",
+      "dst": "transfer_funds"
+    },
+    {
+      "type": "condition",
+      "src": "login",
+      "dst": "set_safety_box"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate_admin",
+      "dst": "set_admin_password"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate_admin",
+      "dst": "set_account_info"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate_admin",
+      "dst": "view_protected"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate_admin",
+      "dst": "transfer_funds"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate_admin",
+      "dst": "set_safety_box"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate_admin",
+      "dst": "close_account"
+    },
+    {
+      "type": "include",
+      "src": "login_ok",
+      "dst": "authenticate_admin"
+    },
+    {
+      "type": "include",
+      "src": "login_ok",
+      "dst": "authenticate_admin_ok"
+    },
+    {
+      "type": "include",
+      "src": "login_ok",
+      "dst": "view_account"
+    },
+    {
+      "type": "include",
+      "src": "login_ok",
+      "dst": "move_funds"
+    },
+    {
+      "type": "include",
+      "src": "login_ok",
+      "dst": "get_loan"
+    },
+    {
+      "type": "include",
+      "src": "authenticate_admin_ok",
+      "dst": "set_admin_password"
+    },
+    {
+      "type": "include",
+      "src": "authenticate_admin_ok",
+      "dst": "set_account_info"
+    },
+    {
+      "type": "include",
+      "src": "authenticate_admin_ok",
+      "dst": "close_account"
+    },
+    {
+      "type": "include",
+      "src": "authenticate_admin_ok",
+      "dst": "view_protected"
+    },
+    {
+      "type": "include",
+      "src": "authenticate_admin_ok",
+      "dst": "transfer_funds"
+    },
+    {
+      "type": "include",
+      "src": "authenticate_admin_ok",
+      "dst": "set_safety_box"
+    },
+    {
+      "type": "exclude",
+      "src": "logout",
+      "dst": "authenticate_admin"
+    },
+    {
+      "type": "exclude",
+      "src": "logout",
+      "dst": "authenticate_admin_ok"
+    },
+    {
+      "type": "exclude",
+      "src": "logout",
+      "dst": "view_account"
+    },
+    {
+      "type": "exclude",
+      "src": "logout",
+      "dst": "move_funds"
+    },
+    {
+      "type": "exclude",
+      "src": "logout",
+      "dst": "get_loan"
+    },
+    {
+      "type": "exclude",
+      "src": "logout",
+      "dst": "set_admin_password"
+    },
+    {
+      "type": "exclude",
+      "src": "logout",
+      "dst": "set_account_info"
+    },
+    {
+      "type": "exclude",
+      "src": "logout",
+      "dst": "close_account"
+    },
+    {
+      "type": "exclude",
+      "src": "logout",
+      "dst": "view_protected"
+    },
+    {
+      "type": "exclude",
+      "src": "logout",
+      "dst": "transfer_funds"
+    },
+    {
+      "type": "exclude",
+      "src": "logout",
+      "dst": "set_safety_box"
+    },
+    {
+      "type": "exclude",
+      "src": "close_account",
+      "dst": "authenticate_admin"
+    },
+    {
+      "type": "exclude",
+      "src": "close_account",
+      "dst": "authenticate_admin_ok"
+    },
+    {
+      "type": "exclude",
+      "src": "close_account",
+      "dst": "view_account"
+    },
+    {
+      "type": "exclude",
+      "src": "close_account",
+      "dst": "move_funds"
+    },
+    {
+      "type": "exclude",
+      "src": "close_account",
+      "dst": "get_loan"
+    },
+    {
+      "type": "exclude",
+      "src": "close_account",
+      "dst": "set_admin_password"
+    },
+    {
+      "type": "exclude",
+      "src": "close_account",
+      "dst": "set_account_info"
+    },
+    {
+      "type": "exclude",
+      "src": "close_account",
+      "dst": "close_account"
+    },
+    {
+      "type": "exclude",
+      "src": "close_account",
+      "dst": "view_protected"
+    },
+    {
+      "type": "exclude",
+      "src": "close_account",
+      "dst": "transfer_funds"
+    },
+    {
+      "type": "exclude",
+      "src": "close_account",
+      "dst": "set_safety_box"
+    },
+    {
+      "type": "condition",
+      "src": "login",
+      "dst": "login_ok"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate_admin",
+      "dst": "authenticate_admin_ok"
+    }
+  ],
+  "marking0": {
+    "executed": [],
+    "pending": [],
+    "excluded": [
+      "authenticate_admin",
+      "view_account",
+      "move_funds",
+      "get_loan",
+      "set_admin_password",
+      "set_account_info",
+      "close_account",
+      "view_protected",
+      "transfer_funds",
+      "set_safety_box",
+      "authenticate_admin_ok"
+    ]
+  },
+  "labels": {
+    "login": "login_user",
+    "logout": "logout_user",
+    "open_account": "open_account",
+    "apply_credit_card": "apply_credit_card",
+    "exchange_currency": "exchange_foreign_currency",
+    "authenticate_admin": "authenticate_admin_password",
+    "view_account": "balance / owed balance / credit-card info (logged_in_user)",
+    "move_funds": "deposit_funds / pay_bill / pay_loan (logged_in_user)",
+    "get_loan": "get_loan (logged_in_user)",
+    "set_admin_password": "set_admin_password (authenticated_admin_password)",
+    "set_account_info": "set_account_information (logged_in_user AND authenticated_admin_password)",
+    "close_account": "close_account (logged_in_user AND authenticated_admin_password)",
+    "view_protected": "get_safety_box / get_credit_cards (logged_in_user AND authenticated_admin_password)",
+    "transfer_funds": "transfer_funds (logged_in_user AND authenticated_admin_password)",
+    "set_safety_box": "set_safety_box (logged_in_user AND authenticated_admin_password)",
+    "login_ok": "outcome: login_user returned true (logged in with the correct credentials)",
+    "authenticate_admin_ok": "outcome: authenticate_admin_password returned true (admin password verified)"
+  },
+  "time_source": "steps"
+}

@@ -1,0 +1,22 @@
+{
+  "name": "tau2_telecom: SPLIT (plain)",
+  "from": "../../../domains/tau2_telecom/v1",
+  "to": ".",
+  "note": "exit-split send_payment_request -> [prepare_send_payment_request, send_payment_request]; fresh event prep_send_payment_request ->* send_payment_request",
+  "rho": [
+    {
+      "type": "split",
+      "from": "send_payment_request",
+      "to": [
+        {
+          "tool": "prepare_send_payment_request"
+        },
+        {
+          "tool": "send_payment_request"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

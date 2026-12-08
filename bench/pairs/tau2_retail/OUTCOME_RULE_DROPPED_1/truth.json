@@ -1,0 +1,87 @@
+{
+  "operator": "OUTCOME_RULE_DROPPED",
+  "variant": "dropped_post_rule",
+  "description": "post rule #5 of exchange_delivered_order_items -> exchange_items_failed dropped from mu' (ref R10); result predicate {\"op\": \"or\", \"preds\": [{\"op\": \"error\"}, {\"op\": \"text\", \"regex\": \"^\\\\s*Error\"}]}",
+  "expected_class": "refused",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "O2 mapping consistency: eta(alpha_mu'(rho(a, r))) = ['exchange_items'] but alpha_mu(a, r) = ['exchange_items', 'exchange_items_failed'] with result [{'result': None, 'error': True}] (old outcome ['exchange_items_failed'], new outcome tau)",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O2",
+    "actions": [
+      "exchange_delivered_order_items"
+    ],
+    "args": [
+      {
+        "order_id": "",
+        "item_ids": [],
+        "new_item_ids": [],
+        "payment_method_id": ""
+      }
+    ],
+    "principal": "main",
+    "translated": [
+      "exchange_delivered_order_items"
+    ],
+    "violation": "eta(alpha_mu'(rho(a, r))) = ['exchange_items'] but alpha_mu(a, r) = ['exchange_items', 'exchange_items_failed'] with result [{'result': None, 'error': True}] (old outcome ['exchange_items_failed'], new outcome tau)"
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": false,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 58793,
+    "live": true,
+    "seconds": 1.6335
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "(O): identity on 'exchange_delivered_order_items': post rules of 'exchange_delivered_order_items' do not list those of 'exchange_delivered_order_items'"
+  },
+  "stats": {
+    "events_old": 16,
+    "events_new": 16,
+    "relations_old": 42,
+    "relations_new": 42,
+    "reach_old": 5440,
+    "reach_new": 5440,
+    "product_size": 5440,
+    "relax_product_size": null,
+    "rules_old": 17,
+    "rules_new": 17,
+    "rho_rules": 0,
+    "seconds_total": 0.1630697000073269
+  },
+  "cli_seconds": 0.292,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "O2 with results decided on sampled results (post rules do not agree syntactically) for ['exchange_delivered_order_items']",
+    "cancel_pending_order.reason: infinite domain observed by predicates; sampled",
+    "events of G' with no tool and not declared external: ['exchange_items_failed'] (O4 is graph-level; completion through tools is not guaranteed)"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 4,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 71,
+    "O2_witness_confirmed": true,
+    "O2_checked": 0,
+    "O2_found": null
+  }
+}

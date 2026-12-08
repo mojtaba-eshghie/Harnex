@@ -1,0 +1,9 @@
+{
+  "name": "coding_agent: TIGHTEN (milestone)",
+  "from": "../../../domains/coding_agent/v1",
+  "to": ".",
+  "note": "add milestone run_tests -> create_issue",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,9 @@
+{
+  "name": "release: ADD_TOOL_EFFECTFUL_MAPPED (condition)",
+  "from": "../../../domains/release/v1",
+  "to": ".",
+  "note": "add effectful tool log_case_note -> fresh event ev_log_case_note with [('condition', 'build', 'ev_log_case_note')] (no include/exclude from fresh)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

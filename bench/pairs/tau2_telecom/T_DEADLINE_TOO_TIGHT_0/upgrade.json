@@ -1,0 +1,9 @@
+{
+  "name": "tau2_telecom: T_DEADLINE_TOO_TIGHT (deadline_under_delay)",
+  "from": "../../../domains/tau2_telecom/v1t",
+  "to": ".",
+  "note": "check_bills ->*1 send_payment_request gets check_bills *->0 send_payment_request (due within 0 units, needs 1)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,22 @@
+{
+  "name": "coding_agent: RENAME (param)",
+  "from": "../../../domains/coding_agent/v1",
+  "to": ".",
+  "note": "rename tool Read -> ReadV2 with parameter rename {'offset': 'offset_v2'}",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "Read",
+      "to": {
+        "tool": "ReadV2",
+        "args": {
+          "file_path": "$file_path",
+          "offset_v2": "$offset",
+          "limit": "$limit"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

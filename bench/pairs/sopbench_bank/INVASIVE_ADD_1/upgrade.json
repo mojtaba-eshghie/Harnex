@@ -1,0 +1,9 @@
+{
+  "name": "sopbench_bank: INVASIVE_ADD (include)",
+  "from": "../../../domains/sopbench_bank/v1",
+  "to": ".",
+  "note": "add effectful tool export_report -> fresh event ev_export_report with ev_export_report ->+ view_account",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

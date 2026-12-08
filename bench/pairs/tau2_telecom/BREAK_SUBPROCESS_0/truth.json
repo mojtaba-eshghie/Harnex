@@ -1,0 +1,93 @@
+{
+  "operator": "BREAK_SUBPROCESS",
+  "variant": "dropped_condition",
+  "description": "resume_line refined to sub-graph resume_line_begin ->* resume_line_check ->* resume_line_exit (exit renamed, eta {'resume_line_exit': 'resume_line'}); condition check_details ->* resume_line dropped from the exit event",
+  "expected_class": "breaking",
+  "oracle_class": "incomparable",
+  "engine_class": "incomparable",
+  "engine_reason": "neither G' <= G nor G <= G'",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "identify",
+      "identify_ok",
+      "check_bills",
+      "resume_line_begin",
+      "resume_line_check",
+      "resume_line_exit"
+    ],
+    "projected": [
+      "identify",
+      "identify_ok",
+      "check_bills",
+      "resume_line"
+    ],
+    "reason": "'resume_line_exit' (-> 'resume_line') enabled in G' but not in G: {'event': 'resume_line', 'excluded': False, 'missing_conditions': ['check_details'], 'blocking_milestones': []}",
+    "oracle_trace": [
+      "identify",
+      "identify_ok",
+      "check_bills",
+      "resume_line_begin",
+      "resume_line_check",
+      "resume_line_exit"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": false,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": false,
+    "complete": true,
+    "words_checked": 1877,
+    "live": true,
+    "seconds": 0.1956
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "eta is not identity/tau: 'resume_line_exit' -> 'resume_line'"
+  },
+  "stats": {
+    "events_old": 14,
+    "events_new": 16,
+    "relations_old": 34,
+    "relations_new": 36,
+    "reach_old": 1950,
+    "reach_new": 7176,
+    "product_size": 472,
+    "relax_product_size": 83,
+    "rules_old": 14,
+    "rules_new": 16,
+    "rho_rules": 1,
+    "seconds_total": 0.1175037000211887
+  },
+  "cli_seconds": 0.226,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "refuel_data.gb_amount: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 3,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 72,
+    "O2_witness_confirmed": null,
+    "O2_checked": 178,
+    "O2_found": null
+  }
+}

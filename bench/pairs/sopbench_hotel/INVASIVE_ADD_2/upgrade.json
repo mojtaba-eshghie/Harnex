@@ -1,0 +1,9 @@
+{
+  "name": "sopbench_hotel: INVASIVE_ADD (exclude)",
+  "from": "../../../domains/sopbench_hotel/v1",
+  "to": ".",
+  "note": "add effectful tool export_report -> fresh event ev_export_report with ev_export_report ->% cancel",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

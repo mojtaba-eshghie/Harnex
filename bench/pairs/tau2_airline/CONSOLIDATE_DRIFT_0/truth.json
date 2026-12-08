@@ -1,0 +1,85 @@
+{
+  "operator": "CONSOLIDATE_DRIFT",
+  "variant": "2to1",
+  "description": "consolidate ['transfer_to_human_agents', 'update_reservation_passengers'] -> manage_transfer_update(method) but rho routes update_reservation_passengers to method='transfer_to_human_agents' (maps to transfer, should be update_passengers)",
+  "expected_class": "refused",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "O2 mapping consistency: eta(alpha_mu'(rho(a))) = ['transfer'] but alpha_mu(a) = ['update_passengers']",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O2",
+    "actions": [
+      "update_reservation_passengers"
+    ],
+    "args": [
+      {
+        "reservation_id": "",
+        "passengers": []
+      }
+    ],
+    "principal": "main",
+    "translated": [
+      "manage_transfer_update"
+    ],
+    "violation": "eta(alpha_mu'(rho(a))) = ['transfer'] but alpha_mu(a) = ['update_passengers']"
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": false,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 5295,
+    "live": true,
+    "seconds": 0.1
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "rho rule #0: exit target 'manage_transfer_update' may map to ['<default>'] (must map to old events)"
+  },
+  "stats": {
+    "events_old": 13,
+    "events_new": 13,
+    "relations_old": 32,
+    "relations_new": 32,
+    "reach_old": 636,
+    "reach_new": 636,
+    "product_size": 636,
+    "relax_product_size": null,
+    "rules_old": 18,
+    "rules_new": 18,
+    "rho_rules": 2,
+    "seconds_total": 0.1713171000010334
+  },
+  "cli_seconds": 0.317,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "book_reservation.passengers: infinite domain observed by predicates; sampled",
+    "book_reservation.payment_methods: infinite domain observed by predicates; sampled",
+    "book_reservation: 3456 combinations > 2048; random sample"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 196,
+    "O2_witness_confirmed": true,
+    "O2_checked": 0,
+    "O2_found": null
+  }
+}

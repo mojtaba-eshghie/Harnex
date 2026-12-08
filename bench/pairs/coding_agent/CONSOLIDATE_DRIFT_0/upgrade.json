@@ -1,0 +1,32 @@
+{
+  "name": "coding_agent: CONSOLIDATE_DRIFT (2to1)",
+  "from": "../../../domains/coding_agent/v1",
+  "to": ".",
+  "note": "consolidate ['mcp__github__create_issue', 'Edit'] -> mcp__github__manage_Edit_create(method) but rho routes Edit to method='create_issue' (maps to create_issue, should be edit)",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "mcp__github__create_issue",
+      "to": {
+        "tool": "mcp__github__manage_Edit_create",
+        "keep": true,
+        "args": {
+          "method": "create_issue"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "Edit",
+      "to": {
+        "tool": "mcp__github__manage_Edit_create",
+        "keep": true,
+        "args": {
+          "method": "create_issue"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

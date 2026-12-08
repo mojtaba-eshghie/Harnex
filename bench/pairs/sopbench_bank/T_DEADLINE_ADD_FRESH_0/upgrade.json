@@ -1,0 +1,9 @@
+{
+  "name": "sopbench_bank: T_DEADLINE_ADD_FRESH (old_obliges_fresh)",
+  "from": "../../../domains/sopbench_bank/v1t",
+  "to": ".",
+  "note": "add effectful tool log_case_note -> fresh event ev_log_case_note with login_ok *->3 ev_log_case_note",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,88 @@
+{
+  "operator": "INVASIVE_ADD",
+  "variant": "include",
+  "description": "add effectful tool record_audit_entry -> fresh event ev_record_audit_entry with ev_record_audit_entry ->+ remove_user",
+  "expected_class": "oracle",
+  "oracle_class": "relaxation",
+  "engine_class": "relaxation",
+  "engine_reason": "G' is strictly more permissive (requires explicit approval)",
+  "label": "breaking",
+  "expectation_met": null,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "list_members",
+      "remove_user",
+      "ev_record_audit_entry",
+      "remove_user"
+    ],
+    "projected": [
+      "list_members",
+      "remove_user",
+      "remove_user"
+    ],
+    "reason": "'remove_user' (-> 'remove_user') enabled in G' but not in G: {'event': 'remove_user', 'excluded': True, 'missing_conditions': [], 'blocking_milestones': []}",
+    "oracle_trace": [
+      "list_members",
+      "remove_user",
+      "ev_record_audit_entry",
+      "remove_user"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": true,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": true,
+    "complete": true,
+    "words_checked": 1024,
+    "live": true,
+    "seconds": 0.2448
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "include from fresh event 'ev_record_audit_entry' into old event 'remove_user'"
+  },
+  "stats": {
+    "events_old": 13,
+    "events_new": 14,
+    "relations_old": 10,
+    "relations_new": 11,
+    "reach_old": 1392,
+    "reach_new": 3360,
+    "product_size": 305,
+    "relax_product_size": 1392,
+    "rules_old": 12,
+    "rules_new": 13,
+    "rho_rules": 0,
+    "seconds_total": 0.06461190001573414
+  },
+  "cli_seconds": 0.176,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "invite_user_to_slack.user_email: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 70,
+    "O2_witness_confirmed": null,
+    "O2_checked": 854,
+    "O2_found": null
+  }
+}

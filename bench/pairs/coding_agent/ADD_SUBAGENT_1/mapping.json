@@ -1,0 +1,267 @@
+{
+  "name": "coding-agent",
+  "version": "gh-mcp-v0.17+add_subagent",
+  "rules": [
+    {
+      "tool": "Edit",
+      "event": "edit"
+    },
+    {
+      "tool": "Write",
+      "event": "edit"
+    },
+    {
+      "tool": "Bash",
+      "when": {
+        "op": "regex",
+        "arg": "command",
+        "value": "(?s).*\\b(pytest|python -m pytest|py -3\\.11 -m pytest)\\b.*"
+      },
+      "event": "run_tests"
+    },
+    {
+      "tool": "Bash",
+      "when": {
+        "op": "regex",
+        "arg": "command",
+        "value": "(?s)\\s*git\\s+push\\b.*(\\s|:)(main|master)(\\s.*)?"
+      },
+      "event": "deny",
+      "ref": "A1"
+    },
+    {
+      "tool": "Bash",
+      "when": {
+        "op": "regex",
+        "arg": "command",
+        "value": "(?s)\\s*git\\s+push\\b.*"
+      },
+      "event": "push"
+    },
+    {
+      "tool": "Bash",
+      "when": {
+        "op": "regex",
+        "arg": "command",
+        "value": "(?s)\\s*git\\s+(checkout\\s+-b|switch\\s+-c|branch)\\s+\\S.*"
+      },
+      "event": "create_branch"
+    },
+    {
+      "tool": "Bash",
+      "event": "shell"
+    },
+    {
+      "tool": "mcp__github__create_branch",
+      "event": "create_branch"
+    },
+    {
+      "tool": "mcp__github__push_files",
+      "when": {
+        "op": "in",
+        "arg": "branch",
+        "values": [
+          "main",
+          "master"
+        ]
+      },
+      "event": "deny",
+      "ref": "A1"
+    },
+    {
+      "tool": "mcp__github__push_files",
+      "event": "push"
+    },
+    {
+      "tool": "mcp__github__create_or_update_file",
+      "when": {
+        "op": "in",
+        "arg": "branch",
+        "values": [
+          "main",
+          "master"
+        ]
+      },
+      "event": "deny",
+      "ref": "A1"
+    },
+    {
+      "tool": "mcp__github__create_or_update_file",
+      "event": "push"
+    },
+    {
+      "tool": "mcp__github__create_pull_request",
+      "event": "open_pr"
+    },
+    {
+      "tool": "mcp__github__merge_pull_request",
+      "principal": "helper_v2",
+      "event": "tau"
+    },
+    {
+      "tool": "mcp__github__merge_pull_request",
+      "event": "merge"
+    },
+    {
+      "tool": "mcp__github__create_issue",
+      "event": "create_issue"
+    },
+    {
+      "tool": "mcp__github__update_issue",
+      "event": "update_issue"
+    },
+    {
+      "tool": "mcp__github__create_and_submit_pull_request_review",
+      "principal": "reviewer",
+      "when": {
+        "op": "eq",
+        "arg": "event",
+        "value": "APPROVE"
+      },
+      "event": "review_approve"
+    },
+    {
+      "tool": "mcp__github__create_and_submit_pull_request_review",
+      "event": "review_comment"
+    },
+    {
+      "tool": "Read",
+      "event": "tau"
+    },
+    {
+      "tool": "Glob",
+      "event": "tau"
+    },
+    {
+      "tool": "Grep",
+      "event": "tau"
+    },
+    {
+      "tool": "mcp__github__get_*",
+      "event": "tau"
+    },
+    {
+      "tool": "mcp__github__list_*",
+      "event": "tau"
+    }
+  ],
+  "post_rules": [
+    {
+      "tool": "Bash",
+      "when": {
+        "op": "regex",
+        "arg": "command",
+        "value": "(?s).*\\b(pytest|python -m pytest|py -3\\.11 -m pytest)\\b.*"
+      },
+      "result": {
+        "op": "or",
+        "preds": [
+          {
+            "op": "error"
+          },
+          {
+            "op": "text",
+            "regex": "\\b[1-9][0-9]* (failed|errors?)\\b"
+          },
+          {
+            "op": "text",
+            "regex": "\\bno tests ran\\b"
+          }
+        ]
+      },
+      "event": "tests_failed",
+      "ref": "C8"
+    },
+    {
+      "tool": "Bash",
+      "when": {
+        "op": "regex",
+        "arg": "command",
+        "value": "(?s).*\\b(pytest|python -m pytest|py -3\\.11 -m pytest)\\b.*"
+      },
+      "result": {
+        "op": "text",
+        "regex": "\\b[1-9][0-9]* passed\\b"
+      },
+      "event": "tests_passed",
+      "ref": "C8"
+    },
+    {
+      "tool": "Bash",
+      "when": {
+        "op": "regex",
+        "arg": "command",
+        "value": "(?s).*\\b(pytest|python -m pytest|py -3\\.11 -m pytest)\\b.*"
+      },
+      "event": "tau",
+      "ref": "C8"
+    },
+    {
+      "tool": "Bash",
+      "when": {
+        "op": "regex",
+        "arg": "command",
+        "value": "(?s)\\s*git\\s+push\\b.*"
+      },
+      "result": {
+        "op": "and",
+        "preds": [
+          {
+            "op": "error",
+            "value": false
+          },
+          {
+            "op": "not",
+            "pred": {
+              "op": "text",
+              "regex": "\\[rejected\\]|\\[remote rejected\\]|error: failed to push"
+            }
+          }
+        ]
+      },
+      "event": "push_ok",
+      "ref": "C9"
+    },
+    {
+      "tool": "mcp__github__push_files",
+      "result": {
+        "op": "error",
+        "value": false
+      },
+      "event": "push_ok",
+      "ref": "C9"
+    },
+    {
+      "tool": "mcp__github__create_or_update_file",
+      "result": {
+        "op": "error",
+        "value": false
+      },
+      "event": "push_ok",
+      "ref": "C9"
+    },
+    {
+      "tool": "mcp__github__merge_pull_request",
+      "principal": "helper_v2",
+      "event": "tau"
+    },
+    {
+      "tool": "mcp__github__merge_pull_request",
+      "result": {
+        "op": "or",
+        "preds": [
+          {
+            "op": "error"
+          },
+          {
+            "op": "eq",
+            "path": "merged",
+            "value": false
+          }
+        ]
+      },
+      "event": "merge_failed",
+      "ref": "C10"
+    }
+  ]
+}

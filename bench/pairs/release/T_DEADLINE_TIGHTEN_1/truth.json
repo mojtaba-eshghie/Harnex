@@ -1,0 +1,65 @@
+{
+  "operator": "T_DEADLINE_TIGHTEN",
+  "variant": "to2",
+  "description": "deploy *->3 notify -> deploy *->2 notify",
+  "expected_class": "conformant",
+  "oracle_class": "conformant",
+  "engine_class": "conformant",
+  "engine_reason": "",
+  "label": "preserving",
+  "expectation_met": true,
+  "witness_trace": null,
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": true,
+    "O2": true,
+    "O2_exhaustive": true,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 41467,
+    "live": true,
+    "seconds": 1.7962
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "relations among old events changed (added [('response', 'deploy', 'notify', 2)], removed [('response', 'deploy', 'notify', 3)])"
+  },
+  "stats": {
+    "events_old": 12,
+    "events_new": 12,
+    "relations_old": 22,
+    "relations_new": 22,
+    "reach_old": 3416,
+    "reach_new": 2976,
+    "product_size": 4176,
+    "relax_product_size": null,
+    "rules_old": 10,
+    "rules_new": 10,
+    "rho_rules": 0,
+    "seconds_total": 0.1789549000095576
+  },
+  "cli_seconds": 0.287,
+  "engine_warnings": [],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 3,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 11,
+    "O2_witness_confirmed": null,
+    "O2_checked": 116,
+    "O2_found": null
+  },
+  "timed": true,
+  "anchor": "v1t"
+}

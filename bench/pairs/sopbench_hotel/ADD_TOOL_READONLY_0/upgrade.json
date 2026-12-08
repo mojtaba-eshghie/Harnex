@@ -1,0 +1,9 @@
+{
+  "name": "sopbench_hotel: ADD_TOOL_READONLY (tau)",
+  "from": "../../../domains/sopbench_hotel/v1",
+  "to": ".",
+  "note": "add read-only tool get_audit_log (default tau)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

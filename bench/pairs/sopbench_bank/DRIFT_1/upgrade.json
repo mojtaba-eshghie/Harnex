@@ -1,0 +1,9 @@
+{
+  "name": "sopbench_bank: DRIFT (wrong_event)",
+  "from": "../../../domains/sopbench_bank/v1",
+  "to": ".",
+  "note": "rule set_safety_box: set_safety_box -> wrong event apply_credit_card",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

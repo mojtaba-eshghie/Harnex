@@ -1,0 +1,20 @@
+{
+  "name": "sopbench_bank: UNDO (undo_SPLIT_0)",
+  "from": "../SPLIT_0",
+  "to": ".",
+  "note": "undo of SPLIT_0 (exit-split pay_loan -> [prepare_pay_loan, pay_loan]; fresh event prep_move_funds ->* move_funds); inverse by engine invert()",
+  "rho": [
+    {
+      "type": "merge",
+      "from": [
+        "prepare_pay_loan",
+        "pay_loan"
+      ],
+      "to": {
+        "tool": "pay_loan"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

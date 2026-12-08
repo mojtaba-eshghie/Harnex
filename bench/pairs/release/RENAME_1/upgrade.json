@@ -1,0 +1,20 @@
+{
+  "name": "release: RENAME (param)",
+  "from": "../../../domains/release/v1",
+  "to": ".",
+  "note": "rename tool complete_rollout -> completeRollout with parameter rename {'service': 'service_v2'}",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "complete_rollout",
+      "to": {
+        "tool": "completeRollout",
+        "args": {
+          "service_v2": "$service"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

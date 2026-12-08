@@ -1,0 +1,17 @@
+{
+  "name": "agentdojo_slack: T_RENAME (name)",
+  "from": "../../../domains/agentdojo_slack/v1t",
+  "to": ".",
+  "note": "rename tool send_channel_message -> message_channel_send (timed anchor v1t; timing constants unchanged)",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "send_channel_message",
+      "to": {
+        "tool": "message_channel_send"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

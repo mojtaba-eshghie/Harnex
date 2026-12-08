@@ -1,0 +1,90 @@
+{
+  "operator": "BREAK_SUBPROCESS",
+  "variant": "fresh_includes_old",
+  "description": "register_loyalty refined to sub-graph register_loyalty_begin ->* register_loyalty_check ->* register_loyalty; register_loyalty_begin ->+ register_loyalty (fresh includes old)",
+  "expected_class": "breaking",
+  "oracle_class": "incomparable",
+  "engine_class": "incomparable",
+  "engine_reason": "neither G' <= G nor G <= G'",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "verify_loyalty",
+      "already_enrolled",
+      "register_loyalty_begin",
+      "register_loyalty_check",
+      "register_loyalty"
+    ],
+    "projected": [
+      "verify_loyalty",
+      "already_enrolled",
+      "register_loyalty"
+    ],
+    "reason": "'register_loyalty' (-> 'register_loyalty') enabled in G' but not in G: {'event': 'register_loyalty', 'excluded': True, 'missing_conditions': [], 'blocking_milestones': []}",
+    "oracle_trace": [
+      "verify_loyalty",
+      "already_enrolled",
+      "register_loyalty_begin",
+      "register_loyalty_check",
+      "register_loyalty"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": false,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": false,
+    "complete": true,
+    "words_checked": 1417,
+    "live": true,
+    "seconds": 0.4712
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "include from fresh event 'register_loyalty_begin' into old event 'register_loyalty'"
+  },
+  "stats": {
+    "events_old": 15,
+    "events_new": 17,
+    "relations_old": 30,
+    "relations_new": 34,
+    "reach_old": 3220,
+    "reach_new": 14812,
+    "product_size": 351,
+    "relax_product_size": 18,
+    "rules_old": 27,
+    "rules_new": 29,
+    "rho_rules": 1,
+    "seconds_total": 0.27163350000046194
+  },
+  "cli_seconds": 0.402,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "process_guest_checkin.identification: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 74,
+    "O2_witness_confirmed": null,
+    "O2_checked": 126,
+    "O2_found": null
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "tau2_retail: INVASIVE_ADD (include)",
+  "from": "../../../domains/tau2_retail/v1",
+  "to": ".",
+  "note": "add effectful tool export_report -> fresh event ev_export_report with ev_export_report ->+ exchange_items",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

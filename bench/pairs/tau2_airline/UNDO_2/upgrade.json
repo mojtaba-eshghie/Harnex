@@ -1,0 +1,20 @@
+{
+  "name": "tau2_airline: UNDO (undo_RENAME_1)",
+  "from": "../RENAME_1",
+  "to": ".",
+  "note": "undo of RENAME_1 (rename tool calculate -> calculateV2 with parameter rename {'expression': 'expression_v2'}); inverse by engine invert()",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "calculateV2",
+      "to": {
+        "tool": "calculate",
+        "args": {
+          "expression": "$expression_v2"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

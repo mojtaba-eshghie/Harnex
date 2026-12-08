@@ -1,0 +1,9 @@
+{
+  "name": "tau2_airline: T_DELAY_INCREASE (add)",
+  "from": "../../../domains/tau2_airline/v1t",
+  "to": ".",
+  "note": "authenticate ->* book -> authenticate ->*1 book",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

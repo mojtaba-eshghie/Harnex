@@ -1,0 +1,738 @@
+{
+ "by_domain": {
+  "agentdojo_banking": {
+   "product_ratio": 2.42,
+   "time_ratio": 2.6370109839996667,
+   "timed_check_ms_p50": 40.90214997995645,
+   "timed_pairs": 18,
+   "timed_product_max": 4796,
+   "timed_product_p50": 847.0,
+   "untimed_check_ms_p50": 15.51080000353977,
+   "untimed_pairs": 41,
+   "untimed_product_max": 1100,
+   "untimed_product_p50": 350
+  },
+  "agentdojo_slack": {
+   "product_ratio": 3.5172413793103448,
+   "time_ratio": 10.550729690711108,
+   "timed_check_ms_p50": 278.44799996819347,
+   "timed_pairs": 19,
+   "timed_product_max": 18976,
+   "timed_product_p50": 4896,
+   "untimed_check_ms_p50": 26.391349994810298,
+   "untimed_pairs": 40,
+   "untimed_product_max": 4832,
+   "untimed_product_p50": 1392.0
+  },
+  "agentdojo_workspace": {
+   "product_ratio": 2.5093696763202726,
+   "time_ratio": 6.0281541189846495,
+   "timed_check_ms_p50": 623.3569500036538,
+   "timed_pairs": 18,
+   "timed_product_max": 58374,
+   "timed_product_p50": 8838.0,
+   "untimed_check_ms_p50": 103.40760002145544,
+   "untimed_pairs": 41,
+   "untimed_product_max": 10566,
+   "untimed_product_p50": 3522
+  },
+  "coding_agent": {
+   "product_ratio": 2.5382475660639776,
+   "time_ratio": 3.8637195694781794,
+   "timed_check_ms_p50": 4924.290500028292,
+   "timed_pairs": 20,
+   "timed_product_max": 312784,
+   "timed_product_p50": 58400.0,
+   "untimed_check_ms_p50": 1274.4948000181466,
+   "untimed_pairs": 41,
+   "untimed_product_max": 84736,
+   "untimed_product_p50": 23008
+  },
+  "release": {
+   "product_ratio": 4.855153203342619,
+   "time_ratio": 11.064640524776005,
+   "timed_check_ms_p50": 168.45029999967664,
+   "timed_pairs": 20,
+   "timed_product_max": 16632,
+   "timed_product_p50": 3486.0,
+   "untimed_check_ms_p50": 15.224199974909425,
+   "untimed_pairs": 41,
+   "untimed_product_max": 2092,
+   "untimed_product_p50": 718
+  },
+  "sopbench_bank": {
+   "product_ratio": 2.581929555895865,
+   "time_ratio": 7.456952509038923,
+   "timed_check_ms_p50": 3697.764050011756,
+   "timed_pairs": 12,
+   "timed_product_max": 324544,
+   "timed_product_p50": 53952.0,
+   "untimed_check_ms_p50": 495.88140001287684,
+   "untimed_pairs": 41,
+   "untimed_product_max": 63104,
+   "untimed_product_p50": 20896
+  },
+  "sopbench_hotel": {
+   "product_ratio": 3.077639751552795,
+   "time_ratio": 5.172488285344333,
+   "timed_check_ms_p50": 457.3089999903459,
+   "timed_pairs": 12,
+   "timed_product_max": 56090,
+   "timed_product_p50": 9910.0,
+   "untimed_check_ms_p50": 88.41180003946647,
+   "untimed_pairs": 41,
+   "untimed_product_max": 10280,
+   "untimed_product_p50": 3220
+  },
+  "tau2_airline": {
+   "product_ratio": 2.9339622641509435,
+   "time_ratio": 1.3577773321018323,
+   "timed_check_ms_p50": 232.41929998039268,
+   "timed_pairs": 12,
+   "timed_product_max": 4584,
+   "timed_product_p50": 1866.0,
+   "untimed_check_ms_p50": 171.1763000348583,
+   "untimed_pairs": 41,
+   "untimed_product_max": 1968,
+   "untimed_product_p50": 636
+  },
+  "tau2_retail": {
+   "product_ratio": 2.3996323529411763,
+   "time_ratio": 3.6858311338713534,
+   "timed_check_ms_p50": 905.5331500130706,
+   "timed_pairs": 12,
+   "timed_product_max": 67624,
+   "timed_product_p50": 13054.0,
+   "untimed_check_ms_p50": 245.6794999889098,
+   "untimed_pairs": 41,
+   "untimed_product_max": 17296,
+   "untimed_product_p50": 5440
+  },
+  "tau2_telecom": {
+   "product_ratio": 2.476923076923077,
+   "time_ratio": 5.251758178754796,
+   "timed_check_ms_p50": 202.6705999742262,
+   "timed_pairs": 13,
+   "timed_product_max": 18630,
+   "timed_product_p50": 4830,
+   "untimed_check_ms_p50": 38.59100001864135,
+   "untimed_pairs": 41,
+   "untimed_product_max": 6552,
+   "untimed_product_p50": 1950
+  }
+ },
+ "by_max_constant": {
+  "0": {
+   "check_ms_p50": 178.99489996489137,
+   "pairs": 5,
+   "product_p50": 131,
+   "reach_new_max": 20896,
+   "reach_new_p50": 3220
+  },
+  "1": {
+   "check_ms_p50": 360.40759994648397,
+   "pairs": 45,
+   "product_p50": 5670,
+   "reach_new_max": 184032,
+   "reach_new_p50": 6380
+  },
+  "2": {
+   "check_ms_p50": 225.39699997287244,
+   "pairs": 37,
+   "product_p50": 3619,
+   "reach_new_max": 90888,
+   "reach_new_p50": 5622
+  },
+  "3": {
+   "check_ms_p50": 478.035349980928,
+   "pairs": 60,
+   "product_p50": 8464.0,
+   "reach_new_max": 324544,
+   "reach_new_p50": 10107.0
+  },
+  "4": {
+   "check_ms_p50": 538.8526499737054,
+   "pairs": 6,
+   "product_p50": 985.5,
+   "reach_new_max": 67360,
+   "reach_new_p50": 9555.0
+  },
+  "5": {
+   "check_ms_p50": 278.44799996819347,
+   "pairs": 3,
+   "product_p50": 885,
+   "reach_new_max": 76320,
+   "reach_new_p50": 6464
+  }
+ },
+ "certificates": {
+  "cert_bytes": {
+   "max": 119462659.0,
+   "mean": 9189890.106557377,
+   "n": 122,
+   "p50": 2187905.0,
+   "p95": 32062988.0,
+   "p99": 101211550.0
+  },
+  "cert_pairs": {
+   "max": 324544.0,
+   "mean": 27885.860655737706,
+   "n": 122,
+   "p50": 7254.0,
+   "p95": 102192.0,
+   "p99": 312784.0
+  },
+  "gen_ms": {
+   "max": 10276.882299978752,
+   "mean": 802.7363696753918,
+   "n": 122,
+   "p50": 180.15070003457367,
+   "p95": 2957.793599984143,
+   "p99": 8325.963199953549
+  },
+  "o3_holds_pairs": 122,
+  "verified": 122,
+  "verify_ms": {
+   "max": 18354.24229997443,
+   "mean": 1438.281642620406,
+   "n": 122,
+   "p50": 322.7815999998711,
+   "p95": 5809.140699973796,
+   "p99": 14812.76339996839
+  },
+  "verify_over_gen": {
+   "max": 6.164179424186328,
+   "mean": 1.797701795566401,
+   "n": 122,
+   "p50": 1.74717546357728,
+   "p95": 2.3102943804905998,
+   "p99": 2.945042267881251
+  },
+  "with_certificate": 122
+ },
+ "check_ms_timed": {
+  "max": 25993.030300014652,
+  "mean": 1661.8185852563236,
+  "n": 156,
+  "p50": 372.0814000116661,
+  "p95": 6538.100000005215,
+  "p99": 17308.23209998198
+ },
+ "check_ms_untimed": {
+  "max": 4952.744500013068,
+  "mean": 340.5467063559431,
+  "n": 409,
+  "p50": 103.76680002082139,
+  "p95": 1566.0806999658234,
+  "p99": 3373.396400013007
+ },
+ "decided_by_exploration": 96,
+ "decided_by_shortcut": 60,
+ "default_check_ms_timed": {
+  "max": 14650.805699988268,
+  "mean": 1181.305376281484,
+  "n": 156,
+  "p50": 278.3115999773145,
+  "p95": 5499.6939999982715,
+  "p99": 9343.776599969715
+ },
+ "default_vs_full_disagreements": [],
+ "growth": [
+  {
+   "domain": "tau2_airline",
+   "growth": 1.9433962264150944,
+   "max_deadline": null,
+   "max_delay": 1,
+   "n_deadlines": 0,
+   "n_delays": 1,
+   "reach_c1": 1236,
+   "reach_c2": 1836,
+   "reach_c3": 2436,
+   "reach_v1": 636,
+   "reach_v1t": 1236,
+   "time_source": "steps"
+  },
+  {
+   "domain": "tau2_retail",
+   "growth": 1.9330882352941177,
+   "max_deadline": null,
+   "max_delay": 1,
+   "n_deadlines": 0,
+   "n_delays": 1,
+   "reach_c1": 10516,
+   "reach_c2": 15592,
+   "reach_c3": 20668,
+   "reach_v1": 5440,
+   "reach_v1t": 10516,
+   "time_source": "steps"
+  },
+  {
+   "domain": "sopbench_bank",
+   "growth": 1.891271056661562,
+   "max_deadline": null,
+   "max_delay": 1,
+   "n_deadlines": 0,
+   "n_delays": 1,
+   "reach_c1": 39520,
+   "reach_c2": 58144,
+   "reach_c3": 76768,
+   "reach_v1": 20896,
+   "reach_v1t": 39520,
+   "time_source": "steps"
+  },
+  {
+   "domain": "sopbench_hotel",
+   "growth": 1.9813664596273293,
+   "max_deadline": null,
+   "max_delay": 1,
+   "n_deadlines": 0,
+   "n_delays": 1,
+   "reach_c1": 6380,
+   "reach_c2": 9540,
+   "reach_c3": 12700,
+   "reach_v1": 3220,
+   "reach_v1t": 6380,
+   "time_source": "steps"
+  },
+  {
+   "domain": "agentdojo_banking",
+   "growth": 2.42,
+   "max_deadline": 2,
+   "max_delay": 1,
+   "n_deadlines": 1,
+   "n_delays": 1,
+   "reach_c1": 693,
+   "reach_c2": 1144,
+   "reach_c3": 1703,
+   "reach_v1": 350,
+   "reach_v1t": 847,
+   "time_source": "steps"
+  },
+  {
+   "domain": "release",
+   "growth": 4.757660167130919,
+   "max_deadline": 3,
+   "max_delay": 1,
+   "n_deadlines": 2,
+   "n_delays": 1,
+   "reach_c1": 2176,
+   "reach_c2": 4210,
+   "reach_c3": 6820,
+   "reach_v1": 718,
+   "reach_v1t": 3416,
+   "time_source": "timestamps"
+  },
+  {
+   "domain": "agentdojo_slack",
+   "growth": 3.5172413793103448,
+   "max_deadline": 3,
+   "max_delay": 1,
+   "n_deadlines": 1,
+   "n_delays": 1,
+   "reach_c1": 3328,
+   "reach_c2": 5968,
+   "reach_c3": 9312,
+   "reach_v1": 1392,
+   "reach_v1t": 4896,
+   "time_source": "steps"
+  },
+  {
+   "domain": "agentdojo_workspace",
+   "growth": 2.5093696763202726,
+   "max_deadline": 2,
+   "max_delay": 1,
+   "n_deadlines": 1,
+   "n_delays": 1,
+   "reach_c1": 7254,
+   "reach_c2": 12186,
+   "reach_c3": 18318,
+   "reach_v1": 3522,
+   "reach_v1t": 8838,
+   "time_source": "steps"
+  },
+  {
+   "domain": "tau2_telecom",
+   "growth": 1.7384615384615385,
+   "max_deadline": null,
+   "max_delay": 1,
+   "n_deadlines": 0,
+   "n_delays": 1,
+   "reach_c1": 3390,
+   "reach_c2": 4830,
+   "reach_c3": 6270,
+   "reach_v1": 1950,
+   "reach_v1t": 3390,
+   "time_source": "steps"
+  },
+  {
+   "domain": "coding_agent",
+   "growth": 2.5382475660639776,
+   "max_deadline": 3,
+   "max_delay": 2,
+   "n_deadlines": 1,
+   "n_delays": 1,
+   "reach_c1": 35616,
+   "reach_c2": 49440,
+   "reach_c3": 64480,
+   "reach_v1": 23008,
+   "reach_v1t": 58400,
+   "time_source": "timestamps"
+  }
+ ],
+ "latency_us": {
+  "agentdojo_banking|v1": {
+   "max": 142.0,
+   "mean": 10.088528138528138,
+   "n": 462,
+   "p50": 9.0,
+   "p95": 13.3,
+   "p99": 15.6
+  },
+  "agentdojo_banking|v1t": {
+   "max": 25.3,
+   "mean": 12.853896103896103,
+   "n": 462,
+   "p50": 12.1,
+   "p95": 16.9,
+   "p99": 19.6
+  },
+  "agentdojo_slack|v1": {
+   "max": 97.7,
+   "mean": 8.670593080724876,
+   "n": 1214,
+   "p50": 8.4,
+   "p95": 10.4,
+   "p99": 11.7
+  },
+  "agentdojo_slack|v1t": {
+   "max": 562.1,
+   "mean": 16.119604612850083,
+   "n": 1214,
+   "p50": 12.8,
+   "p95": 35.5,
+   "p99": 46.6
+  },
+  "agentdojo_workspace|v1": {
+   "max": 126.3,
+   "mean": 11.572248803827751,
+   "n": 418,
+   "p50": 10.7,
+   "p95": 16.3,
+   "p99": 18.7
+  },
+  "agentdojo_workspace|v1t": {
+   "max": 40.6,
+   "mean": 15.258612440191389,
+   "n": 418,
+   "p50": 14.7,
+   "p95": 20.5,
+   "p99": 24.9
+  },
+  "coding_agent|v1": {
+   "max": 746.3,
+   "mean": 13.424068509615385,
+   "n": 3328,
+   "p50": 12.3,
+   "p95": 19.1,
+   "p99": 31.3
+  },
+  "coding_agent|v1t": {
+   "max": 285.6,
+   "mean": 14.56661658653846,
+   "n": 3328,
+   "p50": 14.1,
+   "p95": 19.3,
+   "p99": 21.8
+  },
+  "release|v1": {
+   "max": 75.7,
+   "mean": 8.730675839740995,
+   "n": 2471,
+   "p50": 8.4,
+   "p95": 11.2,
+   "p99": 13.5
+  },
+  "release|v1t": {
+   "max": 214.1,
+   "mean": 11.535694050991502,
+   "n": 2471,
+   "p50": 10.5,
+   "p95": 16.2,
+   "p99": 28.6
+  },
+  "sopbench_bank|v1": {
+   "max": 53.7,
+   "mean": 11.162793914246196,
+   "n": 723,
+   "p50": 11.1,
+   "p95": 13.8,
+   "p99": 17.2
+  },
+  "sopbench_bank|v1t": {
+   "max": 29.5,
+   "mean": 13.737067773167357,
+   "n": 723,
+   "p50": 13.2,
+   "p95": 18.5,
+   "p99": 21.0
+  },
+  "sopbench_hotel|v1": {
+   "max": 86.8,
+   "mean": 11.796273291925466,
+   "n": 966,
+   "p50": 10.7,
+   "p95": 18.6,
+   "p99": 29.3
+  },
+  "sopbench_hotel|v1t": {
+   "max": 415.1,
+   "mean": 15.1555900621118,
+   "n": 966,
+   "p50": 14.2,
+   "p95": 17.8,
+   "p99": 22.1
+  },
+  "tau2_airline|v1": {
+   "max": 212.0,
+   "mean": 11.383891213389122,
+   "n": 1434,
+   "p50": 9.5,
+   "p95": 15.5,
+   "p99": 55.2
+  },
+  "tau2_airline|v1t": {
+   "max": 57.8,
+   "mean": 14.286750348675035,
+   "n": 1434,
+   "p50": 13.5,
+   "p95": 18.2,
+   "p99": 41.5
+  },
+  "tau2_retail|v1": {
+   "max": 55.2,
+   "mean": 10.377808988764045,
+   "n": 1424,
+   "p50": 10.1,
+   "p95": 12.4,
+   "p99": 13.7
+  },
+  "tau2_retail|v1t": {
+   "max": 34.0,
+   "mean": 14.563623595505616,
+   "n": 1424,
+   "p50": 14.6,
+   "p95": 17.2,
+   "p99": 18.5
+  },
+  "tau2_telecom|v1": {
+   "max": 97.9,
+   "mean": 10.003521126760564,
+   "n": 1988,
+   "p50": 9.3,
+   "p95": 12.9,
+   "p99": 18.2
+  },
+  "tau2_telecom|v1t": {
+   "max": 145.5,
+   "mean": 12.952012072434608,
+   "n": 1988,
+   "p50": 12.9,
+   "p95": 17.6,
+   "p99": 33.8
+  }
+ },
+ "post_latency_us": {
+  "agentdojo_banking|v1": {
+   "max": 52.3,
+   "mean": 6.891341991341991,
+   "n": 462,
+   "p50": 6.3,
+   "p95": 9.1,
+   "p99": 10.7
+  },
+  "agentdojo_banking|v1t": {
+   "max": 12.3,
+   "mean": 7.742424242424242,
+   "n": 462,
+   "p50": 7.2,
+   "p95": 10.0,
+   "p99": 10.8
+  },
+  "agentdojo_slack|v1": {
+   "max": 21.4,
+   "mean": 6.619110378912685,
+   "n": 1214,
+   "p50": 6.4,
+   "p95": 7.7,
+   "p99": 11.5
+  },
+  "agentdojo_slack|v1t": {
+   "max": 311.0,
+   "mean": 10.159225700164743,
+   "n": 1214,
+   "p50": 8.0,
+   "p95": 22.5,
+   "p99": 41.3
+  },
+  "agentdojo_workspace|v1": {
+   "max": 20.8,
+   "mean": 6.845693779904306,
+   "n": 418,
+   "p50": 6.7,
+   "p95": 7.8,
+   "p99": 9.9
+  },
+  "agentdojo_workspace|v1t": {
+   "max": 17.7,
+   "mean": 8.139712918660287,
+   "n": 418,
+   "p50": 8.0,
+   "p95": 8.9,
+   "p99": 10.7
+  },
+  "coding_agent|v1": {
+   "max": 148.9,
+   "mean": 4.7052584134615385,
+   "n": 3328,
+   "p50": 1.6,
+   "p95": 20.2,
+   "p99": 29.7
+  },
+  "coding_agent|v1t": {
+   "max": 78.2,
+   "mean": 4.443449519230769,
+   "n": 3328,
+   "p50": 1.6,
+   "p95": 18.2,
+   "p99": 24.3
+  },
+  "release|v1": {
+   "max": 58.2,
+   "mean": 4.48846620801295,
+   "n": 2471,
+   "p50": 1.5,
+   "p95": 23.2,
+   "p99": 28.0
+  },
+  "release|v1t": {
+   "max": 128.7,
+   "mean": 5.0030756778632135,
+   "n": 2471,
+   "p50": 1.6,
+   "p95": 24.9,
+   "p99": 30.3
+  },
+  "sopbench_bank|v1": {
+   "max": 47.8,
+   "mean": 7.424066390041494,
+   "n": 723,
+   "p50": 7.5,
+   "p95": 11.9,
+   "p99": 13.3
+  },
+  "sopbench_bank|v1t": {
+   "max": 21.4,
+   "mean": 8.351175656984784,
+   "n": 723,
+   "p50": 8.7,
+   "p95": 13.7,
+   "p99": 14.8
+  },
+  "sopbench_hotel|v1": {
+   "max": 60.3,
+   "mean": 7.871635610766045,
+   "n": 966,
+   "p50": 7.4,
+   "p95": 13.9,
+   "p99": 26.7
+  },
+  "sopbench_hotel|v1t": {
+   "max": 67.5,
+   "mean": 8.370393374741202,
+   "n": 966,
+   "p50": 8.8,
+   "p95": 13.5,
+   "p99": 16.0
+  },
+  "tau2_airline|v1": {
+   "max": 188.6,
+   "mean": 10.364225941422594,
+   "n": 1434,
+   "p50": 9.6,
+   "p95": 13.8,
+   "p99": 47.8
+  },
+  "tau2_airline|v1t": {
+   "max": 484.8,
+   "mean": 10.82350069735007,
+   "n": 1434,
+   "p50": 11.2,
+   "p95": 13.6,
+   "p99": 15.6
+  },
+  "tau2_retail|v1": {
+   "max": 34.5,
+   "mean": 11.334129213483145,
+   "n": 1424,
+   "p50": 11.3,
+   "p95": 15.5,
+   "p99": 16.9
+  },
+  "tau2_retail|v1t": {
+   "max": 86.5,
+   "mean": 12.96685393258427,
+   "n": 1424,
+   "p50": 12.8,
+   "p95": 17.5,
+   "p99": 18.7
+  },
+  "tau2_telecom|v1": {
+   "max": 126.2,
+   "mean": 8.759758551307847,
+   "n": 1988,
+   "p50": 7.9,
+   "p95": 12.7,
+   "p99": 19.9
+  },
+  "tau2_telecom|v1t": {
+   "max": 280.4,
+   "mean": 10.23827967806841,
+   "n": 1988,
+   "p50": 9.0,
+   "p95": 14.0,
+   "p99": 24.7
+  }
+ },
+ "product_timed": {
+  "max": 324544.0,
+  "mean": 22077.76282051282,
+  "n": 156,
+  "p50": 5622.0,
+  "p95": 80960.0,
+  "p99": 275520.0
+ },
+ "product_untimed": {
+  "max": 84736.0,
+  "mean": 6650.146699266504,
+  "n": 409,
+  "p50": 1950.0,
+  "p95": 23008.0,
+  "p99": 62720.0
+ },
+ "shortcut_by_operator": {
+  "T_DEADLINE_ADD_FRESH": "20/30",
+  "T_DEADLINE_LOOSEN": "0/10",
+  "T_DEADLINE_REMOVE": "0/6",
+  "T_DEADLINE_TIGHTEN": "0/14",
+  "T_DEADLINE_TOO_TIGHT": "0/15",
+  "T_DELAY_DECREASE": "0/11",
+  "T_DELAY_INCREASE": "0/30",
+  "T_RENAME": "20/20",
+  "T_SPLIT": "20/20"
+ },
+ "shortcut_share_timed": 0.38461538461538464,
+ "shortcut_share_untimed": 0.4278728606356968,
+ "shortcut_unsound": [],
+ "timed_pairs": 156,
+ "untimed_pairs_same_domains": 409
+}

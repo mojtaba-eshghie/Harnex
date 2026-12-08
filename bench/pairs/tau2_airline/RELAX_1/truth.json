@@ -1,0 +1,88 @@
+{
+  "operator": "RELAX",
+  "variant": "condition",
+  "description": "remove condition authenticate_ok -> update_baggage",
+  "expected_class": "relaxation",
+  "oracle_class": "relaxation",
+  "engine_class": "relaxation",
+  "engine_reason": "G' is strictly more permissive (requires explicit approval)",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "authenticate",
+      "lookup_reservation",
+      "update_baggage"
+    ],
+    "projected": [
+      "authenticate",
+      "lookup_reservation",
+      "update_baggage"
+    ],
+    "reason": "'update_baggage' (-> 'update_baggage') enabled in G' but not in G: {'event': 'update_baggage', 'excluded': False, 'missing_conditions': ['authenticate_ok'], 'blocking_milestones': []}",
+    "oracle_trace": [
+      "authenticate",
+      "lookup_reservation",
+      "update_baggage"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": true,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": true,
+    "complete": true,
+    "words_checked": 46,
+    "live": true,
+    "seconds": 0.098
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "relations among old events changed (added [], removed [('condition', 'authenticate_ok', 'update_baggage', 0)])"
+  },
+  "stats": {
+    "events_old": 13,
+    "events_new": 13,
+    "relations_old": 32,
+    "relations_new": 31,
+    "reach_old": 636,
+    "reach_new": 644,
+    "product_size": 23,
+    "relax_product_size": 636,
+    "rules_old": 18,
+    "rules_new": 18,
+    "rho_rules": 0,
+    "seconds_total": 0.1676761000417173
+  },
+  "cli_seconds": 0.291,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "book_reservation.passengers: infinite domain observed by predicates; sampled",
+    "book_reservation.payment_methods: infinite domain observed by predicates; sampled",
+    "book_reservation: 3456 combinations > 2048; random sample"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 196,
+    "O2_witness_confirmed": null,
+    "O2_checked": 233,
+    "O2_found": null
+  }
+}

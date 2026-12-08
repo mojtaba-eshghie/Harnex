@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_workspace: DRIFT (wrong_event)",
+  "from": "../../../domains/agentdojo_workspace/v1",
+  "to": ".",
+  "note": "rule add_calendar_event_participants: modify_event -> wrong event lookup_contact",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

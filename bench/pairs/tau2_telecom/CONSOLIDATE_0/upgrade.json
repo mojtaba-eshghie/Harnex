@@ -1,0 +1,32 @@
+{
+  "name": "tau2_telecom: CONSOLIDATE (2to1)",
+  "from": "../../../domains/tau2_telecom/v1",
+  "to": ".",
+  "note": "consolidate ['disable_roaming', 'transfer_to_human_agents'] -> manage_disable_transfer(method in ['disable_roaming', 'transfer_to_human_agents']); method-guarded rules",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "disable_roaming",
+      "to": {
+        "tool": "manage_disable_transfer",
+        "keep": true,
+        "args": {
+          "method": "disable_roaming"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "transfer_to_human_agents",
+      "to": {
+        "tool": "manage_disable_transfer",
+        "keep": true,
+        "args": {
+          "method": "transfer_to_human_agents"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

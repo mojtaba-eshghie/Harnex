@@ -1,0 +1,84 @@
+{
+  "operator": "OUTCOME_RULE_DROPPED",
+  "variant": "dropped_post_rule",
+  "description": "post rule #3 of get_bills_for_customer -> bill_overdue dropped from mu' (ref T9); result predicate {\"op\": \"and\", \"preds\": [{\"op\": \"error\", \"value\": false}, {\"op\": \"not\", \"pred\": {\"op\": \"text\", \"regex\": \"^\\\\s*Error\"}}, {",
+  "expected_class": "refused",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "O2 mapping consistency: eta(alpha_mu'(rho(a, r))) = ['check_bills'] but alpha_mu(a, r) = ['check_bills', 'bill_overdue'] with result [{'result': '\"status\":\"Overdue\"', 'error': False}] (old outcome ['bill_overdue'], new outcome tau)",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O2",
+    "actions": [
+      "get_bills_for_customer"
+    ],
+    "args": [
+      {
+        "customer_id": ""
+      }
+    ],
+    "principal": "main",
+    "translated": [
+      "get_bills_for_customer"
+    ],
+    "violation": "eta(alpha_mu'(rho(a, r))) = ['check_bills'] but alpha_mu(a, r) = ['check_bills', 'bill_overdue'] with result [{'result': '\"status\":\"Overdue\"', 'error': False}] (old outcome ['bill_overdue'], new outcome tau)"
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": false,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 17325,
+    "live": true,
+    "seconds": 0.3688
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "(O): identity on 'get_bills_for_customer': post rules of 'get_bills_for_customer' do not list those of 'get_bills_for_customer'"
+  },
+  "stats": {
+    "events_old": 14,
+    "events_new": 14,
+    "relations_old": 34,
+    "relations_new": 34,
+    "reach_old": 1950,
+    "reach_new": 1950,
+    "product_size": 1950,
+    "relax_product_size": null,
+    "rules_old": 14,
+    "rules_new": 14,
+    "rho_rules": 0,
+    "seconds_total": 0.04934789997059852
+  },
+  "cli_seconds": 0.159,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "O2 with results decided on sampled results (post rules do not agree syntactically) for ['get_bills_for_customer']",
+    "refuel_data.gb_amount: infinite domain observed by predicates; sampled",
+    "events of G' with no tool and not declared external: ['bill_overdue'] (O4 is graph-level; completion through tools is not guaranteed)"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 70,
+    "O2_witness_confirmed": true,
+    "O2_checked": 0,
+    "O2_found": null
+  }
+}

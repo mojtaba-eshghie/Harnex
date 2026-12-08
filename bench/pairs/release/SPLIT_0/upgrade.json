@@ -1,0 +1,22 @@
+{
+  "name": "release: SPLIT (plain)",
+  "from": "../../../domains/release/v1",
+  "to": ".",
+  "note": "exit-split run_build -> [prepare_run_build, run_build]; fresh event prep_build ->* build",
+  "rho": [
+    {
+      "type": "split",
+      "from": "run_build",
+      "to": [
+        {
+          "tool": "prepare_run_build"
+        },
+        {
+          "tool": "run_build"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

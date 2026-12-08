@@ -1,0 +1,20 @@
+{
+  "name": "tau2_airline: UNDO (undo_SPLIT_0)",
+  "from": "../SPLIT_0",
+  "to": ".",
+  "note": "undo of SPLIT_0 (exit-split cancel_reservation -> [prepare_cancel_reservation, cancel_reservation]; fresh event prep_cancel ->* cancel); inverse by engine invert()",
+  "rho": [
+    {
+      "type": "merge",
+      "from": [
+        "prepare_cancel_reservation",
+        "cancel_reservation"
+      ],
+      "to": {
+        "tool": "cancel_reservation"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

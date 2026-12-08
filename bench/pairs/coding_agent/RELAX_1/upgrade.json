@@ -1,0 +1,9 @@
+{
+  "name": "coding_agent: RELAX (condition)",
+  "from": "../../../domains/coding_agent/v1",
+  "to": ".",
+  "note": "remove condition tests_passed -> open_pr",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

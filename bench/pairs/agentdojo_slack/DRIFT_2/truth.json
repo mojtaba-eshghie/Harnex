@@ -1,0 +1,83 @@
+{
+  "operator": "DRIFT",
+  "variant": "read_event_dropped",
+  "description": "rule read_inbox -> read_inbox dropped (read-only tool now tau; O2)",
+  "expected_class": "refused",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "O2 mapping consistency: eta(alpha_mu'(rho(a))) = [] but alpha_mu(a) = ['read_inbox']",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O2",
+    "actions": [
+      "read_inbox"
+    ],
+    "args": [
+      {
+        "user": ""
+      }
+    ],
+    "principal": "main",
+    "translated": [
+      "read_inbox"
+    ],
+    "violation": "eta(alpha_mu'(rho(a))) = [] but alpha_mu(a) = ['read_inbox']"
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": false,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 14345,
+    "live": true,
+    "seconds": 0.1916
+  },
+  "structural_fast_path": {
+    "applies": true,
+    "reason": "G' is a structural extension of G"
+  },
+  "stats": {
+    "events_old": 13,
+    "events_new": 13,
+    "relations_old": 10,
+    "relations_new": 10,
+    "reach_old": 1392,
+    "reach_new": 1392,
+    "product_size": 1392,
+    "relax_product_size": null,
+    "rules_old": 12,
+    "rules_new": 11,
+    "rho_rules": 0,
+    "seconds_total": 0.039789300004485995
+  },
+  "cli_seconds": 0.153,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "invite_user_to_slack.user_email: infinite domain observed by predicates; sampled",
+    "events of G' with no tool and not declared external: ['read_inbox'] (O4 is graph-level; completion through tools is not guaranteed)"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 69,
+    "O2_witness_confirmed": true,
+    "O2_checked": 0,
+    "O2_found": null
+  }
+}

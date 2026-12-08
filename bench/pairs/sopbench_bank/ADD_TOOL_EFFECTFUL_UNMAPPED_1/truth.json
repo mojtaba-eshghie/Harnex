@@ -1,0 +1,79 @@
+{
+  "operator": "ADD_TOOL_EFFECTFUL_UNMAPPED",
+  "variant": "no_rule",
+  "description": "add effectful tool log_case_note without a mapping rule (O1)",
+  "expected_class": "refused",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "O1 coverage: uncovered effectful tools ['log_case_note']",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O1",
+    "uncovered": [
+      {
+        "tool": "log_case_note",
+        "principal": "main",
+        "args": {},
+        "result": "no mapping rule for effectful tool 'log_case_note' (fail-closed)"
+      }
+    ],
+    "unknown_events": []
+  },
+  "obligations": {
+    "O1": false,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 247345,
+    "live": true,
+    "seconds": 8.9023
+  },
+  "structural_fast_path": {
+    "applies": true,
+    "reason": "G' is a structural extension of G"
+  },
+  "stats": {
+    "events_old": 17,
+    "events_new": 17,
+    "relations_old": 50,
+    "relations_new": 50,
+    "reach_old": 20896,
+    "reach_new": 20896,
+    "product_size": 20896,
+    "relax_product_size": null,
+    "rules_old": 24,
+    "rules_new": 24,
+    "rho_rules": 0,
+    "seconds_total": 0.6449116000439972
+  },
+  "cli_seconds": 0.763,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "deposit_funds.amount: infinite domain observed by predicates; sampled",
+    "exchange_foreign_currency.amount: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": true,
+    "O1_checked": 0,
+    "O2_witness_confirmed": null,
+    "O2_checked": 183,
+    "O2_found": null
+  }
+}

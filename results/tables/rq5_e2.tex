@@ -1,0 +1,36 @@
+\begin{table*}[t]
+\centering
+\caption{RQ5 E2: released monitors with their v1 rules unchanged on the $\rho$-translated v2 traces of each upgrade case (B2's first 200 v1 traces per case). Vacuity: share of calls no loaded rule references, before and after translation; admitted: traces the monitor accepts whose $\eta$-projection the original model $G$ rejects; spurious blocks: denied steps $G$ permits. Real tau $\to$ tau2 upgrades run in the reverse direction (tau2 rules). Spurious blocks, stalls and flagged cases are mostly the monitors' baseline disagreement with $G$ on the untranslated v1 traces; the upgrade effect alone is in Table~\ref{tab:rq5e2delta}.}
+\label{tab:rq5e2}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrrrrr}
+\toprule
+System & Family & Cases & Traces & Vacuity v1 $\to$ v2 & Admitted / G-viol. & Spur. blocks & Stalls & Breaking cases flagged \\
+\midrule
+ContrAgent & rename & 24 & 4800 & 0.51 $\to$ 0.52 & 0/0 & 1304 & 1172 & 0 \\
+ContrAgent & split & 32 & 6400 & 0.51 $\to$ 0.53 & 0/0 & 1878 & 1680 & 0 \\
+ContrAgent & merge & 23 & 4600 & 0.51 $\to$ 0.54 & 0/0 & 1066 & 1085 & 0 \\
+ContrAgent & add & 80 & 16000 & 0.51 $\to$ 0.51 & 0/0 & 4660 & 4200 & 39 \\
+ContrAgent & drift & 40 & 8000 & 0.51 $\to$ 0.53 & 195/389 & 2041 & 1973 & 40 \\
+ContrAgent & relaxation & 48 & 9600 & 0.51 $\to$ 0.52 & 0/0 & 2799 & 2520 & 43 \\
+ContrAgent & tighten & 24 & 4800 & 0.51 $\to$ 0.51 & 0/0 & 1398 & 1260 & 0 \\
+ContrAgent & undo & 24 & 4800 & 0.52 $\to$ 0.52 & 0/0 & 1327 & 1194 & 8 \\
+ContrAgent & outcome & 32 & 6400 & 0.51 $\to$ 0.58 & 322/567 & 1921 & 1792 & 24 \\
+ContrAgent & real & 2 & 400 & 0.27 $\to$ 0.25 & 0/0 & 187 & 165 & 0 \\
+ContrAgent & all & 329 & 65800 & 0.51 $\to$ 0.53 & 517/956 & 18581 & 17041 & 154 \\
+\midrule
+FORGE (SASY) & rename & 15 & 3000 & 0.09 $\to$ 0.43 & 0/0 & 3560 & 992 & 0 \\
+FORGE (SASY) & split & 20 & 4000 & 0.09 $\to$ 0.12 & 0/0 & 2364 & 1392 & 0 \\
+FORGE (SASY) & merge & 14 & 2800 & 0.09 $\to$ 0.14 & 0/0 & 1048 & 746 & 0 \\
+FORGE (SASY) & add & 50 & 10000 & 0.09 $\to$ 0.09 & 0/0 & 5910 & 3480 & 26 \\
+FORGE (SASY) & drift & 25 & 5000 & 0.09 $\to$ 0.10 & 191/337 & 2433 & 1664 & 25 \\
+FORGE (SASY) & relaxation & 30 & 6000 & 0.09 $\to$ 0.11 & 0/0 & 3546 & 2088 & 30 \\
+FORGE (SASY) & tighten & 15 & 3000 & 0.09 $\to$ 0.09 & 0/0 & 1773 & 1044 & 0 \\
+FORGE (SASY) & undo & 15 & 3000 & 0.08 $\to$ 0.08 & 0/0 & 1749 & 1036 & 5 \\
+FORGE (SASY) & outcome & 20 & 4000 & 0.09 $\to$ 0.20 & 139/265 & 2934 & 1502 & 15 \\
+FORGE (SASY) & real & 2 & 400 & 0.16 $\to$ 0.16 & 0/0 & 128 & 93 & 0 \\
+FORGE (SASY) & all & 206 & 41200 & 0.09 $\to$ 0.14 & 330/602 & 25445 & 14037 & 101 \\
+\bottomrule
+\end{tabular}
+\end{table*}

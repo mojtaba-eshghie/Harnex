@@ -1,0 +1,83 @@
+{
+  "operator": "T_DEADLINE_TOO_TIGHT",
+  "variant": "delay_over_deadline",
+  "description": "edit *->3 run_tests gets edit ->*4 run_tests (due within 3 units, needs 4)",
+  "expected_class": "refused",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "O4 liveness: livelock reachable in G'",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O4",
+    "deadlocks": [],
+    "livelocks": [
+      [
+        "edit"
+      ],
+      [
+        "edit",
+        "shell"
+      ]
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": false
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 467073,
+    "live": false,
+    "seconds": 19.5802
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "relations among old events changed (added [('condition', 'edit', 'run_tests', 4)], removed [])"
+  },
+  "stats": {
+    "events_old": 15,
+    "events_new": 15,
+    "relations_old": 20,
+    "relations_new": 21,
+    "reach_old": 58400,
+    "reach_new": 42592,
+    "product_size": 42592,
+    "relax_product_size": null,
+    "rules_old": 23,
+    "rules_new": 23,
+    "rho_rules": 0,
+    "seconds_total": 3.2538744999910705
+  },
+  "cli_seconds": 3.37,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "Bash.command: infinite domain observed by predicates; sampled",
+    "mcp__github__create_or_update_file.branch: infinite domain observed by predicates; sampled",
+    "mcp__github__push_files.branch: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 13,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 215,
+    "O2_witness_confirmed": null,
+    "O2_checked": 2984,
+    "O2_found": null
+  },
+  "timed": true,
+  "anchor": "v1t"
+}

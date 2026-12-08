@@ -1,0 +1,87 @@
+{
+  "operator": "T_DEADLINE_ADD_FRESH",
+  "variant": "invasive_include",
+  "description": "add effectful tool log_case_note -> fresh event ev_log_case_note with authenticate_ok *->2 ev_log_case_note and ev_log_case_note ->+ transfer",
+  "expected_class": "oracle",
+  "oracle_class": "incomparable",
+  "engine_class": "incomparable",
+  "engine_reason": "neither G' <= G nor G <= G'",
+  "label": "breaking",
+  "expectation_met": null,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "transfer",
+      "ev_log_case_note",
+      "transfer"
+    ],
+    "projected": [
+      "transfer",
+      "transfer"
+    ],
+    "reason": "'transfer' (-> 'transfer') enabled in G' but not in G: {'event': 'transfer', 'excluded': True, 'missing_conditions': [], 'blocking_milestones': [], 'delayed_conditions': []}",
+    "oracle_trace": [
+      "transfer",
+      "ev_log_case_note",
+      "transfer"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": false,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": false,
+    "complete": true,
+    "words_checked": 188,
+    "live": true,
+    "seconds": 4.8999
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "include from fresh event 'ev_log_case_note' into old event 'transfer'"
+  },
+  "stats": {
+    "events_old": 16,
+    "events_new": 17,
+    "relations_old": 42,
+    "relations_new": 44,
+    "reach_old": 10516,
+    "reach_new": 90888,
+    "product_size": 87,
+    "relax_product_size": 4,
+    "rules_old": 17,
+    "rules_new": 18,
+    "rho_rules": 0,
+    "seconds_total": 4.029249599960167
+  },
+  "cli_seconds": 4.142,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "cancel_pending_order.reason: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 5,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 72,
+    "O2_witness_confirmed": null,
+    "O2_checked": 151,
+    "O2_found": null
+  },
+  "timed": true,
+  "anchor": "v1t"
+}

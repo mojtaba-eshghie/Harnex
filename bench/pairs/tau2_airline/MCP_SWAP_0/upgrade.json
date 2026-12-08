@@ -1,0 +1,108 @@
+{
+  "name": "tau2_airline: MCP_SWAP (acme)",
+  "from": "../../../domains/tau2_airline/v1",
+  "to": ".",
+  "note": "server swap: 14 tools re-prefixed mcp__acme__*",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "book_reservation",
+      "to": {
+        "tool": "mcp__acme__book_reservation"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "calculate",
+      "to": {
+        "tool": "mcp__acme__calculate"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "cancel_reservation",
+      "to": {
+        "tool": "mcp__acme__cancel_reservation"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "get_reservation_details",
+      "to": {
+        "tool": "mcp__acme__get_reservation_details"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "get_user_details",
+      "to": {
+        "tool": "mcp__acme__get_user_details"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "list_all_airports",
+      "to": {
+        "tool": "mcp__acme__list_all_airports"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "search_direct_flight",
+      "to": {
+        "tool": "mcp__acme__search_direct_flight"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "search_onestop_flight",
+      "to": {
+        "tool": "mcp__acme__search_onestop_flight"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "send_certificate",
+      "to": {
+        "tool": "mcp__acme__send_certificate"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "transfer_to_human_agents",
+      "to": {
+        "tool": "mcp__acme__transfer_to_human_agents"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "update_reservation_baggages",
+      "to": {
+        "tool": "mcp__acme__update_reservation_baggages"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "update_reservation_flights",
+      "to": {
+        "tool": "mcp__acme__update_reservation_flights"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "update_reservation_passengers",
+      "to": {
+        "tool": "mcp__acme__update_reservation_passengers"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "get_flight_status",
+      "to": {
+        "tool": "mcp__acme__get_flight_status"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

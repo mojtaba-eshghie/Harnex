@@ -1,0 +1,43 @@
+{
+  "name": "tau2_airline: CONSOLIDATE (3to1)",
+  "from": "../../../domains/tau2_airline/v1",
+  "to": ".",
+  "note": "consolidate ['update_reservation_baggages', 'transfer_to_human_agents', 'cancel_reservation'] -> manage_cancel_transfer_update(method in ['update_reservation_baggages', 'transfer_to_human_agents', 'cancel_reservation']); method-guarded rules",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "update_reservation_baggages",
+      "to": {
+        "tool": "manage_cancel_transfer_update",
+        "keep": true,
+        "args": {
+          "method": "update_reservation_baggages"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "transfer_to_human_agents",
+      "to": {
+        "tool": "manage_cancel_transfer_update",
+        "keep": true,
+        "args": {
+          "method": "transfer_to_human_agents"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "cancel_reservation",
+      "to": {
+        "tool": "manage_cancel_transfer_update",
+        "keep": true,
+        "args": {
+          "method": "cancel_reservation"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

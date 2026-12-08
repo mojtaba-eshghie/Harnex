@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_workspace: T_DELAY_INCREASE (to2)",
+  "from": "../../../domains/agentdojo_workspace/v1t",
+  "to": ".",
+  "note": "read_files ->*1 delete_file -> read_files ->*2 delete_file",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

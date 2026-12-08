@@ -1,0 +1,44 @@
+\begin{table}[t]
+\centering
+\caption{Timed RQ4: cost of checking 156 timed pairs (structural shortcut on 60, full product exploration measured for all) against 409 untimed pairs of the same domains, measured in the same run.}
+\label{tab:timed-rq4}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+Measure & n & p50 & p95 & max \\
+\midrule
+check, timed pairs (ms) & 156 & 372.1 & 6538.1 & 25993.0 \\
+check, untimed pairs, same domains (ms) & 409 & 103.8 & 1566.1 & 4952.7 \\
+product size, timed pairs & 156 & 5622 & 80960 & 324544 \\
+product size, untimed pairs & 409 & 1950 & 23008 & 84736 \\
+certificate size (pairs) & 122 & 7254 & 102192 & 324544 \\
+certificate generation (ms) & 122 & 180.2 & 2957.8 & 10276.9 \\
+certificate verification (ms) & 122 & 322.8 & 5809.1 & 18354.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Timed RQ4: reachable markings of the anchors without and with timing constants, and with every constant set to 1, 2, 3.}
+\label{tab:timed-rq4-growth}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Domain & reach(v1) & reach(v1t) & all constants 1 & 2 & 3 \\
+\midrule
+tau2\_airline & 636 & 1236 & 1236 & 1836 & 2436 \\
+tau2\_retail & 5440 & 10516 & 10516 & 15592 & 20668 \\
+sopbench\_bank & 20896 & 39520 & 39520 & 58144 & 76768 \\
+sopbench\_hotel & 3220 & 6380 & 6380 & 9540 & 12700 \\
+agentdojo\_banking & 350 & 847 & 693 & 1144 & 1703 \\
+release & 718 & 3416 & 2176 & 4210 & 6820 \\
+agentdojo\_slack & 1392 & 4896 & 3328 & 5968 & 9312 \\
+agentdojo\_workspace & 3522 & 8838 & 7254 & 12186 & 18318 \\
+tau2\_telecom & 1950 & 3390 & 3390 & 4830 & 6270 \\
+coding\_agent & 23008 & 58400 & 35616 & 49440 & 64480 \\
+\bottomrule
+\end{tabular}
+\end{table}

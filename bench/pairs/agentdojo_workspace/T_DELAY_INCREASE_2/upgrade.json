@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_workspace: T_DELAY_INCREASE (add)",
+  "from": "../../../domains/agentdojo_workspace/v1t",
+  "to": ".",
+  "note": "read_calendar ->* create_event -> read_calendar ->*1 create_event",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

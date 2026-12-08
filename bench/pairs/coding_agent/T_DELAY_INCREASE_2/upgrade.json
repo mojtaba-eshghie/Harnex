@@ -1,0 +1,9 @@
+{
+  "name": "coding_agent: T_DELAY_INCREASE (add)",
+  "from": "../../../domains/coding_agent/v1t",
+  "to": ".",
+  "note": "tests_passed ->* open_pr -> tests_passed ->*1 open_pr",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

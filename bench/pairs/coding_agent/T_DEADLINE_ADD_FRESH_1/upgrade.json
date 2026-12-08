@@ -1,0 +1,9 @@
+{
+  "name": "coding_agent: T_DEADLINE_ADD_FRESH (fresh_obliges_old)",
+  "from": "../../../domains/coding_agent/v1t",
+  "to": ".",
+  "note": "add effectful tool mcp__github__export_report -> fresh event ev_export_report with ev_export_report *->3 edit",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,20 @@
+{
+  "name": "coding_agent: MERGE (seq)",
+  "from": "../../../domains/coding_agent/v1",
+  "to": ".",
+  "note": "merge contiguous [mcp__github__get_pull_request_reviews, Write] -> Write_checked (Write removed)",
+  "rho": [
+    {
+      "type": "merge",
+      "from": [
+        "mcp__github__get_pull_request_reviews",
+        "Write"
+      ],
+      "to": {
+        "tool": "Write_checked"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

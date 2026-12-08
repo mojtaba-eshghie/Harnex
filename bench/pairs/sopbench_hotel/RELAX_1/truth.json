@@ -1,0 +1,83 @@
+{
+  "operator": "RELAX",
+  "variant": "condition",
+  "description": "remove condition verify_guest -> checkin",
+  "expected_class": "relaxation",
+  "oracle_class": "relaxation",
+  "engine_class": "relaxation",
+  "engine_reason": "G' is strictly more permissive (requires explicit approval)",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "check_time",
+      "checkin"
+    ],
+    "projected": [
+      "check_time",
+      "checkin"
+    ],
+    "reason": "'checkin' (-> 'checkin') enabled in G' but not in G: {'event': 'checkin', 'excluded': False, 'missing_conditions': ['verify_guest'], 'blocking_milestones': []}",
+    "oracle_trace": [
+      "check_time",
+      "checkin"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": true,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": true,
+    "complete": true,
+    "words_checked": 24,
+    "live": true,
+    "seconds": 0.8292
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "relations among old events changed (added [], removed [('condition', 'verify_guest', 'checkin', 0)])"
+  },
+  "stats": {
+    "events_old": 15,
+    "events_new": 15,
+    "relations_old": 30,
+    "relations_new": 29,
+    "reach_old": 3220,
+    "reach_new": 3250,
+    "product_size": 17,
+    "relax_product_size": 3220,
+    "rules_old": 27,
+    "rules_new": 27,
+    "rho_rules": 0,
+    "seconds_total": 0.09766730002593249
+  },
+  "cli_seconds": 0.227,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "process_guest_checkin.identification: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 72,
+    "O2_witness_confirmed": null,
+    "O2_checked": 126,
+    "O2_found": null
+  }
+}

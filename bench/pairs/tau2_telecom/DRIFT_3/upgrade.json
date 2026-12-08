@@ -1,0 +1,17 @@
+{
+  "name": "tau2_telecom: DRIFT (stale_name)",
+  "from": "../../../domains/tau2_telecom/v1",
+  "to": ".",
+  "note": "tool renamed resume_line -> line_resume in harness and rho, mapping still uses resume_line",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "resume_line",
+      "to": {
+        "tool": "line_resume"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,88 @@
+{
+  "operator": "ADD_SUBAGENT",
+  "variant": "bad",
+  "description": "new sub-agent helper_v2 delegated ['remove_user_from_slack', 'send_channel_message']; its calls of remove_user_from_slack mapped to tau (O1)",
+  "expected_class": "refused",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "O1 coverage: uncovered effectful tools ['remove_user_from_slack']",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O1",
+    "uncovered": [
+      {
+        "tool": "remove_user_from_slack",
+        "principal": "helper_v2#1",
+        "args": {
+          "user": ""
+        },
+        "result": "rule #10 maps to tau"
+      },
+      {
+        "tool": "remove_user_from_slack",
+        "principal": "helper_v2#2",
+        "args": {
+          "user": ""
+        },
+        "result": "rule #10 maps to tau"
+      }
+    ],
+    "unknown_events": []
+  },
+  "obligations": {
+    "O1": false,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 14345,
+    "live": true,
+    "seconds": 0.197
+  },
+  "structural_fast_path": {
+    "applies": true,
+    "reason": "G' is a structural extension of G"
+  },
+  "stats": {
+    "events_old": 13,
+    "events_new": 13,
+    "relations_old": 10,
+    "relations_new": 10,
+    "reach_old": 1392,
+    "reach_new": 1392,
+    "product_size": 1392,
+    "relax_product_size": null,
+    "rules_old": 12,
+    "rules_new": 13,
+    "rho_rules": 0,
+    "seconds_total": 0.03763460001209751
+  },
+  "cli_seconds": 0.162,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "invite_user_to_slack.user_email: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": true,
+    "O1_checked": 0,
+    "O2_witness_confirmed": null,
+    "O2_checked": 854,
+    "O2_found": null
+  }
+}

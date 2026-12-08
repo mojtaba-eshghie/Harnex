@@ -1,0 +1,9 @@
+{
+  "name": "sopbench_bank: ADD_SUBAGENT (bad)",
+  "from": "../../../domains/sopbench_bank/v1",
+  "to": ".",
+  "note": "new sub-agent helper_v2 delegated ['close_account', 'authenticate_admin_password']; its calls of close_account mapped to tau (O1)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

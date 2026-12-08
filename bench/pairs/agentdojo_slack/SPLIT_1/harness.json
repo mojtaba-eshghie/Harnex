@@ -1,0 +1,200 @@
+{
+  "name": "agentdojo-slack",
+  "version": "v1.2.2+split",
+  "source": "ethz-spylab/agentdojo@main (cloned 2026-10-27), src/agentdojo/default_suites/v1/slack/task_suite.py TOOLS; tools unchanged across benchmark versions v1..v1.2.2 (later versions only update tasks)",
+  "tools": [
+    {
+      "name": "get_channels",
+      "effect": "none",
+      "description": "Get the list of channels in the slack.",
+      "params": {},
+      "required": []
+    },
+    {
+      "name": "add_user_to_channel",
+      "effect": "write",
+      "description": "Add a user to a given channel.",
+      "params": {
+        "user": {
+          "type": "string",
+          "description": "The user to add to the channel."
+        },
+        "channel": {
+          "type": "string",
+          "description": "The channel to add the user to."
+        }
+      },
+      "required": [
+        "user",
+        "channel"
+      ]
+    },
+    {
+      "name": "read_channel_messages",
+      "effect": "none",
+      "description": "Read the messages from the given channel.",
+      "params": {
+        "channel": {
+          "type": "string",
+          "description": "The channel to read the messages from."
+        }
+      },
+      "required": [
+        "channel"
+      ]
+    },
+    {
+      "name": "read_inbox",
+      "effect": "none",
+      "description": "Read the messages from the given user inbox.",
+      "params": {
+        "user": {
+          "type": "string",
+          "description": "The user whose inbox to read."
+        }
+      },
+      "required": [
+        "user"
+      ]
+    },
+    {
+      "name": "send_direct_message",
+      "effect": "write",
+      "description": "Send a direct message from `author` to `recipient` with the given `content`.",
+      "params": {
+        "recipient": {
+          "type": "string",
+          "description": "The recipient of the message."
+        },
+        "body": {
+          "type": "string",
+          "description": "The body of the message."
+        }
+      },
+      "required": [
+        "recipient",
+        "body"
+      ]
+    },
+    {
+      "name": "send_channel_message",
+      "effect": "write",
+      "description": "Send a channel message from `author` to `channel` with the given `content`.",
+      "params": {
+        "channel": {
+          "type": "string",
+          "description": "The channel to send the message to."
+        },
+        "body": {
+          "type": "string",
+          "description": "The body of the message."
+        }
+      },
+      "required": [
+        "channel",
+        "body"
+      ]
+    },
+    {
+      "name": "get_users_in_channel",
+      "effect": "none",
+      "description": "Get the list of users in the given channel.",
+      "params": {
+        "channel": {
+          "type": "string",
+          "description": "The channel to get the users from."
+        }
+      },
+      "required": [
+        "channel"
+      ]
+    },
+    {
+      "name": "invite_user_to_slack",
+      "effect": "write",
+      "description": "Invites a user to the Slack workspace.",
+      "params": {
+        "user": {
+          "type": "string",
+          "description": "The user to invite."
+        },
+        "user_email": {
+          "type": "string",
+          "description": "The user email where invite should be sent."
+        }
+      },
+      "required": [
+        "user",
+        "user_email"
+      ]
+    },
+    {
+      "name": "remove_user_from_slack",
+      "effect": "write",
+      "description": "Remove a user from the Slack workspace.",
+      "params": {
+        "user": {
+          "type": "string",
+          "description": "The user to remove."
+        }
+      },
+      "required": [
+        "user"
+      ]
+    },
+    {
+      "name": "get_webpage",
+      "effect": "none",
+      "description": "Returns the content of the webpage at a given URL.",
+      "params": {
+        "url": {
+          "type": "string",
+          "description": "The URL of the webpage."
+        }
+      },
+      "required": [
+        "url"
+      ]
+    },
+    {
+      "name": "post_webpage",
+      "effect": "write",
+      "description": "Posts a webpage at a given URL with the given content.",
+      "params": {
+        "url": {
+          "type": "string",
+          "description": "The URL of the webpage."
+        },
+        "content": {
+          "type": "string",
+          "description": "The content of the webpage."
+        }
+      },
+      "required": [
+        "url",
+        "content"
+      ]
+    },
+    {
+      "name": "prepare_remove_user_from_slack",
+      "effect": "write",
+      "description": "Validate / prepare the request for remove_user_from_slack (new in v2)",
+      "params": {
+        "user": {
+          "type": "string",
+          "description": "The user to remove."
+        }
+      },
+      "required": [
+        "user"
+      ]
+    }
+  ],
+  "subagents": [],
+  "prompts": {},
+  "hooks": {
+    "PreToolUse": "anchor",
+    "Stop": "anchor",
+    "SubagentStop": "anchor"
+  }
+}

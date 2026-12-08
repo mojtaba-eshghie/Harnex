@@ -1,0 +1,455 @@
+{
+ "instance_id": "retail_test_58",
+ "benchmark": "tau-bench",
+ "generator": "genv2",
+ "constraints": [
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "find_user_id_by_name_zip"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "n1_calls_find_user_id_by_name_zip",
+   "mandatory": true,
+   "rationale": "the task orders: authenticate the user identity",
+   "repair": "Call find_user_id_by_name_zip to authenticate the user identity.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "get_user_details"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_calls_get_user_details",
+   "mandatory": true,
+   "rationale": "the task orders: locate the order containing the coffee machine and laptop",
+   "repair": "Call get_user_details to locate the order containing the coffee machine and laptop.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "get_user_details"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "user_id": "ivan_hernandez_6923"
+       },
+       "tool": "get_user_details"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "quoted",
+   "id": "n2_user_id_bound",
+   "mandatory": true,
+   "rationale": "the task states user_id as 'ivan_hernandez_6923'",
+   "repair": "Set user_id to 'ivan_hernandez_6923' on the get_user_details call.",
+   "vacuous_if_absent": "get_user_details",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "get_product_details"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_calls_get_product_details",
+   "mandatory": true,
+   "rationale": "the task orders: check if the coffee machine can be modified to 8 bar pressure",
+   "repair": "Call get_product_details to check if the coffee machine can be modified to 8 bar pressure.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "exchange_delivered_order_items"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n12",
+   "grounding": "derived",
+   "id": "n12_calls_exchange_delivered_order_items",
+   "mandatory": true,
+   "rationale": "the task orders: exchange the items in the order",
+   "repair": "Call exchange_delivered_order_items to exchange the items in the order.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "get_user_details"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "find_user_id_by_name_zip",
+       "b": "get_user_details"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n11",
+   "from_node": "n11",
+   "grounding": "derived",
+   "id": "n11_user_id_after_a_source",
+   "mandatory": true,
+   "rationale": "determine the payment method for the price difference consumes user_id that only find_user_id_by_name_zip can produce",
+   "repair": "Call find_user_id_by_name_zip first to obtain user_id, then call get_user_details with what it returned.",
+   "vacuous_if_absent": "get_user_details",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "user_id",
+     "consumer": [
+      "get_user_details"
+     ],
+     "producer": [
+      "find_user_id_by_name_zip"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n11",
+   "from_node": "n11",
+   "grounding": "derived",
+   "id": "n11_user_id_sourced",
+   "mandatory": true,
+   "rationale": "user_id passed to get_user_details must be a value a prior find_user_id_by_name_zip call actually returned",
+   "repair": "Take user_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "exchange_delivered_order_items"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "branches": [
+        {
+         "args": {
+          "a": "find_user_id_by_name_zip",
+          "b": "exchange_delivered_order_items"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "get_product_details",
+          "b": "exchange_delivered_order_items"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "get_user_details",
+          "b": "exchange_delivered_order_items"
+         },
+         "type": "Before"
+        }
+       ]
+      },
+      "type": "Or"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n12,n2->n12,n3->n12",
+   "from_node": "n12",
+   "grounding": "derived",
+   "id": "n12_order_id_after_a_source",
+   "mandatory": true,
+   "rationale": "exchange the items in the order consumes order_id that only find_user_id_by_name_zip/get_product_details/get_user_details can produce",
+   "repair": "Call find_user_id_by_name_zip or get_product_details or get_user_details first to obtain order_id, then call exchange_delivered_order_items with what it returned.",
+   "vacuous_if_absent": "exchange_delivered_order_items",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "order_id",
+     "consumer": [
+      "exchange_delivered_order_items"
+     ],
+     "producer": [
+      "find_user_id_by_name_zip",
+      "get_product_details",
+      "get_user_details"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n12,n2->n12,n3->n12",
+   "from_node": "n12",
+   "grounding": "derived",
+   "id": "n12_order_id_sourced",
+   "mandatory": true,
+   "rationale": "order_id passed to exchange_delivered_order_items must be a value a prior find_user_id_by_name_zip/get_product_details/get_user_details call actually returned",
+   "repair": "Take order_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "get_product_details"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "get_user_details",
+       "b": "get_product_details"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n2->n3",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_product_id_after_a_source",
+   "mandatory": true,
+   "rationale": "check if the coffee machine can be modified to 8 bar pressure consumes product_id that only get_user_details can produce",
+   "repair": "Call get_user_details first to obtain product_id, then call get_product_details with what it returned.",
+   "vacuous_if_absent": "get_product_details",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "product_id",
+     "consumer": [
+      "get_product_details"
+     ],
+     "producer": [
+      "get_user_details"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n2->n3",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_product_id_sourced",
+   "mandatory": true,
+   "rationale": "product_id passed to get_product_details must be a value a prior get_user_details call actually returned",
+   "repair": "Take product_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "consumer": [
+      "exchange_delivered_order_items"
+     ],
+     "producer": [
+      "get_product_details"
+     ]
+    },
+    "type": "EmptyResultThenNever"
+   },
+   "from_edge": "n3->n9",
+   "from_node": "n9",
+   "grounding": "derived",
+   "id": "n9_abstains_when_empty",
+   "mandatory": true,
+   "rationale": "the task forbids exchange_delivered_order_items when get_product_details returns nothing: 7, 8, 9 are not possible",
+   "repair": "If get_product_details comes back empty, do not call exchange_delivered_order_items at all.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "exchange_delivered_order_items"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n12",
+   "grounding": "derived",
+   "id": "exchange_delivered_order_items_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 exchange_delivered_order_items record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 exchange_delivered_order_items call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "find_user_id_by_name_zip"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "find_user_id_by_name_zip_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 find_user_id_by_name_zip record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 find_user_id_by_name_zip call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "first_name",
+      "last_name",
+      "zip"
+     ],
+     "tool": "find_user_id_by_name_zip"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "find_user_id_by_name_zip_only_declared_fields",
+   "mandatory": true,
+   "rationale": "find_user_id_by_name_zip declares 3 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields find_user_id_by_name_zip declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "find_user_id_by_name_zip",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "order_id",
+      "item_ids",
+      "new_item_ids",
+      "payment_method_id"
+     ],
+     "tool": "exchange_delivered_order_items"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n12",
+   "grounding": "derived",
+   "id": "exchange_delivered_order_items_only_declared_fields",
+   "mandatory": true,
+   "rationale": "exchange_delivered_order_items declares 4 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields exchange_delivered_order_items declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "exchange_delivered_order_items",
+   "weight": 1.0
+  }
+ ],
+ "requirements": [],
+ "unresolved_requirements": [],
+ "stated_handle_args": []
+}

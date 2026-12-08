@@ -1,0 +1,23 @@
+{
+  "name": "tau2_telecom: OUTCOME_SPLIT (carrier)",
+  "from": "../../../domains/tau2_telecom/v1",
+  "to": ".",
+  "note": "split get_bills_for_customer -> [get_bills_for_customer_v2, get_bills_for_customer_receipt]; the result (outcomes ['bill_overdue']) is returned by get_bills_for_customer_v2, the first call; result_carrier = get_bills_for_customer_v2",
+  "rho": [
+    {
+      "type": "split",
+      "from": "get_bills_for_customer",
+      "to": [
+        {
+          "tool": "get_bills_for_customer_v2"
+        },
+        {
+          "tool": "get_bills_for_customer_receipt"
+        }
+      ],
+      "result_carrier": "get_bills_for_customer_v2"
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

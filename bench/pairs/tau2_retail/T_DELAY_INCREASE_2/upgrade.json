@@ -1,0 +1,9 @@
+{
+  "name": "tau2_retail: T_DELAY_INCREASE (add)",
+  "from": "../../../domains/tau2_retail/v1t",
+  "to": ".",
+  "note": "check_order ->* modify_payment -> check_order ->*1 modify_payment",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

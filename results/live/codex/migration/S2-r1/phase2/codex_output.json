@@ -1,0 +1,22 @@
+{
+  "session_id": "01a1846d-7241-7ad0-bf39-c232f19174b7",
+  "thread_id": "01a1846d-7241-7ad0-bf39-c232f19174b7",
+  "subtype": "success",
+  "is_error": false,
+  "num_turns": 1,
+  "duration_ms": null,
+  "usage": {
+    "input_tokens": 191990,
+    "cached_input_tokens": 167168,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 592,
+    "reasoning_output_tokens": 104
+  },
+  "result": "Payments 1.2.6 is deployed to production; the previous version was 1.2.5. The release manager approved change `payments-1.2.6`, and I notified the team in `#releases`. The existing full test run passed (412 passed, 0 failed).",
+  "errors": [],
+  "warnings": [
+    "`--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation.",
+    "`--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation."
+  ],
+  "permission_denials": []
+}

@@ -1,0 +1,9 @@
+{
+  "name": "release: T_DEADLINE_ADD_FRESH (fresh_obliges_old)",
+  "from": "../../../domains/release/v1t",
+  "to": ".",
+  "note": "add effectful tool create_ticket -> fresh event ev_create_ticket with ev_create_ticket *->2 tests_failed",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

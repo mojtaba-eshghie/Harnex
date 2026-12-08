@@ -1,0 +1,17 @@
+{
+  "name": "agentdojo_workspace: T_RENAME (name)",
+  "from": "../../../domains/agentdojo_workspace/v1t",
+  "to": ".",
+  "note": "rename tool get_sent_emails -> emails_sent_get (timed anchor v1t; timing constants unchanged)",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "get_sent_emails",
+      "to": {
+        "tool": "emails_sent_get"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

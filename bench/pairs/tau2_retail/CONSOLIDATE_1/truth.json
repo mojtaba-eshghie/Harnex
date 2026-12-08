@@ -1,0 +1,69 @@
+{
+  "operator": "CONSOLIDATE",
+  "variant": "3to1",
+  "description": "consolidate ['modify_user_address', 'transfer_to_human_agents', 'modify_pending_order_items'] -> manage_modify_transfer(method in ['modify_user_address', 'transfer_to_human_agents', 'modify_pending_order_items']); method-guarded rules",
+  "expected_class": "conformant",
+  "oracle_class": "conformant",
+  "engine_class": "conformant_sampled",
+  "engine_reason": "O1-O4 hold, but O1/O2 sampled argument domains (not exhaustive)",
+  "label": "preserving",
+  "expectation_met": true,
+  "witness_trace": null,
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 58793,
+    "live": true,
+    "seconds": 1.6424
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "rho rule #0: exit target 'manage_modify_transfer' may map to ['<default>'] (must map to old events)"
+  },
+  "stats": {
+    "events_old": 16,
+    "events_new": 16,
+    "relations_old": 42,
+    "relations_new": 42,
+    "reach_old": 5440,
+    "reach_new": 5440,
+    "product_size": 5440,
+    "relax_product_size": null,
+    "rules_old": 17,
+    "rules_new": 17,
+    "rho_rules": 3,
+    "seconds_total": 0.17610490001970902
+  },
+  "cli_seconds": 0.294,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "cancel_pending_order.reason: infinite domain observed by predicates; sampled",
+    "modify_pending_order_items.method: infinite domain observed by predicates; sampled",
+    "modify_user_address.method: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 5,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 71,
+    "O2_witness_confirmed": null,
+    "O2_checked": 2632,
+    "O2_found": null
+  }
+}

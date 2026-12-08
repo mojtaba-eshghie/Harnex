@@ -1,0 +1,28 @@
+# >>> BEGIN ANCHOR (managed by `anchor init-hooks --platform codex`; regenerated, do not edit) >>>
+# Shared CODEX_HOME for the ANCHOR live experiments. Per-session parameters are NOT here: the hook
+# finds them in <session work dir>/../anchor_session.json (or ANCHOR_SESSION_FILE); see
+# src/anchor/hooks/common.py. Model, sandbox (read-only) and instructions come from the runner.
+web_search = "disabled"
+
+[mcp_servers.rel]
+command = "py"
+args = ["-3.11", "<ARTIFACT_ROOT>/experiments/live/codex_mcp_server.py"]
+env_vars = ["ANCHOR_SESSION_CONFIG"]
+startup_timeout_sec = 60
+tool_timeout_sec = 60
+default_tools_approval_mode = "approve"
+
+[[hooks.PreToolUse]]
+matcher = ".*"
+[[hooks.PreToolUse.hooks]]
+type = "command"
+command = "py -3.11 -m anchor.hooks.codex"
+timeout = 30
+
+[[hooks.Stop]]
+[[hooks.Stop.hooks]]
+type = "command"
+command = "py -3.11 -m anchor.hooks.codex"
+timeout = 30
+
+# <<< END ANCHOR <<<

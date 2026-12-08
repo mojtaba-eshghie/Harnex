@@ -1,0 +1,25 @@
+{
+  "name": "tau2_retail: REFINE_SUBPROCESS (exit_is_old)",
+  "from": "../../../domains/tau2_retail/v1",
+  "to": ".",
+  "note": "exchange_items refined to sub-graph exchange_items_begin ->* exchange_items_check ->* exchange_items",
+  "rho": [
+    {
+      "type": "split",
+      "from": "exchange_delivered_order_items",
+      "to": [
+        {
+          "tool": "begin_exchange_delivered_order_items"
+        },
+        {
+          "tool": "check_exchange_delivered_order_items"
+        },
+        {
+          "tool": "exchange_delivered_order_items"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

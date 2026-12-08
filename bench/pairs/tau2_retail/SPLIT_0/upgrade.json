@@ -1,0 +1,22 @@
+{
+  "name": "tau2_retail: SPLIT (plain)",
+  "from": "../../../domains/tau2_retail/v1",
+  "to": ".",
+  "note": "exit-split modify_pending_order_address -> [prepare_modify_pending_order_address, modify_pending_order_address]; fresh event prep_modify_order_address ->* modify_order_address",
+  "rho": [
+    {
+      "type": "split",
+      "from": "modify_pending_order_address",
+      "to": [
+        {
+          "tool": "prepare_modify_pending_order_address"
+        },
+        {
+          "tool": "modify_pending_order_address"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,22 @@
+{
+  "name": "tau2_retail: T_SPLIT (rearm)",
+  "from": "../../../domains/tau2_retail/v1t",
+  "to": ".",
+  "note": "exit-split transfer_to_human_agents -> [prepare_transfer_to_human_agents, transfer_to_human_agents]; fresh event prep_transfer ->* transfer (timed anchor v1t; timing constants unchanged)",
+  "rho": [
+    {
+      "type": "split",
+      "from": "transfer_to_human_agents",
+      "to": [
+        {
+          "tool": "prepare_transfer_to_human_agents"
+        },
+        {
+          "tool": "transfer_to_human_agents"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

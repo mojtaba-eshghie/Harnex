@@ -1,0 +1,151 @@
+{
+  "name": "release",
+  "version": "1+consolidate_drift",
+  "rules": [
+    {
+      "tool": "run_build",
+      "event": "build"
+    },
+    {
+      "tool": "manage_complete_run",
+      "when": {
+        "op": "eq",
+        "arg": "method",
+        "value": "run_tests"
+      },
+      "event": "test"
+    },
+    {
+      "tool": "manage_complete_run",
+      "when": {
+        "op": "eq",
+        "arg": "method",
+        "value": "complete_rollout"
+      },
+      "event": "complete"
+    },
+    {
+      "tool": "security_scan",
+      "event": "scan"
+    },
+    {
+      "tool": "request_approval",
+      "event": "approve"
+    },
+    {
+      "tool": "start_rollout",
+      "event": "deploy"
+    },
+    {
+      "tool": "publish_release",
+      "event": "publish"
+    },
+    {
+      "tool": "rollback_service",
+      "event": "rollback"
+    },
+    {
+      "tool": "send_notification",
+      "event": "notify"
+    },
+    {
+      "tool": "read_logs",
+      "event": "tau"
+    }
+  ],
+  "post_rules": [
+    {
+      "tool": "manage_complete_run",
+      "result": {
+        "op": "or",
+        "preds": [
+          {
+            "op": "error"
+          },
+          {
+            "op": "gt",
+            "path": "failed",
+            "value": 0
+          },
+          {
+            "op": "text",
+            "regex": "^\\s*ERROR"
+          },
+          {
+            "op": "text",
+            "regex": "\\bFAILED\\b"
+          },
+          {
+            "op": "text",
+            "regex": "(^|[^0-9.])[1-9][0-9]* failed\\b"
+          }
+        ]
+      },
+      "event": "tests_failed",
+      "ref": "G8",
+      "when": {
+        "op": "eq",
+        "arg": "method",
+        "value": "run_tests"
+      }
+    },
+    {
+      "tool": "manage_complete_run",
+      "result": {
+        "op": "or",
+        "preds": [
+          {
+            "op": "eq",
+            "path": "failed",
+            "value": 0
+          },
+          {
+            "op": "text",
+            "regex": "(^|[^0-9.])0 failed\\b"
+          },
+          {
+            "op": "text",
+            "regex": "\\btests passed\\b"
+          }
+        ]
+      },
+      "event": "tests_passed",
+      "ref": "G8",
+      "when": {
+        "op": "eq",
+        "arg": "method",
+        "value": "run_tests"
+      }
+    },
+    {
+      "tool": "request_approval",
+      "result": {
+        "op": "and",
+        "preds": [
+          {
+            "op": "error",
+            "value": false
+          },
+          {
+            "op": "text",
+            "regex": "(?i)\\bapproved\\b"
+          },
+          {
+            "op": "not",
+            "pred": {
+              "op": "text",
+              "regex": "(?i)\\b(not approved|rejected|denied|declined)\\b"
+            }
+          }
+        ]
+      },
+      "event": "tau",
+      "ref": "G9"
+    },
+    {
+      "tool": "request_approval",
+      "event": "approval_denied",
+      "ref": "G9"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "operator": "T_DEADLINE_ADD_FRESH",
+  "variant": "invasive_include",
+  "description": "add effectful tool record_audit_entry -> fresh event ev_record_audit_entry with scan *->2 ev_record_audit_entry and ev_record_audit_entry ->+ deploy",
+  "expected_class": "oracle",
+  "oracle_class": "incomparable",
+  "engine_class": "incomparable",
+  "engine_reason": "neither G' <= G nor G <= G'",
+  "label": "breaking",
+  "expectation_met": null,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "ev_record_audit_entry",
+      "deploy"
+    ],
+    "projected": [
+      "deploy"
+    ],
+    "reason": "'deploy' (-> 'deploy') enabled in G' but not in G: {'event': 'deploy', 'excluded': True, 'missing_conditions': [], 'blocking_milestones': [], 'delayed_conditions': []}",
+    "oracle_trace": [
+      "ev_record_audit_entry",
+      "deploy"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": true,
+    "O2": true,
+    "O2_exhaustive": true,
+    "O3": false,
+    "O3_relax": false,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": false,
+    "complete": true,
+    "words_checked": 47,
+    "live": true,
+    "seconds": 3.1794
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "include from fresh event 'ev_record_audit_entry' into old event 'deploy'"
+  },
+  "stats": {
+    "events_old": 12,
+    "events_new": 13,
+    "relations_old": 22,
+    "relations_new": 24,
+    "reach_old": 3416,
+    "reach_new": 68086,
+    "product_size": 25,
+    "relax_product_size": 8,
+    "rules_old": 10,
+    "rules_new": 11,
+    "rho_rules": 0,
+    "seconds_total": 2.2323019000468776
+  },
+  "cli_seconds": 2.375,
+  "engine_warnings": [],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 3,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 12,
+    "O2_witness_confirmed": null,
+    "O2_checked": 116,
+    "O2_found": null
+  },
+  "timed": true,
+  "anchor": "v1t"
+}

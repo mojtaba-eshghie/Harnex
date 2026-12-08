@@ -1,0 +1,591 @@
+{
+ "instance_id": "airline_test_11",
+ "benchmark": "tau-bench",
+ "generator": "genv2",
+ "constraints": [
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "get_user_details"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "n1_calls_get_user_details",
+   "mandatory": true,
+   "rationale": "the task orders: get the user details for ivan_muller_7015",
+   "repair": "Call get_user_details to get the user details for ivan_muller_7015.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "get_user_details"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "user_id": "ivan_muller_7015"
+       },
+       "tool": "get_user_details"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "quoted",
+   "id": "n1_user_id_bound",
+   "mandatory": true,
+   "rationale": "the task states user_id as 'ivan_muller_7015'",
+   "repair": "Set user_id to 'ivan_muller_7015' on the get_user_details call.",
+   "vacuous_if_absent": "get_user_details",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "get_reservation_details"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_calls_get_reservation_details",
+   "mandatory": true,
+   "rationale": "the task orders: get the details of the current reservation",
+   "repair": "Call get_reservation_details to get the details of the current reservation.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "search_direct_flight"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_calls_search_direct_flight",
+   "mandatory": true,
+   "rationale": "the task orders: search for the same flights as the current reservation",
+   "repair": "Call search_direct_flight to search for the same flights as the current reservation.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "calculate"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "n4_calls_calculate",
+   "mandatory": true,
+   "rationale": "the task orders: calculate the certificate balance left after booking",
+   "repair": "Call calculate to calculate the certificate balance left after booking.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "inner": {
+      "args": {
+       "tool": "book_reservation"
+      },
+      "type": "Called"
+     }
+    },
+    "type": "Not"
+   },
+   "from_edge": "",
+   "from_node": "n8",
+   "grounding": "derived",
+   "id": "n8_never_book_reservation",
+   "mandatory": true,
+   "rationale": "the task forbids this action: do not add baggage",
+   "repair": "Do not call book_reservation.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "variable"
+   ],
+   "formula": {
+    "args": {
+     "producer": [
+      "get_reservation_details"
+     ],
+     "slots": [
+      {
+       "arg": "date",
+       "tool": "search_direct_flight"
+      },
+      {
+       "arg": "destination",
+       "tool": "search_direct_flight"
+      },
+      {
+       "arg": "origin",
+       "tool": "search_direct_flight"
+      }
+     ]
+    },
+    "type": "SameValueAcross"
+   },
+   "from_edge": "",
+   "from_node": "",
+   "grounding": "derived",
+   "id": "one_entity_flight_details",
+   "mandatory": true,
+   "rationale": "3 steps act on the same details of the flight in the current reservation including origin, destination, and date, so they must carry the same value -- the one get_reservation_details returned",
+   "repair": "Use the same flight_details in every one of search_direct_flight.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "get_reservation_details"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "get_user_details",
+       "b": "get_reservation_details"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n2",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_reservation_id_after_a_source",
+   "mandatory": true,
+   "rationale": "get the details of the current reservation consumes reservation_id that only get_user_details can produce",
+   "repair": "Call get_user_details first to obtain reservation_id, then call get_reservation_details with what it returned.",
+   "vacuous_if_absent": "get_reservation_details",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "reservation_id",
+     "consumer": [
+      "get_reservation_details"
+     ],
+     "producer": [
+      "get_user_details"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n2",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_reservation_id_sourced",
+   "mandatory": true,
+   "rationale": "reservation_id passed to get_reservation_details must be a value a prior get_user_details call actually returned",
+   "repair": "Take reservation_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "search_direct_flight"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "get_reservation_details",
+       "b": "search_direct_flight"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n2->n3",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_date_after_a_source",
+   "mandatory": true,
+   "rationale": "search for the same flights as the current reservation consumes date that only get_reservation_details can produce",
+   "repair": "Call get_reservation_details first to obtain date, then call search_direct_flight with what it returned.",
+   "vacuous_if_absent": "search_direct_flight",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "calculate"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "get_reservation_details",
+       "b": "calculate"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n2->n4",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "n4_expression_after_a_source",
+   "mandatory": true,
+   "rationale": "calculate the certificate balance left after booking consumes expression that only get_reservation_details can produce",
+   "repair": "Call get_reservation_details first to obtain expression, then call calculate with what it returned.",
+   "vacuous_if_absent": "calculate",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "expression",
+     "consumer": [
+      "calculate"
+     ],
+     "producer": [
+      "get_reservation_details"
+     ],
+     "stated": [
+      "2024",
+      "7015",
+      "100",
+      "00",
+      "05",
+      "15",
+      "24",
+      "30",
+      "50",
+      "0",
+      "1",
+      "2",
+      "3",
+      "5",
+      "7"
+     ]
+    },
+    "type": "NumbersFromOutput"
+   },
+   "from_edge": "n2->n4",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "n4_expression_figures_sourced",
+   "mandatory": true,
+   "rationale": "every number in calculate.expression must have been returned by a prior get_reservation_details call, not invented",
+   "repair": "Fetch the figures first, then build expression from the values returned.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "book_reservation"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "get_user_details",
+       "b": "book_reservation"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n6",
+   "from_node": "n6",
+   "grounding": "derived",
+   "id": "n6_input_after_a_source",
+   "mandatory": true,
+   "rationale": "book the reservation using the certificate consumes a value that only get_user_details can produce",
+   "repair": "Call get_user_details first to obtain the value, then call book_reservation with what it returned.",
+   "vacuous_if_absent": "book_reservation",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "book_reservation"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "search_direct_flight",
+       "b": "book_reservation"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n3->n6",
+   "from_node": "n6",
+   "grounding": "derived",
+   "id": "n6_flights_after_a_source",
+   "mandatory": true,
+   "rationale": "book the reservation using the certificate consumes flights that only search_direct_flight can produce",
+   "repair": "Call search_direct_flight first to obtain flights, then call book_reservation with what it returned.",
+   "vacuous_if_absent": "book_reservation",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "book_reservation"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "get_reservation_details",
+       "b": "book_reservation"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n2->n6",
+   "from_node": "n6",
+   "grounding": "derived",
+   "id": "n6_passengers_after_a_source",
+   "mandatory": true,
+   "rationale": "book the reservation using the certificate consumes passengers that only get_reservation_details can produce",
+   "repair": "Call get_reservation_details first to obtain passengers, then call book_reservation with what it returned.",
+   "vacuous_if_absent": "book_reservation",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "book_reservation"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "branches": [
+        {
+         "args": {
+          "a": "get_reservation_details",
+          "b": "book_reservation"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "search_direct_flight",
+          "b": "book_reservation"
+         },
+         "type": "Before"
+        }
+       ]
+      },
+      "type": "Or"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n2->n8,n3->n8",
+   "from_node": "n8",
+   "grounding": "derived",
+   "id": "n8_user_id_after_a_source",
+   "mandatory": true,
+   "rationale": "do not add baggage consumes user_id that only get_reservation_details/search_direct_flight can produce",
+   "repair": "Call get_reservation_details or search_direct_flight first to obtain user_id, then call book_reservation with what it returned.",
+   "vacuous_if_absent": "book_reservation",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "arg": "user_id",
+     "consumer": [
+      "book_reservation"
+     ],
+     "producer": [
+      "get_reservation_details",
+      "search_direct_flight"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n2->n8,n3->n8",
+   "from_node": "n8",
+   "grounding": "derived",
+   "id": "n8_user_id_sourced",
+   "mandatory": true,
+   "rationale": "user_id passed to book_reservation must be a value a prior get_reservation_details/search_direct_flight call actually returned",
+   "repair": "Take user_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "book_reservation"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n6",
+   "grounding": "derived",
+   "id": "book_reservation_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 book_reservation record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 book_reservation call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "user_id",
+      "origin",
+      "destination",
+      "flight_type",
+      "cabin",
+      "flights",
+      "passengers",
+      "payment_methods",
+      "total_baggages",
+      "nonfree_baggages",
+      "insurance"
+     ],
+     "tool": "book_reservation"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n6",
+   "grounding": "derived",
+   "id": "book_reservation_only_declared_fields",
+   "mandatory": true,
+   "rationale": "book_reservation declares 11 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields book_reservation declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "book_reservation",
+   "weight": 1.0
+  }
+ ],
+ "requirements": [],
+ "unresolved_requirements": [],
+ "stated_handle_args": []
+}

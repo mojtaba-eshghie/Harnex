@@ -1,0 +1,17 @@
+{
+  "name": "sopbench_bank: T_RENAME (name)",
+  "from": "../../../domains/sopbench_bank/v1t",
+  "to": ".",
+  "note": "rename tool pay_loan -> loan_pay (timed anchor v1t; timing constants unchanged)",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "pay_loan",
+      "to": {
+        "tool": "loan_pay"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

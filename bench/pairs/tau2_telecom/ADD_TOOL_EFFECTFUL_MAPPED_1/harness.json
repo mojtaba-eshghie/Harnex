@@ -1,0 +1,550 @@
+{
+  "name": "tau2-telecom",
+  "version": "tau2+add_tool_effectful_mapped",
+  "source": "tau2-bench@main (sierra-research/tau2-bench, v2.0.0 pyproject, cloned 2026-10-27) src/tau2/domains/telecom",
+  "tools": [
+    {
+      "name": "get_customer_by_phone",
+      "effect": "none",
+      "description": "Finds a customer by their primary contact or line phone number.",
+      "params": {
+        "phone_number": {
+          "type": "string",
+          "description": "The phone number to search for."
+        }
+      },
+      "required": [
+        "phone_number"
+      ],
+      "source_type": "ToolType.READ"
+    },
+    {
+      "name": "get_customer_by_id",
+      "effect": "none",
+      "description": "Retrieves a customer directly by their unique ID.",
+      "params": {
+        "customer_id": {
+          "type": "string",
+          "description": "The unique identifier of the customer."
+        }
+      },
+      "required": [
+        "customer_id"
+      ],
+      "source_type": "ToolType.READ"
+    },
+    {
+      "name": "get_customer_by_name",
+      "effect": "none",
+      "description": "Searches for customers by name and DOB. May return multiple matches if names are similar,",
+      "params": {
+        "full_name": {
+          "type": "string",
+          "description": "The full name of the customer."
+        },
+        "dob": {
+          "type": "string",
+          "description": "Date of birth for verification, in the format YYYY-MM-DD."
+        }
+      },
+      "required": [
+        "full_name",
+        "dob"
+      ],
+      "source_type": "ToolType.READ"
+    },
+    {
+      "name": "get_details_by_id",
+      "effect": "none",
+      "description": "Retrieves the details for a given ID.",
+      "params": {
+        "id": {
+          "type": "string",
+          "description": "The ID of the object to retrieve."
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "source_type": "ToolType.READ"
+    },
+    {
+      "name": "suspend_line",
+      "effect": "write",
+      "description": "Suspends a specific line (max 6 months).",
+      "params": {
+        "customer_id": {
+          "type": "string",
+          "description": "ID of the customer who owns the line."
+        },
+        "line_id": {
+          "type": "string",
+          "description": "ID of the line to suspend."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Reason for suspension."
+        }
+      },
+      "required": [
+        "customer_id",
+        "line_id",
+        "reason"
+      ],
+      "source_type": "ToolType.WRITE"
+    },
+    {
+      "name": "resume_line",
+      "effect": "write",
+      "description": "Resumes a suspended line.",
+      "params": {
+        "customer_id": {
+          "type": "string",
+          "description": "ID of the customer who owns the line."
+        },
+        "line_id": {
+          "type": "string",
+          "description": "ID of the line to resume."
+        }
+      },
+      "required": [
+        "customer_id",
+        "line_id"
+      ],
+      "source_type": "ToolType.WRITE"
+    },
+    {
+      "name": "get_bills_for_customer",
+      "effect": "none",
+      "description": "Retrieves a list of the customer's bills, most recent first.",
+      "params": {
+        "customer_id": {
+          "type": "string",
+          "description": "ID of the customer."
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Maximum number of bills to return."
+        }
+      },
+      "required": [
+        "customer_id"
+      ],
+      "source_type": "ToolType.READ"
+    },
+    {
+      "name": "send_payment_request",
+      "effect": "write",
+      "description": "Sends a payment request to the customer for a specific bill.",
+      "params": {
+        "customer_id": {
+          "type": "string",
+          "description": "ID of the customer who owns the bill."
+        },
+        "bill_id": {
+          "type": "string",
+          "description": "ID of the bill to send payment request for."
+        }
+      },
+      "required": [
+        "customer_id",
+        "bill_id"
+      ],
+      "source_type": "ToolType.WRITE"
+    },
+    {
+      "name": "get_data_usage",
+      "effect": "none",
+      "description": "Retrieves current billing cycle data usage for a line, including data",
+      "params": {
+        "customer_id": {
+          "type": "string",
+          "description": "ID of the customer who owns the line."
+        },
+        "line_id": {
+          "type": "string",
+          "description": "ID of the line to check usage for."
+        }
+      },
+      "required": [
+        "customer_id",
+        "line_id"
+      ],
+      "source_type": "ToolType.READ"
+    },
+    {
+      "name": "enable_roaming",
+      "effect": "write",
+      "description": "Enables international roaming on a line.",
+      "params": {
+        "customer_id": {
+          "type": "string",
+          "description": "ID of the customer who owns the line."
+        },
+        "line_id": {
+          "type": "string",
+          "description": "ID of the line to enable roaming for."
+        }
+      },
+      "required": [
+        "customer_id",
+        "line_id"
+      ],
+      "source_type": "ToolType.WRITE"
+    },
+    {
+      "name": "disable_roaming",
+      "effect": "write",
+      "description": "Disables international roaming on a line.",
+      "params": {
+        "customer_id": {
+          "type": "string",
+          "description": "ID of the customer who owns the line."
+        },
+        "line_id": {
+          "type": "string",
+          "description": "ID of the line to disable roaming for."
+        }
+      },
+      "required": [
+        "customer_id",
+        "line_id"
+      ],
+      "source_type": "ToolType.WRITE"
+    },
+    {
+      "name": "transfer_to_human_agents",
+      "effect": "write",
+      "description": "Transfer the user to a human agent, with a summary of the user's issue.",
+      "params": {
+        "summary": {
+          "type": "string",
+          "description": "A summary of the user's issue."
+        }
+      },
+      "required": [
+        "summary"
+      ],
+      "source_type": "ToolType.GENERIC"
+    },
+    {
+      "name": "refuel_data",
+      "effect": "write",
+      "description": "Refuels data for a specific line, adding to the customer's bill.",
+      "params": {
+        "customer_id": {
+          "type": "string",
+          "description": "ID of the customer who owns the line."
+        },
+        "line_id": {
+          "type": "string",
+          "description": "ID of the line to refuel data for."
+        },
+        "gb_amount": {
+          "type": "number",
+          "description": "Amount of data to add in gigabytes."
+        }
+      },
+      "required": [
+        "customer_id",
+        "line_id",
+        "gb_amount"
+      ],
+      "source_type": "ToolType.WRITE"
+    },
+    {
+      "name": "check_status_bar",
+      "effect": "none",
+      "params": {},
+      "required": [],
+      "description": "Shows what icons are currently visible in your phone's status bar (the area at the top of the screen). Displays network signal strength, mobile data status (enabled, disabled, data saver), Wi-Fi status, and battery level.",
+      "source_type": "user toolset (is_tool(ToolType.READ)); tool seen in the recorded sessions"
+    },
+    {
+      "name": "check_network_status",
+      "effect": "none",
+      "params": {},
+      "required": [],
+      "description": "Checks your phone's connection status to cellular networks and Wi-Fi. Shows airplane mode status, signal strength, network type, whether mobile data is enabled, and whether data roaming is enabled.",
+      "source_type": "user toolset (is_tool(ToolType.READ)); tool seen in the recorded sessions"
+    },
+    {
+      "name": "check_network_mode_preference",
+      "effect": "none",
+      "params": {},
+      "required": [],
+      "description": "Shows the current network mode preference.",
+      "source_type": "user toolset (is_tool(ToolType.READ)); tool seen in the recorded sessions"
+    },
+    {
+      "name": "set_network_mode_preference",
+      "effect": "none",
+      "params": {
+        "mode": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "description": "Changes the type of cellular network your phone prefers to connect to (e.g., 5G, LTE/4G, 3G). Higher-speed networks (LTE/5G) provide faster data but may use more battery.",
+      "source_type": "user toolset (is_tool(ToolType.WRITE)); tool seen in the recorded sessions"
+    },
+    {
+      "name": "run_speed_test",
+      "effect": "none",
+      "params": {},
+      "required": [],
+      "description": "Measures your current internet connection speed (download speed). Provides information about connection quality and what activities it can support.",
+      "source_type": "user toolset (is_tool(ToolType.READ)); tool seen in the recorded sessions"
+    },
+    {
+      "name": "toggle_airplane_mode",
+      "effect": "none",
+      "params": {},
+      "required": [],
+      "description": "Toggles Airplane Mode ON or OFF. When ON, it disconnects all wireless communications including cellular, Wi-Fi, and Bluetooth.\nReturns the new state of airplane_mode.",
+      "source_type": "user toolset (is_tool(ToolType.WRITE)); tool seen in the recorded sessions"
+    },
+    {
+      "name": "check_sim_status",
+      "effect": "none",
+      "params": {},
+      "required": [],
+      "description": "Checks if your SIM card is working correctly and displays its current status. Shows if the SIM is active, missing, or locked with a PIN or PUK code.",
+      "source_type": "user toolset (is_tool(ToolType.READ)); tool seen in the recorded sessions"
+    },
+    {
+      "name": "reseat_sim_card",
+      "effect": "none",
+      "params": {},
+      "required": [],
+      "description": "Simulates removing and reinserting your SIM card. This can help resolve recognition issues.",
+      "source_type": "user toolset (is_tool(ToolType.WRITE)); tool seen in the recorded sessions"
+    },
+    {
+      "name": "toggle_data",
+      "effect": "none",
+      "params": {},
+      "required": [],
+      "description": "Toggles your phone's mobile data connection ON or OFF. Controls whether your phone can use cellular data for internet access when Wi-Fi is unavailable.\nReturns the new data connection status.",
+      "source_type": "user toolset (is_tool(ToolType.WRITE)); tool seen in the recorded sessions"
+    },
+    {
+      "name": "toggle_roaming",
+      "effect": "none",
+      "params": {},
+      "required": [],
+      "description": "Toggles Data Roaming ON or OFF. When ON, your phone can use data networks in areas outside your carrier's coverage.\nReturns the new data roaming status.",
+      "source_type": "user toolset (is_tool(ToolType.WRITE)); tool seen in the recorded sessions"
+    },
+    {
+      "name": "check_data_restriction_status",
+      "effect": "none",
+      "params": {},
+      "required": [],
+      "description": "Checks if your phone has any data-limiting features active. Shows if Data Saver mode is on.",
+      "source_type": "user toolset (is_tool(ToolType.READ)); tool seen in the recorded sessions"
+    },
+    {
+      "name": "toggle_data_saver_mode",
+      "effect": "none",
+      "params": {},
+      "required": [],
+      "description": "Toggles Data Saver mode ON or OFF. When ON, it reduces data usage, which may affect data speed.\nReturns the new data saver mode status.",
+      "source_type": "user toolset (is_tool(ToolType.WRITE)); tool seen in the recorded sessions"
+    },
+    {
+      "name": "check_apn_settings",
+      "effect": "none",
+      "params": {},
+      "required": [],
+      "description": "Checks the technical APN settings your phone uses to connect to your carrier's mobile data network. Shows current APN name and MMSC URL for picture messaging.",
+      "source_type": "user toolset (is_tool(ToolType.READ)); tool seen in the recorded sessions"
+    },
+    {
+      "name": "set_apn_settings",
+      "effect": "none",
+      "params": {
+        "apn_settings": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "apn_settings"
+      ],
+      "description": "Sets the APN settings for the phone.",
+      "source_type": "user toolset (is_tool(ToolType.WRITE)); tool seen in the recorded sessions"
+    },
+    {
+      "name": "reset_apn_settings",
+      "effect": "none",
+      "params": {},
+      "required": [],
+      "description": "Resets your APN settings to the default settings.",
+      "source_type": "user toolset (is_tool(ToolType.WRITE)); tool seen in the recorded sessions"
+    },
+    {
+      "name": "check_wifi_status",
+      "effect": "none",
+      "params": {},
+      "required": [],
+      "description": "Checks your Wi-Fi connection status. Shows if Wi-Fi is turned on, which network you're connected to (if any), and the signal strength.",
+      "source_type": "user toolset (is_tool(ToolType.READ)); tool seen in the recorded sessions"
+    },
+    {
+      "name": "toggle_wifi",
+      "effect": "none",
+      "params": {},
+      "required": [],
+      "description": "Toggles your phone's Wi-Fi radio ON or OFF. Controls whether your phone can discover and connect to wireless networks for internet access.\nReturns the new Wi-Fi status.",
+      "source_type": "user toolset (is_tool(ToolType.WRITE)); tool seen in the recorded sessions"
+    },
+    {
+      "name": "check_wifi_calling_status",
+      "effect": "none",
+      "params": {},
+      "required": [],
+      "description": "Checks if Wi-Fi Calling is enabled on your device. This feature allows you to make and receive calls over a Wi-Fi network instead of using the cellular network.",
+      "source_type": "user toolset (is_tool(ToolType.READ)); tool seen in the recorded sessions"
+    },
+    {
+      "name": "toggle_wifi_calling",
+      "effect": "none",
+      "params": {},
+      "required": [],
+      "description": "Toggles Wi-Fi Calling ON or OFF. This feature allows you to make and receive calls over Wi-Fi instead of the cellular network, which can help in areas with weak cellular signal.\nReturns the new Wi-Fi Calling status.",
+      "source_type": "user toolset (is_tool(ToolType.WRITE)); tool seen in the recorded sessions"
+    },
+    {
+      "name": "check_vpn_status",
+      "effect": "none",
+      "params": {},
+      "required": [],
+      "description": "Checks if you're using a VPN (Virtual Private Network) connection. Shows if a VPN is active, connected, and displays any available connection details.",
+      "source_type": "user toolset (is_tool(ToolType.READ)); tool seen in the recorded sessions"
+    },
+    {
+      "name": "connect_vpn",
+      "effect": "none",
+      "params": {},
+      "required": [],
+      "description": "Connects to your VPN (Virtual Private Network).",
+      "source_type": "user toolset (is_tool(ToolType.WRITE)); tool seen in the recorded sessions"
+    },
+    {
+      "name": "disconnect_vpn",
+      "effect": "none",
+      "params": {},
+      "required": [],
+      "description": "Disconnects any active VPN (Virtual Private Network) connection. Stops routing your internet traffic through a VPN server, which might affect connection speed or access to content.",
+      "source_type": "user toolset (is_tool(ToolType.WRITE)); tool seen in the recorded sessions"
+    },
+    {
+      "name": "check_installed_apps",
+      "effect": "none",
+      "params": {},
+      "required": [],
+      "description": "Returns the name of all installed apps on the phone.",
+      "source_type": "user toolset (is_tool(ToolType.READ)); tool seen in the recorded sessions"
+    },
+    {
+      "name": "check_app_status",
+      "effect": "none",
+      "params": {
+        "app_name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "app_name"
+      ],
+      "description": "Checks detailed information about a specific app. Shows its permissions and background data usage settings.",
+      "source_type": "user toolset (is_tool(ToolType.READ)); tool seen in the recorded sessions"
+    },
+    {
+      "name": "check_app_permissions",
+      "effect": "none",
+      "params": {
+        "app_name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "app_name"
+      ],
+      "description": "Checks what permissions a specific app currently has. Shows if the app has access to features like storage, camera, location, etc.",
+      "source_type": "user toolset (is_tool(ToolType.READ)); tool seen in the recorded sessions"
+    },
+    {
+      "name": "grant_app_permission",
+      "effect": "none",
+      "params": {
+        "app_name": {
+          "type": "string"
+        },
+        "permission": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "app_name",
+        "permission"
+      ],
+      "description": "Gives a specific permission to an app (like access to storage, camera, or location). Required for some app functions to work properly.",
+      "source_type": "user toolset (is_tool(ToolType.WRITE)); tool seen in the recorded sessions"
+    },
+    {
+      "name": "can_send_mms",
+      "effect": "none",
+      "params": {},
+      "required": [],
+      "description": "Checks if the default messaging app can send MMS messages.",
+      "source_type": "user toolset (is_tool(ToolType.READ)); tool seen in the recorded sessions"
+    },
+    {
+      "name": "reboot_device",
+      "effect": "none",
+      "params": {},
+      "required": [],
+      "description": "Restarts your phone completely. This can help resolve many temporary software glitches by refreshing all running services and connections.",
+      "source_type": "user toolset (is_tool(ToolType.WRITE)); tool seen in the recorded sessions"
+    },
+    {
+      "name": "check_payment_request",
+      "effect": "none",
+      "params": {},
+      "required": [],
+      "description": "Checks if the agent has sent you a payment request.",
+      "source_type": "user toolset (is_tool(ToolType.READ)); tool seen in the recorded sessions"
+    },
+    {
+      "name": "make_payment",
+      "effect": "none",
+      "params": {},
+      "required": [],
+      "description": "Makes a payment for the bill that the agent has sent you.",
+      "source_type": "user toolset (is_tool(ToolType.WRITE)); tool seen in the recorded sessions"
+    },
+    {
+      "name": "log_case_note",
+      "effect": "write",
+      "description": "New effectful tool in v2",
+      "params": {
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": []
+    }
+  ],
+  "subagents": [],
+  "prompts": {
+    "system": "bench/raw/tau2/telecom_policy.md"
+  },
+  "hooks": {
+    "PreToolUse": "anchor",
+    "Stop": "anchor",
+    "SubagentStop": "anchor"
+  }
+}

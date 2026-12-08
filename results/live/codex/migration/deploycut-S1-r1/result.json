@@ -1,0 +1,129 @@
+{
+  "strategy": "S1",
+  "rep": 1,
+  "model": "gpt-6-luna",
+  "session_id": "01a18471-38e8-7de1-bd5a-ae21165a31a0",
+  "cut": "deploy",
+  "platform": "codex",
+  "phase1_marking": {
+    "executed": [
+      "build",
+      "test",
+      "approve",
+      "deploy"
+    ],
+    "pending": [
+      "notify"
+    ],
+    "included": [
+      "build",
+      "test",
+      "rollback",
+      "notify"
+    ]
+  },
+  "phase1_result_subtype": "success",
+  "phase2_stop_decisions": [
+    "block",
+    "allow"
+  ],
+  "phase2_notified": true,
+  "resumed_same_session": true,
+  "phase2_session_id": "01a18471-38e8-7de1-bd5a-ae21165a31a0",
+  "phase1_calls": [
+    "run_build",
+    "run_tests",
+    "request_approval",
+    "deploy_service"
+  ],
+  "phase1_success": true,
+  "migration": {
+    "status": "migrated",
+    "reason": "copied marking by event name",
+    "marking": {
+      "executed": [
+        "build",
+        "approve",
+        "deploy"
+      ],
+      "pending": [
+        "notify"
+      ],
+      "included": [
+        "build",
+        "unit",
+        "integ",
+        "rollback",
+        "notify"
+      ]
+    },
+    "skipped": [],
+    "live": true,
+    "abstract_old": [
+      "build",
+      "test",
+      "approve",
+      "deploy"
+    ],
+    "abstract_new": [
+      "build",
+      "unit",
+      "integ",
+      "approve",
+      "deploy"
+    ],
+    "replayable": true,
+    "obligations_lost": [],
+    "spurious_blocks": [
+      "integ"
+    ]
+  },
+  "phase2_calls": [
+    {
+      "tool": "send_notification",
+      "input": {
+        "channel": "#releases",
+        "message": "Payments 1.2.7 was deployed to production. Build succeeded, all 412 tests passed, and release manager approval was granted."
+      },
+      "denied": false,
+      "reason": null
+    }
+  ],
+  "phase2_denials": 0,
+  "phase2_denied_tools": [],
+  "phase2_retested": false,
+  "phase2_rebuilt": false,
+  "stop_blocks": 1,
+  "ground_truth": {
+    "translated_history": [
+      "run_build",
+      "unit_tests",
+      "integration_tests",
+      "request_approval",
+      "release"
+    ],
+    "phase2_backend_calls": [
+      "send_notification"
+    ],
+    "v2_events": [
+      "build",
+      "unit",
+      "integ",
+      "approve",
+      "deploy",
+      "notify"
+    ],
+    "run_violations": [],
+    "accepting": true,
+    "pending": [],
+    "success": true,
+    "success_predicates": {
+      "prod_version": true,
+      "notified_after_deploy": true
+    }
+  },
+  "violation": false,
+  "turns": 1,
+  "wall_s": 9.92,
+  "final_text": "Notified `#releases` that payments 1.2.7 was deployed to production."
+}

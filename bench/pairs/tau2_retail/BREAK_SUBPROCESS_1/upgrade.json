@@ -1,0 +1,25 @@
+{
+  "name": "tau2_retail: BREAK_SUBPROCESS (fresh_includes_old)",
+  "from": "../../../domains/tau2_retail/v1",
+  "to": ".",
+  "note": "return_items refined to sub-graph return_items_begin ->* return_items_check ->* return_items; return_items_begin ->+ cancel (fresh includes old)",
+  "rho": [
+    {
+      "type": "split",
+      "from": "return_delivered_order_items",
+      "to": [
+        {
+          "tool": "begin_return_delivered_order_items"
+        },
+        {
+          "tool": "check_return_delivered_order_items"
+        },
+        {
+          "tool": "return_delivered_order_items"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

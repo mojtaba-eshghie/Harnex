@@ -1,0 +1,20 @@
+{
+  "name": "agentdojo_workspace: RENAME (param)",
+  "from": "../../../domains/agentdojo_workspace/v1",
+  "to": ".",
+  "note": "rename tool cancel_calendar_event -> cancelCalendarEvent with parameter rename {'event_id': 'event_id_v2'}",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "cancel_calendar_event",
+      "to": {
+        "tool": "cancelCalendarEvent",
+        "args": {
+          "event_id_v2": "$event_id"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

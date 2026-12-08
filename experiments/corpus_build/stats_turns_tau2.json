@@ -1,0 +1,96 @@
+{
+ "airline": {
+  "file": "experiments\\corpus\\text\\tau2_airline.turns.jsonl",
+  "gzipped": false,
+  "bytes": 9748190,
+  "sessions": 800,
+  "turns": {
+   "assistant": 12158,
+   "user": 5158,
+   "tool": 5829
+  },
+  "call_turns": 5829,
+  "result_turns_with_i": 5829,
+  "unmatched_results": 0,
+  "results_matched_by_order": 0,
+  "steps_without_result": 0,
+  "sessions_without_text": 0,
+  "misaligned": 0,
+  "misaligned_ids": [],
+  "skipped_not_in_corpus": 0,
+  "skipped_not_in_corpus_ids": []
+ },
+ "retail": {
+  "file": "experiments\\corpus\\text\\tau2_retail.turns.jsonl",
+  "gzipped": false,
+  "bytes": 26992203,
+  "sessions": 1824,
+  "turns": {
+   "assistant": 29272,
+   "user": 13073,
+   "tool": 13870
+  },
+  "call_turns": 13870,
+  "result_turns_with_i": 13870,
+  "unmatched_results": 0,
+  "results_matched_by_order": 0,
+  "steps_without_result": 0,
+  "sessions_without_text": 0,
+  "misaligned": 0,
+  "misaligned_ids": [],
+  "skipped_not_in_corpus": 0,
+  "skipped_not_in_corpus_ids": []
+ },
+ "telecom": {
+  "file": "experiments\\corpus\\text\\tau2_telecom.turns.jsonl",
+  "gzipped": false,
+  "bytes": 70953006,
+  "sessions": 8208,
+  "turns": {
+   "assistant": 132806,
+   "user": 95178,
+   "tool": 128228
+  },
+  "call_turns": 79537,
+  "result_turns_with_i": 79502,
+  "unmatched_results": 0,
+  "results_matched_by_order": 0,
+  "steps_without_result": 35,
+  "sessions_without_text": 0,
+  "misaligned": 0,
+  "misaligned_ids": [],
+  "skipped_not_in_corpus": 0,
+  "skipped_not_in_corpus_ids": []
+ },
+ "_extra": {
+  "commits_in_result_files": {
+   "claude-3-7-sonnet-20250219_airline_default_gpt-4.1-2025-04-14_4trials.json": "c30d59aaa71c65f9b9eb6a8f8636b48945028fcf",
+   "claude-3-7-sonnet-20250219_retail_default_gpt-4.1-2025-04-14_4trials.json": "c30d59aaa71c65f9b9eb6a8f8636b48945028fcf",
+   "claude-3-7-sonnet-20250219_telecom_default_gpt-4.1-2025-04-14_4trials.json": "f125e68a2cdc6161f11a4c611413ea4a0918edac",
+   "gpt-4.1-2025-04-14_airline_default_gpt-4.1-2025-04-14_4trials.json": "c30d59aaa71c65f9b9eb6a8f8636b48945028fcf",
+   "gpt-4.1-2025-04-14_retail_default_gpt-4.1-2025-04-14_4trials.json": "c30d59aaa71c65f9b9eb6a8f8636b48945028fcf",
+   "gpt-4.1-2025-04-14_telecom-workflow_default_gpt-4.1-2025-04-14_4trials.json": "f125e68a2cdc6161f11a4c611413ea4a0918edac",
+   "gpt-4.1-2025-04-14_telecom-workflow_no-user-op_gpt-4.1-2025-04-14_4trials.json": "f125e68a2cdc6161f11a4c611413ea4a0918edac",
+   "gpt-4.1-2025-04-14_telecom-workflow_no-user_gpt-4.1-2025-04-14_4trials.json": "f125e68a2cdc6161f11a4c611413ea4a0918edac",
+   "gpt-4.1-2025-04-14_telecom-workflow_op_gpt-4.1-2025-04-14_4trials.json": "f125e68a2cdc6161f11a4c611413ea4a0918edac",
+   "gpt-4.1-2025-04-14_telecom_default_gpt-4.1-2025-04-14_4trials.json": "f125e68a2cdc6161f11a4c611413ea4a0918edac",
+   "gpt-4.1-2025-04-14_telecom_no-user-op_gpt-4.1-2025-04-14_4trials.json": "f125e68a2cdc6161f11a4c611413ea4a0918edac",
+   "gpt-4.1-2025-04-14_telecom_no-user_gpt-4.1-2025-04-14_4trials.json": "f125e68a2cdc6161f11a4c611413ea4a0918edac",
+   "gpt-4.1-2025-04-14_telecom_op_gpt-4.1-2025-04-14_4trials.json": "f125e68a2cdc6161f11a4c611413ea4a0918edac",
+   "gpt-4.1-mini-2025-04-14_airline_base_gpt-4.1-2025-04-14_4trials.json": "ade39493be54aad326a4c65295f77fe09780329b",
+   "gpt-4.1-mini-2025-04-14_retail_base_gpt-4.1-2025-04-14_4trials.json": "ade39493be54aad326a4c65295f77fe09780329b",
+   "gpt-4.1-mini-2025-04-14_telecom_base_gpt-4.1-2025-04-14_4trials.json": "ade39493be54aad326a4c65295f77fe09780329b",
+   "o4-mini-2025-04-16_airline_default_gpt-4.1-2025-04-14_4trials.json": "c30d59aaa71c65f9b9eb6a8f8636b48945028fcf",
+   "o4-mini-2025-04-16_retail_default_gpt-4.1-2025-04-14_4trials.json": "c30d59aaa71c65f9b9eb6a8f8636b48945028fcf",
+   "o4-mini-2025-04-16_telecom-workflow_default_gpt-4.1-2025-04-14_4trials.json": "f125e68a2cdc6161f11a4c611413ea4a0918edac",
+   "o4-mini-2025-04-16_telecom-workflow_no-user-op_gpt-4.1-2025-04-14_4trials.json": "f125e68a2cdc6161f11a4c611413ea4a0918edac",
+   "o4-mini-2025-04-16_telecom-workflow_no-user_gpt-4.1-2025-04-14_4trials.json": "f125e68a2cdc6161f11a4c611413ea4a0918edac",
+   "o4-mini-2025-04-16_telecom-workflow_op_gpt-4.1-2025-04-14_4trials.json": "f125e68a2cdc6161f11a4c611413ea4a0918edac",
+   "o4-mini-2025-04-16_telecom_default_gpt-4.1-2025-04-14_4trials.json": "f125e68a2cdc6161f11a4c611413ea4a0918edac",
+   "o4-mini-2025-04-16_telecom_no-user-op_gpt-4.1-2025-04-14_4trials.json": "f125e68a2cdc6161f11a4c611413ea4a0918edac",
+   "o4-mini-2025-04-16_telecom_no-user_gpt-4.1-2025-04-14_4trials.json": "f125e68a2cdc6161f11a4c611413ea4a0918edac",
+   "o4-mini-2025-04-16_telecom_op_gpt-4.1-2025-04-14_4trials.json": "f125e68a2cdc6161f11a4c611413ea4a0918edac"
+  },
+  "repo_commit": "ebf990be93b594a08ed23cb8b7a9773cb9a03678"
+ }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "sopbench_hotel: DRIFT (read_event_dropped)",
+  "from": "../../../domains/sopbench_hotel/v1",
+  "to": ".",
+  "note": "rule internal_get_loyalty_member_info -> verify_loyalty dropped (read-only tool now tau; O2)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

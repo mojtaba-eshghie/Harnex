@@ -1,0 +1,9 @@
+{
+  "name": "tau2_retail: RELAX (condition)",
+  "from": "../../../domains/tau2_retail/v1",
+  "to": ".",
+  "note": "remove condition authenticate_ok -> view_profile",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

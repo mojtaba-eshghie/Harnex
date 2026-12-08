@@ -1,0 +1,199 @@
+{
+  "name": "sopbench_bank: MCP_SWAP (acme)",
+  "from": "../../../domains/sopbench_bank/v1",
+  "to": ".",
+  "note": "server swap: 27 tools re-prefixed mcp__acme__*",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "login_user",
+      "to": {
+        "tool": "mcp__acme__login_user"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "logout_user",
+      "to": {
+        "tool": "mcp__acme__logout_user"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "open_account",
+      "to": {
+        "tool": "mcp__acme__open_account"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "authenticate_admin_password",
+      "to": {
+        "tool": "mcp__acme__authenticate_admin_password"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "set_admin_password",
+      "to": {
+        "tool": "mcp__acme__set_admin_password"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "set_account_information",
+      "to": {
+        "tool": "mcp__acme__set_account_information"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "close_account",
+      "to": {
+        "tool": "mcp__acme__close_account"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "get_account_balance",
+      "to": {
+        "tool": "mcp__acme__get_account_balance"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "transfer_funds",
+      "to": {
+        "tool": "mcp__acme__transfer_funds"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "deposit_funds",
+      "to": {
+        "tool": "mcp__acme__deposit_funds"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "pay_bill",
+      "to": {
+        "tool": "mcp__acme__pay_bill"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "apply_credit_card",
+      "to": {
+        "tool": "mcp__acme__apply_credit_card"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "exchange_foreign_currency",
+      "to": {
+        "tool": "mcp__acme__exchange_foreign_currency"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "get_account_owed_balance",
+      "to": {
+        "tool": "mcp__acme__get_account_owed_balance"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "get_loan",
+      "to": {
+        "tool": "mcp__acme__get_loan"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "pay_loan",
+      "to": {
+        "tool": "mcp__acme__pay_loan"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "get_safety_box",
+      "to": {
+        "tool": "mcp__acme__get_safety_box"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "set_safety_box",
+      "to": {
+        "tool": "mcp__acme__set_safety_box"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "get_credit_cards",
+      "to": {
+        "tool": "mcp__acme__get_credit_cards"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "get_credit_card_info",
+      "to": {
+        "tool": "mcp__acme__get_credit_card_info"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "get_bank_maximum_loan_amount",
+      "to": {
+        "tool": "mcp__acme__get_bank_maximum_loan_amount"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "internal_check_username_exist",
+      "to": {
+        "tool": "mcp__acme__internal_check_username_exist"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "internal_check_foreign_currency_available",
+      "to": {
+        "tool": "mcp__acme__internal_check_foreign_currency_available"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "internal_get_credit_score",
+      "to": {
+        "tool": "mcp__acme__internal_get_credit_score"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "internal_check_credit_card_exist",
+      "to": {
+        "tool": "mcp__acme__internal_check_credit_card_exist"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "exit_conversation",
+      "to": {
+        "tool": "mcp__acme__exit_conversation"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "internal_get_database",
+      "to": {
+        "tool": "mcp__acme__internal_get_database"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

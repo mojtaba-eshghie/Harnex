@@ -1,0 +1,9 @@
+{
+  "name": "release: T_DEADLINE_TOO_TIGHT (delay_over_deadline)",
+  "from": "../../../domains/release/v1t",
+  "to": ".",
+  "note": "rollback *->2 notify gets rollback ->*3 notify (due within 2 units, needs 3)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

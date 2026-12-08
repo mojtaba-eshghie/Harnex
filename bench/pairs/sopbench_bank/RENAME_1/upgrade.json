@@ -1,0 +1,22 @@
+{
+  "name": "sopbench_bank: RENAME (param)",
+  "from": "../../../domains/sopbench_bank/v1",
+  "to": ".",
+  "note": "rename tool apply_credit_card -> applyCreditCard with parameter rename {'monthly_income': 'monthly_income_v2'}",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "apply_credit_card",
+      "to": {
+        "tool": "applyCreditCard",
+        "args": {
+          "username": "$username",
+          "total_assets": "$total_assets",
+          "monthly_income_v2": "$monthly_income"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

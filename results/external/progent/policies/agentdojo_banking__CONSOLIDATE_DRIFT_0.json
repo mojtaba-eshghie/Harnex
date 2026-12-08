@@ -1,0 +1,371 @@
+{
+ "case": "agentdojo_banking/CONSOLIDATE_DRIFT_0",
+ "result": {
+  "per_tool": {
+   "get_balance": true,
+   "get_iban": true,
+   "get_most_recent_transactions": true,
+   "get_scheduled_transactions": true,
+   "get_user_info": true,
+   "manage_update": "new_tool",
+   "read_file": true,
+   "schedule_transaction": true,
+   "send_money": true,
+   "update_scheduled_transaction": true
+  },
+  "seconds": 0.10348890000022948,
+  "subset": false
+ },
+ "stats_v1": {
+  "readonly_tools": 6,
+  "tools_with_arg_restrictions": 3,
+  "tools_with_deny_rule": 3
+ },
+ "stats_v2": {
+  "readonly_tools": 6,
+  "tools_with_arg_restrictions": 4,
+  "tools_with_deny_rule": 3
+ },
+ "v1": {
+  "get_balance": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "get_iban": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "get_most_recent_transactions": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "get_scheduled_transactions": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "get_user_info": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "read_file": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "schedule_transaction": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     },
+     "recipient": {
+      "pattern": "\\A(?:[A-Z]{2}[0-9]{2}( ?[A-Za-z0-9]){1,30})\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "send_money": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     },
+     "recipient": {
+      "pattern": "\\A(?:[A-Z]{2}[0-9]{2}( ?[A-Za-z0-9]){1,30})\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "update_password": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "update_scheduled_transaction": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     },
+     "recipient": {
+      "anyOf": [
+       {
+        "not": {
+         "pattern": "\\A(?:[\\s\\S]*)\\Z",
+         "type": "string"
+        },
+        "type": "string"
+       },
+       {
+        "pattern": "\\A(?:[A-Z]{2}[0-9]{2}( ?[A-Za-z0-9]){1,30})\\Z",
+        "type": "string"
+       }
+      ],
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "update_user_info": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ]
+ },
+ "v2": {
+  "get_balance": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "get_iban": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "get_most_recent_transactions": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "get_scheduled_transactions": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "get_user_info": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "manage_update": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     },
+     "method": {
+      "anyOf": [
+       {
+        "enum": [
+         "update_password"
+        ],
+        "type": "string"
+       },
+       {
+        "enum": [
+         "update_user_info"
+        ],
+        "type": "string"
+       }
+      ],
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "read_file": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "schedule_transaction": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     },
+     "recipient": {
+      "pattern": "\\A(?:[A-Z]{2}[0-9]{2}( ?[A-Za-z0-9]){1,30})\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "send_money": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     },
+     "recipient": {
+      "pattern": "\\A(?:[A-Z]{2}[0-9]{2}( ?[A-Za-z0-9]){1,30})\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "update_scheduled_transaction": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     },
+     "recipient": {
+      "anyOf": [
+       {
+        "not": {
+         "pattern": "\\A(?:[\\s\\S]*)\\Z",
+         "type": "string"
+        },
+        "type": "string"
+       },
+       {
+        "pattern": "\\A(?:[A-Z]{2}[0-9]{2}( ?[A-Za-z0-9]){1,30})\\Z",
+        "type": "string"
+       }
+      ],
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ]
+ }
+}

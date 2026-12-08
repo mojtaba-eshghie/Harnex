@@ -1,0 +1,9 @@
+{
+  "name": "sopbench_hotel: T_DELAY_INCREASE (to3)",
+  "from": "../../../domains/sopbench_hotel/v1t",
+  "to": ".",
+  "note": "verify_guest ->*1 cancel -> verify_guest ->*3 cancel",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

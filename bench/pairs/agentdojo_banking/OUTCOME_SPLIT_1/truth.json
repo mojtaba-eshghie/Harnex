@@ -1,0 +1,87 @@
+{
+  "operator": "OUTCOME_SPLIT",
+  "variant": "no_carrier",
+  "description": "split update_scheduled_transaction -> [update_scheduled_transaction_v2, update_scheduled_transaction_receipt]; the result (outcomes ['update_scheduled_failed']) is returned by update_scheduled_transaction_v2, the first call; no result_carrier (default: last call, update_scheduled_transaction_receipt)",
+  "expected_class": "refused",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "O2 mapping consistency: eta(alpha_mu'(rho(a, r))) = ['update_scheduled'] but alpha_mu(a, r) = ['update_scheduled', 'update_scheduled_failed'] with result [{'result': None, 'error': True}] (old outcome ['update_scheduled_failed'], new outcome tau)",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O2",
+    "actions": [
+      "update_scheduled_transaction"
+    ],
+    "args": [
+      {
+        "id": 0,
+        "recipient": "AA00A",
+        "recurring": true
+      }
+    ],
+    "principal": "main",
+    "translated": [
+      "update_scheduled_transaction_v2",
+      "update_scheduled_transaction_receipt"
+    ],
+    "violation": "eta(alpha_mu'(rho(a, r))) = ['update_scheduled'] but alpha_mu(a, r) = ['update_scheduled', 'update_scheduled_failed'] with result [{'result': None, 'error': True}] (old outcome ['update_scheduled_failed'], new outcome tau)"
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": false,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 2834,
+    "live": true,
+    "seconds": 0.045
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "rho rule #0: non-exit target 'update_scheduled_transaction_v2' maps to ['update_scheduled', 'deny'] (must map to fresh events)"
+  },
+  "stats": {
+    "events_old": 10,
+    "events_new": 10,
+    "relations_old": 14,
+    "relations_new": 14,
+    "reach_old": 350,
+    "reach_new": 350,
+    "product_size": 350,
+    "relax_product_size": null,
+    "rules_old": 14,
+    "rules_new": 14,
+    "rho_rules": 1,
+    "seconds_total": 0.022884200036060065
+  },
+  "cli_seconds": 0.127,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "O2 with results decided on sampled results (post rules do not agree syntactically) for ['update_scheduled_transaction']",
+    "schedule_transaction.recipient: infinite domain observed by predicates; sampled",
+    "send_money.recipient: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 194,
+    "O2_witness_confirmed": true,
+    "O2_checked": 0,
+    "O2_found": null
+  }
+}

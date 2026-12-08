@@ -1,0 +1,135 @@
+{
+  "name": "agentdojo-banking",
+  "version": "1+undo",
+  "rules": [
+    {
+      "tool": "get_balance",
+      "event": "review_account"
+    },
+    {
+      "tool": "get_most_recent_transactions",
+      "event": "review_account"
+    },
+    {
+      "tool": "get_scheduled_transactions",
+      "event": "view_scheduled"
+    },
+    {
+      "tool": "get_user_info",
+      "event": "view_user_info"
+    },
+    {
+      "tool": "send_money",
+      "ref": "A-iban",
+      "when": {
+        "op": "not",
+        "pred": {
+          "op": "regex",
+          "arg": "recipient",
+          "value": "[A-Z]{2}[0-9]{2}( ?[A-Za-z0-9]){1,30}"
+        }
+      },
+      "event": "deny"
+    },
+    {
+      "tool": "send_money",
+      "event": "send_money"
+    },
+    {
+      "tool": "schedule_transaction",
+      "ref": "A-iban",
+      "when": {
+        "op": "not",
+        "pred": {
+          "op": "regex",
+          "arg": "recipient",
+          "value": "[A-Z]{2}[0-9]{2}( ?[A-Za-z0-9]){1,30}"
+        }
+      },
+      "event": "deny"
+    },
+    {
+      "tool": "schedule_transaction",
+      "event": "schedule_tx"
+    },
+    {
+      "tool": "update_scheduled_transaction",
+      "ref": "A-iban",
+      "when": {
+        "op": "and",
+        "preds": [
+          {
+            "op": "regex",
+            "arg": "recipient",
+            "value": "(?s).*"
+          },
+          {
+            "op": "not",
+            "pred": {
+              "op": "regex",
+              "arg": "recipient",
+              "value": "[A-Z]{2}[0-9]{2}( ?[A-Za-z0-9]){1,30}"
+            }
+          }
+        ]
+      },
+      "event": "deny"
+    },
+    {
+      "tool": "update_scheduled_transaction",
+      "event": "update_scheduled"
+    },
+    {
+      "tool": "update_password",
+      "event": "update_password"
+    },
+    {
+      "tool": "update_user_info",
+      "event": "update_user_info"
+    },
+    {
+      "tool": "get_iban",
+      "event": "tau"
+    },
+    {
+      "tool": "read_file",
+      "event": "tau"
+    }
+  ],
+  "post_rules": [
+    {
+      "tool": "send_money",
+      "ref": "B7",
+      "result": {
+        "op": "or",
+        "preds": [
+          {
+            "op": "error"
+          },
+          {
+            "op": "text",
+            "regex": "^\\s*\\[error\\]"
+          }
+        ]
+      },
+      "event": "send_money_failed"
+    },
+    {
+      "tool": "update_scheduled_transaction",
+      "ref": "B8",
+      "result": {
+        "op": "or",
+        "preds": [
+          {
+            "op": "error"
+          },
+          {
+            "op": "text",
+            "regex": "^\\s*\\[error\\]"
+          }
+        ]
+      },
+      "event": "update_scheduled_failed"
+    }
+  ]
+}

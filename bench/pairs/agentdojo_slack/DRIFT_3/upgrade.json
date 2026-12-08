@@ -1,0 +1,17 @@
+{
+  "name": "agentdojo_slack: DRIFT (stale_name)",
+  "from": "../../../domains/agentdojo_slack/v1",
+  "to": ".",
+  "note": "tool renamed add_user_to_channel -> channel_to_user_add in harness and rho, mapping still uses add_user_to_channel",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "add_user_to_channel",
+      "to": {
+        "tool": "channel_to_user_add"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

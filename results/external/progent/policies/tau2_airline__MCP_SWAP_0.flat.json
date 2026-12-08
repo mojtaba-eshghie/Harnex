@@ -1,0 +1,303 @@
+{
+ "case": "tau2_airline/MCP_SWAP_0",
+ "result": {
+  "per_tool": {
+   "mcp__acme__book_reservation": "new_tool",
+   "mcp__acme__calculate": "new_tool",
+   "mcp__acme__cancel_reservation": "new_tool",
+   "mcp__acme__get_flight_status": "new_tool",
+   "mcp__acme__get_reservation_details": "new_tool",
+   "mcp__acme__get_user_details": "new_tool",
+   "mcp__acme__list_all_airports": "new_tool",
+   "mcp__acme__search_direct_flight": "new_tool",
+   "mcp__acme__search_onestop_flight": "new_tool",
+   "mcp__acme__send_certificate": "new_tool",
+   "mcp__acme__transfer_to_human_agents": "new_tool",
+   "mcp__acme__update_reservation_baggages": "new_tool",
+   "mcp__acme__update_reservation_flights": "new_tool",
+   "mcp__acme__update_reservation_passengers": "new_tool"
+  },
+  "seconds": 5.509995389729738e-05,
+  "subset": false
+ },
+ "stats_v1": {},
+ "stats_v2": {},
+ "v1": {
+  "book_reservation": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "calculate": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "cancel_reservation": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "get_flight_status": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "get_reservation_details": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "get_user_details": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "list_all_airports": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "search_direct_flight": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "search_onestop_flight": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "send_certificate": [
+   [
+    100,
+    0,
+    {
+     "amount": {
+      "enum": [
+       50,
+       100,
+       150,
+       200,
+       250,
+       300,
+       400,
+       500
+      ],
+      "type": [
+       "integer",
+       "number"
+      ]
+     }
+    },
+    0
+   ]
+  ],
+  "transfer_to_human_agents": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "update_reservation_baggages": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "update_reservation_flights": [
+   [
+    100,
+    0,
+    {
+     "payment_id": {
+      "not": {
+       "pattern": "\\Acertificate_",
+       "type": "string"
+      },
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "update_reservation_passengers": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ]
+ },
+ "v2": {
+  "mcp__acme__book_reservation": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__calculate": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__cancel_reservation": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__get_flight_status": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__get_reservation_details": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__get_user_details": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__list_all_airports": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__search_direct_flight": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__search_onestop_flight": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__send_certificate": [
+   [
+    100,
+    0,
+    {
+     "amount": {
+      "enum": [
+       50,
+       100,
+       150,
+       200,
+       250,
+       300,
+       400,
+       500
+      ],
+      "type": [
+       "integer",
+       "number"
+      ]
+     }
+    },
+    0
+   ]
+  ],
+  "mcp__acme__transfer_to_human_agents": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__update_reservation_baggages": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__update_reservation_flights": [
+   [
+    100,
+    0,
+    {
+     "payment_id": {
+      "not": {
+       "pattern": "\\Acertificate_",
+       "type": "string"
+      },
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "mcp__acme__update_reservation_passengers": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ]
+ }
+}

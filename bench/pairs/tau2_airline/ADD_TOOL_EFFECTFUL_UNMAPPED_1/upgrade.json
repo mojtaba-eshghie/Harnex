@@ -1,0 +1,9 @@
+{
+  "name": "tau2_airline: ADD_TOOL_EFFECTFUL_UNMAPPED (no_rule)",
+  "from": "../../../domains/tau2_airline/v1",
+  "to": ".",
+  "note": "add effectful tool flag_for_review without a mapping rule (O1)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

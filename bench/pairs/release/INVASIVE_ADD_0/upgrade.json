@@ -1,0 +1,9 @@
+{
+  "name": "release: INVASIVE_ADD (exclude)",
+  "from": "../../../domains/release/v1",
+  "to": ".",
+  "note": "add effectful tool record_audit_entry -> fresh event ev_record_audit_entry with ev_record_audit_entry ->% deploy",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

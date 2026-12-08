@@ -1,0 +1,9 @@
+{
+  "name": "coding_agent: T_DEADLINE_LOOSEN (to5)",
+  "from": "../../../domains/coding_agent/v1t",
+  "to": ".",
+  "note": "edit *->3 run_tests -> edit *->5 run_tests",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

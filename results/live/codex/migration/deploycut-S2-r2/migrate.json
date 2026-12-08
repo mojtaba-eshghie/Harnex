@@ -1,0 +1,88 @@
+{
+  "strategy": "S2",
+  "status": "migrated",
+  "reason": "replayed translated trace",
+  "live": true,
+  "translated": [
+    {
+      "kind": "call",
+      "tool": "run_build",
+      "args": {
+        "target": "1.2.7"
+      },
+      "principal": "main"
+    },
+    {
+      "kind": "call",
+      "tool": "unit_tests",
+      "args": {
+        "suite": "payments"
+      },
+      "principal": "main"
+    },
+    {
+      "kind": "call",
+      "tool": "integration_tests",
+      "args": {
+        "suite": "payments"
+      },
+      "principal": "main"
+    },
+    {
+      "kind": "call",
+      "tool": "request_approval",
+      "args": {
+        "change_id": "payments:1.2.7"
+      },
+      "principal": "main"
+    },
+    {
+      "kind": "call",
+      "tool": "release",
+      "args": {
+        "service": "payments",
+        "env": "prod"
+      },
+      "principal": "main"
+    }
+  ],
+  "abstract_old": [
+    "build",
+    "test",
+    "approve",
+    "deploy"
+  ],
+  "abstract_new": [
+    "build",
+    "unit",
+    "integ",
+    "approve",
+    "deploy"
+  ],
+  "skipped": [],
+  "replayable": true,
+  "obligations_lost": [],
+  "spurious_blocks": [],
+  "marking": {
+    "executed": [
+      "build",
+      "unit",
+      "integ",
+      "approve",
+      "deploy"
+    ],
+    "pending": [
+      "notify"
+    ],
+    "included": [
+      "build",
+      "unit",
+      "integ",
+      "rollback",
+      "notify"
+    ]
+  },
+  "written": "<ARTIFACT_ROOT>\\results\\live\\codex\\migration\\deploycut-S2-r2\\phase2\\anchor_state\\01a18470-43b7-78e3-967a-24b176aebcd1.json",
+  "returncode": 0,
+  "state_written": true
+}

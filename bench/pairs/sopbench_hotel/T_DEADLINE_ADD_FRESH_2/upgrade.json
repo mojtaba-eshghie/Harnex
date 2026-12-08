@@ -1,0 +1,9 @@
+{
+  "name": "sopbench_hotel: T_DEADLINE_ADD_FRESH (invasive_exclude)",
+  "from": "../../../domains/sopbench_hotel/v1t",
+  "to": ".",
+  "note": "add effectful tool flag_for_review -> fresh event ev_flag_for_review with check_time *->3 ev_flag_for_review and ev_flag_for_review ->% modify",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

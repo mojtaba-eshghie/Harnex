@@ -1,0 +1,17 @@
+{
+  "name": "coding_agent: DRIFT (stale_name)",
+  "from": "../../../domains/coding_agent/v1",
+  "to": ".",
+  "note": "tool renamed mcp__github__update_issue -> mcp__github__issue_update in harness and rho, mapping still uses mcp__github__update_issue",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "mcp__github__update_issue",
+      "to": {
+        "tool": "mcp__github__issue_update"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

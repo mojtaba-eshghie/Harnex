@@ -1,0 +1,17 @@
+{
+  "name": "tau2_airline: RENAME (name)",
+  "from": "../../../domains/tau2_airline/v1",
+  "to": ".",
+  "note": "rename tool send_certificate -> certificate_send",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "send_certificate",
+      "to": {
+        "tool": "certificate_send"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

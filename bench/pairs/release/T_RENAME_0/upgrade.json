@@ -1,0 +1,17 @@
+{
+  "name": "release: T_RENAME (name)",
+  "from": "../../../domains/release/v1t",
+  "to": ".",
+  "note": "rename tool read_logs -> logs_read (timed anchor v1t; timing constants unchanged)",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "read_logs",
+      "to": {
+        "tool": "logs_read"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

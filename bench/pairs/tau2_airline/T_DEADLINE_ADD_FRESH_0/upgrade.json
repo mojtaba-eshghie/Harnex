@@ -1,0 +1,9 @@
+{
+  "name": "tau2_airline: T_DEADLINE_ADD_FRESH (old_obliges_fresh)",
+  "from": "../../../domains/tau2_airline/v1t",
+  "to": ".",
+  "note": "add effectful tool flag_for_review -> fresh event ev_flag_for_review with lookup_reservation *->1 ev_flag_for_review",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

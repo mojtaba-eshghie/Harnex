@@ -1,0 +1,9 @@
+{
+  "name": "release: OUTCOME_RULE_DROPPED (dropped_post_rule)",
+  "from": "../../../domains/release/v1",
+  "to": ".",
+  "note": "post rule #3 of request_approval -> approval_denied dropped from mu' (ref G9); result predicate null",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

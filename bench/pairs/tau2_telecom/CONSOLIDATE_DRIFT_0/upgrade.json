@@ -1,0 +1,32 @@
+{
+  "name": "tau2_telecom: CONSOLIDATE_DRIFT (2to1)",
+  "from": "../../../domains/tau2_telecom/v1",
+  "to": ".",
+  "note": "consolidate ['resume_line', 'enable_roaming'] -> manage_enable_resume(method) but rho routes enable_roaming to method='resume_line' (maps to resume_line, should be enable_roaming)",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "resume_line",
+      "to": {
+        "tool": "manage_enable_resume",
+        "keep": true,
+        "args": {
+          "method": "resume_line"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "enable_roaming",
+      "to": {
+        "tool": "manage_enable_resume",
+        "keep": true,
+        "args": {
+          "method": "resume_line"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

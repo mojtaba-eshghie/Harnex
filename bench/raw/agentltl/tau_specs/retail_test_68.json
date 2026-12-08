@@ -1,0 +1,9 @@
+{
+ "instance_id": "retail_test_68",
+ "benchmark": "tau-bench",
+ "generator": "genv2",
+ "constraints": [],
+ "requirements": [],
+ "unresolved_requirements": [],
+ "stated_handle_args": []
+}

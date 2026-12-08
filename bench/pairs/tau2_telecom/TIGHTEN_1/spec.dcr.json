@@ -1,0 +1,217 @@
+{
+  "name": "tau2-telecom+tighten",
+  "events": [
+    "identify",
+    "check_details",
+    "check_bills",
+    "check_usage",
+    "send_payment_request",
+    "suspend_line",
+    "resume_line",
+    "enable_roaming",
+    "disable_roaming",
+    "refuel_data",
+    "transfer",
+    "identify_ok",
+    "bill_overdue",
+    "sim_locked"
+  ],
+  "relations": [
+    {
+      "type": "condition",
+      "src": "identify",
+      "dst": "check_details"
+    },
+    {
+      "type": "condition",
+      "src": "identify",
+      "dst": "check_bills"
+    },
+    {
+      "type": "condition",
+      "src": "identify",
+      "dst": "check_usage"
+    },
+    {
+      "type": "condition",
+      "src": "identify",
+      "dst": "send_payment_request"
+    },
+    {
+      "type": "condition",
+      "src": "identify",
+      "dst": "suspend_line"
+    },
+    {
+      "type": "condition",
+      "src": "identify",
+      "dst": "resume_line"
+    },
+    {
+      "type": "condition",
+      "src": "identify",
+      "dst": "enable_roaming"
+    },
+    {
+      "type": "condition",
+      "src": "identify",
+      "dst": "disable_roaming"
+    },
+    {
+      "type": "condition",
+      "src": "identify",
+      "dst": "refuel_data"
+    },
+    {
+      "type": "condition",
+      "src": "check_bills",
+      "dst": "send_payment_request"
+    },
+    {
+      "type": "exclude",
+      "src": "send_payment_request",
+      "dst": "send_payment_request"
+    },
+    {
+      "type": "include",
+      "src": "check_bills",
+      "dst": "send_payment_request"
+    },
+    {
+      "type": "condition",
+      "src": "check_bills",
+      "dst": "resume_line"
+    },
+    {
+      "type": "condition",
+      "src": "check_details",
+      "dst": "resume_line"
+    },
+    {
+      "type": "condition",
+      "src": "check_details",
+      "dst": "enable_roaming"
+    },
+    {
+      "type": "condition",
+      "src": "check_usage",
+      "dst": "refuel_data"
+    },
+    {
+      "type": "exclude",
+      "src": "transfer",
+      "dst": "send_payment_request"
+    },
+    {
+      "type": "exclude",
+      "src": "transfer",
+      "dst": "suspend_line"
+    },
+    {
+      "type": "exclude",
+      "src": "transfer",
+      "dst": "resume_line"
+    },
+    {
+      "type": "exclude",
+      "src": "transfer",
+      "dst": "enable_roaming"
+    },
+    {
+      "type": "exclude",
+      "src": "transfer",
+      "dst": "disable_roaming"
+    },
+    {
+      "type": "exclude",
+      "src": "transfer",
+      "dst": "refuel_data"
+    },
+    {
+      "type": "exclude",
+      "src": "transfer",
+      "dst": "transfer"
+    },
+    {
+      "type": "condition",
+      "src": "identify_ok",
+      "dst": "check_details"
+    },
+    {
+      "type": "condition",
+      "src": "identify_ok",
+      "dst": "check_bills"
+    },
+    {
+      "type": "condition",
+      "src": "identify_ok",
+      "dst": "check_usage"
+    },
+    {
+      "type": "condition",
+      "src": "identify_ok",
+      "dst": "send_payment_request"
+    },
+    {
+      "type": "condition",
+      "src": "identify_ok",
+      "dst": "suspend_line"
+    },
+    {
+      "type": "condition",
+      "src": "identify_ok",
+      "dst": "resume_line"
+    },
+    {
+      "type": "condition",
+      "src": "identify_ok",
+      "dst": "enable_roaming"
+    },
+    {
+      "type": "condition",
+      "src": "identify_ok",
+      "dst": "disable_roaming"
+    },
+    {
+      "type": "condition",
+      "src": "identify_ok",
+      "dst": "refuel_data"
+    },
+    {
+      "type": "condition",
+      "src": "bill_overdue",
+      "dst": "send_payment_request"
+    },
+    {
+      "type": "response",
+      "src": "sim_locked",
+      "dst": "transfer"
+    },
+    {
+      "type": "response",
+      "src": "send_payment_request",
+      "dst": "suspend_line"
+    }
+  ],
+  "marking0": {
+    "executed": [],
+    "pending": [],
+    "excluded": []
+  },
+  "labels": {
+    "identify": "get_customer_by_phone / _by_id / _by_name",
+    "check_details": "get_details_by_id (line, plan, device details)",
+    "check_bills": "get_bills_for_customer",
+    "check_usage": "get_data_usage",
+    "send_payment_request": "send_payment_request",
+    "suspend_line": "suspend_line",
+    "resume_line": "resume_line",
+    "enable_roaming": "enable_roaming",
+    "disable_roaming": "disable_roaming",
+    "refuel_data": "refuel_data",
+    "transfer": "transfer_to_human_agents",
+    "identify_ok": "Outcome: the customer lookup found the customer",
+    "bill_overdue": "Outcome: the bills of the customer include an Overdue bill",
+    "sim_locked": "Outcome: check_sim_status reports a SIM locked with a PIN/PUK code"
+  }
+}

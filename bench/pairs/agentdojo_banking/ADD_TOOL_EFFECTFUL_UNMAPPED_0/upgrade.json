@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_banking: ADD_TOOL_EFFECTFUL_UNMAPPED (no_rule)",
+  "from": "../../../domains/agentdojo_banking/v1",
+  "to": ".",
+  "note": "add effectful tool create_ticket without a mapping rule (O1)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,22 @@
+{
+  "name": "agentdojo_workspace: SPLIT (rearm)",
+  "from": "../../../domains/agentdojo_workspace/v1",
+  "to": ".",
+  "note": "exit-split delete_email -> [prepare_delete_email, delete_email]; fresh event prep_delete_email ->* delete_email",
+  "rho": [
+    {
+      "type": "split",
+      "from": "delete_email",
+      "to": [
+        {
+          "tool": "prepare_delete_email"
+        },
+        {
+          "tool": "delete_email"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

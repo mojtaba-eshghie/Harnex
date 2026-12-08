@@ -1,0 +1,9 @@
+{
+  "name": "coding_agent: ADD_TOOL_EFFECTFUL_MAPPED (response+condition)",
+  "from": "../../../domains/coding_agent/v1",
+  "to": ".",
+  "note": "add effectful tool mcp__github__record_audit_entry -> fresh event ev_record_audit_entry with [('response', 'review_comment', 'ev_record_audit_entry'), ('condition', 'review_comment', 'ev_record_audit_entry')] (no include/exclude from fresh)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

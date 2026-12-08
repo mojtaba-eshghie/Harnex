@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_banking: T_DEADLINE_ADD_FRESH (fresh_obliges_old)",
+  "from": "../../../domains/agentdojo_banking/v1t",
+  "to": ".",
+  "note": "add effectful tool export_report -> fresh event ev_export_report with ev_export_report *->3 update_scheduled",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

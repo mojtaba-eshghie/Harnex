@@ -1,0 +1,88 @@
+{
+  "operator": "T_DELAY_DECREASE",
+  "variant": "to0",
+  "description": "verify_guest ->*1 cancel -> verify_guest ->* cancel",
+  "expected_class": "relaxation",
+  "oracle_class": "relaxation",
+  "engine_class": "relaxation",
+  "engine_reason": "G' is strictly more permissive (requires explicit approval)",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "verify_guest",
+      "check_time",
+      "cancel"
+    ],
+    "projected": [
+      "verify_guest",
+      "check_time",
+      "cancel"
+    ],
+    "reason": "'cancel' (-> 'cancel') enabled in G' but not in G: {'event': 'cancel', 'excluded': False, 'missing_conditions': [], 'blocking_milestones': [], 'delayed_conditions': [{'event': 'verify_guest', 'delay': 1, 'elapsed': 0}]}",
+    "oracle_trace": [
+      "verify_guest",
+      "check_time",
+      "cancel"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": true,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": true,
+    "complete": true,
+    "words_checked": 85,
+    "live": true,
+    "seconds": 2.2057
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "relations among old events changed (added [('condition', 'verify_guest', 'cancel', 0)], removed [('condition', 'verify_guest', 'cancel', 1)])"
+  },
+  "stats": {
+    "events_old": 15,
+    "events_new": 15,
+    "relations_old": 30,
+    "relations_new": 30,
+    "reach_old": 6380,
+    "reach_new": 3220,
+    "product_size": 37,
+    "relax_product_size": 6380,
+    "rules_old": 27,
+    "rules_new": 27,
+    "rho_rules": 0,
+    "seconds_total": 0.22136899997713044
+  },
+  "cli_seconds": 0.343,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "process_guest_checkin.identification: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 72,
+    "O2_witness_confirmed": null,
+    "O2_checked": 126,
+    "O2_found": null
+  },
+  "timed": true,
+  "anchor": "v1t"
+}

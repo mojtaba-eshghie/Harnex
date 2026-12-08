@@ -1,0 +1,69 @@
+{
+  "operator": "ADD_SUBAGENT",
+  "variant": "ok",
+  "description": "new sub-agent helper_v2 delegated ['update_reservation_passengers', 'transfer_to_human_agents']; principal rules map to the same events",
+  "expected_class": "conformant",
+  "oracle_class": "conformant",
+  "engine_class": "conformant_sampled",
+  "engine_reason": "O1-O4 hold, but O1/O2 sampled argument domains (not exhaustive)",
+  "label": "preserving",
+  "expectation_met": true,
+  "witness_trace": null,
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 5295,
+    "live": true,
+    "seconds": 0.093
+  },
+  "structural_fast_path": {
+    "applies": true,
+    "reason": "G' is a structural extension of G"
+  },
+  "stats": {
+    "events_old": 13,
+    "events_new": 13,
+    "relations_old": 32,
+    "relations_new": 32,
+    "reach_old": 636,
+    "reach_new": 636,
+    "product_size": 636,
+    "relax_product_size": null,
+    "rules_old": 18,
+    "rules_new": 20,
+    "rho_rules": 0,
+    "seconds_total": 0.16435819998150691
+  },
+  "cli_seconds": 0.287,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "book_reservation.passengers: infinite domain observed by predicates; sampled",
+    "book_reservation.payment_methods: infinite domain observed by predicates; sampled",
+    "book_reservation: 3456 combinations > 2048; random sample"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 200,
+    "O2_witness_confirmed": null,
+    "O2_checked": 233,
+    "O2_found": null
+  }
+}

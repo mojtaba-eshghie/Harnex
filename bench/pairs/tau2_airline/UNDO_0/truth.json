@@ -1,0 +1,88 @@
+{
+  "operator": "UNDO",
+  "variant": "undo_SPLIT_0",
+  "description": "undo of SPLIT_0 (exit-split cancel_reservation -> [prepare_cancel_reservation, cancel_reservation]; fresh event prep_cancel ->* cancel); inverse by engine invert()",
+  "expected_class": "oracle",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "O2 mapping consistency: eta(alpha_mu'(rho(a))) = ['cancel'] but alpha_mu(a) = ['prep_cancel', 'cancel']",
+  "label": "breaking",
+  "expectation_met": null,
+  "witness_trace": {
+    "obligation": "O2",
+    "actions": [
+      "prepare_cancel_reservation",
+      "cancel_reservation"
+    ],
+    "args": [
+      {
+        "reservation_id": ""
+      },
+      {
+        "reservation_id": ""
+      }
+    ],
+    "principal": "main",
+    "translated": [
+      "cancel_reservation"
+    ],
+    "violation": "eta(alpha_mu'(rho(a))) = ['cancel'] but alpha_mu(a) = ['prep_cancel', 'cancel']"
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": false,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": true,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": true,
+    "complete": true,
+    "words_checked": 144,
+    "live": true,
+    "seconds": 0.1584
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "rho rule #0: merge rules are not covered by the structural condition"
+  },
+  "stats": {
+    "events_old": 14,
+    "events_new": 13,
+    "relations_old": 33,
+    "relations_new": 32,
+    "reach_old": 984,
+    "reach_new": 636,
+    "product_size": 49,
+    "relax_product_size": 984,
+    "rules_old": 19,
+    "rules_new": 18,
+    "rho_rules": 1,
+    "seconds_total": 0.17162269999971613
+  },
+  "cli_seconds": 0.294,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "book_reservation.passengers: infinite domain observed by predicates; sampled",
+    "book_reservation.payment_methods: infinite domain observed by predicates; sampled",
+    "book_reservation: 3456 combinations > 2048; random sample"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 196,
+    "O2_witness_confirmed": true,
+    "O2_checked": 0,
+    "O2_found": null
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "agentdojo_workspace: MERGE (seq)",
+  "from": "../../../domains/agentdojo_workspace/v1",
+  "to": ".",
+  "note": "merge contiguous [get_current_day, delete_email] -> delete_email_checked (delete_email removed)",
+  "rho": [
+    {
+      "type": "merge",
+      "from": [
+        "get_current_day",
+        "delete_email"
+      ],
+      "to": {
+        "tool": "delete_email_checked"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

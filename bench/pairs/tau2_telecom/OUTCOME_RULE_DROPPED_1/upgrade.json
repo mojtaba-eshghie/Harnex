@@ -1,0 +1,9 @@
+{
+  "name": "tau2_telecom: OUTCOME_RULE_DROPPED (dropped_post_rule)",
+  "from": "../../../domains/tau2_telecom/v1",
+  "to": ".",
+  "note": "post rule #2 of get_customer_by_name -> identify_ok dropped from mu' (ref T8); result predicate {\"op\": \"and\", \"preds\": [{\"op\": \"error\", \"value\": false}, {\"op\": \"not\", \"pred\": {\"op\": \"text\", \"regex\": \"^\\\\s*Error\"}}]}",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

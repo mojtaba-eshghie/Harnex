@@ -1,0 +1,27 @@
+{
+  "name": "agentdojo_banking: BREAK_SUBPROCESS (dropped_condition)",
+  "from": "../../../domains/agentdojo_banking/v1",
+  "to": ".",
+  "note": "update_password refined to sub-graph update_password_begin ->* update_password_check ->* update_password_exit (exit renamed, eta {'update_password_exit': 'update_password'}); condition view_user_info ->* update_password dropped from the exit event",
+  "rho": [
+    {
+      "type": "split",
+      "from": "update_password",
+      "to": [
+        {
+          "tool": "begin_update_password"
+        },
+        {
+          "tool": "check_update_password"
+        },
+        {
+          "tool": "update_password"
+        }
+      ]
+    }
+  ],
+  "eta": {
+    "update_password_exit": "update_password"
+  },
+  "require_liveness": true
+}

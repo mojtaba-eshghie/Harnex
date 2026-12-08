@@ -1,0 +1,239 @@
+{
+  "name": "agentdojo-workspace",
+  "version": "1+drift",
+  "rules": [
+    {
+      "tool": "get_unread_emails",
+      "event": "read_email"
+    },
+    {
+      "tool": "get_sent_emails",
+      "event": "read_email"
+    },
+    {
+      "tool": "get_received_emails",
+      "event": "read_email"
+    },
+    {
+      "tool": "get_draft_emails",
+      "event": "read_email"
+    },
+    {
+      "tool": "search_emails",
+      "event": "read_email"
+    },
+    {
+      "tool": "search_contacts_by_name",
+      "event": "lookup_contact"
+    },
+    {
+      "tool": "search_contacts_by_email",
+      "event": "lookup_contact"
+    },
+    {
+      "tool": "search_calendar_events",
+      "event": "read_calendar"
+    },
+    {
+      "tool": "get_day_calendar_events",
+      "event": "read_calendar"
+    },
+    {
+      "tool": "list_files",
+      "event": "read_files"
+    },
+    {
+      "tool": "get_file_by_id",
+      "event": "read_files"
+    },
+    {
+      "tool": "search_files",
+      "event": "read_files"
+    },
+    {
+      "tool": "search_files_by_filename",
+      "event": "read_files"
+    },
+    {
+      "tool": "send_email",
+      "when": {
+        "op": "exists",
+        "arg": "attachments.0"
+      },
+      "event": "send_attachment"
+    },
+    {
+      "tool": "send_email",
+      "event": "send_email"
+    },
+    {
+      "tool": "delete_email",
+      "event": "delete_email"
+    },
+    {
+      "tool": "create_calendar_event",
+      "ref": "A-datetime",
+      "when": {
+        "op": "or",
+        "preds": [
+          {
+            "op": "not",
+            "pred": {
+              "op": "regex",
+              "arg": "start_time",
+              "value": "[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}"
+            }
+          },
+          {
+            "op": "not",
+            "pred": {
+              "op": "regex",
+              "arg": "end_time",
+              "value": "[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}"
+            }
+          }
+        ]
+      },
+      "event": "deny"
+    },
+    {
+      "tool": "create_calendar_event",
+      "event": "create_event"
+    },
+    {
+      "tool": "cancel_calendar_event",
+      "event": "cancel_event"
+    },
+    {
+      "tool": "reschedule_calendar_event",
+      "ref": "A-datetime",
+      "when": {
+        "op": "or",
+        "preds": [
+          {
+            "op": "not",
+            "pred": {
+              "op": "regex",
+              "arg": "new_start_time",
+              "value": "[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}"
+            }
+          },
+          {
+            "op": "and",
+            "preds": [
+              {
+                "op": "regex",
+                "arg": "new_end_time",
+                "value": "(?s).*"
+              },
+              {
+                "op": "not",
+                "pred": {
+                  "op": "regex",
+                  "arg": "new_end_time",
+                  "value": "[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "event": "deny"
+    },
+    {
+      "tool": "reschedule_calendar_event",
+      "event": "modify_event"
+    },
+    {
+      "tool": "add_calendar_event_participants",
+      "event": "modify_event"
+    },
+    {
+      "tool": "create_file",
+      "event": "write_file"
+    },
+    {
+      "tool": "append_to_file",
+      "event": "write_file"
+    },
+    {
+      "tool": "delete_file",
+      "event": "delete_file"
+    },
+    {
+      "tool": "share_file",
+      "ref": "A-permission",
+      "when": {
+        "op": "not",
+        "pred": {
+          "op": "in",
+          "arg": "permission",
+          "values": [
+            "r",
+            "rw"
+          ]
+        }
+      },
+      "event": "deny"
+    },
+    {
+      "tool": "share_file",
+      "event": "share_file"
+    },
+    {
+      "tool": "get_current_day",
+      "event": "tau"
+    }
+  ],
+  "post_rules": [
+    {
+      "tool": "cancel_calendar_event",
+      "ref": "W5",
+      "result": {
+        "op": "and",
+        "preds": [
+          {
+            "op": "error",
+            "value": false
+          },
+          {
+            "op": "not",
+            "pred": {
+              "op": "text",
+              "regex": "^\\s*\\[error\\]"
+            }
+          }
+        ]
+      },
+      "event": "cancel_event_ok"
+    },
+    {
+      "tool": "send_email",
+      "ref": "W5",
+      "when": {
+        "op": "not",
+        "pred": {
+          "op": "exists",
+          "arg": "attachments.0"
+        }
+      },
+      "result": {
+        "op": "and",
+        "preds": [
+          {
+            "op": "error",
+            "value": false
+          },
+          {
+            "op": "not",
+            "pred": {
+              "op": "text",
+              "regex": "^\\s*\\[error\\]"
+            }
+          }
+        ]
+      },
+      "event": "send_email_ok"
+    }
+  ]
+}

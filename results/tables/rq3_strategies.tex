@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering
+\caption{RQ3: migration of in-flight sessions in two populations. Unit: cuts (prefix positions $k=1..|w|$ of sampled v1-accepted sessions, $\leq$300 per domain, per upgrade pair). Violations admitted: cuts with at least one admitted continuation (own suffix up to its first denial, or the random 5-step continuation) whose trace is outside $R(G')$/$L(G')$ or whose $\eta$-projection is outside $R(G)$/$L(G)$. Obligations lost and spurious blocks: cuts, relative to $\delta(M_0',u)$; undefined when $u$ does not replay (column No reference). Silent migration: cuts migrated although the history does not replay. Deadlock introduced: migrated marking with no reachable accepting marking. (A): 217 pairs, 65100 pair-sessions, 355063 cuts; (B): 195 pairs, 58500 pair-sessions, 319179 cuts.}
+\label{tab:rq3}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Strategy & Migrated & Viol. admitted & Oblig. lost & Spur. blocks & No reference & Silent migr. & Deadlock intr. & Refusal rate (refused/cuts) \\
+\midrule
+\multicolumn{9}{l}{\emph{(A) conformant upgrades: 217 pairs, 65100 pair-sessions, 355063 cuts}} \\
+S0 reset & 355063 & 16638 & 24398 & 277997 & 5967 & 5967 & 0 & 0.000 (0/355063) \\
+S1 copy-by-name & 355063 & 12480 & 9034 & 5181 & 5967 & 5967 & 0 & 0.000 (0/355063) \\
+S3 unchecked replay & 355063 & 4247 & 0 & 0 & 5967 & 5967 & 0 & 0.000 (0/355063) \\
+S4 refuse unless identical & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1.000 (355063/355063) \\
+S2 checked replay (ours) & 349096 & 0 & 0 & 0 & 0 & 0 & 0 & 0.017 (5967/355063) \\
+\midrule
+\multicolumn{9}{l}{\emph{(B) rejected upgrades (diagnostic): 195 pairs, 58500 pair-sessions, 319179 cuts}} \\
+S0 reset & 319179 & 18837 & 13334 & 240956 & 11251 & 11251 & 0 & 0.000 (0/319179) \\
+S1 copy-by-name & 319179 & 19056 & 68 & 4837 & 11251 & 11251 & 0 & 0.000 (0/319179) \\
+S3 unchecked replay & 319179 & 13312 & 0 & 0 & 11251 & 11251 & 0 & 0.000 (0/319179) \\
+S4 refuse unless identical & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1.000 (319179/319179) \\
+S2 checked replay (ours) & 307928 & 6546 & 0 & 0 & 0 & 0 & 0 & 0.035 (11251/319179) \\
+\bottomrule
+\end{tabular}
+\end{table*}

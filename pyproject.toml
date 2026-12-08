@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "harnex"
+version = "0.1.0"
+description = "Harnex: verifiable harness upgrades and session migration for LLM agents"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest"]
+experiments = ["numpy", "pandas", "matplotlib", "networkx", "pyyaml", "tabulate"]
+live = ["mcp>=2"]
+
+[project.scripts]
+harnex = "anchor.cli:main"
+anchor = "anchor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+anchor = ["hooks/*.json"]

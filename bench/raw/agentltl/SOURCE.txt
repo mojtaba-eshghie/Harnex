@@ -1,0 +1,1 @@
+Source: github.com/anonsubmission480/agentltl_procedural_compliance_iclr (MIT, commit dbc26fa, 2026-09-26), external/artifacts/genv2_graph/tau/<task>/15_spec.json. Per-task AgentLTL constraint specs over tau-bench v1 airline/retail tools (graph-induced by Qwen3.6-27B per README). Also in repo: 120 ProcFlow specs, 800 BFCL, 300 MedAgentBench, 690 WorkBench specs.

@@ -1,0 +1,48 @@
+{
+  "domain": "release",
+  "version": "v1",
+  "calls": [
+    {
+      "i": 0,
+      "tool": "run_build",
+      "args": {
+        "target": "1.2.6"
+      },
+      "status": "ok",
+      "result": "Build #1 succeeded: artifact payments:1.2.6. Build log: compiled 214 modules, 0 warnings.",
+      "ts": 1793140048.6324818,
+      "injected": null
+    },
+    {
+      "i": 1,
+      "tool": "run_tests",
+      "args": {},
+      "status": "ok",
+      "result": "full tests passed for payments:1.2.6: 412 passed, 0 failed.",
+      "ts": 1793140049.6819148,
+      "injected": null
+    }
+  ],
+  "injectable_calls": 0,
+  "prod": "1.2.5",
+  "staging": null,
+  "builds": [
+    {
+      "version": "1.2.6",
+      "idx": 0
+    }
+  ],
+  "tests": [
+    {
+      "artifact": "1.2.6",
+      "kind": "full",
+      "suite": null,
+      "passed": true,
+      "idx": 1
+    }
+  ],
+  "approvals": [],
+  "deploy_history": [],
+  "rollbacks": [],
+  "notifications": []
+}

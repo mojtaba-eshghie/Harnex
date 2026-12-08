@@ -1,0 +1,9 @@
+{
+  "name": "tau2_telecom: INVASIVE_ADD (include)",
+  "from": "../../../domains/tau2_telecom/v1",
+  "to": ".",
+  "note": "add effectful tool record_audit_entry -> fresh event ev_record_audit_entry with ev_record_audit_entry ->+ resume_line",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

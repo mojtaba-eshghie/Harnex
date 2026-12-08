@@ -1,0 +1,69 @@
+{
+  "name": "release-outcomes-v2",
+  "version": "2",
+  "rules": [
+    {
+      "tool": "run_build",
+      "event": "build"
+    },
+    {
+      "tool": "unit_tests",
+      "event": "unit"
+    },
+    {
+      "tool": "integration_tests",
+      "event": "integ"
+    },
+    {
+      "tool": "request_approval",
+      "event": "approve"
+    },
+    {
+      "tool": "release",
+      "when": {
+        "op": "in",
+        "arg": "env",
+        "values": [
+          "staging",
+          "prod"
+        ]
+      },
+      "event": "deploy"
+    },
+    {
+      "tool": "rollback_service",
+      "event": "rollback"
+    },
+    {
+      "tool": "send_notification",
+      "event": "notify"
+    },
+    {
+      "tool": "read_logs",
+      "event": "tau"
+    }
+  ],
+  "post_rules": [
+    {
+      "tool": "integration_tests",
+      "result": {
+        "op": "or",
+        "preds": [
+          {
+            "op": "error"
+          },
+          {
+            "op": "gt",
+            "path": "failed",
+            "value": 0
+          }
+        ]
+      },
+      "event": "tests_failed"
+    },
+    {
+      "tool": "integration_tests",
+      "event": "tests_passed"
+    }
+  ]
+}

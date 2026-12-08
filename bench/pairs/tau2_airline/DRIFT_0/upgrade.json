@@ -1,0 +1,9 @@
+{
+  "name": "tau2_airline: DRIFT (dropped_rule)",
+  "from": "../../../domains/tau2_airline/v1",
+  "to": ".",
+  "note": "mapping rule(s) of book_reservation dropped",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,543 @@
+{
+ "case": "coding_agent/BREAK_SUBPROCESS_0",
+ "result": {
+  "per_tool": {
+   "Bash": false,
+   "Edit": true,
+   "Glob": true,
+   "Grep": true,
+   "Read": true,
+   "Write": true,
+   "mcp__github__begin_merge_pull_request": "new_tool",
+   "mcp__github__check_merge_pull_request": "new_tool",
+   "mcp__github__create_and_submit_pull_request_review": true,
+   "mcp__github__create_branch": true,
+   "mcp__github__create_issue": true,
+   "mcp__github__create_or_update_file": true,
+   "mcp__github__create_pull_request": true,
+   "mcp__github__get_file_contents": true,
+   "mcp__github__get_issue": true,
+   "mcp__github__get_issue_comments": true,
+   "mcp__github__get_pull_request": true,
+   "mcp__github__get_pull_request_reviews": true,
+   "mcp__github__get_pull_request_status": true,
+   "mcp__github__list_issues": true,
+   "mcp__github__list_pull_requests": true,
+   "mcp__github__merge_pull_request": true,
+   "mcp__github__push_files": true,
+   "mcp__github__update_issue": true
+  },
+  "seconds": 0.1269497000030242,
+  "subset": false
+ },
+ "stats_v1": {},
+ "stats_v2": {},
+ "v1": {
+  "Bash": [
+   [
+    100,
+    0,
+    {
+     "command": {
+      "anyOf": [
+       {
+        "pattern": "\\A(?:[\\s\\S]*\\b(pytest|python -m pytest|py -3\\.11 -m pytest)\\b[\\s\\S]*)\\Z",
+        "type": "string"
+       },
+       {
+        "allOf": [
+         {
+          "pattern": "\\A(?:\\s*git\\s+push\\b[\\s\\S]*)\\Z",
+          "type": "string"
+         },
+         {
+          "not": {
+           "pattern": "\\A(?:\\s*git\\s+push\\b[\\s\\S]*(\\s|:)(main|master)(\\s[\\s\\S]*)?)\\Z",
+           "type": "string"
+          },
+          "type": "string"
+         }
+        ]
+       },
+       {
+        "allOf": [
+         {
+          "pattern": "\\A(?:\\s*git\\s+(checkout\\s+-b|switch\\s+-c|branch)\\s+\\S[\\s\\S]*)\\Z",
+          "type": "string"
+         },
+         {
+          "not": {
+           "pattern": "\\A(?:\\s*git\\s+push\\b[\\s\\S]*(\\s|:)(main|master)(\\s[\\s\\S]*)?)\\Z",
+           "type": "string"
+          },
+          "type": "string"
+         }
+        ]
+       },
+       {
+        "not": {
+         "pattern": "\\A(?:\\s*git\\s+push\\b[\\s\\S]*(\\s|:)(main|master)(\\s[\\s\\S]*)?)\\Z",
+         "type": "string"
+        },
+        "type": "string"
+       }
+      ]
+     }
+    },
+    0
+   ]
+  ],
+  "Edit": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "Glob": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "Grep": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "Read": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "Write": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__github__create_and_submit_pull_request_review": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__github__create_branch": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__github__create_issue": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__github__create_or_update_file": [
+   [
+    100,
+    0,
+    {
+     "branch": {
+      "not": {
+       "enum": [
+        "main",
+        "master"
+       ],
+       "type": "string"
+      },
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "mcp__github__create_pull_request": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__github__get_file_contents": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__github__get_issue": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__github__get_issue_comments": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__github__get_pull_request": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__github__get_pull_request_reviews": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__github__get_pull_request_status": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__github__list_issues": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__github__list_pull_requests": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__github__merge_pull_request": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__github__push_files": [
+   [
+    100,
+    0,
+    {
+     "branch": {
+      "not": {
+       "enum": [
+        "main",
+        "master"
+       ],
+       "type": "string"
+      },
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "mcp__github__update_issue": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ]
+ },
+ "v2": {
+  "Bash": [
+   [
+    100,
+    0,
+    {
+     "command": {
+      "anyOf": [
+       {
+        "pattern": "\\A(?:[\\s\\S]*\\b(pytest|python -m pytest|py -3\\.11 -m pytest)\\b[\\s\\S]*)\\Z",
+        "type": "string"
+       },
+       {
+        "allOf": [
+         {
+          "pattern": "\\A(?:\\s*git\\s+push\\b[\\s\\S]*)\\Z",
+          "type": "string"
+         },
+         {
+          "not": {
+           "pattern": "\\A(?:\\s*git\\s+push\\b[\\s\\S]*(\\s|:)(main|master)(\\s[\\s\\S]*)?)\\Z",
+           "type": "string"
+          },
+          "type": "string"
+         }
+        ]
+       },
+       {
+        "allOf": [
+         {
+          "pattern": "\\A(?:\\s*git\\s+(checkout\\s+-b|switch\\s+-c|branch)\\s+\\S[\\s\\S]*)\\Z",
+          "type": "string"
+         },
+         {
+          "not": {
+           "pattern": "\\A(?:\\s*git\\s+push\\b[\\s\\S]*(\\s|:)(main|master)(\\s[\\s\\S]*)?)\\Z",
+           "type": "string"
+          },
+          "type": "string"
+         }
+        ]
+       },
+       {
+        "not": {
+         "pattern": "\\A(?:\\s*git\\s+push\\b[\\s\\S]*(\\s|:)(main|master)(\\s[\\s\\S]*)?)\\Z",
+         "type": "string"
+        },
+        "type": "string"
+       }
+      ]
+     }
+    },
+    0
+   ]
+  ],
+  "Edit": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "Glob": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "Grep": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "Read": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "Write": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__github__begin_merge_pull_request": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__github__check_merge_pull_request": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__github__create_and_submit_pull_request_review": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__github__create_branch": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__github__create_issue": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__github__create_or_update_file": [
+   [
+    100,
+    0,
+    {
+     "branch": {
+      "not": {
+       "enum": [
+        "main",
+        "master"
+       ],
+       "type": "string"
+      },
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "mcp__github__create_pull_request": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__github__get_file_contents": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__github__get_issue": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__github__get_issue_comments": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__github__get_pull_request": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__github__get_pull_request_reviews": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__github__get_pull_request_status": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__github__list_issues": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__github__list_pull_requests": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__github__merge_pull_request": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__github__push_files": [
+   [
+    100,
+    0,
+    {
+     "branch": {
+      "not": {
+       "enum": [
+        "main",
+        "master"
+       ],
+       "type": "string"
+      },
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "mcp__github__update_issue": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ]
+ }
+}

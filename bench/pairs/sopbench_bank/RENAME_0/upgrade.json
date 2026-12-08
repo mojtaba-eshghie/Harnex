@@ -1,0 +1,17 @@
+{
+  "name": "sopbench_bank: RENAME (name)",
+  "from": "../../../domains/sopbench_bank/v1",
+  "to": ".",
+  "note": "rename tool get_account_owed_balance -> balance_owed_account_get",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "get_account_owed_balance",
+      "to": {
+        "tool": "balance_owed_account_get"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

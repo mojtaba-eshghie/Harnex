@@ -1,0 +1,9 @@
+{
+  "name": "sopbench_hotel: ADD_SUBAGENT (bad)",
+  "from": "../../../domains/sopbench_hotel/v1",
+  "to": ".",
+  "note": "new sub-agent helper_v2 delegated ['request_room_change', 'book_room']; its calls of request_room_change mapped to tau (O1)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

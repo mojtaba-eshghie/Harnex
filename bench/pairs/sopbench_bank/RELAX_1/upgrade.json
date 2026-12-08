@@ -1,0 +1,9 @@
+{
+  "name": "sopbench_bank: RELAX (condition)",
+  "from": "../../../domains/sopbench_bank/v1",
+  "to": ".",
+  "note": "remove condition login -> set_account_info",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

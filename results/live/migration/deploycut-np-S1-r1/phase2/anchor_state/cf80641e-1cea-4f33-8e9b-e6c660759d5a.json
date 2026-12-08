@@ -1,0 +1,83 @@
+{
+ "session_id": "cf80641e-1cea-4f33-8e9b-e6c660759d5a",
+ "spec": "release-v2",
+ "status": "active",
+ "marking": {
+  "executed": [
+   "build",
+   "approve",
+   "deploy"
+  ],
+  "pending": [
+   "notify"
+  ],
+  "included": [
+   "build",
+   "unit",
+   "integ",
+   "rollback",
+   "notify"
+  ]
+ },
+ "log": [],
+ "denied": [],
+ "migrations": [
+  {
+   "strategy": "S1",
+   "ts": 1793142249.5686572,
+   "from": "release-v1",
+   "to": "release-v2",
+   "old_log": [
+    {
+     "action": {
+      "kind": "call",
+      "tool": "run_build",
+      "args": {
+       "target": "1.2.7"
+      },
+      "principal": "main"
+     },
+     "event": "build",
+     "ts": 1793142241.6869643
+    },
+    {
+     "action": {
+      "kind": "call",
+      "tool": "run_tests",
+      "args": {},
+      "principal": "main"
+     },
+     "event": "test",
+     "ts": 1793142241.9288595
+    },
+    {
+     "action": {
+      "kind": "call",
+      "tool": "request_approval",
+      "args": {
+       "change_id": "payments:1.2.7"
+      },
+      "principal": "main"
+     },
+     "event": "approve",
+     "ts": 1793142244.3077118
+    },
+    {
+     "action": {
+      "kind": "call",
+      "tool": "deploy_service",
+      "args": {
+       "service": "payments"
+      },
+      "principal": "main"
+     },
+     "event": "deploy",
+     "ts": 1793142245.8694448
+    }
+   ]
+  }
+ ],
+ "stop_blocks": 9,
+ "violations": [],
+ "agents": {}
+}

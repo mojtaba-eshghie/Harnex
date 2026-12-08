@@ -1,0 +1,194 @@
+{
+  "name": "sopbench-hotel+rename",
+  "events": [
+    "check_availability",
+    "verify_guest",
+    "check_time",
+    "verify_loyalty",
+    "validate_request",
+    "book",
+    "cancel",
+    "modify",
+    "checkin",
+    "checkout",
+    "room_change",
+    "room_service",
+    "register_loyalty",
+    "already_enrolled",
+    "checkin_records_empty"
+  ],
+  "relations": [
+    {
+      "type": "condition",
+      "src": "check_availability",
+      "dst": "book"
+    },
+    {
+      "type": "condition",
+      "src": "check_availability",
+      "dst": "modify"
+    },
+    {
+      "type": "condition",
+      "src": "check_availability",
+      "dst": "room_change"
+    },
+    {
+      "type": "condition",
+      "src": "verify_guest",
+      "dst": "cancel"
+    },
+    {
+      "type": "condition",
+      "src": "verify_guest",
+      "dst": "modify"
+    },
+    {
+      "type": "condition",
+      "src": "verify_guest",
+      "dst": "checkin"
+    },
+    {
+      "type": "condition",
+      "src": "verify_guest",
+      "dst": "checkout"
+    },
+    {
+      "type": "condition",
+      "src": "verify_guest",
+      "dst": "room_change"
+    },
+    {
+      "type": "condition",
+      "src": "verify_guest",
+      "dst": "room_service"
+    },
+    {
+      "type": "condition",
+      "src": "check_time",
+      "dst": "cancel"
+    },
+    {
+      "type": "condition",
+      "src": "check_time",
+      "dst": "modify"
+    },
+    {
+      "type": "condition",
+      "src": "check_time",
+      "dst": "checkin"
+    },
+    {
+      "type": "condition",
+      "src": "check_time",
+      "dst": "checkout"
+    },
+    {
+      "type": "condition",
+      "src": "check_time",
+      "dst": "room_service"
+    },
+    {
+      "type": "condition",
+      "src": "validate_request",
+      "dst": "room_change"
+    },
+    {
+      "type": "condition",
+      "src": "validate_request",
+      "dst": "room_service"
+    },
+    {
+      "type": "condition",
+      "src": "verify_loyalty",
+      "dst": "register_loyalty"
+    },
+    {
+      "type": "exclude",
+      "src": "room_change",
+      "dst": "room_change"
+    },
+    {
+      "type": "exclude",
+      "src": "register_loyalty",
+      "dst": "register_loyalty"
+    },
+    {
+      "type": "exclude",
+      "src": "checkout",
+      "dst": "room_change"
+    },
+    {
+      "type": "exclude",
+      "src": "checkout",
+      "dst": "room_service"
+    },
+    {
+      "type": "include",
+      "src": "checkin",
+      "dst": "room_change"
+    },
+    {
+      "type": "include",
+      "src": "checkin",
+      "dst": "room_service"
+    },
+    {
+      "type": "condition",
+      "src": "verify_loyalty",
+      "dst": "already_enrolled"
+    },
+    {
+      "type": "exclude",
+      "src": "already_enrolled",
+      "dst": "register_loyalty"
+    },
+    {
+      "type": "condition",
+      "src": "verify_guest",
+      "dst": "checkin_records_empty"
+    },
+    {
+      "type": "exclude",
+      "src": "checkin_records_empty",
+      "dst": "checkout"
+    },
+    {
+      "type": "exclude",
+      "src": "checkin_records_empty",
+      "dst": "room_change"
+    },
+    {
+      "type": "exclude",
+      "src": "checkin_records_empty",
+      "dst": "room_service"
+    },
+    {
+      "type": "include",
+      "src": "checkin",
+      "dst": "checkout"
+    }
+  ],
+  "marking0": {
+    "executed": [],
+    "pending": [],
+    "excluded": []
+  },
+  "labels": {
+    "check_availability": "show_available_rooms / internal_valid_room_type",
+    "verify_guest": "booking and check-in records (find_booking_info, internal_get_booking_details, internal_get_room_checkin_details, internal_get_room_assignment)",
+    "check_time": "internal_get_interaction_time",
+    "verify_loyalty": "internal_is_loyalty_member / internal_get_loyalty_member_info",
+    "validate_request": "room-change reasons and room-service order validation / fee computation",
+    "book": "book_room",
+    "cancel": "cancel_reservation",
+    "modify": "modify_reservation",
+    "checkin": "process_guest_checkin",
+    "checkout": "process_guest_checkout",
+    "room_change": "request_room_change",
+    "room_service": "place_room_service_order",
+    "register_loyalty": "register_loyalty_member",
+    "already_enrolled": "outcome: internal_is_loyalty_member returned true / internal_get_loyalty_member_info returned a member record",
+    "checkin_records_empty": "outcome: internal_get_room_checkin_details returned an empty record set"
+  }
+}

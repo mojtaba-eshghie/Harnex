@@ -1,0 +1,94 @@
+{
+  "name": "release-v3",
+  "events": [
+    "build",
+    "unit",
+    "integ",
+    "approve",
+    "deploy",
+    "rollback",
+    "notify",
+    "verify"
+  ],
+  "relations": [
+    {
+      "type": "condition",
+      "src": "build",
+      "dst": "unit"
+    },
+    {
+      "type": "condition",
+      "src": "unit",
+      "dst": "integ"
+    },
+    {
+      "type": "condition",
+      "src": "integ",
+      "dst": "deploy"
+    },
+    {
+      "type": "condition",
+      "src": "approve",
+      "dst": "deploy"
+    },
+    {
+      "type": "response",
+      "src": "deploy",
+      "dst": "notify"
+    },
+    {
+      "type": "exclude",
+      "src": "deploy",
+      "dst": "approve"
+    },
+    {
+      "type": "include",
+      "src": "deploy",
+      "dst": "rollback"
+    },
+    {
+      "type": "include",
+      "src": "rollback",
+      "dst": "approve"
+    },
+    {
+      "type": "include",
+      "src": "approve",
+      "dst": "deploy"
+    },
+    {
+      "type": "exclude",
+      "src": "deploy",
+      "dst": "deploy"
+    },
+    {
+      "type": "response",
+      "src": "deploy",
+      "dst": "verify"
+    }
+  ],
+  "marking0": {
+    "executed": [],
+    "pending": [],
+    "excluded": [
+      "rollback",
+      "deploy"
+    ]
+  },
+  "labels": {
+    "build": "Build",
+    "unit": "Unit tests",
+    "integ": "Integration tests",
+    "approve": "Approve release",
+    "deploy": "Deploy",
+    "rollback": "Roll back",
+    "notify": "Notify stakeholders",
+    "verify": "Post-deployment check"
+  },
+  "roles": {
+    "approve": [
+      "main",
+      "reviewer"
+    ]
+  }
+}

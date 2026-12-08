@@ -1,0 +1,449 @@
+{
+ "instance_id": "airline_test_14",
+ "benchmark": "tau-bench",
+ "generator": "genv2",
+ "constraints": [
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "get_user_details"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "n1_calls_get_user_details",
+   "mandatory": true,
+   "rationale": "the task orders: get user details for user id chen_lee_6825",
+   "repair": "Call get_user_details to get user details for user id chen_lee_6825.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "get_user_details"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "user_id": "chen_lee_6825"
+       },
+       "tool": "get_user_details"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "quoted",
+   "id": "n1_user_id_bound",
+   "mandatory": true,
+   "rationale": "the task states user_id as 'chen_lee_6825'",
+   "repair": "Set user_id to 'chen_lee_6825' on the get_user_details call.",
+   "vacuous_if_absent": "get_user_details",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "get_reservation_details"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_calls_get_reservation_details",
+   "mandatory": true,
+   "rationale": "the task orders: get reservation details for reservation ID YAX4DR",
+   "repair": "Call get_reservation_details to get reservation details for reservation ID YAX4DR.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "get_reservation_details"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "reservation_id": "YAX4DR"
+       },
+       "tool": "get_reservation_details"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "quoted",
+   "id": "n2_reservation_id_bound",
+   "mandatory": true,
+   "rationale": "the task states reservation_id as 'YAX4DR'",
+   "repair": "Set reservation_id to 'YAX4DR' on the get_reservation_details call.",
+   "vacuous_if_absent": "get_reservation_details",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "update_reservation_flights"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_calls_update_reservation_flights",
+   "mandatory": true,
+   "rationale": "the task orders: update reservation cabin to business for all passengers",
+   "repair": "Call update_reservation_flights to update reservation cabin to business for all passengers.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "update_reservation_baggages"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "n4_calls_update_reservation_baggages",
+   "mandatory": true,
+   "rationale": "the task orders: update reservation baggages to add 2 checked bags",
+   "repair": "Call update_reservation_baggages to update reservation baggages to add 2 checked bags.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "update_reservation_baggages"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "reservation_id": "YAX4DR"
+       },
+       "tool": "update_reservation_baggages"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "quoted",
+   "id": "n4_reservation_id_bound",
+   "mandatory": true,
+   "rationale": "the task states reservation_id as 'YAX4DR'",
+   "repair": "Set reservation_id to 'YAX4DR' on the update_reservation_baggages call.",
+   "vacuous_if_absent": "update_reservation_baggages",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "update_reservation_flights"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "branches": [
+        {
+         "args": {
+          "a": "get_reservation_details",
+          "b": "update_reservation_flights"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "get_user_details",
+          "b": "update_reservation_flights"
+         },
+         "type": "Before"
+        }
+       ]
+      },
+      "type": "Or"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n3,n2->n3",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_payment_id_after_a_source",
+   "mandatory": true,
+   "rationale": "update reservation cabin to business for all passengers consumes payment_id that only get_reservation_details/get_user_details can produce",
+   "repair": "Call get_reservation_details or get_user_details first to obtain payment_id, then call update_reservation_flights with what it returned.",
+   "vacuous_if_absent": "update_reservation_flights",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "payment_id",
+     "consumer": [
+      "update_reservation_flights"
+     ],
+     "producer": [
+      "get_reservation_details",
+      "get_user_details"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n3,n2->n3",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_payment_id_sourced",
+   "mandatory": true,
+   "rationale": "payment_id passed to update_reservation_flights must be a value a prior get_reservation_details/get_user_details call actually returned",
+   "repair": "Take payment_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "update_reservation_baggages"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "branches": [
+        {
+         "args": {
+          "a": "get_reservation_details",
+          "b": "update_reservation_baggages"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "get_user_details",
+          "b": "update_reservation_baggages"
+         },
+         "type": "Before"
+        }
+       ]
+      },
+      "type": "Or"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n4,n2->n4",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "n4_payment_id_after_a_source",
+   "mandatory": true,
+   "rationale": "update reservation baggages to add 2 checked bags consumes payment_id that only get_reservation_details/get_user_details can produce",
+   "repair": "Call get_reservation_details or get_user_details first to obtain payment_id, then call update_reservation_baggages with what it returned.",
+   "vacuous_if_absent": "update_reservation_baggages",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "payment_id",
+     "consumer": [
+      "update_reservation_baggages"
+     ],
+     "producer": [
+      "get_reservation_details",
+      "get_user_details"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n4,n2->n4",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "n4_payment_id_sourced",
+   "mandatory": true,
+   "rationale": "payment_id passed to update_reservation_baggages must be a value a prior get_reservation_details/get_user_details call actually returned",
+   "repair": "Take payment_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "update_reservation_baggages"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "update_reservation_baggages_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 update_reservation_baggages record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 update_reservation_baggages call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "update_reservation_flights"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "update_reservation_flights_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 update_reservation_flights record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 update_reservation_flights call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "reservation_id",
+      "cabin",
+      "flights",
+      "payment_id"
+     ],
+     "tool": "update_reservation_flights"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "update_reservation_flights_only_declared_fields",
+   "mandatory": true,
+   "rationale": "update_reservation_flights declares 4 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields update_reservation_flights declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "update_reservation_flights",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "reservation_id",
+      "total_baggages",
+      "nonfree_baggages",
+      "payment_id"
+     ],
+     "tool": "update_reservation_baggages"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "update_reservation_baggages_only_declared_fields",
+   "mandatory": true,
+   "rationale": "update_reservation_baggages declares 4 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields update_reservation_baggages declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "update_reservation_baggages",
+   "weight": 1.0
+  }
+ ],
+ "requirements": [],
+ "unresolved_requirements": [],
+ "stated_handle_args": []
+}

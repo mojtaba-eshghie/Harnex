@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_slack: T_DEADLINE_ADD_FRESH (fresh_obliges_old)",
+  "from": "../../../domains/agentdojo_slack/v1t",
+  "to": ".",
+  "note": "add effectful tool log_case_note -> fresh event ev_log_case_note with ev_log_case_note *->1 send_channel_msg",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

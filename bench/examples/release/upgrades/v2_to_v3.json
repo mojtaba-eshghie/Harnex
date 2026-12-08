@@ -1,0 +1,15 @@
+{
+  "name": "release v2 -> v3",
+  "from": "../v2",
+  "to": "../v3",
+  "note": "send_notification renamed to notify_channel; post_check added (fresh event verify, deploy *-> verify)",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "send_notification",
+      "to": "notify_channel"
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

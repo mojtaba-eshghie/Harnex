@@ -1,0 +1,9 @@
+{
+  "name": "release: T_DEADLINE_ADD_FRESH (old_obliges_fresh)",
+  "from": "../../../domains/release/v1t",
+  "to": ".",
+  "note": "add effectful tool flag_for_review -> fresh event ev_flag_for_review with publish *->3 ev_flag_for_review",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,9 @@
+{
+  "name": "release: T_DEADLINE_ADD_FRESH (invasive_include)",
+  "from": "../../../domains/release/v1t",
+  "to": ".",
+  "note": "add effectful tool record_audit_entry -> fresh event ev_record_audit_entry with scan *->2 ev_record_audit_entry and ev_record_audit_entry ->+ deploy",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

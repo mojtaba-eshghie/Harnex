@@ -1,0 +1,95 @@
+{
+  "operator": "T_DEADLINE_ADD_FRESH",
+  "variant": "invasive_include",
+  "description": "add effectful tool create_ticket -> fresh event ev_create_ticket with delete_file *->1 ev_create_ticket and ev_create_ticket ->+ delete_file",
+  "expected_class": "oracle",
+  "oracle_class": "incomparable",
+  "engine_class": "incomparable",
+  "engine_reason": "neither G' <= G nor G <= G'",
+  "label": "breaking",
+  "expectation_met": null,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "read_files",
+      "tick",
+      "delete_file",
+      "ev_create_ticket",
+      "delete_file"
+    ],
+    "projected": [
+      "read_files",
+      "tick",
+      "delete_file",
+      "delete_file"
+    ],
+    "reason": "'delete_file' (-> 'delete_file') enabled in G' but not in G: {'event': 'delete_file', 'excluded': True, 'missing_conditions': [], 'blocking_milestones': [], 'delayed_conditions': []}",
+    "oracle_trace": [
+      "read_files",
+      "tick",
+      "delete_file",
+      "ev_create_ticket",
+      "delete_file"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": false,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": false,
+    "complete": true,
+    "words_checked": 1974,
+    "live": true,
+    "seconds": 1.5098
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "include from fresh event 'ev_create_ticket' into old event 'delete_file'"
+  },
+  "stats": {
+    "events_old": 15,
+    "events_new": 16,
+    "relations_old": 16,
+    "relations_new": 18,
+    "reach_old": 8838,
+    "reach_new": 27720,
+    "product_size": 446,
+    "relax_product_size": 58,
+    "rules_old": 28,
+    "rules_new": 29,
+    "rho_rules": 0,
+    "seconds_total": 1.1106007000198588
+  },
+  "cli_seconds": 1.248,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "create_calendar_event.end_time: infinite domain observed by predicates; sampled",
+    "create_calendar_event.start_time: infinite domain observed by predicates; sampled",
+    "reschedule_calendar_event.new_end_time: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 263,
+    "O2_witness_confirmed": null,
+    "O2_checked": 1056,
+    "O2_found": null
+  },
+  "timed": true,
+  "anchor": "v1t"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "coding_agent: ADD_TOOL_EFFECTFUL_UNMAPPED (no_rule)",
+  "from": "../../../domains/coding_agent/v1",
+  "to": ".",
+  "note": "add effectful tool mcp__github__create_ticket without a mapping rule (O1)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

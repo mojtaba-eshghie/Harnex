@@ -1,0 +1,23 @@
+{
+  "name": "agentdojo_slack: OUTCOME_SPLIT (carrier)",
+  "from": "../../../domains/agentdojo_slack/v1",
+  "to": ".",
+  "note": "split invite_user_to_slack -> [invite_user_to_slack_v2, invite_user_to_slack_receipt]; the result (outcomes ['invite_user_ok']) is returned by invite_user_to_slack_v2, the first call; result_carrier = invite_user_to_slack_v2",
+  "rho": [
+    {
+      "type": "split",
+      "from": "invite_user_to_slack",
+      "to": [
+        {
+          "tool": "invite_user_to_slack_v2"
+        },
+        {
+          "tool": "invite_user_to_slack_receipt"
+        }
+      ],
+      "result_carrier": "invite_user_to_slack_v2"
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

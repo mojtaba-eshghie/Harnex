@@ -1,0 +1,27 @@
+{
+  "name": "tau2_airline: REFINE_SUBPROCESS (renamed_exit)",
+  "from": "../../../domains/tau2_airline/v1",
+  "to": ".",
+  "note": "cancel refined to sub-graph cancel_begin ->* cancel_check ->* cancel_exit (exit renamed, eta {'cancel_exit': 'cancel'})",
+  "rho": [
+    {
+      "type": "split",
+      "from": "cancel_reservation",
+      "to": [
+        {
+          "tool": "begin_cancel_reservation"
+        },
+        {
+          "tool": "check_cancel_reservation"
+        },
+        {
+          "tool": "cancel_reservation"
+        }
+      ]
+    }
+  ],
+  "eta": {
+    "cancel_exit": "cancel"
+  },
+  "require_liveness": true
+}

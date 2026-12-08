@@ -1,0 +1,105 @@
+{
+  "operator": "T_DEADLINE_ADD_FRESH",
+  "variant": "invasive_exclude",
+  "description": "add effectful tool mcp__github__flag_for_review -> fresh event ev_flag_for_review with run_tests *->1 ev_flag_for_review and ev_flag_for_review ->% tests_failed",
+  "expected_class": "oracle",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "outcome lint: outcome event 'tests_failed' of ['Bash'] not always enabled after 'run_tests' in G' (witness ['ev_flag_for_review', 'run_tests'])",
+  "label": "breaking",
+  "expectation_met": null,
+  "witness_trace": null,
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 2138017,
+    "live": true,
+    "seconds": 94.6515
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "exclude from fresh event 'ev_flag_for_review' into old event 'tests_failed'"
+  },
+  "stats": {
+    "events_old": 15,
+    "events_new": 16,
+    "relations_old": 20,
+    "relations_new": 22,
+    "reach_old": 58400,
+    "reach_new": 165568,
+    "product_size": 165568,
+    "relax_product_size": null,
+    "rules_old": 23,
+    "rules_new": 24,
+    "rho_rules": 0,
+    "seconds_total": 12.660994499980006
+  },
+  "cli_seconds": 12.784,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "Bash.command: infinite domain observed by predicates; sampled",
+    "mcp__github__create_or_update_file.branch: infinite domain observed by predicates; sampled",
+    "mcp__github__push_files.branch: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [
+      [
+        "create_branch",
+        "tests_failed"
+      ],
+      [
+        "push",
+        "tests_failed"
+      ],
+      [
+        "run_tests",
+        "tests_failed"
+      ],
+      [
+        "shell",
+        "tests_failed"
+      ]
+    ],
+    "oracle": [
+      [
+        "create_branch",
+        "tests_failed"
+      ],
+      [
+        "push",
+        "tests_failed"
+      ],
+      [
+        "run_tests",
+        "tests_failed"
+      ],
+      [
+        "shell",
+        "tests_failed"
+      ]
+    ],
+    "pairs": 13,
+    "ok": false,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 216,
+    "O2_witness_confirmed": null,
+    "O2_checked": 2984,
+    "O2_found": null
+  },
+  "timed": true,
+  "anchor": "v1t"
+}

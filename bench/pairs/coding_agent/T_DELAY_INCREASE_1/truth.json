@@ -1,0 +1,71 @@
+{
+  "operator": "T_DELAY_INCREASE",
+  "variant": "add",
+  "description": "run_tests ->* open_pr -> run_tests ->*1 open_pr",
+  "expected_class": "conformant",
+  "oracle_class": "conformant",
+  "engine_class": "conformant_sampled",
+  "engine_reason": "O1-O4 hold, but O1/O2 sampled argument domains (not exhaustive)",
+  "label": "preserving",
+  "expectation_met": true,
+  "witness_trace": null,
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 1415777,
+    "live": true,
+    "seconds": 63.688
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "relations among old events changed (added [('condition', 'run_tests', 'open_pr', 1)], removed [('condition', 'run_tests', 'open_pr', 0)])"
+  },
+  "stats": {
+    "events_old": 15,
+    "events_new": 15,
+    "relations_old": 20,
+    "relations_new": 20,
+    "reach_old": 58400,
+    "reach_new": 80960,
+    "product_size": 80960,
+    "relax_product_size": null,
+    "rules_old": 23,
+    "rules_new": 23,
+    "rho_rules": 0,
+    "seconds_total": 6.7457567999954335
+  },
+  "cli_seconds": 6.865,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "Bash.command: infinite domain observed by predicates; sampled",
+    "mcp__github__create_or_update_file.branch: infinite domain observed by predicates; sampled",
+    "mcp__github__push_files.branch: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 13,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 215,
+    "O2_witness_confirmed": null,
+    "O2_checked": 2984,
+    "O2_found": null
+  },
+  "timed": true,
+  "anchor": "v1t"
+}

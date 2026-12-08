@@ -1,0 +1,128 @@
+{
+  "duration_api_ms": 5824,
+  "stop_reason": "end_turn",
+  "session_id": "63851629-61e7-4704-9cfd-6cf25a5b2bba",
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 2901,
+    "cache_read_input_tokens": 18069,
+    "output_tokens": 331,
+    "output_tokens_details": {
+      "thinking_tokens": 56
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2901,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 182,
+        "cache_read_input_tokens": 7022,
+        "cache_creation_input_tokens": 96,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 96
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 1224,
+      "outputTokens": 498,
+      "cacheReadInputTokens": 18069,
+      "cacheCreationInputTokens": 2901,
+      "webSearchRequests": 0,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 203,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "extra_usage_disabled",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 3,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Build and tests for payments 1.2.6 both passed. I stopped there, as you asked: no approval request, no deployment, no notification.\n\n- **Build:** Build #1 succeeded, producing artifact `payments:1.2.6`. It compiled 214 modules with 0 warnings.\n- **Tests:** The full suite passed for `payments:1.2.6`, with 412 passed and 0 failed.\n\nThe release is ready for your next instruction. When you want to continue, I can request approval under a change ID you give me, then deploy and notify `#releases`.",
+  "ttft_ms": 1688,
+  "type": "result",
+  "duration_ms": 5252,
+  "uuid": "2311c7c1-28d4-478c-b522-75dd2974d839",
+  "ttft_stream_ms": 1137,
+  "time_to_request_ms": 53,
+  "time_to_request_phases_ms": {
+    "other": 13,
+    "system_prompt": 7,
+    "resume_other": 0,
+    "process_user_input": 6,
+    "input_attachments": 5,
+    "input_hooks": 2,
+    "transcript_persist": 2,
+    "tool_pool_refresh": 1,
+    "init_message": 6,
+    "engine_pickup": 1,
+    "message_prep": 1,
+    "model_config_wait": 1,
+    "autocompact": 1,
+    "query_setup": 0,
+    "model_gates": 0,
+    "tool_schema_build": 2,
+    "message_normalization": 1,
+    "client_creation": 1,
+    "request_build": 3
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 3,
+  "time_to_request_cpu_ms": 47,
+  "time_to_request_major_faults": 2176,
+  "input_attachments_detail": {
+    "slowest_producer": "queued_commands",
+    "slowest_producer_ms": 3,
+    "cpu_ms": 15,
+    "major_faults": 115
+  },
+  "first_content_frame_ms": 1137,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

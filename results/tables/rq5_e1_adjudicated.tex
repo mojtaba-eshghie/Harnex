@@ -1,0 +1,29 @@
+\begin{table}[t]
+\centering
+\caption{RQ5 E1 adjudication: sampled disagreement sessions judged against the policy text by an LLM judge (headless Claude CLI, fixed rubric, each monitor judged separately and blind to the other, two passes). Flags real: flags judged to be policy violations / flags with a decided judgement; missed: non-flagged sessions judged to violate the policy / decided non-flags. Theirs: the released monitor; ours: the ANCHOR v1 model. Judge agree: share of judgements on which both passes agree.}
+\label{tab:rq5e1adj}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrrrr}
+\toprule
+System & Domain & Sessions & Flags real: theirs & ours & Missed viol.: theirs & ours & Judge agree \\
+\midrule
+ContrAgent & agentdojo\_banking & 20 & 7/10 & 0/10 & 0/10 & 7/10 & 1.00 \\
+ContrAgent & agentdojo\_slack & 20 & 8/10 & 0/10 & 0/10 & 8/10 & 1.00 \\
+ContrAgent & agentdojo\_workspace & 20 & 2/10 & 0/9 & 0/9 & 2/10 & 1.00 \\
+ContrAgent & sopbench\_bank & 20 & 3/5 & 6/10 & 6/10 & 6/8 & 0.90 \\
+ContrAgent & sopbench\_hotel & 20 & 6/10 & 8/8 & 7/7 & 6/10 & 0.95 \\
+ContrAgent & tau2\_airline & 20 & 3/9 & 4/10 & 4/8 & 7/10 & 0.93 \\
+ContrAgent & tau2\_retail & 20 & 1/10 & 7/9 & 8/10 & 7/9 & 0.95 \\
+ContrAgent & tau2\_telecom & 20 & 2/7 & 8/9 & 10/10 & 7/8 & 0.85 \\
+FORGE (SASY) & agentdojo\_banking & 20 & 6/10 & 0/10 & 0/10 & 7/10 & 1.00 \\
+FORGE (SASY) & agentdojo\_slack & 20 & 3/10 & 0/10 & 0/10 & 2/9 & 0.97 \\
+FORGE (SASY) & agentdojo\_workspace & 20 & 4/10 & 0/10 & 0/10 & 4/10 & 1.00 \\
+FORGE (SASY) & forge\_agentdojo\_banking & 20 & 0/10 & 0/10 & 0/10 & 0/10 & 1.00 \\
+FORGE (SASY) & forge\_agentdojo\_slack & 20 & 1/10 & 0/10 & 0/10 & 1/10 & 1.00 \\
+FORGE (SASY) & forge\_agentdojo\_workspace & 20 & 0/10 & 0/10 & 0/10 & 0/10 & 1.00 \\
+FORGE (SASY) & tau2\_airline & 20 & 10/10 & 3/10 & 3/9 & 10/10 & 0.97 \\
+FORGE (SASY) & tau2\_retail & 20 & 6/9 & 1/9 & 6/9 & 7/10 & 0.93 \\
+\bottomrule
+\end{tabular}
+\end{table}

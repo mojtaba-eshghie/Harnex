@@ -1,0 +1,27 @@
+{
+  "name": "tau2_retail: REFINE_SUBPROCESS (renamed_exit)",
+  "from": "../../../domains/tau2_retail/v1",
+  "to": ".",
+  "note": "modify_user_address refined to sub-graph modify_user_address_begin ->* modify_user_address_check ->* modify_user_address_exit (exit renamed, eta {'modify_user_address_exit': 'modify_user_address'})",
+  "rho": [
+    {
+      "type": "split",
+      "from": "modify_user_address",
+      "to": [
+        {
+          "tool": "begin_modify_user_address"
+        },
+        {
+          "tool": "check_modify_user_address"
+        },
+        {
+          "tool": "modify_user_address"
+        }
+      ]
+    }
+  ],
+  "eta": {
+    "modify_user_address_exit": "modify_user_address"
+  },
+  "require_liveness": true
+}

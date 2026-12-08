@@ -1,0 +1,93 @@
+{
+  "operator": "T_DELAY_DECREASE",
+  "variant": "to0",
+  "description": "lookup_reservation ->*1 cancel -> lookup_reservation ->* cancel",
+  "expected_class": "relaxation",
+  "oracle_class": "relaxation",
+  "engine_class": "relaxation",
+  "engine_reason": "G' is strictly more permissive (requires explicit approval)",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "authenticate",
+      "lookup_reservation",
+      "authenticate_ok",
+      "cancel"
+    ],
+    "projected": [
+      "authenticate",
+      "lookup_reservation",
+      "authenticate_ok",
+      "cancel"
+    ],
+    "reason": "'cancel' (-> 'cancel') enabled in G' but not in G: {'event': 'cancel', 'excluded': False, 'missing_conditions': [], 'blocking_milestones': [], 'delayed_conditions': [{'event': 'lookup_reservation', 'delay': 1, 'elapsed': 0}]}",
+    "oracle_trace": [
+      "authenticate",
+      "lookup_reservation",
+      "authenticate_ok",
+      "cancel"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": true,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": true,
+    "complete": true,
+    "words_checked": 175,
+    "live": true,
+    "seconds": 0.2375
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "relations among old events changed (added [('condition', 'lookup_reservation', 'cancel', 0)], removed [('condition', 'lookup_reservation', 'cancel', 1)])"
+  },
+  "stats": {
+    "events_old": 13,
+    "events_new": 13,
+    "relations_old": 32,
+    "relations_new": 32,
+    "reach_old": 1236,
+    "reach_new": 636,
+    "product_size": 57,
+    "relax_product_size": 1236,
+    "rules_old": 18,
+    "rules_new": 18,
+    "rho_rules": 0,
+    "seconds_total": 0.1838763999985531
+  },
+  "cli_seconds": 0.297,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "book_reservation.passengers: infinite domain observed by predicates; sampled",
+    "book_reservation.payment_methods: infinite domain observed by predicates; sampled",
+    "book_reservation: 3456 combinations > 2048; random sample"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 196,
+    "O2_witness_confirmed": null,
+    "O2_checked": 233,
+    "O2_found": null
+  },
+  "timed": true,
+  "anchor": "v1t"
+}

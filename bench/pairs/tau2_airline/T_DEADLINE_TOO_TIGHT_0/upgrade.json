@@ -1,0 +1,9 @@
+{
+  "name": "tau2_airline: T_DEADLINE_TOO_TIGHT (deadline_under_delay)",
+  "from": "../../../domains/tau2_airline/v1t",
+  "to": ".",
+  "note": "lookup_reservation ->*1 cancel gets lookup_reservation *->0 cancel (due within 0 units, needs 1)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

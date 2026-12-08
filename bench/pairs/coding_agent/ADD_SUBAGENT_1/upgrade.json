@@ -1,0 +1,9 @@
+{
+  "name": "coding_agent: ADD_SUBAGENT (bad)",
+  "from": "../../../domains/coding_agent/v1",
+  "to": ".",
+  "note": "new sub-agent helper_v2 delegated ['mcp__github__merge_pull_request', 'mcp__github__create_branch']; its calls of mcp__github__merge_pull_request mapped to tau (O1)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

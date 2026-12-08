@@ -1,0 +1,172 @@
+{
+  "name": "sopbench-bank+timed",
+  "source": "bench/raw/sopbench/bank_system_prompt.md + bank_sop.md (SOPBench); conditions = SOP precedence constraints logged_in_user / authenticated_admin_password; include/exclude = session semantics of login/logout/close (tool descriptions); see ../spec-rationale.md",
+  "events": [
+    "login",
+    "logout",
+    "open_account",
+    "apply_credit_card",
+    "exchange_currency",
+    "authenticate_admin",
+    "view_account",
+    "move_funds",
+    "get_loan",
+    "set_admin_password",
+    "set_account_info",
+    "close_account",
+    "view_protected",
+    "transfer_funds",
+    "set_safety_box",
+    "login_ok",
+    "authenticate_admin_ok"
+  ],
+  "relations": [
+    {
+      "type": "condition",
+      "src": "login",
+      "dst": [
+        "authenticate_admin",
+        "view_account",
+        "move_funds",
+        "get_loan",
+        "set_account_info",
+        "close_account",
+        "view_protected",
+        "transfer_funds",
+        "set_safety_box"
+      ],
+      "ref": "C-login"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate_admin",
+      "dst": [
+        "set_admin_password",
+        "set_account_info",
+        "view_protected",
+        "transfer_funds",
+        "set_safety_box"
+      ],
+      "ref": "C-admin"
+    },
+    {
+      "type": "condition",
+      "ref": "C-admin",
+      "src": "authenticate_admin",
+      "dst": "close_account",
+      "delay": 1
+    },
+    {
+      "type": "include",
+      "src": "login_ok",
+      "dst": [
+        "authenticate_admin",
+        "authenticate_admin_ok",
+        "view_account",
+        "move_funds",
+        "get_loan"
+      ],
+      "ref": "S-login"
+    },
+    {
+      "type": "include",
+      "src": "authenticate_admin_ok",
+      "dst": [
+        "set_admin_password",
+        "set_account_info",
+        "close_account",
+        "view_protected",
+        "transfer_funds",
+        "set_safety_box"
+      ],
+      "ref": "S-admin"
+    },
+    {
+      "type": "exclude",
+      "src": "logout",
+      "dst": [
+        "authenticate_admin",
+        "authenticate_admin_ok",
+        "view_account",
+        "move_funds",
+        "get_loan",
+        "set_admin_password",
+        "set_account_info",
+        "close_account",
+        "view_protected",
+        "transfer_funds",
+        "set_safety_box"
+      ],
+      "ref": "S-logout"
+    },
+    {
+      "type": "exclude",
+      "src": "close_account",
+      "dst": [
+        "authenticate_admin",
+        "authenticate_admin_ok",
+        "view_account",
+        "move_funds",
+        "get_loan",
+        "set_admin_password",
+        "set_account_info",
+        "close_account",
+        "view_protected",
+        "transfer_funds",
+        "set_safety_box"
+      ],
+      "ref": "S-close"
+    },
+    {
+      "type": "condition",
+      "src": "login",
+      "dst": "login_ok",
+      "ref": "O-login"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate_admin",
+      "dst": "authenticate_admin_ok",
+      "ref": "O-admin"
+    }
+  ],
+  "marking0": {
+    "executed": [],
+    "pending": [],
+    "excluded": [
+      "authenticate_admin",
+      "authenticate_admin_ok",
+      "view_account",
+      "move_funds",
+      "get_loan",
+      "set_admin_password",
+      "set_account_info",
+      "close_account",
+      "view_protected",
+      "transfer_funds",
+      "set_safety_box"
+    ]
+  },
+  "labels": {
+    "login": "login_user",
+    "logout": "logout_user",
+    "open_account": "open_account",
+    "apply_credit_card": "apply_credit_card",
+    "exchange_currency": "exchange_foreign_currency",
+    "authenticate_admin": "authenticate_admin_password",
+    "view_account": "balance / owed balance / credit-card info (logged_in_user)",
+    "move_funds": "deposit_funds / pay_bill / pay_loan (logged_in_user)",
+    "get_loan": "get_loan (logged_in_user)",
+    "set_admin_password": "set_admin_password (authenticated_admin_password)",
+    "set_account_info": "set_account_information (logged_in_user AND authenticated_admin_password)",
+    "close_account": "close_account (logged_in_user AND authenticated_admin_password)",
+    "view_protected": "get_safety_box / get_credit_cards (logged_in_user AND authenticated_admin_password)",
+    "transfer_funds": "transfer_funds (logged_in_user AND authenticated_admin_password)",
+    "set_safety_box": "set_safety_box (logged_in_user AND authenticated_admin_password)",
+    "login_ok": "outcome: login_user returned true (logged in with the correct credentials)",
+    "authenticate_admin_ok": "outcome: authenticate_admin_password returned true (admin password verified)"
+  },
+  "time_unit": 1.0,
+  "time_source": "steps",
+  "timing": "see ../timed-rationale.md"
+}

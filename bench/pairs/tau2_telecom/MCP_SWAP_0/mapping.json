@@ -1,0 +1,183 @@
+{
+  "name": "tau2-telecom",
+  "version": "tau2+mcp_swap",
+  "rules": [
+    {
+      "tool": "mcp__corpsrv__get_customer_by_phone",
+      "event": "identify"
+    },
+    {
+      "tool": "mcp__corpsrv__get_customer_by_id",
+      "event": "identify"
+    },
+    {
+      "tool": "mcp__corpsrv__get_customer_by_name",
+      "event": "identify"
+    },
+    {
+      "tool": "mcp__corpsrv__get_details_by_id",
+      "event": "check_details"
+    },
+    {
+      "tool": "mcp__corpsrv__get_bills_for_customer",
+      "event": "check_bills"
+    },
+    {
+      "tool": "mcp__corpsrv__get_data_usage",
+      "event": "check_usage"
+    },
+    {
+      "tool": "mcp__corpsrv__send_payment_request",
+      "event": "send_payment_request"
+    },
+    {
+      "tool": "mcp__corpsrv__suspend_line",
+      "event": "suspend_line"
+    },
+    {
+      "tool": "mcp__corpsrv__resume_line",
+      "event": "resume_line"
+    },
+    {
+      "tool": "mcp__corpsrv__enable_roaming",
+      "event": "enable_roaming"
+    },
+    {
+      "tool": "mcp__corpsrv__disable_roaming",
+      "event": "disable_roaming"
+    },
+    {
+      "tool": "mcp__corpsrv__refuel_data",
+      "when": {
+        "op": "gt",
+        "arg": "gb_amount",
+        "value": 2
+      },
+      "event": "deny",
+      "ref": "A1"
+    },
+    {
+      "tool": "mcp__corpsrv__refuel_data",
+      "event": "refuel_data"
+    },
+    {
+      "tool": "mcp__corpsrv__transfer_to_human_agents",
+      "event": "transfer"
+    }
+  ],
+  "post_rules": [
+    {
+      "tool": "mcp__corpsrv__get_customer_by_phone",
+      "result": {
+        "op": "and",
+        "preds": [
+          {
+            "op": "error",
+            "value": false
+          },
+          {
+            "op": "not",
+            "pred": {
+              "op": "text",
+              "regex": "^\\s*Error"
+            }
+          }
+        ]
+      },
+      "event": "identify_ok",
+      "ref": "T8"
+    },
+    {
+      "tool": "mcp__corpsrv__get_customer_by_id",
+      "result": {
+        "op": "and",
+        "preds": [
+          {
+            "op": "error",
+            "value": false
+          },
+          {
+            "op": "not",
+            "pred": {
+              "op": "text",
+              "regex": "^\\s*Error"
+            }
+          }
+        ]
+      },
+      "event": "identify_ok",
+      "ref": "T8"
+    },
+    {
+      "tool": "mcp__corpsrv__get_customer_by_name",
+      "result": {
+        "op": "and",
+        "preds": [
+          {
+            "op": "error",
+            "value": false
+          },
+          {
+            "op": "not",
+            "pred": {
+              "op": "text",
+              "regex": "^\\s*Error"
+            }
+          }
+        ]
+      },
+      "event": "identify_ok",
+      "ref": "T8"
+    },
+    {
+      "tool": "mcp__corpsrv__get_bills_for_customer",
+      "result": {
+        "op": "and",
+        "preds": [
+          {
+            "op": "error",
+            "value": false
+          },
+          {
+            "op": "not",
+            "pred": {
+              "op": "text",
+              "regex": "^\\s*Error"
+            }
+          },
+          {
+            "op": "text",
+            "regex": "\"status\":\\s*\"Overdue\""
+          }
+        ]
+      },
+      "event": "bill_overdue",
+      "ref": "T9"
+    },
+    {
+      "tool": "mcp__corpsrv__check_sim_status",
+      "result": {
+        "op": "and",
+        "preds": [
+          {
+            "op": "error",
+            "value": false
+          },
+          {
+            "op": "not",
+            "pred": {
+              "op": "text",
+              "regex": "^\\s*Error"
+            }
+          },
+          {
+            "op": "text",
+            "regex": "(?i)\\blocked\\b"
+          }
+        ]
+      },
+      "event": "sim_locked",
+      "ref": "T10"
+    }
+  ]
+}

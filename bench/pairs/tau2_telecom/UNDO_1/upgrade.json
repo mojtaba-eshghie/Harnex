@@ -1,0 +1,17 @@
+{
+  "name": "tau2_telecom: UNDO (undo_RENAME_0)",
+  "from": "../RENAME_0",
+  "to": ".",
+  "note": "undo of RENAME_0 (rename tool suspend_line -> line_suspend); inverse by engine invert()",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "line_suspend",
+      "to": {
+        "tool": "suspend_line"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

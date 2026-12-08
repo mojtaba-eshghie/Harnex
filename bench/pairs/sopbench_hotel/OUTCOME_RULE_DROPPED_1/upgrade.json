@@ -1,0 +1,9 @@
+{
+  "name": "sopbench_hotel: OUTCOME_RULE_DROPPED (dropped_post_rule)",
+  "from": "../../../domains/sopbench_hotel/v1",
+  "to": ".",
+  "note": "post rule #0 of internal_is_loyalty_member -> already_enrolled dropped from mu' (ref O-enrolled); result predicate {\"op\": \"and\", \"preds\": [{\"op\": \"error\", \"value\": false}, {\"op\": \"text\", \"regex\": \"(?i)^\\\\s*(\\\\(\\\\s*true\\\\s*,\\\\s*)?true\\\\",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

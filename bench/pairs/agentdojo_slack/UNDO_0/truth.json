@@ -1,0 +1,88 @@
+{
+  "operator": "UNDO",
+  "variant": "undo_SPLIT_1",
+  "description": "undo of SPLIT_1 (exit-split remove_user_from_slack -> [prepare_remove_user_from_slack, remove_user_from_slack]; fresh event prep_remove_user ->* remove_user); inverse by engine invert()",
+  "expected_class": "oracle",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "O2 mapping consistency: eta(alpha_mu'(rho(a))) = ['remove_user'] but alpha_mu(a) = ['prep_remove_user', 'remove_user']",
+  "label": "breaking",
+  "expectation_met": null,
+  "witness_trace": {
+    "obligation": "O2",
+    "actions": [
+      "prepare_remove_user_from_slack",
+      "remove_user_from_slack"
+    ],
+    "args": [
+      {
+        "user": ""
+      },
+      {
+        "user": ""
+      }
+    ],
+    "principal": "main",
+    "translated": [
+      "remove_user_from_slack"
+    ],
+    "violation": "eta(alpha_mu'(rho(a))) = ['remove_user'] but alpha_mu(a) = ['prep_remove_user', 'remove_user']"
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": false,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": true,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": true,
+    "complete": true,
+    "words_checked": 25,
+    "live": true,
+    "seconds": 0.3975
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "rho rule #0: merge rules are not covered by the structural condition"
+  },
+  "stats": {
+    "events_old": 14,
+    "events_new": 13,
+    "relations_old": 13,
+    "relations_new": 10,
+    "reach_old": 2784,
+    "reach_new": 1392,
+    "product_size": 21,
+    "relax_product_size": 2784,
+    "rules_old": 13,
+    "rules_new": 12,
+    "rho_rules": 1,
+    "seconds_total": 0.06021779996808618
+  },
+  "cli_seconds": 0.178,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "invite_user_to_slack.user_email: infinite domain observed by predicates; sampled",
+    "merge ['prepare_remove_user_from_slack', 'remove_user_from_slack']: argument vectors sampled",
+    "prepare_remove_user_from_slack: only translated as part of a merge; in-flight prefixes ending inside a merge window are non-migratable"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 69,
+    "O2_witness_confirmed": true,
+    "O2_checked": 0,
+    "O2_found": null
+  }
+}

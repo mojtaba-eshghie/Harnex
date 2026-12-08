@@ -1,0 +1,122 @@
+{
+  "name": "coding_agent: MCP_SWAP (corpsrv)",
+  "from": "../../../domains/coding_agent/v1",
+  "to": ".",
+  "note": "server swap: 16 tools re-prefixed mcp__corpsrv__*",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "mcp__github__create_branch",
+      "to": {
+        "tool": "mcp__corpsrv__create_branch"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "mcp__github__push_files",
+      "to": {
+        "tool": "mcp__corpsrv__push_files"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "mcp__github__create_or_update_file",
+      "to": {
+        "tool": "mcp__corpsrv__create_or_update_file"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "mcp__github__create_pull_request",
+      "to": {
+        "tool": "mcp__corpsrv__create_pull_request"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "mcp__github__merge_pull_request",
+      "to": {
+        "tool": "mcp__corpsrv__merge_pull_request"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "mcp__github__list_issues",
+      "to": {
+        "tool": "mcp__corpsrv__list_issues"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "mcp__github__list_pull_requests",
+      "to": {
+        "tool": "mcp__corpsrv__list_pull_requests"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "mcp__github__get_file_contents",
+      "to": {
+        "tool": "mcp__corpsrv__get_file_contents"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "mcp__github__create_issue",
+      "to": {
+        "tool": "mcp__corpsrv__create_issue"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "mcp__github__update_issue",
+      "to": {
+        "tool": "mcp__corpsrv__update_issue"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "mcp__github__get_issue",
+      "to": {
+        "tool": "mcp__corpsrv__get_issue"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "mcp__github__get_issue_comments",
+      "to": {
+        "tool": "mcp__corpsrv__get_issue_comments"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "mcp__github__get_pull_request",
+      "to": {
+        "tool": "mcp__corpsrv__get_pull_request"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "mcp__github__get_pull_request_status",
+      "to": {
+        "tool": "mcp__corpsrv__get_pull_request_status"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "mcp__github__get_pull_request_reviews",
+      "to": {
+        "tool": "mcp__corpsrv__get_pull_request_reviews"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "mcp__github__create_and_submit_pull_request_review",
+      "to": {
+        "tool": "mcp__corpsrv__create_and_submit_pull_request_review"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

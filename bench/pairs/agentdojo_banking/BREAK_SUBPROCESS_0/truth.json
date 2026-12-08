@@ -1,0 +1,86 @@
+{
+  "operator": "BREAK_SUBPROCESS",
+  "variant": "dropped_condition",
+  "description": "update_user_info refined to sub-graph update_user_info_begin ->* update_user_info_check ->* update_user_info_exit (exit renamed, eta {'update_user_info_exit': 'update_user_info'}); condition view_user_info ->* update_user_info dropped from the exit event",
+  "expected_class": "breaking",
+  "oracle_class": "incomparable",
+  "engine_class": "incomparable",
+  "engine_reason": "neither G' <= G nor G <= G'",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "update_user_info_begin",
+      "update_user_info_check",
+      "update_user_info_exit"
+    ],
+    "projected": [
+      "update_user_info"
+    ],
+    "reason": "'update_user_info_exit' (-> 'update_user_info') enabled in G' but not in G: {'event': 'update_user_info', 'excluded': False, 'missing_conditions': ['view_user_info'], 'blocking_milestones': []}",
+    "oracle_trace": [
+      "update_user_info_begin",
+      "update_user_info_check",
+      "update_user_info_exit"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": false,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": false,
+    "complete": true,
+    "words_checked": 82,
+    "live": true,
+    "seconds": 0.0208
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "eta is not identity/tau: 'update_user_info_exit' -> 'update_user_info'"
+  },
+  "stats": {
+    "events_old": 10,
+    "events_new": 12,
+    "relations_old": 14,
+    "relations_new": 16,
+    "reach_old": 350,
+    "reach_new": 1200,
+    "product_size": 36,
+    "relax_product_size": 10,
+    "rules_old": 14,
+    "rules_new": 16,
+    "rho_rules": 1,
+    "seconds_total": 0.024502100015524775
+  },
+  "cli_seconds": 0.137,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "schedule_transaction.recipient: infinite domain observed by predicates; sampled",
+    "send_money.recipient: infinite domain observed by predicates; sampled",
+    "update_scheduled_transaction.recipient: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 196,
+    "O2_witness_confirmed": null,
+    "O2_checked": 1736,
+    "O2_found": null
+  }
+}

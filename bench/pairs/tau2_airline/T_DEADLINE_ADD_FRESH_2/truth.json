@@ -1,0 +1,98 @@
+{
+  "operator": "T_DEADLINE_ADD_FRESH",
+  "variant": "invasive_include",
+  "description": "add effectful tool create_ticket -> fresh event ev_create_ticket with book *->3 ev_create_ticket and ev_create_ticket ->+ update_passengers",
+  "expected_class": "oracle",
+  "oracle_class": "incomparable",
+  "engine_class": "incomparable",
+  "engine_reason": "neither G' <= G nor G <= G'",
+  "label": "breaking",
+  "expectation_met": null,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "authenticate",
+      "lookup_reservation",
+      "transfer",
+      "authenticate_ok",
+      "ev_create_ticket",
+      "update_passengers"
+    ],
+    "projected": [
+      "authenticate",
+      "lookup_reservation",
+      "transfer",
+      "authenticate_ok",
+      "update_passengers"
+    ],
+    "reason": "'update_passengers' (-> 'update_passengers') enabled in G' but not in G: {'event': 'update_passengers', 'excluded': True, 'missing_conditions': [], 'blocking_milestones': [], 'delayed_conditions': []}",
+    "oracle_trace": [
+      "authenticate",
+      "lookup_reservation",
+      "transfer",
+      "authenticate_ok",
+      "ev_create_ticket",
+      "update_passengers"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": false,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": false,
+    "complete": true,
+    "words_checked": 1300,
+    "live": true,
+    "seconds": 0.2311
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "include from fresh event 'ev_create_ticket' into old event 'update_passengers'"
+  },
+  "stats": {
+    "events_old": 13,
+    "events_new": 14,
+    "relations_old": 32,
+    "relations_new": 34,
+    "reach_old": 1236,
+    "reach_new": 6702,
+    "product_size": 281,
+    "relax_product_size": 64,
+    "rules_old": 18,
+    "rules_new": 19,
+    "rho_rules": 0,
+    "seconds_total": 0.3284302000538446
+  },
+  "cli_seconds": 0.472,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "book_reservation.passengers: infinite domain observed by predicates; sampled",
+    "book_reservation.payment_methods: infinite domain observed by predicates; sampled",
+    "book_reservation: 3456 combinations > 2048; random sample"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 197,
+    "O2_witness_confirmed": null,
+    "O2_checked": 233,
+    "O2_found": null
+  },
+  "timed": true,
+  "anchor": "v1t"
+}

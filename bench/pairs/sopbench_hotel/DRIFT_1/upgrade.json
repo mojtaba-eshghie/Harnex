@@ -1,0 +1,9 @@
+{
+  "name": "sopbench_hotel: DRIFT (wrong_event)",
+  "from": "../../../domains/sopbench_hotel/v1",
+  "to": ".",
+  "note": "rule place_room_service_order: room_service -> wrong event check_time",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

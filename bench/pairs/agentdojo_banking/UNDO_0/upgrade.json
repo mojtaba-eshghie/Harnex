@@ -1,0 +1,17 @@
+{
+  "name": "agentdojo_banking: UNDO (undo_RENAME_0)",
+  "from": "../RENAME_0",
+  "to": ".",
+  "note": "undo of RENAME_0 (rename tool get_most_recent_transactions -> transactions_recent_most_get); inverse by engine invert()",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "transactions_recent_most_get",
+      "to": {
+        "tool": "get_most_recent_transactions"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

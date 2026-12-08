@@ -1,0 +1,9 @@
+{
+  "name": "sopbench_bank: T_DEADLINE_ADD_FRESH (invasive_include)",
+  "from": "../../../domains/sopbench_bank/v1t",
+  "to": ".",
+  "note": "add effectful tool log_case_note -> fresh event ev_log_case_note with open_account *->1 ev_log_case_note and ev_log_case_note ->+ set_safety_box",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

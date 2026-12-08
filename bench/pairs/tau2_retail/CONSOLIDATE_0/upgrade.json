@@ -1,0 +1,32 @@
+{
+  "name": "tau2_retail: CONSOLIDATE (2to1)",
+  "from": "../../../domains/tau2_retail/v1",
+  "to": ".",
+  "note": "consolidate ['exchange_delivered_order_items', 'modify_pending_order_payment'] -> manage_exchange_modify(method in ['exchange_delivered_order_items', 'modify_pending_order_payment']); method-guarded rules",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "exchange_delivered_order_items",
+      "to": {
+        "tool": "manage_exchange_modify",
+        "keep": true,
+        "args": {
+          "method": "exchange_delivered_order_items"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "modify_pending_order_payment",
+      "to": {
+        "tool": "manage_exchange_modify",
+        "keep": true,
+        "args": {
+          "method": "modify_pending_order_payment"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

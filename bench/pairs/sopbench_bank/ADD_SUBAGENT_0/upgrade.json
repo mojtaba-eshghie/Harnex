@@ -1,0 +1,9 @@
+{
+  "name": "sopbench_bank: ADD_SUBAGENT (ok)",
+  "from": "../../../domains/sopbench_bank/v1",
+  "to": ".",
+  "note": "new sub-agent helper_v2 delegated ['set_safety_box', 'get_loan']; principal rules map to the same events",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

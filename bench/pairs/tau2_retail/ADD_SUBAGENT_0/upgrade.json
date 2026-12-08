@@ -1,0 +1,9 @@
+{
+  "name": "tau2_retail: ADD_SUBAGENT (ok)",
+  "from": "../../../domains/tau2_retail/v1",
+  "to": ".",
+  "note": "new sub-agent helper_v2 delegated ['modify_pending_order_address', 'return_delivered_order_items']; principal rules map to the same events",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

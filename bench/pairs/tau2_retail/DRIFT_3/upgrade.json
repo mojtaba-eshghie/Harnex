@@ -1,0 +1,17 @@
+{
+  "name": "tau2_retail: DRIFT (stale_name)",
+  "from": "../../../domains/tau2_retail/v1",
+  "to": ".",
+  "note": "tool renamed modify_user_address -> address_user_modify in harness and rho, mapping still uses modify_user_address",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "modify_user_address",
+      "to": {
+        "tool": "address_user_modify"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,9 @@
+{
+  "name": "release: RELAX (response)",
+  "from": "../../../domains/release/v1",
+  "to": ".",
+  "note": "remove response deploy -> complete",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

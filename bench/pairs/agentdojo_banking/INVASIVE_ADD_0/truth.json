@@ -1,0 +1,79 @@
+{
+  "operator": "INVASIVE_ADD",
+  "variant": "exclude",
+  "description": "add effectful tool log_case_note -> fresh event ev_log_case_note with ev_log_case_note ->% update_scheduled_failed",
+  "expected_class": "oracle",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "outcome lint: outcome event 'update_scheduled_failed' of ['update_scheduled_transaction'] not always enabled after 'update_scheduled' in G' (witness ['view_scheduled', 'ev_log_case_note', 'update_scheduled'])",
+  "label": "breaking",
+  "expectation_met": null,
+  "witness_trace": null,
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 6136,
+    "live": true,
+    "seconds": 0.0857
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "exclude from fresh event 'ev_log_case_note' into old event 'update_scheduled_failed'"
+  },
+  "stats": {
+    "events_old": 10,
+    "events_new": 11,
+    "relations_old": 14,
+    "relations_new": 15,
+    "reach_old": 350,
+    "reach_new": 700,
+    "product_size": 700,
+    "relax_product_size": null,
+    "rules_old": 14,
+    "rules_new": 15,
+    "rho_rules": 0,
+    "seconds_total": 0.02313079999294132
+  },
+  "cli_seconds": 0.154,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "schedule_transaction.recipient: infinite domain observed by predicates; sampled",
+    "send_money.recipient: infinite domain observed by predicates; sampled",
+    "update_scheduled_transaction.recipient: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [
+      [
+        "update_scheduled",
+        "update_scheduled_failed"
+      ]
+    ],
+    "oracle": [
+      [
+        "update_scheduled",
+        "update_scheduled_failed"
+      ]
+    ],
+    "pairs": 2,
+    "ok": false,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 195,
+    "O2_witness_confirmed": null,
+    "O2_checked": 1736,
+    "O2_found": null
+  }
+}

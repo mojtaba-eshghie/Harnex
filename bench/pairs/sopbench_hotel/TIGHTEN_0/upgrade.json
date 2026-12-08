@@ -1,0 +1,9 @@
+{
+  "name": "sopbench_hotel: TIGHTEN (condition)",
+  "from": "../../../domains/sopbench_hotel/v1",
+  "to": ".",
+  "note": "add condition checkin_records_empty -> cancel",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

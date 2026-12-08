@@ -1,0 +1,9 @@
+{
+  "name": "tau2_retail: DRIFT (read_event_dropped)",
+  "from": "../../../domains/tau2_retail/v1",
+  "to": ".",
+  "note": "rule get_order_details -> check_order dropped (read-only tool now tau; O2)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

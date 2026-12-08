@@ -1,0 +1,22 @@
+{
+  "name": "agentdojo_slack: SPLIT (rearm)",
+  "from": "../../../domains/agentdojo_slack/v1",
+  "to": ".",
+  "note": "exit-split remove_user_from_slack -> [prepare_remove_user_from_slack, remove_user_from_slack]; fresh event prep_remove_user ->* remove_user",
+  "rho": [
+    {
+      "type": "split",
+      "from": "remove_user_from_slack",
+      "to": [
+        {
+          "tool": "prepare_remove_user_from_slack"
+        },
+        {
+          "tool": "remove_user_from_slack"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

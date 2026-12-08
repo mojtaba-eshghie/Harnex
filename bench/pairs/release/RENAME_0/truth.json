@@ -1,0 +1,63 @@
+{
+  "operator": "RENAME",
+  "variant": "name",
+  "description": "rename tool rollback_service -> service_rollback",
+  "expected_class": "conformant",
+  "oracle_class": "conformant",
+  "engine_class": "conformant",
+  "engine_reason": "",
+  "label": "preserving",
+  "expectation_met": true,
+  "witness_trace": null,
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": true,
+    "O2": true,
+    "O2_exhaustive": true,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 6697,
+    "live": true,
+    "seconds": 0.1455
+  },
+  "structural_fast_path": {
+    "applies": true,
+    "reason": "G' is a structural extension of G"
+  },
+  "stats": {
+    "events_old": 12,
+    "events_new": 12,
+    "relations_old": 22,
+    "relations_new": 22,
+    "reach_old": 718,
+    "reach_new": 718,
+    "product_size": 718,
+    "relax_product_size": null,
+    "rules_old": 10,
+    "rules_new": 10,
+    "rho_rules": 1,
+    "seconds_total": 0.020820599980652332
+  },
+  "cli_seconds": 0.149,
+  "engine_warnings": [],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 3,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 11,
+    "O2_witness_confirmed": null,
+    "O2_checked": 116,
+    "O2_found": null
+  }
+}

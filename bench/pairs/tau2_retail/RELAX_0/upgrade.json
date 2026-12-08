@@ -1,0 +1,9 @@
+{
+  "name": "tau2_retail: RELAX (condition)",
+  "from": "../../../domains/tau2_retail/v1",
+  "to": ".",
+  "note": "remove condition check_order -> exchange_items",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

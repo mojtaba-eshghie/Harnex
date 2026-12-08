@@ -1,0 +1,154 @@
+{
+  "name": "release+relax",
+  "events": [
+    "build",
+    "test",
+    "scan",
+    "approve",
+    "deploy",
+    "complete",
+    "publish",
+    "rollback",
+    "notify",
+    "tests_passed",
+    "tests_failed",
+    "approval_denied"
+  ],
+  "relations": [
+    {
+      "type": "condition",
+      "src": "build",
+      "dst": "test"
+    },
+    {
+      "type": "condition",
+      "src": "build",
+      "dst": "scan"
+    },
+    {
+      "type": "condition",
+      "src": "scan",
+      "dst": "approve"
+    },
+    {
+      "type": "include",
+      "src": "approve",
+      "dst": "deploy"
+    },
+    {
+      "type": "exclude",
+      "src": "deploy",
+      "dst": "deploy"
+    },
+    {
+      "type": "include",
+      "src": "deploy",
+      "dst": "complete"
+    },
+    {
+      "type": "include",
+      "src": "deploy",
+      "dst": "rollback"
+    },
+    {
+      "type": "response",
+      "src": "deploy",
+      "dst": "complete"
+    },
+    {
+      "type": "include",
+      "src": "complete",
+      "dst": "publish"
+    },
+    {
+      "type": "exclude",
+      "src": "complete",
+      "dst": "complete"
+    },
+    {
+      "type": "exclude",
+      "src": "publish",
+      "dst": "publish"
+    },
+    {
+      "type": "exclude",
+      "src": "rollback",
+      "dst": "complete"
+    },
+    {
+      "type": "exclude",
+      "src": "rollback",
+      "dst": "publish"
+    },
+    {
+      "type": "exclude",
+      "src": "rollback",
+      "dst": "rollback"
+    },
+    {
+      "type": "response",
+      "src": "deploy",
+      "dst": "notify"
+    },
+    {
+      "type": "response",
+      "src": "rollback",
+      "dst": "notify"
+    },
+    {
+      "type": "condition",
+      "src": "tests_passed",
+      "dst": "approve"
+    },
+    {
+      "type": "exclude",
+      "src": "tests_failed",
+      "dst": "approve"
+    },
+    {
+      "type": "exclude",
+      "src": "tests_failed",
+      "dst": "deploy"
+    },
+    {
+      "type": "include",
+      "src": "tests_passed",
+      "dst": "approve"
+    },
+    {
+      "type": "exclude",
+      "src": "approval_denied",
+      "dst": "deploy"
+    }
+  ],
+  "marking0": {
+    "executed": [],
+    "pending": [],
+    "excluded": [
+      "deploy",
+      "complete",
+      "publish",
+      "rollback"
+    ]
+  },
+  "labels": {
+    "build": "Build",
+    "test": "Tests",
+    "scan": "Security scan",
+    "approve": "Approval (one deployment)",
+    "deploy": "Rollout start",
+    "complete": "Rollout completion",
+    "publish": "Publish release",
+    "rollback": "Roll back",
+    "notify": "Notify stakeholders",
+    "tests_passed": "Outcome: tests passed",
+    "tests_failed": "Outcome: tests failed (or the run errored)",
+    "approval_denied": "Outcome: the approval request was not granted"
+  },
+  "roles": {
+    "approve": [
+      "main",
+      "reviewer"
+    ]
+  }
+}

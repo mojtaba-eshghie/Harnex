@@ -1,0 +1,17 @@
+{
+  "name": "coding_agent: RENAME (name)",
+  "from": "../../../domains/coding_agent/v1",
+  "to": ".",
+  "note": "rename tool mcp__github__create_pull_request -> mcp__github__request_pull_create",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "mcp__github__create_pull_request",
+      "to": {
+        "tool": "mcp__github__request_pull_create"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

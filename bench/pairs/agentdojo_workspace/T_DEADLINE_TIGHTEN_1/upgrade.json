@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_workspace: T_DEADLINE_TIGHTEN (to0)",
+  "from": "../../../domains/agentdojo_workspace/v1t",
+  "to": ".",
+  "note": "cancel_event_ok *->2 send_email_ok -> cancel_event_ok *->0 send_email_ok",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

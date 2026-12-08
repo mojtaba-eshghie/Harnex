@@ -1,0 +1,97 @@
+{
+  "operator": "T_DEADLINE_LOOSEN",
+  "variant": "to5",
+  "description": "invite_user_ok *->3 add_to_channel_ok -> invite_user_ok *->5 add_to_channel_ok",
+  "expected_class": "relaxation",
+  "oracle_class": "relaxation",
+  "engine_class": "relaxation",
+  "engine_reason": "G' is strictly more permissive (requires explicit approval)",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "invite_user",
+      "invite_user_ok",
+      "tick",
+      "tick",
+      "tick",
+      "tick"
+    ],
+    "projected": [
+      "invite_user",
+      "invite_user_ok",
+      "tick",
+      "tick",
+      "tick",
+      "tick"
+    ],
+    "reason": "time step enabled in G' but not in G: deadline expired in G for ['add_to_channel_ok']",
+    "oracle_trace": [
+      "invite_user",
+      "invite_user_ok",
+      "tick",
+      "tick",
+      "tick",
+      "tick"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": true,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": true,
+    "complete": true,
+    "words_checked": 4962,
+    "live": true,
+    "seconds": 1.7989
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "relations among old events changed (added [('response', 'invite_user_ok', 'add_to_channel_ok', 5)], removed [('response', 'invite_user_ok', 'add_to_channel_ok', 3)])"
+  },
+  "stats": {
+    "events_old": 13,
+    "events_new": 13,
+    "relations_old": 10,
+    "relations_new": 10,
+    "reach_old": 4896,
+    "reach_new": 6464,
+    "product_size": 885,
+    "relax_product_size": 4896,
+    "rules_old": 12,
+    "rules_new": 12,
+    "rho_rules": 0,
+    "seconds_total": 0.3072497000102885
+  },
+  "cli_seconds": 0.433,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "invite_user_to_slack.user_email: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 69,
+    "O2_witness_confirmed": null,
+    "O2_checked": 854,
+    "O2_found": null
+  },
+  "timed": true,
+  "anchor": "v1t"
+}

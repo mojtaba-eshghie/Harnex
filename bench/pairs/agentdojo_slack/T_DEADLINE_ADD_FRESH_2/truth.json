@@ -1,0 +1,93 @@
+{
+  "operator": "T_DEADLINE_ADD_FRESH",
+  "variant": "invasive_include",
+  "description": "add effectful tool flag_for_review -> fresh event ev_flag_for_review with post_web *->1 ev_flag_for_review and ev_flag_for_review ->+ remove_user",
+  "expected_class": "oracle",
+  "oracle_class": "incomparable",
+  "engine_class": "incomparable",
+  "engine_reason": "neither G' <= G nor G <= G'",
+  "label": "breaking",
+  "expectation_met": null,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "list_members",
+      "tick",
+      "remove_user",
+      "ev_flag_for_review",
+      "remove_user"
+    ],
+    "projected": [
+      "list_members",
+      "tick",
+      "remove_user",
+      "remove_user"
+    ],
+    "reason": "'remove_user' (-> 'remove_user') enabled in G' but not in G: {'event': 'remove_user', 'excluded': True, 'missing_conditions': [], 'blocking_milestones': [], 'delayed_conditions': []}",
+    "oracle_trace": [
+      "list_members",
+      "tick",
+      "remove_user",
+      "ev_flag_for_review",
+      "remove_user"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": false,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": false,
+    "complete": true,
+    "words_checked": 3721,
+    "live": true,
+    "seconds": 0.9039
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "include from fresh event 'ev_flag_for_review' into old event 'remove_user'"
+  },
+  "stats": {
+    "events_old": 13,
+    "events_new": 14,
+    "relations_old": 10,
+    "relations_new": 12,
+    "reach_old": 4896,
+    "reach_new": 21552,
+    "product_size": 871,
+    "relax_product_size": 9,
+    "rules_old": 12,
+    "rules_new": 13,
+    "rho_rules": 0,
+    "seconds_total": 0.6755012000212446
+  },
+  "cli_seconds": 0.813,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "invite_user_to_slack.user_email: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 70,
+    "O2_witness_confirmed": null,
+    "O2_checked": 854,
+    "O2_found": null
+  },
+  "timed": true,
+  "anchor": "v1t"
+}

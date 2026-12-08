@@ -1,0 +1,67 @@
+{
+  "operator": "OUTCOME_SPLIT",
+  "variant": "carrier",
+  "description": "split find_user_id_by_email -> [find_user_id_by_email_v2, find_user_id_by_email_receipt]; the result (outcomes ['authenticate_ok']) is returned by find_user_id_by_email_v2, the first call; result_carrier = find_user_id_by_email_v2",
+  "expected_class": "conformant",
+  "oracle_class": "conformant",
+  "engine_class": "conformant_sampled",
+  "engine_reason": "O1-O4 hold, but O1/O2 sampled argument domains (not exhaustive)",
+  "label": "preserving",
+  "expectation_met": true,
+  "witness_trace": null,
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 58793,
+    "live": true,
+    "seconds": 1.6164
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "rho rule #0: non-exit target 'find_user_id_by_email_v2' maps to ['authenticate'] (must map to fresh events)"
+  },
+  "stats": {
+    "events_old": 16,
+    "events_new": 16,
+    "relations_old": 42,
+    "relations_new": 42,
+    "reach_old": 5440,
+    "reach_new": 5440,
+    "product_size": 5440,
+    "relax_product_size": null,
+    "rules_old": 17,
+    "rules_new": 17,
+    "rho_rules": 1,
+    "seconds_total": 0.16235610004514456
+  },
+  "cli_seconds": 0.303,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "cancel_pending_order.reason: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 5,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 71,
+    "O2_witness_confirmed": null,
+    "O2_checked": 151,
+    "O2_found": null
+  }
+}

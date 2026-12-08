@@ -1,0 +1,20 @@
+{
+  "name": "sopbench_bank: MERGE (seq)",
+  "from": "../../../domains/sopbench_bank/v1",
+  "to": ".",
+  "note": "merge contiguous [exit_conversation, set_account_information] -> set_account_information_checked (set_account_information removed)",
+  "rho": [
+    {
+      "type": "merge",
+      "from": [
+        "exit_conversation",
+        "set_account_information"
+      ],
+      "to": {
+        "tool": "set_account_information_checked"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

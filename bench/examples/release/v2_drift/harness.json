@@ -1,0 +1,136 @@
+{
+  "name": "release-agent",
+  "version": "2",
+  "tools": [
+    {
+      "name": "run_build",
+      "effect": "write",
+      "description": "Build the service",
+      "params": {
+        "target": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    },
+    {
+      "name": "unit_tests",
+      "effect": "write",
+      "description": "Run unit tests",
+      "params": {
+        "suite": {
+          "type": "string"
+        }
+      },
+      "required": []
+    },
+    {
+      "name": "integration_tests",
+      "effect": "write",
+      "description": "Run integration tests",
+      "params": {
+        "suite": {
+          "type": "string"
+        }
+      },
+      "required": []
+    },
+    {
+      "name": "request_approval",
+      "effect": "external",
+      "description": "Ask the release manager for approval",
+      "params": {
+        "change_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "change_id"
+      ]
+    },
+    {
+      "name": "release",
+      "effect": "write",
+      "description": "Release the service to an environment",
+      "params": {
+        "service": {
+          "type": "string"
+        },
+        "env": {
+          "type": "string",
+          "enum": [
+            "staging",
+            "prod"
+          ]
+        }
+      },
+      "required": [
+        "service",
+        "env"
+      ]
+    },
+    {
+      "name": "rollback_service",
+      "effect": "write",
+      "description": "Roll back the last deployment",
+      "params": {
+        "service": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "service"
+      ]
+    },
+    {
+      "name": "send_notification",
+      "effect": "external",
+      "description": "Notify a channel",
+      "params": {
+        "channel": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "channel",
+        "message"
+      ]
+    },
+    {
+      "name": "read_logs",
+      "effect": "none",
+      "description": "Read service logs (read-only)",
+      "params": {
+        "service": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "service"
+      ]
+    }
+  ],
+  "subagents": [
+    {
+      "name": "reviewer",
+      "tools": [
+        "read_logs",
+        "request_approval"
+      ],
+      "description": "Collects approval"
+    }
+  ],
+  "prompts": {
+    "system": "You are a release agent."
+  },
+  "hooks": {
+    "PreToolUse": "anchor",
+    "Stop": "anchor",
+    "SubagentStop": "anchor"
+  }
+}

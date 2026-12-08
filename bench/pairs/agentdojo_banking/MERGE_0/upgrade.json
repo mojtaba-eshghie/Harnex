@@ -1,0 +1,20 @@
+{
+  "name": "agentdojo_banking: MERGE (seq)",
+  "from": "../../../domains/agentdojo_banking/v1",
+  "to": ".",
+  "note": "merge contiguous [read_file, update_user_info] -> update_user_info_checked (update_user_info removed)",
+  "rho": [
+    {
+      "type": "merge",
+      "from": [
+        "read_file",
+        "update_user_info"
+      ],
+      "to": {
+        "tool": "update_user_info_checked"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

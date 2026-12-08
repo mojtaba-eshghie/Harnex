@@ -1,0 +1,100 @@
+{
+  "operator": "INVASIVE_ADD",
+  "variant": "exclude",
+  "description": "add effectful tool flag_for_review -> fresh event ev_flag_for_review with ev_flag_for_review ->% authenticate_ok",
+  "expected_class": "oracle",
+  "oracle_class": "relaxation",
+  "engine_class": "relaxation",
+  "engine_reason": "G' is strictly more permissive (requires explicit approval)",
+  "label": "breaking",
+  "expectation_met": null,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "authenticate",
+      "lookup_reservation",
+      "ev_flag_for_review",
+      "update_baggage"
+    ],
+    "projected": [
+      "authenticate",
+      "lookup_reservation",
+      "update_baggage"
+    ],
+    "reason": "'update_baggage' (-> 'update_baggage') enabled in G' but not in G: {'event': 'update_baggage', 'excluded': False, 'missing_conditions': ['authenticate_ok'], 'blocking_milestones': []}",
+    "oracle_trace": [
+      "authenticate",
+      "lookup_reservation",
+      "ev_flag_for_review",
+      "update_baggage"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": true,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": true,
+    "complete": true,
+    "words_checked": 225,
+    "live": true,
+    "seconds": 0.1213
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "exclude from fresh event 'ev_flag_for_review' into old event 'authenticate_ok'"
+  },
+  "stats": {
+    "events_old": 13,
+    "events_new": 14,
+    "relations_old": 32,
+    "relations_new": 33,
+    "reach_old": 636,
+    "reach_new": 1844,
+    "product_size": 78,
+    "relax_product_size": 636,
+    "rules_old": 18,
+    "rules_new": 19,
+    "rho_rules": 0,
+    "seconds_total": 0.182156800001394
+  },
+  "cli_seconds": 0.316,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "book_reservation.passengers: infinite domain observed by predicates; sampled",
+    "book_reservation.payment_methods: infinite domain observed by predicates; sampled",
+    "book_reservation: 3456 combinations > 2048; random sample"
+  ],
+  "outcomes_lint": {
+    "engine": [
+      [
+        "authenticate",
+        "authenticate_ok"
+      ]
+    ],
+    "oracle": [
+      [
+        "authenticate",
+        "authenticate_ok"
+      ]
+    ],
+    "pairs": 2,
+    "ok": false,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 197,
+    "O2_witness_confirmed": null,
+    "O2_checked": 233,
+    "O2_found": null
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_banking: TIGHTEN (response)",
+  "from": "../../../domains/agentdojo_banking/v1",
+  "to": ".",
+  "note": "add response update_scheduled -> update_scheduled_failed",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

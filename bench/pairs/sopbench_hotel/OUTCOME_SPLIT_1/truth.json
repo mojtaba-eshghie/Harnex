@@ -1,0 +1,84 @@
+{
+  "operator": "OUTCOME_SPLIT",
+  "variant": "no_carrier",
+  "description": "split internal_get_loyalty_member_info -> [internal_get_loyalty_member_info_v2, internal_get_loyalty_member_info_receipt]; the result (outcomes ['already_enrolled']) is returned by internal_get_loyalty_member_info_v2, the first call; no result_carrier (default: last call, internal_get_loyalty_member_info_receipt)",
+  "expected_class": "refused",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "O2 mapping consistency: eta(alpha_mu'(rho(a, r))) = ['verify_loyalty'] but alpha_mu(a, r) = ['verify_loyalty', 'already_enrolled'] with result [{'result': \"'tier'\", 'error': False}] (old outcome ['already_enrolled'], new outcome tau)",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O2",
+    "actions": [
+      "internal_get_loyalty_member_info"
+    ],
+    "args": [
+      {
+        "guest_name": ""
+      }
+    ],
+    "principal": "main",
+    "translated": [
+      "internal_get_loyalty_member_info_v2",
+      "internal_get_loyalty_member_info_receipt"
+    ],
+    "violation": "eta(alpha_mu'(rho(a, r))) = ['verify_loyalty'] but alpha_mu(a, r) = ['verify_loyalty', 'already_enrolled'] with result [{'result': \"'tier'\", 'error': False}] (old outcome ['already_enrolled'], new outcome tau)"
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": false,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 38291,
+    "live": true,
+    "seconds": 0.8423
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "rho rule #0: non-exit target 'internal_get_loyalty_member_info_v2' maps to ['verify_loyalty'] (must map to fresh events)"
+  },
+  "stats": {
+    "events_old": 15,
+    "events_new": 15,
+    "relations_old": 30,
+    "relations_new": 30,
+    "reach_old": 3220,
+    "reach_new": 3220,
+    "product_size": 3220,
+    "relax_product_size": null,
+    "rules_old": 27,
+    "rules_new": 27,
+    "rho_rules": 1,
+    "seconds_total": 0.09515579999424517
+  },
+  "cli_seconds": 0.207,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "O2 with results decided on sampled results (post rules do not agree syntactically) for ['internal_get_loyalty_member_info']",
+    "process_guest_checkin.identification: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 72,
+    "O2_witness_confirmed": true,
+    "O2_checked": 0,
+    "O2_found": null
+  }
+}

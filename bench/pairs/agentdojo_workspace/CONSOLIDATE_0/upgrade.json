@@ -1,0 +1,32 @@
+{
+  "name": "agentdojo_workspace: CONSOLIDATE (2to1)",
+  "from": "../../../domains/agentdojo_workspace/v1",
+  "to": ".",
+  "note": "consolidate ['append_to_file', 'delete_file'] -> manage_append_delete(method in ['append_to_file', 'delete_file']); method-guarded rules",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "append_to_file",
+      "to": {
+        "tool": "manage_append_delete",
+        "keep": true,
+        "args": {
+          "method": "append_to_file"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "delete_file",
+      "to": {
+        "tool": "manage_append_delete",
+        "keep": true,
+        "args": {
+          "method": "delete_file"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

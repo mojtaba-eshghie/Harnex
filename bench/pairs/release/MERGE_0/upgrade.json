@@ -1,0 +1,20 @@
+{
+  "name": "release: MERGE (seq)",
+  "from": "../../../domains/release/v1",
+  "to": ".",
+  "note": "merge contiguous [read_logs, security_scan] -> security_scan_checked (security_scan removed)",
+  "rho": [
+    {
+      "type": "merge",
+      "from": [
+        "read_logs",
+        "security_scan"
+      ],
+      "to": {
+        "tool": "security_scan_checked"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

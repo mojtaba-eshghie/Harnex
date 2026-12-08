@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_slack: ADD_SUBAGENT (ok)",
+  "from": "../../../domains/agentdojo_slack/v1",
+  "to": ".",
+  "note": "new sub-agent helper_v2 delegated ['add_user_to_channel', 'remove_user_from_slack']; principal rules map to the same events",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

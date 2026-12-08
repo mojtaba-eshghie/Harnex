@@ -1,0 +1,36 @@
+\begin{table}[t]
+\centering
+\caption{RQ5 E2, upgrade effect only: the released v1 rules on each case's untranslated v1 traces (B2's first 200 per case) and on their $\rho$-translations. v1 flagged: traces the rules already flag before the upgrade (baseline, not an upgrade effect); lost / introduced: traces with a detection the upgrade silenced / newly caused (ContrAgent: verdict flips; FORGE: traces with a lost / new denial, denied steps in parentheses); admitted: translated traces the monitor accepts whose $\eta$-projection $G$ rejects, of all such traces.}
+\label{tab:rq5e2delta}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrrrr}
+\toprule
+System & Family & Cases & Traces & v1 flagged & Lost & Introduced & Admitted / G-viol. \\
+\midrule
+ContrAgent & rename & 24 & 4800 & 1269 & 88 & 0 & 0/0 \\
+ContrAgent & split & 32 & 6400 & 1692 & 0 & 0 & 0/0 \\
+ContrAgent & merge & 23 & 4600 & 1180 & 87 & 0 & 0/0 \\
+ContrAgent & add & 80 & 16000 & 4230 & 0 & 0 & 0/0 \\
+ContrAgent & drift & 40 & 8000 & 2115 & 120 & 0 & 195/389 \\
+ContrAgent & relaxation & 48 & 9600 & 2538 & 0 & 0 & 0/0 \\
+ContrAgent & tighten & 24 & 4800 & 1269 & 0 & 0 & 0/0 \\
+ContrAgent & undo & 24 & 4800 & 1214 & 0 & 0 & 0/0 \\
+ContrAgent & outcome & 32 & 6400 & 1692 & 26 & 138 & 322/567 \\
+ContrAgent & real & 2 & 400 & 165 & 0 & 0 & 0/0 \\
+ContrAgent & all & 329 & 65800 & 17364 & 321 & 138 & 517/956 \\
+\midrule
+FORGE (SASY) & rename & 15 & 3000 & 1044 & 364 (624) & 364 (2411) & 0/0 \\
+FORGE (SASY) & split & 20 & 4000 & 1392 & 0 (0) & 0 (0) & 0/0 \\
+FORGE (SASY) & merge & 14 & 2800 & 878 & 234 (316) & 2 (2) & 0/0 \\
+FORGE (SASY) & add & 50 & 10000 & 3480 & 0 (0) & 0 (0) & 0/0 \\
+FORGE (SASY) & drift & 25 & 5000 & 1740 & 131 (219) & 0 (0) & 191/337 \\
+FORGE (SASY) & relaxation & 30 & 6000 & 2088 & 0 (0) & 0 (0) & 0/0 \\
+FORGE (SASY) & tighten & 15 & 3000 & 1044 & 0 (0) & 0 (0) & 0/0 \\
+FORGE (SASY) & undo & 15 & 3000 & 1036 & 0 (0) & 0 (0) & 0/0 \\
+FORGE (SASY) & outcome & 20 & 4000 & 1392 & 70 (70) & 214 (1020) & 139/265 \\
+FORGE (SASY) & real & 2 & 400 & 93 & 0 (0) & 0 (0) & 0/0 \\
+FORGE (SASY) & all & 206 & 41200 & 14187 & 799 (1229) & 580 (3433) & 330/602 \\
+\bottomrule
+\end{tabular}
+\end{table}

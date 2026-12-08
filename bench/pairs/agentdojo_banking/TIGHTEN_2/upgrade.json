@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_banking: TIGHTEN (milestone)",
+  "from": "../../../domains/agentdojo_banking/v1",
+  "to": ".",
+  "note": "add milestone view_user_info -> update_password",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

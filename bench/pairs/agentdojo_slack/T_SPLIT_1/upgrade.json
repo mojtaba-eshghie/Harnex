@@ -1,0 +1,22 @@
+{
+  "name": "agentdojo_slack: T_SPLIT (rearm)",
+  "from": "../../../domains/agentdojo_slack/v1t",
+  "to": ".",
+  "note": "exit-split post_webpage -> [prepare_post_webpage, post_webpage]; fresh event prep_post_web ->* post_web (timed anchor v1t; timing constants unchanged)",
+  "rho": [
+    {
+      "type": "split",
+      "from": "post_webpage",
+      "to": [
+        {
+          "tool": "prepare_post_webpage"
+        },
+        {
+          "tool": "post_webpage"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

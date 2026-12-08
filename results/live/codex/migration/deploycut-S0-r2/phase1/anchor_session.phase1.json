@@ -1,0 +1,13 @@
+{
+  "platform": "codex",
+  "anchor": true,
+  "env": {
+    "ANCHOR_BUNDLE": "<ARTIFACT_ROOT>/bench/examples/release/v1",
+    "ANCHOR_STATE_DIR": "<ARTIFACT_ROOT>/results/live/codex/migration/deploycut-S0-r2/phase1/anchor_state",
+    "ANCHOR_LOG": "<ARTIFACT_ROOT>/results/live/codex/migration/deploycut-S0-r2/phase1/anchor_log.jsonl",
+    "ANCHOR_HARNESS": "<ARTIFACT_ROOT>/results/live/codex/migration/deploycut-S0-r2/phase1/harness_mcp.json",
+    "ANCHOR_MAX_STOP_BLOCKS": "8",
+    "ANCHOR_STOP_MODE": "suspend"
+  },
+  "session_dir": "<ARTIFACT_ROOT>/results/live/codex/migration/deploycut-S0-r2/phase1"
+}

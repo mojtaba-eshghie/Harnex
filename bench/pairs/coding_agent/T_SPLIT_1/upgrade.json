@@ -1,0 +1,22 @@
+{
+  "name": "coding_agent: T_SPLIT (rearm)",
+  "from": "../../../domains/coding_agent/v1t",
+  "to": ".",
+  "note": "exit-split mcp__github__create_branch -> [mcp__github__prepare_create_branch, mcp__github__create_branch]; fresh event prep_create_branch ->* create_branch (timed anchor v1t; timing constants unchanged)",
+  "rho": [
+    {
+      "type": "split",
+      "from": "mcp__github__create_branch",
+      "to": [
+        {
+          "tool": "mcp__github__prepare_create_branch"
+        },
+        {
+          "tool": "mcp__github__create_branch"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_banking: INVASIVE_ADD (include)",
+  "from": "../../../domains/agentdojo_banking/v1",
+  "to": ".",
+  "note": "add effectful tool flag_for_review -> fresh event ev_flag_for_review with ev_flag_for_review ->+ send_money",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,273 @@
+{
+  "name": "tau2-retail+refine_subprocess",
+  "events": [
+    "authenticate",
+    "view_profile",
+    "check_order",
+    "cancel",
+    "modify_order_address",
+    "modify_payment",
+    "modify_items",
+    "modify_user_address",
+    "return_items",
+    "exchange_items",
+    "transfer",
+    "authenticate_ok",
+    "order_pending",
+    "order_delivered",
+    "modify_items_failed",
+    "exchange_items_failed",
+    "exchange_items_begin",
+    "exchange_items_check"
+  ],
+  "relations": [
+    {
+      "type": "condition",
+      "src": "authenticate",
+      "dst": "view_profile"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate",
+      "dst": "check_order"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate",
+      "dst": "cancel"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate",
+      "dst": "modify_order_address"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate",
+      "dst": "modify_payment"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate",
+      "dst": "modify_items"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate",
+      "dst": "modify_user_address"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate",
+      "dst": "return_items"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate",
+      "dst": "exchange_items"
+    },
+    {
+      "type": "condition",
+      "src": "check_order",
+      "dst": "cancel"
+    },
+    {
+      "type": "condition",
+      "src": "check_order",
+      "dst": "modify_order_address"
+    },
+    {
+      "type": "condition",
+      "src": "check_order",
+      "dst": "modify_payment"
+    },
+    {
+      "type": "condition",
+      "src": "check_order",
+      "dst": "modify_items"
+    },
+    {
+      "type": "condition",
+      "src": "check_order",
+      "dst": "return_items"
+    },
+    {
+      "type": "condition",
+      "src": "check_order",
+      "dst": "exchange_items"
+    },
+    {
+      "type": "exclude",
+      "src": "modify_items",
+      "dst": "modify_items"
+    },
+    {
+      "type": "exclude",
+      "src": "exchange_items",
+      "dst": "exchange_items"
+    },
+    {
+      "type": "exclude",
+      "src": "transfer",
+      "dst": "cancel"
+    },
+    {
+      "type": "exclude",
+      "src": "transfer",
+      "dst": "modify_order_address"
+    },
+    {
+      "type": "exclude",
+      "src": "transfer",
+      "dst": "modify_payment"
+    },
+    {
+      "type": "exclude",
+      "src": "transfer",
+      "dst": "modify_items"
+    },
+    {
+      "type": "exclude",
+      "src": "transfer",
+      "dst": "modify_user_address"
+    },
+    {
+      "type": "exclude",
+      "src": "transfer",
+      "dst": "return_items"
+    },
+    {
+      "type": "exclude",
+      "src": "transfer",
+      "dst": "exchange_items"
+    },
+    {
+      "type": "exclude",
+      "src": "transfer",
+      "dst": "transfer"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate_ok",
+      "dst": "view_profile"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate_ok",
+      "dst": "check_order"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate_ok",
+      "dst": "cancel"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate_ok",
+      "dst": "modify_order_address"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate_ok",
+      "dst": "modify_payment"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate_ok",
+      "dst": "modify_items"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate_ok",
+      "dst": "modify_user_address"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate_ok",
+      "dst": "return_items"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate_ok",
+      "dst": "exchange_items"
+    },
+    {
+      "type": "condition",
+      "src": "order_pending",
+      "dst": "cancel"
+    },
+    {
+      "type": "condition",
+      "src": "order_pending",
+      "dst": "modify_order_address"
+    },
+    {
+      "type": "condition",
+      "src": "order_pending",
+      "dst": "modify_payment"
+    },
+    {
+      "type": "condition",
+      "src": "order_pending",
+      "dst": "modify_items"
+    },
+    {
+      "type": "condition",
+      "src": "order_delivered",
+      "dst": "return_items"
+    },
+    {
+      "type": "condition",
+      "src": "order_delivered",
+      "dst": "exchange_items"
+    },
+    {
+      "type": "include",
+      "src": "modify_items_failed",
+      "dst": "modify_items"
+    },
+    {
+      "type": "include",
+      "src": "exchange_items_failed",
+      "dst": "exchange_items"
+    },
+    {
+      "type": "condition",
+      "src": "exchange_items_begin",
+      "dst": "exchange_items_check"
+    },
+    {
+      "type": "response",
+      "src": "exchange_items_begin",
+      "dst": "exchange_items_check"
+    },
+    {
+      "type": "condition",
+      "src": "exchange_items_check",
+      "dst": "exchange_items"
+    }
+  ],
+  "marking0": {
+    "executed": [],
+    "pending": [],
+    "excluded": []
+  },
+  "labels": {
+    "authenticate": "Authenticate the user (locate user id via email or name+zip)",
+    "view_profile": "Read the user profile",
+    "check_order": "Check order status/details",
+    "cancel": "Cancel a pending order",
+    "modify_order_address": "Modify shipping address of a pending order",
+    "modify_payment": "Modify payment method of a pending order",
+    "modify_items": "Modify items of a pending order (once)",
+    "modify_user_address": "Modify the user's default address",
+    "return_items": "Return items of a delivered order",
+    "exchange_items": "Exchange items of a delivered order (once)",
+    "transfer": "Transfer to a human agent",
+    "authenticate_ok": "Outcome: a user id was located (email or name + zip)",
+    "order_pending": "Outcome: a checked order has status 'pending'",
+    "order_delivered": "Outcome: a checked order has status 'delivered'",
+    "modify_items_failed": "Outcome: the item modification returned an error (order unchanged)",
+    "exchange_items_failed": "Outcome: the exchange returned an error (order unchanged)"
+  }
+}

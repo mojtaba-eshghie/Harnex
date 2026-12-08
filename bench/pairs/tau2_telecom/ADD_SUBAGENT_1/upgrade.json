@@ -1,0 +1,9 @@
+{
+  "name": "tau2_telecom: ADD_SUBAGENT (bad)",
+  "from": "../../../domains/tau2_telecom/v1",
+  "to": ".",
+  "note": "new sub-agent helper_v2 delegated ['transfer_to_human_agents', 'suspend_line']; its calls of transfer_to_human_agents mapped to tau (O1)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

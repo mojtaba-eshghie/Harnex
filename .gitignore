@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+
+# fresh outputs of the experiment scripts (the shipped outputs are in results/)
+experiments/offline/results/
+experiments/offline/cache/
+experiments/offline/LOG.md
+experiments/corpus/*.jsonl
+experiments/corpus/text/*.turns.jsonl
+experiments/corpus_build/repos/
+
+# live runs: transcripts, generated servers and process output are not shipped
+results/live/**/stream.jsonl
+results/live/**/stderr.txt
+results/live/**/server.py
+results/live/**/mcp.json
+results/live/**/work/
+
+# local state of the hook adapter and the certificate of the quick start
+.anchor-state/
+anchor-log.jsonl
+/c12.json
+
+# shared Codex home of the live case study: only the generated config is tracked
+experiments/live/codex_home/*
+!experiments/live/codex_home/config.toml
+experiments/live/codex_home/auth.json
+
+# existing tools of the comparison: clones, virtual environments and the judge's answer cache are not shipped
+experiments/external/vendor/
+experiments/external/.venv*/
+results/external/adjudication/llm_cache/
+

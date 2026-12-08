@@ -1,0 +1,88 @@
+{
+  "operator": "INVASIVE_ADD",
+  "variant": "include",
+  "description": "add effectful tool create_ticket -> fresh event ev_create_ticket with ev_create_ticket ->+ register_loyalty",
+  "expected_class": "oracle",
+  "oracle_class": "relaxation",
+  "engine_class": "relaxation",
+  "engine_reason": "G' is strictly more permissive (requires explicit approval)",
+  "label": "breaking",
+  "expectation_met": null,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "verify_loyalty",
+      "register_loyalty",
+      "ev_create_ticket",
+      "register_loyalty"
+    ],
+    "projected": [
+      "verify_loyalty",
+      "register_loyalty",
+      "register_loyalty"
+    ],
+    "reason": "'register_loyalty' (-> 'register_loyalty') enabled in G' but not in G: {'event': 'register_loyalty', 'excluded': True, 'missing_conditions': [], 'blocking_milestones': []}",
+    "oracle_trace": [
+      "verify_loyalty",
+      "register_loyalty",
+      "ev_create_ticket",
+      "register_loyalty"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": true,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": true,
+    "complete": true,
+    "words_checked": 544,
+    "live": true,
+    "seconds": 1.0407
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "include from fresh event 'ev_create_ticket' into old event 'register_loyalty'"
+  },
+  "stats": {
+    "events_old": 15,
+    "events_new": 16,
+    "relations_old": 30,
+    "relations_new": 31,
+    "reach_old": 3220,
+    "reach_new": 8372,
+    "product_size": 168,
+    "relax_product_size": 3220,
+    "rules_old": 27,
+    "rules_new": 28,
+    "rho_rules": 0,
+    "seconds_total": 0.172702300013043
+  },
+  "cli_seconds": 0.294,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "process_guest_checkin.identification: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 73,
+    "O2_witness_confirmed": null,
+    "O2_checked": 126,
+    "O2_found": null
+  }
+}

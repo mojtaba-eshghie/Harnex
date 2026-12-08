@@ -1,0 +1,151 @@
+{
+  "name": "coding-agent",
+  "source": "AUTHOR-WRITTEN development process (branch / test / PR / review / merge); see ../spec-rationale.md",
+  "events": [
+    "edit",
+    "shell",
+    "run_tests",
+    "create_branch",
+    "push",
+    "open_pr",
+    "review_approve",
+    "review_comment",
+    "merge",
+    "create_issue",
+    "update_issue",
+    "tests_passed",
+    "tests_failed",
+    "push_ok",
+    "merge_failed"
+  ],
+  "relations": [
+    {
+      "type": "condition",
+      "src": "create_branch",
+      "dst": "push",
+      "ref": "C1"
+    },
+    {
+      "type": "response",
+      "src": "edit",
+      "dst": "run_tests",
+      "ref": "C2"
+    },
+    {
+      "type": "condition",
+      "src": "run_tests",
+      "dst": "open_pr",
+      "ref": "C3"
+    },
+    {
+      "type": "milestone",
+      "src": "run_tests",
+      "dst": [
+        "push",
+        "open_pr",
+        "merge"
+      ],
+      "ref": "C3"
+    },
+    {
+      "type": "condition",
+      "src": "push",
+      "dst": "open_pr",
+      "ref": "C4"
+    },
+    {
+      "type": "condition",
+      "src": "open_pr",
+      "dst": [
+        "review_approve",
+        "review_comment",
+        "merge"
+      ],
+      "ref": "C5"
+    },
+    {
+      "type": "include",
+      "src": "review_approve",
+      "dst": "merge",
+      "ref": "C6"
+    },
+    {
+      "type": "exclude",
+      "src": "push",
+      "dst": "merge",
+      "ref": "C6"
+    },
+    {
+      "type": "exclude",
+      "src": "merge",
+      "dst": [
+        "merge",
+        "push"
+      ],
+      "ref": "C7"
+    },
+    {
+      "type": "condition",
+      "src": "tests_passed",
+      "dst": "open_pr",
+      "ref": "C8"
+    },
+    {
+      "type": "exclude",
+      "src": "tests_failed",
+      "dst": "open_pr",
+      "ref": "C8"
+    },
+    {
+      "type": "include",
+      "src": "tests_passed",
+      "dst": "open_pr",
+      "ref": "C8"
+    },
+    {
+      "type": "condition",
+      "src": "push_ok",
+      "dst": "open_pr",
+      "ref": "C9"
+    },
+    {
+      "type": "include",
+      "src": "merge_failed",
+      "dst": [
+        "merge",
+        "push"
+      ],
+      "ref": "C10"
+    }
+  ],
+  "marking0": {
+    "executed": [],
+    "pending": [],
+    "excluded": [
+      "merge"
+    ]
+  },
+  "labels": {
+    "edit": "Edit/Write a file",
+    "shell": "other Bash command",
+    "run_tests": "Bash: pytest",
+    "create_branch": "create a branch (MCP or git)",
+    "push": "push commits (MCP push_files/create_or_update_file or git push)",
+    "open_pr": "create_pull_request",
+    "review_approve": "reviewer sub-agent approves",
+    "review_comment": "review without approval (or by a non-reviewer)",
+    "merge": "merge_pull_request",
+    "create_issue": "create an issue",
+    "update_issue": "update an issue",
+    "tests_passed": "Outcome: pytest reported passing tests and no failure",
+    "tests_failed": "Outcome: pytest reported failures/errors (or the command failed)",
+    "push_ok": "Outcome: the push was accepted (no error result)",
+    "merge_failed": "Outcome: the merge was refused (error result or merged == false)"
+  },
+  "outcomes": "post-call (outcome) events: tests_passed, tests_failed, push_ok, merge_failed; see ../spec-rationale.md, section 'Argument-Level Rules and Tool Outcomes'",
+  "roles": {
+    "review_approve": [
+      "reviewer"
+    ]
+  }
+}

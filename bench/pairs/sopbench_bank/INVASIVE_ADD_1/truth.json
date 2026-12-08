@@ -1,0 +1,86 @@
+{
+  "operator": "INVASIVE_ADD",
+  "variant": "include",
+  "description": "add effectful tool export_report -> fresh event ev_export_report with ev_export_report ->+ view_account",
+  "expected_class": "oracle",
+  "oracle_class": "relaxation",
+  "engine_class": "relaxation",
+  "engine_reason": "G' is strictly more permissive (requires explicit approval)",
+  "label": "breaking",
+  "expectation_met": null,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "login",
+      "ev_export_report",
+      "view_account"
+    ],
+    "projected": [
+      "login",
+      "view_account"
+    ],
+    "reason": "'view_account' (-> 'view_account') enabled in G' but not in G: {'event': 'view_account', 'excluded': True, 'missing_conditions': [], 'blocking_milestones': []}",
+    "oracle_trace": [
+      "login",
+      "ev_export_report",
+      "view_account"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": true,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": true,
+    "complete": true,
+    "words_checked": 89,
+    "live": true,
+    "seconds": 10.3369
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "include from fresh event 'ev_export_report' into old event 'view_account'"
+  },
+  "stats": {
+    "events_old": 17,
+    "events_new": 18,
+    "relations_old": 50,
+    "relations_new": 51,
+    "reach_old": 20896,
+    "reach_new": 48104,
+    "product_size": 45,
+    "relax_product_size": 20896,
+    "rules_old": 24,
+    "rules_new": 25,
+    "rho_rules": 0,
+    "seconds_total": 1.1743249999708496
+  },
+  "cli_seconds": 1.311,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "deposit_funds.amount: infinite domain observed by predicates; sampled",
+    "exchange_foreign_currency.amount: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 148,
+    "O2_witness_confirmed": null,
+    "O2_checked": 183,
+    "O2_found": null
+  }
+}

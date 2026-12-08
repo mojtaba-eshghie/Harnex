@@ -1,0 +1,25 @@
+{
+  "name": "sopbench_hotel: BREAK_SUBPROCESS (fresh_includes_old)",
+  "from": "../../../domains/sopbench_hotel/v1",
+  "to": ".",
+  "note": "register_loyalty refined to sub-graph register_loyalty_begin ->* register_loyalty_check ->* register_loyalty; register_loyalty_begin ->+ register_loyalty (fresh includes old)",
+  "rho": [
+    {
+      "type": "split",
+      "from": "register_loyalty_member",
+      "to": [
+        {
+          "tool": "begin_register_loyalty_member"
+        },
+        {
+          "tool": "check_register_loyalty_member"
+        },
+        {
+          "tool": "register_loyalty_member"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

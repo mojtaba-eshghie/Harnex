@@ -1,0 +1,27 @@
+{
+  "name": "tau2_telecom: REFINE_SUBPROCESS (renamed_exit)",
+  "from": "../../../domains/tau2_telecom/v1",
+  "to": ".",
+  "note": "transfer refined to sub-graph transfer_begin ->* transfer_check ->* transfer_exit (exit renamed, eta {'transfer_exit': 'transfer'})",
+  "rho": [
+    {
+      "type": "split",
+      "from": "transfer_to_human_agents",
+      "to": [
+        {
+          "tool": "begin_transfer_to_human_agents"
+        },
+        {
+          "tool": "check_transfer_to_human_agents"
+        },
+        {
+          "tool": "transfer_to_human_agents"
+        }
+      ]
+    }
+  ],
+  "eta": {
+    "transfer_exit": "transfer"
+  },
+  "require_liveness": true
+}

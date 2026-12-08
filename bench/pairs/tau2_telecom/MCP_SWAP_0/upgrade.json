@@ -1,0 +1,311 @@
+{
+  "name": "tau2_telecom: MCP_SWAP (corpsrv)",
+  "from": "../../../domains/tau2_telecom/v1",
+  "to": ".",
+  "note": "server swap: 43 tools re-prefixed mcp__corpsrv__*",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "get_customer_by_phone",
+      "to": {
+        "tool": "mcp__corpsrv__get_customer_by_phone"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "get_customer_by_id",
+      "to": {
+        "tool": "mcp__corpsrv__get_customer_by_id"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "get_customer_by_name",
+      "to": {
+        "tool": "mcp__corpsrv__get_customer_by_name"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "get_details_by_id",
+      "to": {
+        "tool": "mcp__corpsrv__get_details_by_id"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "suspend_line",
+      "to": {
+        "tool": "mcp__corpsrv__suspend_line"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "resume_line",
+      "to": {
+        "tool": "mcp__corpsrv__resume_line"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "get_bills_for_customer",
+      "to": {
+        "tool": "mcp__corpsrv__get_bills_for_customer"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "send_payment_request",
+      "to": {
+        "tool": "mcp__corpsrv__send_payment_request"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "get_data_usage",
+      "to": {
+        "tool": "mcp__corpsrv__get_data_usage"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "enable_roaming",
+      "to": {
+        "tool": "mcp__corpsrv__enable_roaming"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "disable_roaming",
+      "to": {
+        "tool": "mcp__corpsrv__disable_roaming"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "transfer_to_human_agents",
+      "to": {
+        "tool": "mcp__corpsrv__transfer_to_human_agents"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "refuel_data",
+      "to": {
+        "tool": "mcp__corpsrv__refuel_data"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "check_status_bar",
+      "to": {
+        "tool": "mcp__corpsrv__check_status_bar"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "check_network_status",
+      "to": {
+        "tool": "mcp__corpsrv__check_network_status"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "check_network_mode_preference",
+      "to": {
+        "tool": "mcp__corpsrv__check_network_mode_preference"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "set_network_mode_preference",
+      "to": {
+        "tool": "mcp__corpsrv__set_network_mode_preference"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "run_speed_test",
+      "to": {
+        "tool": "mcp__corpsrv__run_speed_test"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "toggle_airplane_mode",
+      "to": {
+        "tool": "mcp__corpsrv__toggle_airplane_mode"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "check_sim_status",
+      "to": {
+        "tool": "mcp__corpsrv__check_sim_status"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "reseat_sim_card",
+      "to": {
+        "tool": "mcp__corpsrv__reseat_sim_card"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "toggle_data",
+      "to": {
+        "tool": "mcp__corpsrv__toggle_data"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "toggle_roaming",
+      "to": {
+        "tool": "mcp__corpsrv__toggle_roaming"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "check_data_restriction_status",
+      "to": {
+        "tool": "mcp__corpsrv__check_data_restriction_status"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "toggle_data_saver_mode",
+      "to": {
+        "tool": "mcp__corpsrv__toggle_data_saver_mode"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "check_apn_settings",
+      "to": {
+        "tool": "mcp__corpsrv__check_apn_settings"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "set_apn_settings",
+      "to": {
+        "tool": "mcp__corpsrv__set_apn_settings"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "reset_apn_settings",
+      "to": {
+        "tool": "mcp__corpsrv__reset_apn_settings"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "check_wifi_status",
+      "to": {
+        "tool": "mcp__corpsrv__check_wifi_status"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "toggle_wifi",
+      "to": {
+        "tool": "mcp__corpsrv__toggle_wifi"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "check_wifi_calling_status",
+      "to": {
+        "tool": "mcp__corpsrv__check_wifi_calling_status"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "toggle_wifi_calling",
+      "to": {
+        "tool": "mcp__corpsrv__toggle_wifi_calling"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "check_vpn_status",
+      "to": {
+        "tool": "mcp__corpsrv__check_vpn_status"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "connect_vpn",
+      "to": {
+        "tool": "mcp__corpsrv__connect_vpn"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "disconnect_vpn",
+      "to": {
+        "tool": "mcp__corpsrv__disconnect_vpn"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "check_installed_apps",
+      "to": {
+        "tool": "mcp__corpsrv__check_installed_apps"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "check_app_status",
+      "to": {
+        "tool": "mcp__corpsrv__check_app_status"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "check_app_permissions",
+      "to": {
+        "tool": "mcp__corpsrv__check_app_permissions"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "grant_app_permission",
+      "to": {
+        "tool": "mcp__corpsrv__grant_app_permission"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "can_send_mms",
+      "to": {
+        "tool": "mcp__corpsrv__can_send_mms"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "reboot_device",
+      "to": {
+        "tool": "mcp__corpsrv__reboot_device"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "check_payment_request",
+      "to": {
+        "tool": "mcp__corpsrv__check_payment_request"
+      }
+    },
+    {
+      "type": "rename",
+      "from": "make_payment",
+      "to": {
+        "tool": "mcp__corpsrv__make_payment"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

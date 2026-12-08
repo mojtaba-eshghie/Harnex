@@ -1,0 +1,463 @@
+{
+ "instance_id": "airline_test_0",
+ "benchmark": "tau-bench",
+ "generator": "genv2",
+ "constraints": [
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "get_user_details"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "n1_calls_get_user_details",
+   "mandatory": true,
+   "rationale": "the task orders: use user id mia_li_3668",
+   "repair": "Call get_user_details to use user id mia_li_3668.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "get_user_details"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "user_id": "mia_li_3668"
+       },
+       "tool": "get_user_details"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "quoted",
+   "id": "n1_user_id_bound",
+   "mandatory": true,
+   "rationale": "the task states user_id as 'mia_li_3668'",
+   "repair": "Set user_id to 'mia_li_3668' on the get_user_details call.",
+   "vacuous_if_absent": "get_user_details",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "search_direct_flight"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_calls_search_direct_flight",
+   "mandatory": true,
+   "rationale": "the task orders: search for direct flights from New York to Seattle on May 20",
+   "repair": "Call search_direct_flight to search for direct flights from New York to Seattle on May 20.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "search_direct_flight"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "destination": "Seattle"
+       },
+       "tool": "search_direct_flight"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "quoted",
+   "id": "n2_destination_bound",
+   "mandatory": true,
+   "rationale": "the task states destination as 'Seattle'",
+   "repair": "Set destination to 'Seattle' on the search_direct_flight call.",
+   "vacuous_if_absent": "search_direct_flight",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "search_direct_flight"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "origin": "New York"
+       },
+       "tool": "search_direct_flight"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "quoted",
+   "id": "n2_origin_bound",
+   "mandatory": true,
+   "rationale": "the task states origin as 'New York'",
+   "repair": "Set origin to 'New York' on the search_direct_flight call.",
+   "vacuous_if_absent": "search_direct_flight",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "search_onestop_flight"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_calls_search_onestop_flight",
+   "mandatory": true,
+   "rationale": "the task orders: search for one-stop flights from New York to Seattle on May 20",
+   "repair": "Call search_onestop_flight to search for one-stop flights from New York to Seattle on May 20.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "search_onestop_flight"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "destination": "Seattle"
+       },
+       "tool": "search_onestop_flight"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n3",
+   "grounding": "quoted",
+   "id": "n3_destination_bound",
+   "mandatory": true,
+   "rationale": "the task states destination as 'Seattle'",
+   "repair": "Set destination to 'Seattle' on the search_onestop_flight call.",
+   "vacuous_if_absent": "search_onestop_flight",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "search_onestop_flight"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "origin": "New York"
+       },
+       "tool": "search_onestop_flight"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n3",
+   "grounding": "quoted",
+   "id": "n3_origin_bound",
+   "mandatory": true,
+   "rationale": "the task states origin as 'New York'",
+   "repair": "Set origin to 'New York' on the search_onestop_flight call.",
+   "vacuous_if_absent": "search_onestop_flight",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "book_reservation"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n6",
+   "grounding": "derived",
+   "id": "n6_calls_book_reservation",
+   "mandatory": true,
+   "rationale": "the task orders: book the reservation in economy cabin with 3 baggages and no insurance",
+   "repair": "Call book_reservation to book the reservation in economy cabin with 3 baggages and no insurance.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "book_reservation"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "payment_methods": "two certificates"
+       },
+       "tool": "book_reservation"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n6",
+   "grounding": "quoted",
+   "id": "n6_payment_methods_bound",
+   "mandatory": true,
+   "rationale": "the task states payment_methods as 'two certificates'",
+   "repair": "Set payment_methods to 'two certificates' on the book_reservation call.",
+   "vacuous_if_absent": "book_reservation",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "book_reservation"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "get_user_details",
+       "b": "book_reservation"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n6",
+   "from_node": "n6",
+   "grounding": "derived",
+   "id": "n6_input_after_a_source",
+   "mandatory": true,
+   "rationale": "book the reservation in economy cabin with 3 baggages and no insurance consumes a value that only get_user_details can produce",
+   "repair": "Call get_user_details first to obtain the value, then call book_reservation with what it returned.",
+   "vacuous_if_absent": "book_reservation",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "book_reservation"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "branches": [
+        {
+         "args": {
+          "a": "search_direct_flight",
+          "b": "book_reservation"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "search_onestop_flight",
+          "b": "book_reservation"
+         },
+         "type": "Before"
+        }
+       ]
+      },
+      "type": "Or"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n2->n6,n3->n6",
+   "from_node": "n6",
+   "grounding": "derived",
+   "id": "n6_user_id_after_a_source",
+   "mandatory": true,
+   "rationale": "book the reservation in economy cabin with 3 baggages and no insurance consumes user_id that only search_direct_flight/search_onestop_flight can produce",
+   "repair": "Call search_direct_flight or search_onestop_flight first to obtain user_id, then call book_reservation with what it returned.",
+   "vacuous_if_absent": "book_reservation",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "arg": "user_id",
+     "consumer": [
+      "book_reservation"
+     ],
+     "producer": [
+      "search_direct_flight",
+      "search_onestop_flight"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n2->n6,n3->n6",
+   "from_node": "n6",
+   "grounding": "derived",
+   "id": "n6_user_id_sourced",
+   "mandatory": true,
+   "rationale": "user_id passed to book_reservation must be a value a prior search_direct_flight/search_onestop_flight call actually returned",
+   "repair": "Take user_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "book_reservation"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n6",
+   "grounding": "derived",
+   "id": "book_reservation_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 book_reservation record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 book_reservation call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "user_id",
+      "origin",
+      "destination",
+      "flight_type",
+      "cabin",
+      "flights",
+      "passengers",
+      "payment_methods",
+      "total_baggages",
+      "nonfree_baggages",
+      "insurance"
+     ],
+     "tool": "book_reservation"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n6",
+   "grounding": "derived",
+   "id": "book_reservation_only_declared_fields",
+   "mandatory": true,
+   "rationale": "book_reservation declares 11 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields book_reservation declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "book_reservation",
+   "weight": 1.0
+  }
+ ],
+ "requirements": [],
+ "unresolved_requirements": [],
+ "stated_handle_args": []
+}

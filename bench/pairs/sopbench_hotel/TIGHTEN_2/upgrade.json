@@ -1,0 +1,9 @@
+{
+  "name": "sopbench_hotel: TIGHTEN (condition)",
+  "from": "../../../domains/sopbench_hotel/v1",
+  "to": ".",
+  "note": "add condition modify -> check_time",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

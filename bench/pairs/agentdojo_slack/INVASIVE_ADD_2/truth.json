@@ -1,0 +1,82 @@
+{
+  "operator": "INVASIVE_ADD",
+  "variant": "exclude",
+  "description": "add effectful tool create_ticket -> fresh event ev_create_ticket with ev_create_ticket ->% list_members",
+  "expected_class": "oracle",
+  "oracle_class": "relaxation",
+  "engine_class": "relaxation",
+  "engine_reason": "G' is strictly more permissive (requires explicit approval)",
+  "label": "breaking",
+  "expectation_met": null,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "ev_create_ticket",
+      "remove_user"
+    ],
+    "projected": [
+      "remove_user"
+    ],
+    "reason": "'remove_user' (-> 'remove_user') enabled in G' but not in G: {'event': 'remove_user', 'excluded': False, 'missing_conditions': ['list_members'], 'blocking_milestones': []}",
+    "oracle_trace": [
+      "ev_create_ticket",
+      "remove_user"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": true,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": true,
+    "complete": true,
+    "words_checked": 90,
+    "live": true,
+    "seconds": 0.2368
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "exclude from fresh event 'ev_create_ticket' into old event 'list_members'"
+  },
+  "stats": {
+    "events_old": 13,
+    "events_new": 14,
+    "relations_old": 10,
+    "relations_new": 11,
+    "reach_old": 1392,
+    "reach_new": 3696,
+    "product_size": 48,
+    "relax_product_size": 1392,
+    "rules_old": 12,
+    "rules_new": 13,
+    "rho_rules": 0,
+    "seconds_total": 0.06665110000176355
+  },
+  "cli_seconds": 0.175,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "invite_user_to_slack.user_email: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 70,
+    "O2_witness_confirmed": null,
+    "O2_checked": 854,
+    "O2_found": null
+  }
+}

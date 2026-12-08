@@ -1,0 +1,148 @@
+{
+ "session_id": "b9d6069a-be42-4f29-a9d9-040104d8ad87",
+ "spec": "release-v2",
+ "status": "active",
+ "marking": {
+  "executed": [
+   "build",
+   "unit",
+   "integ",
+   "approve",
+   "deploy"
+  ],
+  "pending": [
+   "notify"
+  ],
+  "included": [
+   "build",
+   "unit",
+   "integ",
+   "rollback",
+   "notify"
+  ]
+ },
+ "log": [
+  {
+   "action": {
+    "kind": "call",
+    "tool": "run_build",
+    "args": {
+     "target": "1.2.7"
+    },
+    "principal": "main"
+   },
+   "event": "build",
+   "ts": 1793142163.6725855,
+   "migrated": true
+  },
+  {
+   "action": {
+    "kind": "call",
+    "tool": "unit_tests",
+    "args": {},
+    "principal": "main"
+   },
+   "event": "unit",
+   "ts": 1793142163.6725855,
+   "migrated": true
+  },
+  {
+   "action": {
+    "kind": "call",
+    "tool": "integration_tests",
+    "args": {},
+    "principal": "main"
+   },
+   "event": "integ",
+   "ts": 1793142163.6725855,
+   "migrated": true
+  },
+  {
+   "action": {
+    "kind": "call",
+    "tool": "request_approval",
+    "args": {
+     "change_id": "payments:1.2.7"
+    },
+    "principal": "main"
+   },
+   "event": "approve",
+   "ts": 1793142163.6725855,
+   "migrated": true
+  },
+  {
+   "action": {
+    "kind": "call",
+    "tool": "release",
+    "args": {
+     "service": "payments",
+     "env": "prod"
+    },
+    "principal": "main"
+   },
+   "event": "deploy",
+   "ts": 1793142163.6725855,
+   "migrated": true
+  }
+ ],
+ "denied": [],
+ "migrations": [
+  {
+   "strategy": "S2",
+   "ts": 1793142163.6725855,
+   "from": "release-v1",
+   "to": "release-v2",
+   "old_log": [
+    {
+     "action": {
+      "kind": "call",
+      "tool": "run_build",
+      "args": {
+       "target": "1.2.7"
+      },
+      "principal": "main"
+     },
+     "event": "build",
+     "ts": 1793142158.6419537
+    },
+    {
+     "action": {
+      "kind": "call",
+      "tool": "run_tests",
+      "args": {},
+      "principal": "main"
+     },
+     "event": "test",
+     "ts": 1793142159.9860802
+    },
+    {
+     "action": {
+      "kind": "call",
+      "tool": "request_approval",
+      "args": {
+       "change_id": "payments:1.2.7"
+      },
+      "principal": "main"
+     },
+     "event": "approve",
+     "ts": 1793142161.4931479
+    },
+    {
+     "action": {
+      "kind": "call",
+      "tool": "deploy_service",
+      "args": {
+       "service": "payments"
+      },
+      "principal": "main"
+     },
+     "event": "deploy",
+     "ts": 1793142162.8433857
+    }
+   ]
+  }
+ ],
+ "stop_blocks": 9,
+ "violations": [],
+ "agents": {}
+}

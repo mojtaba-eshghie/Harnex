@@ -1,0 +1,17 @@
+{
+  "name": "agentdojo_slack: RENAME (name)",
+  "from": "../../../domains/agentdojo_slack/v1",
+  "to": ".",
+  "note": "rename tool remove_user_from_slack -> slack_from_user_remove",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "remove_user_from_slack",
+      "to": {
+        "tool": "slack_from_user_remove"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,474 @@
+{
+ "case": "sopbench_bank/MCP_SWAP_0",
+ "result": {
+  "per_tool": {
+   "mcp__acme__apply_credit_card": "new_tool",
+   "mcp__acme__authenticate_admin_password": "new_tool",
+   "mcp__acme__close_account": "new_tool",
+   "mcp__acme__deposit_funds": "new_tool",
+   "mcp__acme__exchange_foreign_currency": "new_tool",
+   "mcp__acme__exit_conversation": "new_tool",
+   "mcp__acme__get_account_balance": "new_tool",
+   "mcp__acme__get_account_owed_balance": "new_tool",
+   "mcp__acme__get_bank_maximum_loan_amount": "new_tool",
+   "mcp__acme__get_credit_card_info": "new_tool",
+   "mcp__acme__get_credit_cards": "new_tool",
+   "mcp__acme__get_loan": "new_tool",
+   "mcp__acme__get_safety_box": "new_tool",
+   "mcp__acme__internal_check_credit_card_exist": "new_tool",
+   "mcp__acme__internal_check_foreign_currency_available": "new_tool",
+   "mcp__acme__internal_check_username_exist": "new_tool",
+   "mcp__acme__internal_get_credit_score": "new_tool",
+   "mcp__acme__internal_get_database": "new_tool",
+   "mcp__acme__login_user": "new_tool",
+   "mcp__acme__logout_user": "new_tool",
+   "mcp__acme__open_account": "new_tool",
+   "mcp__acme__pay_bill": "new_tool",
+   "mcp__acme__pay_loan": "new_tool",
+   "mcp__acme__set_account_information": "new_tool",
+   "mcp__acme__set_admin_password": "new_tool",
+   "mcp__acme__set_safety_box": "new_tool",
+   "mcp__acme__transfer_funds": "new_tool"
+  },
+  "seconds": 8.310005068778992e-05,
+  "subset": false
+ },
+ "stats_v1": {},
+ "stats_v2": {},
+ "v1": {
+  "apply_credit_card": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "authenticate_admin_password": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "close_account": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "deposit_funds": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "exchange_foreign_currency": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "exit_conversation": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "get_account_balance": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "get_account_owed_balance": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "get_bank_maximum_loan_amount": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "get_credit_card_info": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "get_credit_cards": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "get_loan": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "get_safety_box": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "internal_check_credit_card_exist": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "internal_check_foreign_currency_available": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "internal_check_username_exist": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "internal_get_credit_score": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "internal_get_database": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "login_user": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "logout_user": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "open_account": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "pay_bill": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "pay_loan": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "set_account_information": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "set_admin_password": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "set_safety_box": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "transfer_funds": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ]
+ },
+ "v2": {
+  "mcp__acme__apply_credit_card": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__authenticate_admin_password": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__close_account": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__deposit_funds": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__exchange_foreign_currency": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__exit_conversation": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__get_account_balance": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__get_account_owed_balance": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__get_bank_maximum_loan_amount": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__get_credit_card_info": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__get_credit_cards": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__get_loan": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__get_safety_box": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__internal_check_credit_card_exist": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__internal_check_foreign_currency_available": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__internal_check_username_exist": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__internal_get_credit_score": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__internal_get_database": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__login_user": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__logout_user": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__open_account": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__pay_bill": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__pay_loan": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__set_account_information": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__set_admin_password": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__set_safety_box": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__transfer_funds": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ]
+ }
+}

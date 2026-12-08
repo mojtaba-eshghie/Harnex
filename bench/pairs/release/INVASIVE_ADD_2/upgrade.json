@@ -1,0 +1,9 @@
+{
+  "name": "release: INVASIVE_ADD (exclude)",
+  "from": "../../../domains/release/v1",
+  "to": ".",
+  "note": "add effectful tool log_case_note -> fresh event ev_log_case_note with ev_log_case_note ->% build",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

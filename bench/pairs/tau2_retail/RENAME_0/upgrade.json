@@ -1,0 +1,17 @@
+{
+  "name": "tau2_retail: RENAME (name)",
+  "from": "../../../domains/tau2_retail/v1",
+  "to": ".",
+  "note": "rename tool find_user_id_by_name_zip -> zip_name_by_id_user_find",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "find_user_id_by_name_zip",
+      "to": {
+        "tool": "zip_name_by_id_user_find"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

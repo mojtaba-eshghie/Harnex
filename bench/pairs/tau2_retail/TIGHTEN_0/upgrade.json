@@ -1,0 +1,9 @@
+{
+  "name": "tau2_retail: TIGHTEN (condition)",
+  "from": "../../../domains/tau2_retail/v1",
+  "to": ".",
+  "note": "add condition modify_order_address -> modify_items",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,1 @@
+{"hook": "Stop", "session_id": "5358d1d6-2f1e-4396-ba2e-ea25141dc80f", "tool_use_id": null, "agent_id": null, "agent_type": null, "raw_tool": null, "decision": "allow", "reason": "accepting marking", "latency_ms": 3.883, "latency_total_ms": 44.336, "ts": 1793142219.1715858}

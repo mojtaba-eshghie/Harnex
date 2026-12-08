@@ -1,0 +1,87 @@
+{
+  "operator": "CONSOLIDATE_DRIFT",
+  "variant": "2to1",
+  "description": "consolidate ['mcp__github__create_issue', 'Edit'] -> mcp__github__manage_Edit_create(method) but rho routes Edit to method='create_issue' (maps to create_issue, should be edit)",
+  "expected_class": "refused",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "O2 mapping consistency: eta(alpha_mu'(rho(a))) = ['create_issue'] but alpha_mu(a) = ['edit']",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O2",
+    "actions": [
+      "Edit"
+    ],
+    "args": [
+      {
+        "file_path": "",
+        "old_string": "",
+        "new_string": "",
+        "replace_all": true
+      }
+    ],
+    "principal": "main",
+    "translated": [
+      "mcp__github__manage_Edit_create"
+    ],
+    "violation": "eta(alpha_mu'(rho(a))) = ['create_issue'] but alpha_mu(a) = ['edit']"
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": false,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 275697,
+    "live": true,
+    "seconds": 6.8831
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "rho rule #0: exit target 'mcp__github__manage_Edit_create' may map to ['<default>'] (must map to old events)"
+  },
+  "stats": {
+    "events_old": 15,
+    "events_new": 15,
+    "relations_old": 20,
+    "relations_new": 20,
+    "reach_old": 23008,
+    "reach_new": 23008,
+    "product_size": 23008,
+    "relax_product_size": null,
+    "rules_old": 23,
+    "rules_new": 23,
+    "rho_rules": 2,
+    "seconds_total": 1.0832488000160083
+  },
+  "cli_seconds": 1.216,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "Bash.command: infinite domain observed by predicates; sampled",
+    "mcp__github__create_or_update_file.branch: infinite domain observed by predicates; sampled",
+    "mcp__github__push_files.branch: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 13,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 217,
+    "O2_witness_confirmed": true,
+    "O2_checked": 0,
+    "O2_found": null
+  }
+}

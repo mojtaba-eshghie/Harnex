@@ -1,0 +1,22 @@
+{
+  "name": "agentdojo_banking: SPLIT (plain)",
+  "from": "../../../domains/agentdojo_banking/v1",
+  "to": ".",
+  "note": "exit-split update_password -> [prepare_update_password, update_password]; fresh event prep_update_password ->* update_password",
+  "rho": [
+    {
+      "type": "split",
+      "from": "update_password",
+      "to": [
+        {
+          "tool": "prepare_update_password"
+        },
+        {
+          "tool": "update_password"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

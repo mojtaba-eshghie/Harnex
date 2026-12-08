@@ -1,0 +1,32 @@
+{
+  "name": "release: CONSOLIDATE_DRIFT (2to1)",
+  "from": "../../../domains/release/v1",
+  "to": ".",
+  "note": "consolidate ['run_tests', 'complete_rollout'] -> manage_complete_run(method) but rho routes complete_rollout to method='run_tests' (maps to test, should be complete)",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "run_tests",
+      "to": {
+        "tool": "manage_complete_run",
+        "keep": true,
+        "args": {
+          "method": "run_tests"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "complete_rollout",
+      "to": {
+        "tool": "manage_complete_run",
+        "keep": true,
+        "args": {
+          "method": "run_tests"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,20 @@
+{
+  "name": "tau2_telecom: UNDO (undo_SPLIT_0)",
+  "from": "../SPLIT_0",
+  "to": ".",
+  "note": "undo of SPLIT_0 (exit-split send_payment_request -> [prepare_send_payment_request, send_payment_request]; fresh event prep_send_payment_request ->* send_payment_request); inverse by engine invert()",
+  "rho": [
+    {
+      "type": "merge",
+      "from": [
+        "prepare_send_payment_request",
+        "send_payment_request"
+      ],
+      "to": {
+        "tool": "send_payment_request"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

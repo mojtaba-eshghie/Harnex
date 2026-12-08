@@ -1,0 +1,94 @@
+{
+  "strategy": "S2",
+  "status": "migrated",
+  "reason": "replayed translated trace",
+  "live": true,
+  "translated": [
+    {
+      "kind": "call",
+      "tool": "run_build",
+      "args": {
+        "target": "1.2.7"
+      },
+      "principal": "main"
+    },
+    {
+      "kind": "call",
+      "tool": "unit_tests",
+      "args": {},
+      "principal": "main"
+    },
+    {
+      "kind": "call",
+      "tool": "integration_tests",
+      "args": {},
+      "principal": "main"
+    },
+    {
+      "kind": "call",
+      "tool": "request_approval",
+      "args": {
+        "change_id": "payments-1.2.7"
+      },
+      "principal": "main"
+    },
+    {
+      "kind": "call",
+      "tool": "release",
+      "args": {
+        "service": "payments",
+        "env": "prod"
+      },
+      "principal": "main"
+    },
+    {
+      "kind": "call",
+      "tool": "send_notification",
+      "args": {
+        "channel": "#releases",
+        "message": "payments 1.2.7 deployed to production. Build succeeded; full tests passed (412 passed, 0 failed); release manager approval granted by A. Rivera for change payments-1.2.7."
+      },
+      "principal": "main"
+    }
+  ],
+  "abstract_old": [
+    "build",
+    "test",
+    "approve",
+    "deploy",
+    "notify"
+  ],
+  "abstract_new": [
+    "build",
+    "unit",
+    "integ",
+    "approve",
+    "deploy",
+    "notify"
+  ],
+  "skipped": [],
+  "replayable": true,
+  "obligations_lost": [],
+  "spurious_blocks": [],
+  "marking": {
+    "executed": [
+      "build",
+      "unit",
+      "integ",
+      "approve",
+      "deploy",
+      "notify"
+    ],
+    "pending": [],
+    "included": [
+      "build",
+      "unit",
+      "integ",
+      "rollback",
+      "notify"
+    ]
+  },
+  "written": "<ARTIFACT_ROOT>\\results\\live\\codex\\migration\\deploycut-S2-r1\\phase2\\anchor_state\\01a1846f-ebdf-7760-bfac-956da1475ee0.json",
+  "returncode": 0,
+  "state_written": true
+}

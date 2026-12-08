@@ -1,0 +1,9 @@
+{
+  "name": "sopbench_hotel: T_DEADLINE_ADD_FRESH (fresh_obliges_old)",
+  "from": "../../../domains/sopbench_hotel/v1t",
+  "to": ".",
+  "note": "add effectful tool flag_for_review -> fresh event ev_flag_for_review with ev_flag_for_review *->1 book",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

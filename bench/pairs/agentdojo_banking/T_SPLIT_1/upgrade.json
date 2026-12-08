@@ -1,0 +1,22 @@
+{
+  "name": "agentdojo_banking: T_SPLIT (rearm)",
+  "from": "../../../domains/agentdojo_banking/v1t",
+  "to": ".",
+  "note": "exit-split update_password -> [prepare_update_password, update_password]; fresh event prep_update_password ->* update_password (timed anchor v1t; timing constants unchanged)",
+  "rho": [
+    {
+      "type": "split",
+      "from": "update_password",
+      "to": [
+        {
+          "tool": "prepare_update_password"
+        },
+        {
+          "tool": "update_password"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

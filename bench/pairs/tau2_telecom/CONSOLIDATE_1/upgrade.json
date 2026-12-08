@@ -1,0 +1,43 @@
+{
+  "name": "tau2_telecom: CONSOLIDATE (3to1)",
+  "from": "../../../domains/tau2_telecom/v1",
+  "to": ".",
+  "note": "consolidate ['suspend_line', 'send_payment_request', 'transfer_to_human_agents'] -> manage_send_suspend_transfer(method in ['suspend_line', 'send_payment_request', 'transfer_to_human_agents']); method-guarded rules",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "suspend_line",
+      "to": {
+        "tool": "manage_send_suspend_transfer",
+        "keep": true,
+        "args": {
+          "method": "suspend_line"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "send_payment_request",
+      "to": {
+        "tool": "manage_send_suspend_transfer",
+        "keep": true,
+        "args": {
+          "method": "send_payment_request"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "transfer_to_human_agents",
+      "to": {
+        "tool": "manage_send_suspend_transfer",
+        "keep": true,
+        "args": {
+          "method": "transfer_to_human_agents"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

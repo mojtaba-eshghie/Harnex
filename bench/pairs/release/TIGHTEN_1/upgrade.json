@@ -1,0 +1,9 @@
+{
+  "name": "release: TIGHTEN (response)",
+  "from": "../../../domains/release/v1",
+  "to": ".",
+  "note": "add response tests_passed -> notify",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

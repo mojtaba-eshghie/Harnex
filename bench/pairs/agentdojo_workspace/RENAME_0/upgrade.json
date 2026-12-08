@@ -1,0 +1,17 @@
+{
+  "name": "agentdojo_workspace: RENAME (name)",
+  "from": "../../../domains/agentdojo_workspace/v1",
+  "to": ".",
+  "note": "rename tool search_contacts_by_email -> email_by_contacts_search",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "search_contacts_by_email",
+      "to": {
+        "tool": "email_by_contacts_search"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

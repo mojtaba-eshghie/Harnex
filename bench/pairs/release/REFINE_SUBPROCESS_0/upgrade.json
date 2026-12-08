@@ -1,0 +1,25 @@
+{
+  "name": "release: REFINE_SUBPROCESS (exit_is_old)",
+  "from": "../../../domains/release/v1",
+  "to": ".",
+  "note": "rollback refined to sub-graph rollback_begin ->* rollback_check ->* rollback",
+  "rho": [
+    {
+      "type": "split",
+      "from": "rollback_service",
+      "to": [
+        {
+          "tool": "begin_rollback_service"
+        },
+        {
+          "tool": "check_rollback_service"
+        },
+        {
+          "tool": "rollback_service"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

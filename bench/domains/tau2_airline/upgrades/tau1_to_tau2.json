@@ -1,0 +1,11 @@
+{
+  "name": "tau-bench v1 -> tau2-bench (airline), real harness evolution",
+  "from": "../v0_tau1",
+  "to": "../v1",
+  "note": "REAL upgrade (sierra-research tau-bench -> tau2-bench). Tool catalog: `think` removed (read-only scratchpad, mapped to tau in v1 -> dropped), `get_flight_status` added (read-only, effect none -> tau); the other 13 tools keep names and parameters (rho = identity). Policy rewritten: the only change that affects the event-level spec is the new transfer protocol sentence ('To transfer, first make a tool call to transfer_to_human_agents, and then send the message ...'), which adds R7 (transfer excludes all effectful events). The tau2 spec is therefore a TIGHTENING of the tau1 spec (expected: conformant). Sentence-level diff in ../spec-rationale.md section 'tau1 -> tau2'. Argument rules and outcomes: both mappings carry the same argument rules (A1-A5, deny / update_flights_basic) and the same post rules (authenticate_ok, reservation_basic_economy), all from sentences present in both policies; rho translates the tools they read to themselves (default result carrier), so O2 with results is decided exactly. Result of anchor check: conformant (sampled: argument predicates over infinite domains).",
+  "rho": [
+    {"type": "drop", "from": "think"}
+  ],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,94 @@
+{
+  "operator": "RELAX",
+  "variant": "condition",
+  "description": "remove condition run_tests -> open_pr",
+  "expected_class": "relaxation",
+  "oracle_class": "relaxation",
+  "engine_class": "relaxation",
+  "engine_reason": "G' is strictly more permissive (requires explicit approval)",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "create_branch",
+      "push",
+      "tests_passed",
+      "push_ok",
+      "open_pr"
+    ],
+    "projected": [
+      "create_branch",
+      "push",
+      "tests_passed",
+      "push_ok",
+      "open_pr"
+    ],
+    "reason": "'open_pr' (-> 'open_pr') enabled in G' but not in G: {'event': 'open_pr', 'excluded': False, 'missing_conditions': ['run_tests'], 'blocking_milestones': []}",
+    "oracle_trace": [
+      "create_branch",
+      "push",
+      "tests_passed",
+      "push_ok",
+      "open_pr"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": true,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": true,
+    "complete": true,
+    "words_checked": 6010,
+    "live": true,
+    "seconds": 6.8352
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "relations among old events changed (added [], removed [('condition', 'run_tests', 'open_pr', 0)])"
+  },
+  "stats": {
+    "events_old": 15,
+    "events_new": 15,
+    "relations_old": 20,
+    "relations_new": 19,
+    "reach_old": 23008,
+    "reach_new": 25440,
+    "product_size": 1383,
+    "relax_product_size": 23008,
+    "rules_old": 23,
+    "rules_new": 23,
+    "rho_rules": 0,
+    "seconds_total": 1.187103100004606
+  },
+  "cli_seconds": 1.301,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "Bash.command: infinite domain observed by predicates; sampled",
+    "mcp__github__create_or_update_file.branch: infinite domain observed by predicates; sampled",
+    "mcp__github__push_files.branch: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 13,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 215,
+    "O2_witness_confirmed": null,
+    "O2_checked": 2984,
+    "O2_found": null
+  }
+}

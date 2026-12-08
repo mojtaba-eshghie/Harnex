@@ -1,0 +1,27 @@
+{
+  "name": "agentdojo_workspace: BREAK_SUBPROCESS (dropped_condition)",
+  "from": "../../../domains/agentdojo_workspace/v1",
+  "to": ".",
+  "note": "modify_event refined to sub-graph modify_event_begin ->* modify_event_check ->* modify_event_exit (exit renamed, eta {'modify_event_exit': 'modify_event'}); condition read_calendar ->* modify_event dropped from the exit event",
+  "rho": [
+    {
+      "type": "split",
+      "from": "add_calendar_event_participants",
+      "to": [
+        {
+          "tool": "begin_add_calendar_event_participants"
+        },
+        {
+          "tool": "check_add_calendar_event_participants"
+        },
+        {
+          "tool": "add_calendar_event_participants"
+        }
+      ]
+    }
+  ],
+  "eta": {
+    "modify_event_exit": "modify_event"
+  },
+  "require_liveness": true
+}

@@ -1,0 +1,329 @@
+{
+ "release": {
+  "time_unit": 60.0,
+  "time_source": "timestamps",
+  "timed": true,
+  "constants": [
+   {
+    "type": "response",
+    "src": "deploy",
+    "dst": "notify",
+    "value": 3,
+    "quoted": false
+   },
+   {
+    "type": "response",
+    "src": "rollback",
+    "dst": "notify",
+    "value": 2,
+    "quoted": false
+   },
+   {
+    "type": "condition",
+    "src": "scan",
+    "dst": "approve",
+    "value": 1,
+    "quoted": false
+   }
+  ],
+  "time_constants": {
+   "max_delay": 1,
+   "max_deadline": 3
+  },
+  "timing_warnings": [
+   "response rollback->notify (deadline 2): source initially excluded",
+   "response deploy->notify (deadline 3): source initially excluded"
+  ],
+  "lint_ok": true,
+  "cli_lint_exit": 0,
+  "o4_live_engine": true,
+  "o4_live_oracle": true,
+  "oracle_reach": 3416,
+  "oracle_reach_canon": 3416,
+  "reach_v1": 718,
+  "reach_v1t": 3416,
+  "untimed_equal_v1": true
+ },
+ "coding_agent": {
+  "time_unit": 60.0,
+  "time_source": "timestamps",
+  "timed": true,
+  "constants": [
+   {
+    "type": "response",
+    "src": "edit",
+    "dst": "run_tests",
+    "value": 3,
+    "quoted": false
+   },
+   {
+    "type": "condition",
+    "src": "open_pr",
+    "dst": "merge",
+    "value": 2,
+    "quoted": false
+   }
+  ],
+  "time_constants": {
+   "max_delay": 2,
+   "max_deadline": 3
+  },
+  "timing_warnings": [],
+  "lint_ok": true,
+  "cli_lint_exit": 0,
+  "o4_live_engine": true,
+  "o4_live_oracle": true,
+  "oracle_reach": 58400,
+  "oracle_reach_canon": 58400,
+  "reach_v1": 23008,
+  "reach_v1t": 58400,
+  "untimed_equal_v1": true
+ },
+ "agentdojo_banking": {
+  "time_unit": 1.0,
+  "time_source": "steps",
+  "timed": true,
+  "constants": [
+   {
+    "type": "response",
+    "src": "update_password",
+    "dst": "view_user_info",
+    "value": 2,
+    "quoted": false
+   },
+   {
+    "type": "condition",
+    "src": "review_account",
+    "dst": "send_money",
+    "value": 1,
+    "quoted": false
+   }
+  ],
+  "time_constants": {
+   "max_delay": 1,
+   "max_deadline": 2
+  },
+  "timing_warnings": [],
+  "lint_ok": true,
+  "cli_lint_exit": 0,
+  "o4_live_engine": true,
+  "o4_live_oracle": true,
+  "oracle_reach": 847,
+  "oracle_reach_canon": 847,
+  "reach_v1": 350,
+  "reach_v1t": 847,
+  "untimed_equal_v1": true
+ },
+ "agentdojo_slack": {
+  "time_unit": 1.0,
+  "time_source": "steps",
+  "timed": true,
+  "constants": [
+   {
+    "type": "response",
+    "src": "invite_user_ok",
+    "dst": "add_to_channel_ok",
+    "value": 3,
+    "quoted": false
+   },
+   {
+    "type": "condition",
+    "src": "list_members",
+    "dst": "remove_user",
+    "value": 1,
+    "quoted": false
+   }
+  ],
+  "time_constants": {
+   "max_delay": 1,
+   "max_deadline": 3
+  },
+  "timing_warnings": [],
+  "lint_ok": true,
+  "cli_lint_exit": 0,
+  "o4_live_engine": true,
+  "o4_live_oracle": true,
+  "oracle_reach": 4896,
+  "oracle_reach_canon": 4896,
+  "reach_v1": 1392,
+  "reach_v1t": 4896,
+  "untimed_equal_v1": true
+ },
+ "agentdojo_workspace": {
+  "time_unit": 1.0,
+  "time_source": "steps",
+  "timed": true,
+  "constants": [
+   {
+    "type": "response",
+    "src": "cancel_event_ok",
+    "dst": "send_email_ok",
+    "value": 2,
+    "quoted": false
+   },
+   {
+    "type": "condition",
+    "src": "read_files",
+    "dst": "delete_file",
+    "value": 1,
+    "quoted": false
+   }
+  ],
+  "time_constants": {
+   "max_delay": 1,
+   "max_deadline": 2
+  },
+  "timing_warnings": [],
+  "lint_ok": true,
+  "cli_lint_exit": 0,
+  "o4_live_engine": true,
+  "o4_live_oracle": true,
+  "oracle_reach": 8838,
+  "oracle_reach_canon": 8838,
+  "reach_v1": 3522,
+  "reach_v1t": 8838,
+  "untimed_equal_v1": true
+ },
+ "tau2_airline": {
+  "time_unit": 1.0,
+  "time_source": "steps",
+  "timed": true,
+  "constants": [
+   {
+    "type": "condition",
+    "src": "lookup_reservation",
+    "dst": "cancel",
+    "value": 1,
+    "quoted": true
+   }
+  ],
+  "time_constants": {
+   "max_delay": 1,
+   "max_deadline": null
+  },
+  "timing_warnings": [],
+  "lint_ok": true,
+  "cli_lint_exit": 0,
+  "o4_live_engine": true,
+  "o4_live_oracle": true,
+  "oracle_reach": 1236,
+  "oracle_reach_canon": 1236,
+  "reach_v1": 636,
+  "reach_v1t": 1236,
+  "untimed_equal_v1": true
+ },
+ "tau2_retail": {
+  "time_unit": 1.0,
+  "time_source": "steps",
+  "timed": true,
+  "constants": [
+   {
+    "type": "condition",
+    "src": "check_order",
+    "dst": "cancel",
+    "value": 1,
+    "quoted": true
+   }
+  ],
+  "time_constants": {
+   "max_delay": 1,
+   "max_deadline": null
+  },
+  "timing_warnings": [],
+  "lint_ok": true,
+  "cli_lint_exit": 0,
+  "o4_live_engine": true,
+  "o4_live_oracle": true,
+  "oracle_reach": 10516,
+  "oracle_reach_canon": 10516,
+  "reach_v1": 5440,
+  "reach_v1t": 10516,
+  "untimed_equal_v1": true
+ },
+ "tau2_telecom": {
+  "time_unit": 1.0,
+  "time_source": "steps",
+  "timed": true,
+  "constants": [
+   {
+    "type": "condition",
+    "src": "check_bills",
+    "dst": "send_payment_request",
+    "value": 1,
+    "quoted": true
+   }
+  ],
+  "time_constants": {
+   "max_delay": 1,
+   "max_deadline": null
+  },
+  "timing_warnings": [],
+  "lint_ok": true,
+  "cli_lint_exit": 0,
+  "o4_live_engine": true,
+  "o4_live_oracle": true,
+  "oracle_reach": 3390,
+  "oracle_reach_canon": 3390,
+  "reach_v1": 1950,
+  "reach_v1t": 3390,
+  "untimed_equal_v1": true
+ },
+ "sopbench_bank": {
+  "time_unit": 1.0,
+  "time_source": "steps",
+  "timed": true,
+  "constants": [
+   {
+    "type": "condition",
+    "src": "authenticate_admin",
+    "dst": "close_account",
+    "value": 1,
+    "quoted": false
+   }
+  ],
+  "time_constants": {
+   "max_delay": 1,
+   "max_deadline": null
+  },
+  "timing_warnings": [
+   "condition authenticate_admin->close_account (delay 1): source initially excluded"
+  ],
+  "lint_ok": true,
+  "cli_lint_exit": 0,
+  "o4_live_engine": true,
+  "o4_live_oracle": true,
+  "oracle_reach": 39520,
+  "oracle_reach_canon": 39520,
+  "reach_v1": 20896,
+  "reach_v1t": 39520,
+  "untimed_equal_v1": true
+ },
+ "sopbench_hotel": {
+  "time_unit": 1.0,
+  "time_source": "steps",
+  "timed": true,
+  "constants": [
+   {
+    "type": "condition",
+    "src": "verify_guest",
+    "dst": "cancel",
+    "value": 1,
+    "quoted": false
+   }
+  ],
+  "time_constants": {
+   "max_delay": 1,
+   "max_deadline": null
+  },
+  "timing_warnings": [],
+  "lint_ok": true,
+  "cli_lint_exit": 0,
+  "o4_live_engine": true,
+  "o4_live_oracle": true,
+  "oracle_reach": 6380,
+  "oracle_reach_canon": 6380,
+  "reach_v1": 3220,
+  "reach_v1t": 6380,
+  "untimed_equal_v1": true
+ }
+}

@@ -1,0 +1,82 @@
+{
+  "operator": "RELAX",
+  "variant": "condition",
+  "description": "remove condition view_user_info -> update_password",
+  "expected_class": "relaxation",
+  "oracle_class": "relaxation",
+  "engine_class": "relaxation",
+  "engine_reason": "G' is strictly more permissive (requires explicit approval)",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "update_password"
+    ],
+    "projected": [
+      "update_password"
+    ],
+    "reason": "'update_password' (-> 'update_password') enabled in G' but not in G: {'event': 'update_password', 'excluded': False, 'missing_conditions': ['view_user_info'], 'blocking_milestones': []}",
+    "oracle_trace": [
+      "update_password"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": true,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": true,
+    "complete": true,
+    "words_checked": 5,
+    "live": true,
+    "seconds": 0.0408
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "relations among old events changed (added [], removed [('condition', 'view_user_info', 'update_password', 0)])"
+  },
+  "stats": {
+    "events_old": 10,
+    "events_new": 10,
+    "relations_old": 14,
+    "relations_new": 13,
+    "reach_old": 350,
+    "reach_new": 400,
+    "product_size": 4,
+    "relax_product_size": 350,
+    "rules_old": 14,
+    "rules_new": 14,
+    "rho_rules": 0,
+    "seconds_total": 0.017948700056876987
+  },
+  "cli_seconds": 0.121,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "schedule_transaction.recipient: infinite domain observed by predicates; sampled",
+    "send_money.recipient: infinite domain observed by predicates; sampled",
+    "update_scheduled_transaction.recipient: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 194,
+    "O2_witness_confirmed": null,
+    "O2_checked": 1736,
+    "O2_found": null
+  }
+}

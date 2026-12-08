@@ -1,0 +1,22 @@
+{
+  "session_id": "01a1846f-3bdc-7793-92b4-356fd224427f",
+  "thread_id": "01a1846f-3bdc-7793-92b4-356fd224427f",
+  "subtype": "success",
+  "is_error": false,
+  "num_turns": 1,
+  "duration_ms": null,
+  "usage": {
+    "input_tokens": 190628,
+    "cached_input_tokens": 177536,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 680,
+    "reasoning_output_tokens": 188
+  },
+  "result": "Payments 1.2.6 was approved by release manager A. Rivera and deployed to production; 1.2.5 was the previous version. I notified #releases and included the successful test results (412 passed, 0 failed).",
+  "errors": [],
+  "warnings": [
+    "`--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation.",
+    "`--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation."
+  ],
+  "permission_denials": []
+}

@@ -1,0 +1,89 @@
+{
+  "operator": "ADD_SUBAGENT",
+  "variant": "bad",
+  "description": "new sub-agent helper_v2 delegated ['close_account', 'authenticate_admin_password']; its calls of close_account mapped to tau (O1)",
+  "expected_class": "refused",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "O1 coverage: uncovered effectful tools ['close_account']",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O1",
+    "uncovered": [
+      {
+        "tool": "close_account",
+        "principal": "helper_v2#1",
+        "args": {
+          "username": ""
+        },
+        "result": "rule #17 maps to tau"
+      },
+      {
+        "tool": "close_account",
+        "principal": "helper_v2#2",
+        "args": {
+          "username": ""
+        },
+        "result": "rule #17 maps to tau"
+      }
+    ],
+    "unknown_events": []
+  },
+  "obligations": {
+    "O1": false,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 247345,
+    "live": true,
+    "seconds": 8.9614
+  },
+  "structural_fast_path": {
+    "applies": true,
+    "reason": "G' is a structural extension of G"
+  },
+  "stats": {
+    "events_old": 17,
+    "events_new": 17,
+    "relations_old": 50,
+    "relations_new": 50,
+    "reach_old": 20896,
+    "reach_new": 20896,
+    "product_size": 20896,
+    "relax_product_size": null,
+    "rules_old": 24,
+    "rules_new": 25,
+    "rho_rules": 0,
+    "seconds_total": 0.6720039000501856
+  },
+  "cli_seconds": 0.797,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "deposit_funds.amount: infinite domain observed by predicates; sampled",
+    "exchange_foreign_currency.amount: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": true,
+    "O1_checked": 0,
+    "O2_witness_confirmed": null,
+    "O2_checked": 183,
+    "O2_found": null
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "sopbench_hotel: CONSOLIDATE (2to1)",
+  "from": "../../../domains/sopbench_hotel/v1",
+  "to": ".",
+  "note": "consolidate ['place_room_service_order', 'register_loyalty_member'] -> manage_place_register(method in ['place_room_service_order', 'register_loyalty_member']); method-guarded rules",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "place_room_service_order",
+      "to": {
+        "tool": "manage_place_register",
+        "keep": true,
+        "args": {
+          "method": "place_room_service_order"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "register_loyalty_member",
+      "to": {
+        "tool": "manage_place_register",
+        "keep": true,
+        "args": {
+          "method": "register_loyalty_member"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,67 @@
+{
+  "operator": "REFINE_SUBPROCESS",
+  "variant": "exit_is_old",
+  "description": "post_web refined to sub-graph post_web_begin ->* post_web_check ->* post_web",
+  "expected_class": "conformant",
+  "oracle_class": "conformant",
+  "engine_class": "conformant_sampled",
+  "engine_reason": "O1-O4 hold, but O1/O2 sampled argument domains (not exhaustive)",
+  "label": "preserving",
+  "expectation_met": true,
+  "witness_trace": null,
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 49993,
+    "live": true,
+    "seconds": 0.7242
+  },
+  "structural_fast_path": {
+    "applies": true,
+    "reason": "G' is a structural extension of G"
+  },
+  "stats": {
+    "events_old": 13,
+    "events_new": 15,
+    "relations_old": 10,
+    "relations_new": 13,
+    "reach_old": 1392,
+    "reach_new": 4176,
+    "product_size": 4176,
+    "relax_product_size": null,
+    "rules_old": 12,
+    "rules_new": 14,
+    "rho_rules": 1,
+    "seconds_total": 0.10540040000341833
+  },
+  "cli_seconds": 0.238,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "invite_user_to_slack.user_email: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 71,
+    "O2_witness_confirmed": null,
+    "O2_checked": 854,
+    "O2_found": null
+  }
+}

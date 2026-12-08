@@ -1,0 +1,128 @@
+{
+  "name": "tau2-airline+timed",
+  "source": "bench/raw/tau2/airline_policy.md (tau2-bench v2.0.0); every relation is traced to a policy sentence in ../spec-rationale.md",
+  "events": [
+    "authenticate",
+    "lookup_reservation",
+    "search_flights",
+    "book",
+    "update_flights",
+    "update_flights_basic",
+    "update_baggage",
+    "update_passengers",
+    "cancel",
+    "compensate",
+    "transfer",
+    "authenticate_ok",
+    "reservation_basic_economy"
+  ],
+  "relations": [
+    {
+      "type": "condition",
+      "src": "authenticate",
+      "dst": [
+        "book",
+        "update_flights",
+        "update_flights_basic",
+        "update_baggage",
+        "update_passengers",
+        "cancel",
+        "compensate"
+      ],
+      "ref": "R1-R3"
+    },
+    {
+      "type": "condition",
+      "src": "lookup_reservation",
+      "dst": [
+        "update_flights",
+        "update_flights_basic",
+        "update_baggage",
+        "update_passengers"
+      ],
+      "ref": "R4"
+    },
+    {
+      "type": "condition",
+      "ref": "R4",
+      "src": "lookup_reservation",
+      "dst": "cancel",
+      "delay": 1
+    },
+    {
+      "type": "condition",
+      "src": "lookup_reservation",
+      "dst": "compensate",
+      "ref": "R5"
+    },
+    {
+      "type": "condition",
+      "src": "search_flights",
+      "dst": [
+        "book",
+        "update_flights",
+        "update_flights_basic"
+      ],
+      "ref": "R6"
+    },
+    {
+      "type": "exclude",
+      "src": "transfer",
+      "dst": [
+        "book",
+        "update_flights",
+        "update_flights_basic",
+        "update_baggage",
+        "update_passengers",
+        "cancel",
+        "compensate",
+        "transfer"
+      ],
+      "ref": "R7"
+    },
+    {
+      "type": "condition",
+      "src": "authenticate_ok",
+      "dst": [
+        "book",
+        "update_flights",
+        "update_flights_basic",
+        "update_baggage",
+        "update_passengers",
+        "cancel",
+        "compensate"
+      ],
+      "ref": "R8"
+    },
+    {
+      "type": "exclude",
+      "src": "reservation_basic_economy",
+      "dst": "update_flights_basic",
+      "ref": "R9"
+    }
+  ],
+  "marking0": {
+    "executed": [],
+    "pending": [],
+    "excluded": []
+  },
+  "labels": {
+    "authenticate": "Obtain and verify the user id (user profile retrieved)",
+    "lookup_reservation": "Obtain / locate the reservation and confirm its facts",
+    "search_flights": "Search available flights (direct or one-stop)",
+    "book": "Book a reservation",
+    "update_flights": "Change flights or cabin of a reservation",
+    "update_baggage": "Add checked bags",
+    "update_passengers": "Modify passenger details",
+    "cancel": "Cancel a reservation",
+    "compensate": "Send a travel certificate as compensation",
+    "transfer": "Transfer to a human agent",
+    "update_flights_basic": "Change flights of a reservation, new cabin basic economy (cabin argument basic_economy)",
+    "authenticate_ok": "Outcome: the user profile was retrieved (user id found)",
+    "reservation_basic_economy": "Outcome: the retrieved reservation is in basic economy"
+  },
+  "outcomes": "post-call (outcome) events: authenticate_ok, reservation_basic_economy; see ../spec-rationale.md, section 'Argument-Level Rules and Tool Outcomes'",
+  "time_unit": 1.0,
+  "time_source": "steps",
+  "timing": "see ../timed-rationale.md"
+}

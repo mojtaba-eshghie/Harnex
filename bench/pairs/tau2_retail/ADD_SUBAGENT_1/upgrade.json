@@ -1,0 +1,9 @@
+{
+  "name": "tau2_retail: ADD_SUBAGENT (bad)",
+  "from": "../../../domains/tau2_retail/v1",
+  "to": ".",
+  "note": "new sub-agent helper_v2 delegated ['modify_pending_order_payment', 'modify_pending_order_items']; its calls of modify_pending_order_payment mapped to tau (O1)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

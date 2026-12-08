@@ -1,0 +1,43 @@
+{
+  "name": "coding_agent: CONSOLIDATE (3to1)",
+  "from": "../../../domains/coding_agent/v1",
+  "to": ".",
+  "note": "consolidate ['mcp__github__create_issue', 'mcp__github__create_branch', 'Edit'] -> mcp__github__manage_Edit_create(method in ['create_issue', 'create_branch', 'Edit']); method-guarded rules",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "mcp__github__create_issue",
+      "to": {
+        "tool": "mcp__github__manage_Edit_create",
+        "keep": true,
+        "args": {
+          "method": "create_issue"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "mcp__github__create_branch",
+      "to": {
+        "tool": "mcp__github__manage_Edit_create",
+        "keep": true,
+        "args": {
+          "method": "create_branch"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "Edit",
+      "to": {
+        "tool": "mcp__github__manage_Edit_create",
+        "keep": true,
+        "args": {
+          "method": "Edit"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,17 @@
+{
+  "name": "sopbench_hotel: DRIFT (stale_name)",
+  "from": "../../../domains/sopbench_hotel/v1",
+  "to": ".",
+  "note": "tool renamed modify_reservation -> reservation_modify in harness and rho, mapping still uses modify_reservation",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "modify_reservation",
+      "to": {
+        "tool": "reservation_modify"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

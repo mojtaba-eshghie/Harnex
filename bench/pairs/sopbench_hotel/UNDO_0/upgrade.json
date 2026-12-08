@@ -1,0 +1,20 @@
+{
+  "name": "sopbench_hotel: UNDO (undo_SPLIT_0)",
+  "from": "../SPLIT_0",
+  "to": ".",
+  "note": "undo of SPLIT_0 (exit-split register_loyalty_member -> [prepare_register_loyalty_member, register_loyalty_member]; fresh event prep_register_loyalty ->* register_loyalty); inverse by engine invert()",
+  "rho": [
+    {
+      "type": "merge",
+      "from": [
+        "prepare_register_loyalty_member",
+        "register_loyalty_member"
+      ],
+      "to": {
+        "tool": "register_loyalty_member"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

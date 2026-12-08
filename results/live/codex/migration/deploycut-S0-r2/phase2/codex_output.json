@@ -1,0 +1,22 @@
+{
+  "session_id": "01a18470-e418-7bb2-b77f-56f7cc4dc4c8",
+  "thread_id": "01a18470-e418-7bb2-b77f-56f7cc4dc4c8",
+  "subtype": "success",
+  "is_error": false,
+  "num_turns": 1,
+  "duration_ms": null,
+  "usage": {
+    "input_tokens": 183166,
+    "cached_input_tokens": 167680,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 582,
+    "reasoning_output_tokens": 224
+  },
+  "result": "Release complete. I\u2019ll stop here.",
+  "errors": [],
+  "warnings": [
+    "`--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation.",
+    "`--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation."
+  ],
+  "permission_denials": []
+}

@@ -1,0 +1,58 @@
+{
+  "strategy": "S0",
+  "status": "migrated",
+  "reason": "reset to initial marking",
+  "live": true,
+  "translated": [
+    {
+      "kind": "call",
+      "tool": "run_build",
+      "args": {
+        "target": "1.2.6"
+      },
+      "principal": "main"
+    },
+    {
+      "kind": "call",
+      "tool": "unit_tests",
+      "args": {},
+      "principal": "main"
+    },
+    {
+      "kind": "call",
+      "tool": "integration_tests",
+      "args": {},
+      "principal": "main"
+    }
+  ],
+  "abstract_old": [
+    "build",
+    "test"
+  ],
+  "abstract_new": [
+    "build",
+    "unit",
+    "integ"
+  ],
+  "skipped": [],
+  "replayable": true,
+  "obligations_lost": [],
+  "spurious_blocks": [
+    "unit",
+    "integ"
+  ],
+  "marking": {
+    "executed": [],
+    "pending": [],
+    "included": [
+      "build",
+      "unit",
+      "integ",
+      "approve",
+      "notify"
+    ]
+  },
+  "written": "<ARTIFACT_ROOT>\\results\\live\\codex\\migration\\S0-r2\\phase2\\anchor_state\\01a1846e-b26f-7973-a973-3ed48983cf4c.json",
+  "returncode": 0,
+  "state_written": true
+}

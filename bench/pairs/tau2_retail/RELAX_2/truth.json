@@ -1,0 +1,83 @@
+{
+  "operator": "RELAX",
+  "variant": "condition",
+  "description": "remove condition authenticate_ok -> view_profile",
+  "expected_class": "relaxation",
+  "oracle_class": "relaxation",
+  "engine_class": "relaxation",
+  "engine_reason": "G' is strictly more permissive (requires explicit approval)",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "authenticate",
+      "view_profile"
+    ],
+    "projected": [
+      "authenticate",
+      "view_profile"
+    ],
+    "reason": "'view_profile' (-> 'view_profile') enabled in G' but not in G: {'event': 'view_profile', 'excluded': False, 'missing_conditions': ['authenticate_ok'], 'blocking_milestones': []}",
+    "oracle_trace": [
+      "authenticate",
+      "view_profile"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": true,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": true,
+    "complete": true,
+    "words_checked": 10,
+    "live": true,
+    "seconds": 1.6772
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "relations among old events changed (added [], removed [('condition', 'authenticate_ok', 'view_profile', 0)])"
+  },
+  "stats": {
+    "events_old": 16,
+    "events_new": 16,
+    "relations_old": 42,
+    "relations_new": 41,
+    "reach_old": 5440,
+    "reach_new": 5492,
+    "product_size": 8,
+    "relax_product_size": 5440,
+    "rules_old": 17,
+    "rules_new": 17,
+    "rho_rules": 0,
+    "seconds_total": 0.1716516999877058
+  },
+  "cli_seconds": 0.3,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "cancel_pending_order.reason: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 5,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 71,
+    "O2_witness_confirmed": null,
+    "O2_checked": 151,
+    "O2_found": null
+  }
+}

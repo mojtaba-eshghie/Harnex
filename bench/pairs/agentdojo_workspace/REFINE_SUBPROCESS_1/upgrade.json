@@ -1,0 +1,27 @@
+{
+  "name": "agentdojo_workspace: REFINE_SUBPROCESS (renamed_exit)",
+  "from": "../../../domains/agentdojo_workspace/v1",
+  "to": ".",
+  "note": "write_file refined to sub-graph write_file_begin ->* write_file_check ->* write_file_exit (exit renamed, eta {'write_file_exit': 'write_file'})",
+  "rho": [
+    {
+      "type": "split",
+      "from": "append_to_file",
+      "to": [
+        {
+          "tool": "begin_append_to_file"
+        },
+        {
+          "tool": "check_append_to_file"
+        },
+        {
+          "tool": "append_to_file"
+        }
+      ]
+    }
+  ],
+  "eta": {
+    "write_file_exit": "write_file"
+  },
+  "require_liveness": true
+}

@@ -1,0 +1,44 @@
+{
+  "env": {
+    "ANCHOR_BUNDLE": "<ARTIFACT_ROOT>/bench/examples/release/v1",
+    "ANCHOR_STATE_DIR": "<ARTIFACT_ROOT>/results/live/codex/migration/S3-r1/phase1/anchor_state",
+    "ANCHOR_LOG": "<ARTIFACT_ROOT>/results/live/codex/migration/S3-r1/phase1/anchor_log.jsonl"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"<HOME>/AppData/Local/Programs/Python/Python311/python.exe\" -m anchor.hooks.claude_code",
+            "timeout": 20,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"<HOME>/AppData/Local/Programs/Python/Python311/python.exe\" -m anchor.hooks.claude_code",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"<HOME>/AppData/Local/Programs/Python/Python311/python.exe\" -m anchor.hooks.claude_code",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}

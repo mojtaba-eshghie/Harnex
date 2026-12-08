@@ -1,0 +1,22 @@
+{
+  "name": "release: T_SPLIT (plain)",
+  "from": "../../../domains/release/v1t",
+  "to": ".",
+  "note": "exit-split request_approval -> [prepare_request_approval, request_approval]; fresh event prep_approve ->* approve (timed anchor v1t; timing constants unchanged)",
+  "rho": [
+    {
+      "type": "split",
+      "from": "request_approval",
+      "to": [
+        {
+          "tool": "prepare_request_approval"
+        },
+        {
+          "tool": "request_approval"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

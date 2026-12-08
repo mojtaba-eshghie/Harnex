@@ -1,0 +1,87 @@
+{
+  "operator": "T_DELAY_DECREASE",
+  "variant": "to0",
+  "description": "review_account ->*1 send_money -> review_account ->* send_money",
+  "expected_class": "relaxation",
+  "oracle_class": "relaxation",
+  "engine_class": "relaxation",
+  "engine_reason": "G' is strictly more permissive (requires explicit approval)",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "review_account",
+      "send_money"
+    ],
+    "projected": [
+      "review_account",
+      "send_money"
+    ],
+    "reason": "'send_money' (-> 'send_money') enabled in G' but not in G: {'event': 'send_money', 'excluded': False, 'missing_conditions': [], 'blocking_milestones': [], 'delayed_conditions': [{'event': 'review_account', 'delay': 1, 'elapsed': 0}]}",
+    "oracle_trace": [
+      "review_account",
+      "send_money"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": true,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": true,
+    "complete": true,
+    "words_checked": 9,
+    "live": true,
+    "seconds": 0.2105
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "relations among old events changed (added [('condition', 'review_account', 'send_money', 0)], removed [('condition', 'review_account', 'send_money', 1)])"
+  },
+  "stats": {
+    "events_old": 10,
+    "events_new": 10,
+    "relations_old": 14,
+    "relations_new": 14,
+    "reach_old": 847,
+    "reach_new": 550,
+    "product_size": 6,
+    "relax_product_size": 847,
+    "rules_old": 14,
+    "rules_new": 14,
+    "rho_rules": 0,
+    "seconds_total": 0.03984049998689443
+  },
+  "cli_seconds": 0.17,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "schedule_transaction.recipient: infinite domain observed by predicates; sampled",
+    "send_money.recipient: infinite domain observed by predicates; sampled",
+    "update_scheduled_transaction.recipient: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 194,
+    "O2_witness_confirmed": null,
+    "O2_checked": 1736,
+    "O2_found": null
+  },
+  "timed": true,
+  "anchor": "v1t"
+}

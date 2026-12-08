@@ -1,0 +1,194 @@
+{
+ "case": "release/CONSOLIDATE_0",
+ "result": {
+  "per_tool": {
+   "complete_rollout": true,
+   "manage_request_security": "new_tool",
+   "publish_release": true,
+   "read_logs": true,
+   "rollback_service": true,
+   "run_build": true,
+   "run_tests": true,
+   "send_notification": true,
+   "start_rollout": true
+  },
+  "seconds": 8.299999171867967e-05,
+  "subset": false
+ },
+ "stats_v1": {},
+ "stats_v2": {},
+ "v1": {
+  "complete_rollout": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "publish_release": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "read_logs": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "request_approval": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "rollback_service": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "run_build": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "run_tests": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "security_scan": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "send_notification": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "start_rollout": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ]
+ },
+ "v2": {
+  "complete_rollout": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "manage_request_security": [
+   [
+    100,
+    0,
+    {
+     "method": {
+      "anyOf": [
+       {
+        "enum": [
+         "request_approval"
+        ],
+        "type": "string"
+       },
+       {
+        "enum": [
+         "security_scan"
+        ],
+        "type": "string"
+       }
+      ],
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "publish_release": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "read_logs": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "rollback_service": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "run_build": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "run_tests": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "send_notification": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "start_rollout": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ]
+ }
+}

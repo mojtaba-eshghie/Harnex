@@ -1,0 +1,350 @@
+{
+ "instance_id": "retail_test_91",
+ "benchmark": "tau-bench",
+ "generator": "genv2",
+ "constraints": [
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "return_delivered_order_items"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "n1_calls_return_delivered_order_items",
+   "mandatory": true,
+   "rationale": "the task orders: return the two skateboards and refund to credit card",
+   "repair": "Call return_delivered_order_items to return the two skateboards and refund to credit card.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "return_delivered_order_items"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "get_product_details",
+       "b": "return_delivered_order_items"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n4->n1",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "n1_item_ids_after_a_source",
+   "mandatory": true,
+   "rationale": "return the two skateboards and refund to credit card consumes item_ids that only get_product_details can produce",
+   "repair": "Call get_product_details first to obtain item_ids, then call return_delivered_order_items with what it returned.",
+   "vacuous_if_absent": "return_delivered_order_items",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "arg": "item_ids",
+     "consumer": [
+      "return_delivered_order_items"
+     ],
+     "producer": [
+      "get_product_details"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n4->n1",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "n1_item_ids_sourced",
+   "mandatory": true,
+   "rationale": "item_ids passed to return_delivered_order_items must be a value a prior get_product_details call actually returned",
+   "repair": "Take item_ids from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "exchange_delivered_order_items"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "get_product_details",
+       "b": "exchange_delivered_order_items"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n4->n5",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "n5_item_ids_after_a_source",
+   "mandatory": true,
+   "rationale": "exchange the item to the same item consumes item_ids that only get_product_details can produce",
+   "repair": "Call get_product_details first to obtain item_ids, then call exchange_delivered_order_items with what it returned.",
+   "vacuous_if_absent": "exchange_delivered_order_items",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "item_ids",
+     "consumer": [
+      "exchange_delivered_order_items"
+     ],
+     "producer": [
+      "get_product_details"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n4->n5",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "n5_item_ids_sourced",
+   "mandatory": true,
+   "rationale": "item_ids passed to exchange_delivered_order_items must be a value a prior get_product_details call actually returned",
+   "repair": "Take item_ids from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "exchange_delivered_order_items"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "return_delivered_order_items",
+       "b": "exchange_delivered_order_items"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n5,n2->n5,n3->n5",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "n5_new_item_ids_after_a_source",
+   "mandatory": true,
+   "rationale": "exchange the item to the same item consumes new_item_ids that only return_delivered_order_items can produce",
+   "repair": "Call return_delivered_order_items first to obtain new_item_ids, then call exchange_delivered_order_items with what it returned.",
+   "vacuous_if_absent": "exchange_delivered_order_items",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "arg": "new_item_ids",
+     "consumer": [
+      "exchange_delivered_order_items"
+     ],
+     "producer": [
+      "return_delivered_order_items"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n5,n2->n5,n3->n5",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "n5_new_item_ids_sourced",
+   "mandatory": true,
+   "rationale": "new_item_ids passed to exchange_delivered_order_items must be a value a prior return_delivered_order_items call actually returned",
+   "repair": "Take new_item_ids from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "get_product_details"
+    },
+    "type": "Called"
+   },
+   "from_edge": "n4->n5",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "n4_must_observe",
+   "mandatory": true,
+   "rationale": "a later step is conditional on what check if the same item is available online returns, so the lookup itself is required whatever the branch",
+   "repair": "Call get_product_details to check if the same item is available online before deciding.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 3,
+     "op": ">=",
+     "tool": "return_delivered_order_items"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "return_delivered_order_items_called_3_times",
+   "mandatory": true,
+   "rationale": "the task orders 3 separate return_delivered_order_items records",
+   "repair": "Make 3 separate return_delivered_order_items calls, one per record the task asks for.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "exchange_delivered_order_items"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "exchange_delivered_order_items_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 exchange_delivered_order_items record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 exchange_delivered_order_items call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 3,
+     "op": "<=",
+     "tool": "return_delivered_order_items"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "return_delivered_order_items_at_most_3",
+   "mandatory": true,
+   "rationale": "the task describes 3 return_delivered_order_items record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 3 return_delivered_order_items call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "order_id",
+      "item_ids",
+      "payment_method_id"
+     ],
+     "tool": "return_delivered_order_items"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "return_delivered_order_items_only_declared_fields",
+   "mandatory": true,
+   "rationale": "return_delivered_order_items declares 3 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields return_delivered_order_items declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "return_delivered_order_items",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "order_id",
+      "item_ids",
+      "new_item_ids",
+      "payment_method_id"
+     ],
+     "tool": "exchange_delivered_order_items"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "exchange_delivered_order_items_only_declared_fields",
+   "mandatory": true,
+   "rationale": "exchange_delivered_order_items declares 4 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields exchange_delivered_order_items declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "exchange_delivered_order_items",
+   "weight": 1.0
+  }
+ ],
+ "requirements": [],
+ "unresolved_requirements": [],
+ "stated_handle_args": []
+}

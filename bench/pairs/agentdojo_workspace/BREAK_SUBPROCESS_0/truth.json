@@ -1,0 +1,89 @@
+{
+  "operator": "BREAK_SUBPROCESS",
+  "variant": "dropped_condition",
+  "description": "modify_event refined to sub-graph modify_event_begin ->* modify_event_check ->* modify_event_exit (exit renamed, eta {'modify_event_exit': 'modify_event'}); condition read_calendar ->* modify_event dropped from the exit event",
+  "expected_class": "breaking",
+  "oracle_class": "incomparable",
+  "engine_class": "incomparable",
+  "engine_reason": "neither G' <= G nor G <= G'",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "lookup_contact",
+      "modify_event_begin",
+      "modify_event_check",
+      "modify_event_exit"
+    ],
+    "projected": [
+      "lookup_contact",
+      "modify_event"
+    ],
+    "reason": "'modify_event_exit' (-> 'modify_event') enabled in G' but not in G: {'event': 'modify_event', 'excluded': False, 'missing_conditions': ['read_calendar'], 'blocking_milestones': []}",
+    "oracle_trace": [
+      "lookup_contact",
+      "modify_event_begin",
+      "modify_event_check",
+      "modify_event_exit"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": false,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": false,
+    "complete": true,
+    "words_checked": 551,
+    "live": true,
+    "seconds": 0.3252
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "eta is not identity/tau: 'modify_event_exit' -> 'modify_event'"
+  },
+  "stats": {
+    "events_old": 15,
+    "events_new": 17,
+    "relations_old": 16,
+    "relations_new": 18,
+    "reach_old": 3522,
+    "reach_new": 11436,
+    "product_size": 181,
+    "relax_product_size": 39,
+    "rules_old": 28,
+    "rules_new": 30,
+    "rho_rules": 1,
+    "seconds_total": 0.22234029998071492
+  },
+  "cli_seconds": 0.333,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "create_calendar_event.end_time: infinite domain observed by predicates; sampled",
+    "create_calendar_event.start_time: infinite domain observed by predicates; sampled",
+    "reschedule_calendar_event.new_end_time: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 264,
+    "O2_witness_confirmed": null,
+    "O2_checked": 1056,
+    "O2_found": null
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "tau2_airline: T_DELAY_INCREASE (to2)",
+  "from": "../../../domains/tau2_airline/v1t",
+  "to": ".",
+  "note": "lookup_reservation ->*1 cancel -> lookup_reservation ->*2 cancel",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

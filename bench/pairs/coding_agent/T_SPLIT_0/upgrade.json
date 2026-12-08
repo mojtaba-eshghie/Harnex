@@ -1,0 +1,22 @@
+{
+  "name": "coding_agent: T_SPLIT (plain)",
+  "from": "../../../domains/coding_agent/v1t",
+  "to": ".",
+  "note": "exit-split mcp__github__update_issue -> [mcp__github__prepare_update_issue, mcp__github__update_issue]; fresh event prep_update_issue ->* update_issue (timed anchor v1t; timing constants unchanged)",
+  "rho": [
+    {
+      "type": "split",
+      "from": "mcp__github__update_issue",
+      "to": [
+        {
+          "tool": "mcp__github__prepare_update_issue"
+        },
+        {
+          "tool": "mcp__github__update_issue"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

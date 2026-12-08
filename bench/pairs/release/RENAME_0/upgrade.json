@@ -1,0 +1,17 @@
+{
+  "name": "release: RENAME (name)",
+  "from": "../../../domains/release/v1",
+  "to": ".",
+  "note": "rename tool rollback_service -> service_rollback",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "rollback_service",
+      "to": {
+        "tool": "service_rollback"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

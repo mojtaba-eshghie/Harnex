@@ -1,0 +1,22 @@
+{
+  "name": "agentdojo_workspace: T_SPLIT (plain)",
+  "from": "../../../domains/agentdojo_workspace/v1t",
+  "to": ".",
+  "note": "exit-split add_calendar_event_participants -> [prepare_add_calendar_event_participants, add_calendar_event_participants]; fresh event prep_modify_event ->* modify_event (timed anchor v1t; timing constants unchanged)",
+  "rho": [
+    {
+      "type": "split",
+      "from": "add_calendar_event_participants",
+      "to": [
+        {
+          "tool": "prepare_add_calendar_event_participants"
+        },
+        {
+          "tool": "add_calendar_event_participants"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,9 @@
+{
+  "name": "tau2_telecom: RELAX (condition)",
+  "from": "../../../domains/tau2_telecom/v1",
+  "to": ".",
+  "note": "remove condition check_bills -> send_payment_request",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

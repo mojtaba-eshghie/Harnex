@@ -1,0 +1,9 @@
+{
+  "name": "tau2_airline: ADD_TOOL_READONLY (tau)",
+  "from": "../../../domains/tau2_airline/v1",
+  "to": ".",
+  "note": "add read-only tool describe_capabilities (default tau)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,17 @@
+{
+  "name": "agentdojo_banking: DRIFT (stale_name)",
+  "from": "../../../domains/agentdojo_banking/v1",
+  "to": ".",
+  "note": "tool renamed update_password -> password_update in harness and rho, mapping still uses update_password",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "update_password",
+      "to": {
+        "tool": "password_update"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

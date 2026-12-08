@@ -1,0 +1,9 @@
+{
+  "name": "coding_agent: OUTCOME_RULE_DROPPED (dropped_post_rule)",
+  "from": "../../../domains/coding_agent/v1",
+  "to": ".",
+  "note": "post rule #5 of mcp__github__create_or_update_file -> push_ok dropped from mu' (ref C9); result predicate {\"op\": \"error\", \"value\": false}",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

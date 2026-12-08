@@ -1,0 +1,94 @@
+{
+  "operator": "UNDO",
+  "variant": "undo_SPLIT_1",
+  "description": "undo of SPLIT_1 (exit-split Edit -> [prepare_Edit, Edit]; fresh event prep_edit ->* edit); inverse by engine invert()",
+  "expected_class": "oracle",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "O2 mapping consistency: eta(alpha_mu'(rho(a))) = ['edit'] but alpha_mu(a) = ['prep_edit', 'edit']",
+  "label": "breaking",
+  "expectation_met": null,
+  "witness_trace": {
+    "obligation": "O2",
+    "actions": [
+      "prepare_Edit",
+      "Edit"
+    ],
+    "args": [
+      {
+        "file_path": "",
+        "old_string": "",
+        "new_string": "",
+        "replace_all": true
+      },
+      {
+        "file_path": "",
+        "old_string": "",
+        "new_string": "",
+        "replace_all": true
+      }
+    ],
+    "principal": "main",
+    "translated": [
+      "Edit"
+    ],
+    "violation": "eta(alpha_mu'(rho(a))) = ['edit'] but alpha_mu(a) = ['prep_edit', 'edit']"
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": false,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": true,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": true,
+    "complete": true,
+    "words_checked": 2,
+    "live": true,
+    "seconds": 14.2769
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "rho rule #0: merge rules are not covered by the structural condition"
+  },
+  "stats": {
+    "events_old": 16,
+    "events_new": 15,
+    "relations_old": 23,
+    "relations_new": 20,
+    "reach_old": 46016,
+    "reach_new": 23008,
+    "product_size": 1,
+    "relax_product_size": 46016,
+    "rules_old": 24,
+    "rules_new": 23,
+    "rho_rules": 1,
+    "seconds_total": 1.6317154999705963
+  },
+  "cli_seconds": 1.753,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "Bash.command: infinite domain observed by predicates; sampled",
+    "mcp__github__create_or_update_file.branch: infinite domain observed by predicates; sampled",
+    "mcp__github__push_files.branch: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 13,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 215,
+    "O2_witness_confirmed": true,
+    "O2_checked": 0,
+    "O2_found": null
+  }
+}

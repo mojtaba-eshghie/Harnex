@@ -1,0 +1,25 @@
+{
+  "name": "coding_agent: REFINE_SUBPROCESS (exit_is_old)",
+  "from": "../../../domains/coding_agent/v1",
+  "to": ".",
+  "note": "open_pr refined to sub-graph open_pr_begin ->* open_pr_check ->* open_pr",
+  "rho": [
+    {
+      "type": "split",
+      "from": "mcp__github__create_pull_request",
+      "to": [
+        {
+          "tool": "mcp__github__begin_create_pull_request"
+        },
+        {
+          "tool": "mcp__github__check_create_pull_request"
+        },
+        {
+          "tool": "mcp__github__create_pull_request"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,151 @@
+{
+  "name": "coding-agent+consolidate_drift",
+  "events": [
+    "edit",
+    "shell",
+    "run_tests",
+    "create_branch",
+    "push",
+    "open_pr",
+    "review_approve",
+    "review_comment",
+    "merge",
+    "create_issue",
+    "update_issue",
+    "tests_passed",
+    "tests_failed",
+    "push_ok",
+    "merge_failed"
+  ],
+  "relations": [
+    {
+      "type": "condition",
+      "src": "create_branch",
+      "dst": "push"
+    },
+    {
+      "type": "response",
+      "src": "edit",
+      "dst": "run_tests"
+    },
+    {
+      "type": "condition",
+      "src": "run_tests",
+      "dst": "open_pr"
+    },
+    {
+      "type": "milestone",
+      "src": "run_tests",
+      "dst": "push"
+    },
+    {
+      "type": "milestone",
+      "src": "run_tests",
+      "dst": "open_pr"
+    },
+    {
+      "type": "milestone",
+      "src": "run_tests",
+      "dst": "merge"
+    },
+    {
+      "type": "condition",
+      "src": "push",
+      "dst": "open_pr"
+    },
+    {
+      "type": "condition",
+      "src": "open_pr",
+      "dst": "review_approve"
+    },
+    {
+      "type": "condition",
+      "src": "open_pr",
+      "dst": "review_comment"
+    },
+    {
+      "type": "condition",
+      "src": "open_pr",
+      "dst": "merge"
+    },
+    {
+      "type": "include",
+      "src": "review_approve",
+      "dst": "merge"
+    },
+    {
+      "type": "exclude",
+      "src": "push",
+      "dst": "merge"
+    },
+    {
+      "type": "exclude",
+      "src": "merge",
+      "dst": "merge"
+    },
+    {
+      "type": "exclude",
+      "src": "merge",
+      "dst": "push"
+    },
+    {
+      "type": "condition",
+      "src": "tests_passed",
+      "dst": "open_pr"
+    },
+    {
+      "type": "exclude",
+      "src": "tests_failed",
+      "dst": "open_pr"
+    },
+    {
+      "type": "include",
+      "src": "tests_passed",
+      "dst": "open_pr"
+    },
+    {
+      "type": "condition",
+      "src": "push_ok",
+      "dst": "open_pr"
+    },
+    {
+      "type": "include",
+      "src": "merge_failed",
+      "dst": "merge"
+    },
+    {
+      "type": "include",
+      "src": "merge_failed",
+      "dst": "push"
+    }
+  ],
+  "marking0": {
+    "executed": [],
+    "pending": [],
+    "excluded": [
+      "merge"
+    ]
+  },
+  "labels": {
+    "edit": "Edit/Write a file",
+    "shell": "other Bash command",
+    "run_tests": "Bash: pytest",
+    "create_branch": "create a branch (MCP or git)",
+    "push": "push commits (MCP push_files/create_or_update_file or git push)",
+    "open_pr": "create_pull_request",
+    "review_approve": "reviewer sub-agent approves",
+    "review_comment": "review without approval (or by a non-reviewer)",
+    "merge": "merge_pull_request",
+    "create_issue": "create an issue",
+    "update_issue": "update an issue",
+    "tests_passed": "Outcome: pytest reported passing tests and no failure",
+    "tests_failed": "Outcome: pytest reported failures/errors (or the command failed)",
+    "push_ok": "Outcome: the push was accepted (no error result)",
+    "merge_failed": "Outcome: the merge was refused (error result or merged == false)"
+  },
+  "roles": {
+    "review_approve": [
+      "reviewer"
+    ]
+  }
+}

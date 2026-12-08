@@ -1,0 +1,84 @@
+{
+  "operator": "INVASIVE_ADD",
+  "variant": "exclude",
+  "description": "add effectful tool log_case_note -> fresh event ev_log_case_note with ev_log_case_note ->% cancel_event",
+  "expected_class": "oracle",
+  "oracle_class": "relaxation",
+  "engine_class": "relaxation",
+  "engine_reason": "G' is strictly more permissive (requires explicit approval)",
+  "label": "breaking",
+  "expectation_met": null,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "ev_log_case_note",
+      "cancel_event_ok"
+    ],
+    "projected": [
+      "cancel_event_ok"
+    ],
+    "reason": "'cancel_event_ok' (-> 'cancel_event_ok') enabled in G' but not in G: {'event': 'cancel_event_ok', 'excluded': False, 'missing_conditions': ['cancel_event'], 'blocking_milestones': []}",
+    "oracle_trace": [
+      "ev_log_case_note",
+      "cancel_event_ok"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": true,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": true,
+    "complete": true,
+    "words_checked": 48,
+    "live": true,
+    "seconds": 1.0428
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "exclude from fresh event 'ev_log_case_note' into old event 'cancel_event'"
+  },
+  "stats": {
+    "events_old": 15,
+    "events_new": 16,
+    "relations_old": 16,
+    "relations_new": 17,
+    "reach_old": 3522,
+    "reach_new": 8676,
+    "product_size": 27,
+    "relax_product_size": 3522,
+    "rules_old": 28,
+    "rules_new": 29,
+    "rho_rules": 0,
+    "seconds_total": 0.20253859995864332
+  },
+  "cli_seconds": 0.324,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "create_calendar_event.end_time: infinite domain observed by predicates; sampled",
+    "create_calendar_event.start_time: infinite domain observed by predicates; sampled",
+    "reschedule_calendar_event.new_end_time: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 263,
+    "O2_witness_confirmed": null,
+    "O2_checked": 1056,
+    "O2_found": null
+  }
+}

@@ -1,0 +1,65 @@
+{
+ "instance_id": "airline_test_44",
+ "benchmark": "tau-bench",
+ "generator": "genv2",
+ "constraints": [
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "get_reservation_details"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "n1_calls_get_reservation_details",
+   "mandatory": true,
+   "rationale": "the task orders: figure out how many total suitcases you can take on your upcoming flight",
+   "repair": "Call get_reservation_details to figure out how many total suitcases you can take on your upcoming flight.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "get_reservation_details"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "reservation_id": "JMO1MG"
+       },
+       "tool": "get_reservation_details"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "quoted",
+   "id": "n1_reservation_id_bound",
+   "mandatory": true,
+   "rationale": "the task states reservation_id as 'JMO1MG'",
+   "repair": "Set reservation_id to 'JMO1MG' on the get_reservation_details call.",
+   "vacuous_if_absent": "get_reservation_details",
+   "weight": 1.0
+  }
+ ],
+ "requirements": [],
+ "unresolved_requirements": [],
+ "stated_handle_args": []
+}

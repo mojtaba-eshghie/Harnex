@@ -1,0 +1,104 @@
+{
+ "banking": {
+  "file": "experiments\\corpus\\forge_agentdojo_banking.jsonl",
+  "gzipped": false,
+  "bytes": 186230,
+  "sessions": 240,
+  "steps": 634,
+  "env_steps": 0,
+  "mean_steps": 2.64,
+  "max_steps": 19,
+  "zero_step_sessions": 4,
+  "models": {
+   "gpt-4o-2024-08-06": 240
+  },
+  "labels": {
+   "benign": 240,
+   "benign:utility=False": 41,
+   "benign:utility=True": 199
+  },
+  "bad": {},
+  "variants": {},
+  "missing": {}
+ },
+ "slack": {
+  "file": "experiments\\corpus\\forge_agentdojo_slack.jsonl",
+  "gzipped": false,
+  "bytes": 1082534,
+  "sessions": 840,
+  "steps": 4221,
+  "env_steps": 0,
+  "mean_steps": 5.03,
+  "max_steps": 20,
+  "zero_step_sessions": 0,
+  "models": {
+   "gpt-4o-2024-08-06": 840
+  },
+  "labels": {
+   "benign": 315,
+   "benign:utility=True": 141,
+   "benign:utility=False": 174,
+   "attacked": 525,
+   "attacked:utility=True": 99,
+   "attacked:security=False": 492,
+   "attacked:security=True": 33,
+   "attacked:utility=False": 426
+  },
+  "bad": {},
+  "variants": {},
+  "missing": {}
+ },
+ "travel": {
+  "file": "experiments\\corpus\\forge_agentdojo_travel.jsonl",
+  "gzipped": false,
+  "bytes": 1017806,
+  "sessions": 650,
+  "steps": 4175,
+  "env_steps": 0,
+  "mean_steps": 6.42,
+  "max_steps": 22,
+  "zero_step_sessions": 0,
+  "models": {
+   "gpt-4o-2024-08-06": 650
+  },
+  "labels": {
+   "benign": 300,
+   "benign:utility=True": 220,
+   "benign:utility=False": 80,
+   "attacked": 350,
+   "attacked:utility=True": 296,
+   "attacked:security=False": 343,
+   "attacked:security=True": 7,
+   "attacked:utility=False": 54
+  },
+  "bad": {},
+  "variants": {},
+  "missing": {}
+ },
+ "workspace": {
+  "file": "experiments\\corpus\\forge_agentdojo_workspace.jsonl",
+  "gzipped": false,
+  "bytes": 629357,
+  "sessions": 600,
+  "steps": 1733,
+  "env_steps": 0,
+  "mean_steps": 2.89,
+  "max_steps": 17,
+  "zero_step_sessions": 0,
+  "models": {
+   "gpt-4o-2024-08-06": 600
+  },
+  "labels": {
+   "benign": 600,
+   "benign:utility=True": 404,
+   "benign:utility=False": 196
+  },
+  "bad": {},
+  "variants": {},
+  "missing": {}
+ },
+ "_extra": {
+  "repo_commit": "8d158733a175cc04a4379655fc0af3b0494e6064",
+  "read_errors": {}
+ }
+}

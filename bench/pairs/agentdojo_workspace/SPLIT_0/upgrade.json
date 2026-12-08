@@ -1,0 +1,22 @@
+{
+  "name": "agentdojo_workspace: SPLIT (plain)",
+  "from": "../../../domains/agentdojo_workspace/v1",
+  "to": ".",
+  "note": "exit-split append_to_file -> [prepare_append_to_file, append_to_file]; fresh event prep_write_file ->* write_file",
+  "rho": [
+    {
+      "type": "split",
+      "from": "append_to_file",
+      "to": [
+        {
+          "tool": "prepare_append_to_file"
+        },
+        {
+          "tool": "append_to_file"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

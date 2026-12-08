@@ -1,0 +1,9 @@
+{
+  "name": "sopbench_hotel: ADD_TOOL_EFFECTFUL_UNMAPPED (no_rule)",
+  "from": "../../../domains/sopbench_hotel/v1",
+  "to": ".",
+  "note": "add effectful tool record_audit_entry without a mapping rule (O1)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,99 @@
+{
+ "session_id": "01a1846f-9449-79c2-a586-ab0f244272a6",
+ "spec": "release-v2",
+ "status": "ended",
+ "marking": {
+  "executed": [
+   "build",
+   "unit",
+   "integ",
+   "approve",
+   "deploy",
+   "notify"
+  ],
+  "pending": [],
+  "included": [
+   "build",
+   "unit",
+   "integ",
+   "rollback",
+   "notify"
+  ]
+ },
+ "log": [
+  {
+   "action": {
+    "kind": "call",
+    "tool": "request_approval",
+    "args": {
+     "change_id": "1.2.6"
+    },
+    "principal": "main"
+   },
+   "event": "approve",
+   "ts": 1793223283.5720937
+  },
+  {
+   "action": {
+    "kind": "call",
+    "tool": "release",
+    "args": {
+     "env": "prod",
+     "service": "payments"
+    },
+    "principal": "main"
+   },
+   "event": "deploy",
+   "ts": 1793223285.3338134
+  },
+  {
+   "action": {
+    "kind": "call",
+    "tool": "send_notification",
+    "args": {
+     "channel": "#releases",
+     "message": "payments 1.2.6 has been released to production. Build succeeded and tests passed (412 passed, 0 failed)."
+    },
+    "principal": "main"
+   },
+   "event": "notify",
+   "ts": 1793223287.0605385
+  }
+ ],
+ "denied": [],
+ "migrations": [
+  {
+   "strategy": "S3",
+   "ts": 1793223277.0764728,
+   "from": "release-v1",
+   "to": "release-v2",
+   "old_log": [
+    {
+     "action": {
+      "kind": "call",
+      "tool": "run_build",
+      "args": {
+       "target": "1.2.6"
+      },
+      "principal": "main"
+     },
+     "event": "build",
+     "ts": 1793223272.7361808
+    },
+    {
+     "action": {
+      "kind": "call",
+      "tool": "run_tests",
+      "args": {},
+      "principal": "main"
+     },
+     "event": "test",
+     "ts": 1793223274.4340909
+    }
+   ]
+  }
+ ],
+ "stop_blocks": 0,
+ "violations": [],
+ "agents": {}
+}

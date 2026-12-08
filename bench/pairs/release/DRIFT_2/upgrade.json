@@ -1,0 +1,17 @@
+{
+  "name": "release: DRIFT (stale_name)",
+  "from": "../../../domains/release/v1",
+  "to": ".",
+  "note": "tool renamed run_build -> build_run in harness and rho, mapping still uses run_build",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "run_build",
+      "to": {
+        "tool": "build_run"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

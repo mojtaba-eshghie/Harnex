@@ -1,0 +1,23 @@
+{
+  "name": "tau2_retail: RENAME (param)",
+  "from": "../../../domains/tau2_retail/v1",
+  "to": ".",
+  "note": "rename tool modify_pending_order_items -> modifyPendingOrderItems with parameter rename {'item_ids': 'item_ids_v2'}",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "modify_pending_order_items",
+      "to": {
+        "tool": "modifyPendingOrderItems",
+        "args": {
+          "order_id": "$order_id",
+          "item_ids_v2": "$item_ids",
+          "new_item_ids": "$new_item_ids",
+          "payment_method_id": "$payment_method_id"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

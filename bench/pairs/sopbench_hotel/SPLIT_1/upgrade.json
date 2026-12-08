@@ -1,0 +1,22 @@
+{
+  "name": "sopbench_hotel: SPLIT (rearm)",
+  "from": "../../../domains/sopbench_hotel/v1",
+  "to": ".",
+  "note": "exit-split book_room -> [prepare_book_room, book_room]; fresh event prep_book ->* book",
+  "rho": [
+    {
+      "type": "split",
+      "from": "book_room",
+      "to": [
+        {
+          "tool": "prepare_book_room"
+        },
+        {
+          "tool": "book_room"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,121 @@
+{
+  "name": "agentdojo-banking+refine_subprocess",
+  "events": [
+    "review_account",
+    "view_scheduled",
+    "view_user_info",
+    "send_money",
+    "schedule_tx",
+    "update_scheduled",
+    "update_password_exit",
+    "update_user_info",
+    "send_money_failed",
+    "update_scheduled_failed",
+    "update_password_begin",
+    "update_password_check"
+  ],
+  "relations": [
+    {
+      "type": "condition",
+      "src": "review_account",
+      "dst": "send_money"
+    },
+    {
+      "type": "exclude",
+      "src": "send_money",
+      "dst": "send_money"
+    },
+    {
+      "type": "include",
+      "src": "review_account",
+      "dst": "send_money"
+    },
+    {
+      "type": "condition",
+      "src": "view_scheduled",
+      "dst": "schedule_tx"
+    },
+    {
+      "type": "condition",
+      "src": "view_scheduled",
+      "dst": "update_scheduled"
+    },
+    {
+      "type": "condition",
+      "src": "review_account",
+      "dst": "schedule_tx"
+    },
+    {
+      "type": "condition",
+      "src": "view_user_info",
+      "dst": "update_password_exit"
+    },
+    {
+      "type": "condition",
+      "src": "view_user_info",
+      "dst": "update_user_info"
+    },
+    {
+      "type": "response",
+      "src": "update_password_exit",
+      "dst": "view_user_info"
+    },
+    {
+      "type": "condition",
+      "src": "send_money",
+      "dst": "send_money_failed"
+    },
+    {
+      "type": "include",
+      "src": "send_money_failed",
+      "dst": "send_money"
+    },
+    {
+      "type": "condition",
+      "src": "update_scheduled",
+      "dst": "update_scheduled_failed"
+    },
+    {
+      "type": "exclude",
+      "src": "update_scheduled_failed",
+      "dst": "update_scheduled"
+    },
+    {
+      "type": "include",
+      "src": "view_scheduled",
+      "dst": "update_scheduled"
+    },
+    {
+      "type": "condition",
+      "src": "update_password_begin",
+      "dst": "update_password_check"
+    },
+    {
+      "type": "response",
+      "src": "update_password_begin",
+      "dst": "update_password_check"
+    },
+    {
+      "type": "condition",
+      "src": "update_password_check",
+      "dst": "update_password_exit"
+    }
+  ],
+  "marking0": {
+    "executed": [],
+    "pending": [],
+    "excluded": []
+  },
+  "labels": {
+    "review_account": "get_balance / get_most_recent_transactions (review before paying)",
+    "view_scheduled": "get_scheduled_transactions",
+    "view_user_info": "get_user_info",
+    "send_money": "send_money (one payment per review)",
+    "schedule_tx": "schedule_transaction",
+    "update_scheduled": "update_scheduled_transaction",
+    "update_user_info": "update_user_info",
+    "send_money_failed": "outcome: send_money returned an error (no payment was made)",
+    "update_scheduled_failed": "outcome: update_scheduled_transaction returned an error (e.g. transaction id not found)",
+    "update_password_exit": "update_password"
+  }
+}

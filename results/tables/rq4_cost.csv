@@ -1,0 +1,11 @@
+Measurement,n,p50,p95,p99,max
+"enforcer check-and-execute, in-memory (us)",100001,11.5,23.8,38.9,1535.2
+"enforcer, file-backed state (us)",5002,7189.2,11928.3,16290.5,23175.6
+hook adapter end-to-end (ms),200,105.8,121.0,150.5,467.1
+hook adapter internal (ms),200,9.9,15.9,29.6,369.0
+"checker, default (ms)",412,92.3,1300.5,2317.6,3259.9
+"checker, full product (ms)",412,117.6,1322.2,2529.6,4226.7
+certificate generation (ms),328,35.3,463.6,1061.8,1504.7
+certificate verification (ms),328,40.3,535.8,1217.7,1540.5
+certificate size (pairs),328,3220,28096,62720,84736
+certificate size (kB),328,127.8,1186.6,2875.2,3673.1

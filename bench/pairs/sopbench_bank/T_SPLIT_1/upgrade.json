@@ -1,0 +1,22 @@
+{
+  "name": "sopbench_bank: T_SPLIT (rearm)",
+  "from": "../../../domains/sopbench_bank/v1t",
+  "to": ".",
+  "note": "exit-split pay_loan -> [prepare_pay_loan, pay_loan]; fresh event prep_move_funds ->* move_funds (timed anchor v1t; timing constants unchanged)",
+  "rho": [
+    {
+      "type": "split",
+      "from": "pay_loan",
+      "to": [
+        {
+          "tool": "prepare_pay_loan"
+        },
+        {
+          "tool": "pay_loan"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

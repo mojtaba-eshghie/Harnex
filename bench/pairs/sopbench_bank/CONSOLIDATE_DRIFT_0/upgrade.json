@@ -1,0 +1,32 @@
+{
+  "name": "sopbench_bank: CONSOLIDATE_DRIFT (2to1)",
+  "from": "../../../domains/sopbench_bank/v1",
+  "to": ".",
+  "note": "consolidate ['apply_credit_card', 'set_safety_box'] -> manage_apply_set(method) but rho routes set_safety_box to method='apply_credit_card' (maps to apply_credit_card, should be set_safety_box)",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "apply_credit_card",
+      "to": {
+        "tool": "manage_apply_set",
+        "keep": true,
+        "args": {
+          "method": "apply_credit_card"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "set_safety_box",
+      "to": {
+        "tool": "manage_apply_set",
+        "keep": true,
+        "args": {
+          "method": "apply_credit_card"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,27 @@
+{
+  "name": "tau2_telecom: BREAK_SUBPROCESS (dropped_condition)",
+  "from": "../../../domains/tau2_telecom/v1",
+  "to": ".",
+  "note": "resume_line refined to sub-graph resume_line_begin ->* resume_line_check ->* resume_line_exit (exit renamed, eta {'resume_line_exit': 'resume_line'}); condition identify_ok ->* resume_line dropped from the exit event",
+  "rho": [
+    {
+      "type": "split",
+      "from": "resume_line",
+      "to": [
+        {
+          "tool": "begin_resume_line"
+        },
+        {
+          "tool": "check_resume_line"
+        },
+        {
+          "tool": "resume_line"
+        }
+      ]
+    }
+  ],
+  "eta": {
+    "resume_line_exit": "resume_line"
+  },
+  "require_liveness": true
+}

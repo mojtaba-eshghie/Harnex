@@ -1,0 +1,17 @@
+{
+  "name": "coding_agent: T_RENAME (name)",
+  "from": "../../../domains/coding_agent/v1t",
+  "to": ".",
+  "note": "rename tool Write -> Write_v2 (timed anchor v1t; timing constants unchanged)",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "Write",
+      "to": {
+        "tool": "Write_v2"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

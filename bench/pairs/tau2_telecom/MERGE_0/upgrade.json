@@ -1,0 +1,20 @@
+{
+  "name": "tau2_telecom: MERGE (seq)",
+  "from": "../../../domains/tau2_telecom/v1",
+  "to": ".",
+  "note": "merge contiguous [make_payment, enable_roaming] -> enable_roaming_checked (enable_roaming removed)",
+  "rho": [
+    {
+      "type": "merge",
+      "from": [
+        "make_payment",
+        "enable_roaming"
+      ],
+      "to": {
+        "tool": "enable_roaming_checked"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

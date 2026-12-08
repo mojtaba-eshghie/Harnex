@@ -1,0 +1,70 @@
+{
+  "operator": "T_DELAY_INCREASE",
+  "variant": "add",
+  "description": "authenticate_admin ->* transfer_funds -> authenticate_admin ->*1 transfer_funds",
+  "expected_class": "conformant",
+  "oracle_class": "conformant",
+  "engine_class": "conformant_sampled",
+  "engine_reason": "O1-O4 hold, but O1/O2 sampled argument domains (not exhaustive)",
+  "label": "preserving",
+  "expectation_met": true,
+  "witness_trace": null,
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 503697,
+    "live": true,
+    "seconds": 28.9161
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "relations among old events changed (added [('condition', 'authenticate_admin', 'transfer_funds', 1)], removed [('condition', 'authenticate_admin', 'transfer_funds', 0)])"
+  },
+  "stats": {
+    "events_old": 17,
+    "events_new": 17,
+    "relations_old": 50,
+    "relations_new": 50,
+    "reach_old": 39520,
+    "reach_new": 39520,
+    "product_size": 39520,
+    "relax_product_size": null,
+    "rules_old": 24,
+    "rules_new": 24,
+    "rho_rules": 0,
+    "seconds_total": 2.6589941999991424
+  },
+  "cli_seconds": 2.776,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "deposit_funds.amount: infinite domain observed by predicates; sampled",
+    "exchange_foreign_currency.amount: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 147,
+    "O2_witness_confirmed": null,
+    "O2_checked": 183,
+    "O2_found": null
+  },
+  "timed": true,
+  "anchor": "v1t"
+}

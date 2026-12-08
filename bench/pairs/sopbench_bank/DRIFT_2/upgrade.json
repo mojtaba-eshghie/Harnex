@@ -1,0 +1,9 @@
+{
+  "name": "sopbench_bank: DRIFT (read_event_dropped)",
+  "from": "../../../domains/sopbench_bank/v1",
+  "to": ".",
+  "note": "rule get_safety_box -> view_protected dropped (read-only tool now tau; O2)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

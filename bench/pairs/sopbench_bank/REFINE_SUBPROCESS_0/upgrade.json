@@ -1,0 +1,25 @@
+{
+  "name": "sopbench_bank: REFINE_SUBPROCESS (exit_is_old)",
+  "from": "../../../domains/sopbench_bank/v1",
+  "to": ".",
+  "note": "move_funds refined to sub-graph move_funds_begin ->* move_funds_check ->* move_funds",
+  "rho": [
+    {
+      "type": "split",
+      "from": "pay_loan",
+      "to": [
+        {
+          "tool": "begin_pay_loan"
+        },
+        {
+          "tool": "check_pay_loan"
+        },
+        {
+          "tool": "pay_loan"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

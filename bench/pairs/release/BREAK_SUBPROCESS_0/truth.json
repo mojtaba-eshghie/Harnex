@@ -1,0 +1,89 @@
+{
+  "operator": "BREAK_SUBPROCESS",
+  "variant": "dropped_condition",
+  "description": "approve refined to sub-graph approve_begin ->* approve_check ->* approve_exit (exit renamed, eta {'approve_exit': 'approve'}); condition test ->* approve dropped from the exit event",
+  "expected_class": "breaking",
+  "oracle_class": "incomparable",
+  "engine_class": "incomparable",
+  "engine_reason": "neither G' <= G nor G <= G'",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "build",
+      "scan",
+      "tests_passed",
+      "approve_begin",
+      "approve_check",
+      "approve_exit"
+    ],
+    "projected": [
+      "build",
+      "scan",
+      "tests_passed",
+      "approve"
+    ],
+    "reason": "'approve_exit' (-> 'approve') enabled in G' but not in G: {'event': 'approve', 'excluded': False, 'missing_conditions': ['test'], 'blocking_milestones': []}",
+    "oracle_trace": [
+      "build",
+      "scan",
+      "tests_passed",
+      "approve_begin",
+      "approve_check",
+      "approve_exit"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": true,
+    "O2": true,
+    "O2_exhaustive": true,
+    "O3": false,
+    "O3_relax": false,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": false,
+    "complete": true,
+    "words_checked": 1376,
+    "live": true,
+    "seconds": 0.0797
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "eta is not identity/tau: 'approve_exit' -> 'approve'"
+  },
+  "stats": {
+    "events_old": 12,
+    "events_new": 14,
+    "relations_old": 22,
+    "relations_new": 24,
+    "reach_old": 718,
+    "reach_new": 2872,
+    "product_size": 265,
+    "relax_product_size": 70,
+    "rules_old": 10,
+    "rules_new": 12,
+    "rho_rules": 1,
+    "seconds_total": 0.05020470003364608
+  },
+  "cli_seconds": 0.171,
+  "engine_warnings": [],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 3,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 17,
+    "O2_witness_confirmed": null,
+    "O2_checked": 116,
+    "O2_found": null
+  }
+}

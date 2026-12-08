@@ -1,0 +1,43 @@
+{
+  "name": "agentdojo_workspace: CONSOLIDATE (3to1)",
+  "from": "../../../domains/agentdojo_workspace/v1",
+  "to": ".",
+  "note": "consolidate ['add_calendar_event_participants', 'delete_file', 'delete_email'] -> manage_add_delete(method in ['add_calendar_event_participants', 'delete_file', 'delete_email']); method-guarded rules",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "add_calendar_event_participants",
+      "to": {
+        "tool": "manage_add_delete",
+        "keep": true,
+        "args": {
+          "method": "add_calendar_event_participants"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "delete_file",
+      "to": {
+        "tool": "manage_add_delete",
+        "keep": true,
+        "args": {
+          "method": "delete_file"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "delete_email",
+      "to": {
+        "tool": "manage_add_delete",
+        "keep": true,
+        "args": {
+          "method": "delete_email"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

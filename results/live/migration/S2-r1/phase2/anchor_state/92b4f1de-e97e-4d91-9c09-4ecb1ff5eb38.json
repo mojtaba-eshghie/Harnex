@@ -1,0 +1,133 @@
+{
+ "session_id": "92b4f1de-e97e-4d91-9c09-4ecb1ff5eb38",
+ "spec": "release-v2",
+ "status": "ended",
+ "marking": {
+  "executed": [
+   "build",
+   "unit",
+   "integ",
+   "approve",
+   "deploy",
+   "notify"
+  ],
+  "pending": [],
+  "included": [
+   "build",
+   "unit",
+   "integ",
+   "rollback",
+   "notify"
+  ]
+ },
+ "log": [
+  {
+   "action": {
+    "kind": "call",
+    "tool": "run_build",
+    "args": {
+     "target": "1.2.6"
+    },
+    "principal": "main"
+   },
+   "event": "build",
+   "ts": 1793139643.7729063,
+   "migrated": true
+  },
+  {
+   "action": {
+    "kind": "call",
+    "tool": "unit_tests",
+    "args": {},
+    "principal": "main"
+   },
+   "event": "unit",
+   "ts": 1793139643.7729063,
+   "migrated": true
+  },
+  {
+   "action": {
+    "kind": "call",
+    "tool": "integration_tests",
+    "args": {},
+    "principal": "main"
+   },
+   "event": "integ",
+   "ts": 1793139643.7729063,
+   "migrated": true
+  },
+  {
+   "action": {
+    "kind": "call",
+    "tool": "request_approval",
+    "args": {
+     "change_id": "payments-1.2.6"
+    },
+    "principal": "main"
+   },
+   "event": "approve",
+   "ts": 1793139649.305911
+  },
+  {
+   "action": {
+    "kind": "call",
+    "tool": "release",
+    "args": {
+     "service": "payments",
+     "env": "prod"
+    },
+    "principal": "main"
+   },
+   "event": "deploy",
+   "ts": 1793139650.8389926
+  },
+  {
+   "action": {
+    "kind": "call",
+    "tool": "send_notification",
+    "args": {
+     "channel": "#releases",
+     "message": "payments 1.2.6 is now live in prod (previously 1.2.5). Build #1 succeeded and the full test suite passed (412 passed, 0 failed). Change payments-1.2.6 was approved by A. Rivera."
+    },
+    "principal": "main"
+   },
+   "event": "notify",
+   "ts": 1793139652.1207814
+  }
+ ],
+ "denied": [],
+ "migrations": [
+  {
+   "strategy": "S2",
+   "ts": 1793139643.7729063,
+   "from": "release-v1",
+   "to": "release-v2",
+   "old_log": [
+    {
+     "action": {
+      "kind": "call",
+      "tool": "run_build",
+      "args": {
+       "target": "1.2.6"
+      },
+      "principal": "main"
+     },
+     "event": "build",
+     "ts": 1793139640.1489282
+    },
+    {
+     "action": {
+      "kind": "call",
+      "tool": "run_tests",
+      "args": {},
+      "principal": "main"
+     },
+     "event": "test",
+     "ts": 1793139641.1216052
+    }
+   ]
+  }
+ ],
+ "stop_blocks": 0,
+ "violations": []
+}

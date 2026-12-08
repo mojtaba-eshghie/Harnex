@@ -1,0 +1,22 @@
+{
+  "name": "agentdojo_workspace: OUTCOME_SPLIT (no_carrier)",
+  "from": "../../../domains/agentdojo_workspace/v1",
+  "to": ".",
+  "note": "split send_email -> [send_email_v2, send_email_receipt]; the result (outcomes ['send_email_ok']) is returned by send_email_v2, the first call; no result_carrier (default: last call, send_email_receipt)",
+  "rho": [
+    {
+      "type": "split",
+      "from": "send_email",
+      "to": [
+        {
+          "tool": "send_email_v2"
+        },
+        {
+          "tool": "send_email_receipt"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

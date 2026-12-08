@@ -1,0 +1,9 @@
+{
+  "name": "tau2_airline: TIGHTEN (response)",
+  "from": "../../../domains/tau2_airline/v1",
+  "to": ".",
+  "note": "add response book -> update_passengers",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

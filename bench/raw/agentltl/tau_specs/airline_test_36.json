@@ -1,0 +1,35 @@
+{
+ "instance_id": "airline_test_36",
+ "benchmark": "tau-bench",
+ "generator": "genv2",
+ "constraints": [
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "inner": {
+      "args": {
+       "tool": "transfer_to_human_agents"
+      },
+      "type": "Called"
+     }
+    },
+    "type": "Not"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_never_transfer_to_human_agents",
+   "mandatory": true,
+   "rationale": "the task forbids this action: do not be transferred to another agent",
+   "repair": "Do not call transfer_to_human_agents.",
+   "weight": 1.0
+  }
+ ],
+ "requirements": [],
+ "unresolved_requirements": [],
+ "stated_handle_args": []
+}

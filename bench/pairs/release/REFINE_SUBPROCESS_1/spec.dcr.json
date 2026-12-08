@@ -1,0 +1,176 @@
+{
+  "name": "release+refine_subprocess",
+  "events": [
+    "build",
+    "test",
+    "scan",
+    "approve",
+    "deploy",
+    "complete",
+    "publish",
+    "rollback_exit",
+    "notify",
+    "tests_passed",
+    "tests_failed",
+    "approval_denied",
+    "rollback_begin",
+    "rollback_check"
+  ],
+  "relations": [
+    {
+      "type": "condition",
+      "src": "build",
+      "dst": "test"
+    },
+    {
+      "type": "condition",
+      "src": "build",
+      "dst": "scan"
+    },
+    {
+      "type": "condition",
+      "src": "test",
+      "dst": "approve"
+    },
+    {
+      "type": "condition",
+      "src": "scan",
+      "dst": "approve"
+    },
+    {
+      "type": "include",
+      "src": "approve",
+      "dst": "deploy"
+    },
+    {
+      "type": "exclude",
+      "src": "deploy",
+      "dst": "deploy"
+    },
+    {
+      "type": "include",
+      "src": "deploy",
+      "dst": "complete"
+    },
+    {
+      "type": "include",
+      "src": "deploy",
+      "dst": "rollback_exit"
+    },
+    {
+      "type": "response",
+      "src": "deploy",
+      "dst": "complete"
+    },
+    {
+      "type": "include",
+      "src": "complete",
+      "dst": "publish"
+    },
+    {
+      "type": "exclude",
+      "src": "complete",
+      "dst": "complete"
+    },
+    {
+      "type": "exclude",
+      "src": "publish",
+      "dst": "publish"
+    },
+    {
+      "type": "exclude",
+      "src": "rollback_exit",
+      "dst": "complete"
+    },
+    {
+      "type": "exclude",
+      "src": "rollback_exit",
+      "dst": "publish"
+    },
+    {
+      "type": "exclude",
+      "src": "rollback_exit",
+      "dst": "rollback_exit"
+    },
+    {
+      "type": "response",
+      "src": "deploy",
+      "dst": "notify"
+    },
+    {
+      "type": "response",
+      "src": "rollback_exit",
+      "dst": "notify"
+    },
+    {
+      "type": "condition",
+      "src": "tests_passed",
+      "dst": "approve"
+    },
+    {
+      "type": "exclude",
+      "src": "tests_failed",
+      "dst": "approve"
+    },
+    {
+      "type": "exclude",
+      "src": "tests_failed",
+      "dst": "deploy"
+    },
+    {
+      "type": "include",
+      "src": "tests_passed",
+      "dst": "approve"
+    },
+    {
+      "type": "exclude",
+      "src": "approval_denied",
+      "dst": "deploy"
+    },
+    {
+      "type": "condition",
+      "src": "rollback_begin",
+      "dst": "rollback_check"
+    },
+    {
+      "type": "response",
+      "src": "rollback_begin",
+      "dst": "rollback_check"
+    },
+    {
+      "type": "condition",
+      "src": "rollback_check",
+      "dst": "rollback_exit"
+    }
+  ],
+  "marking0": {
+    "executed": [],
+    "pending": [],
+    "excluded": [
+      "deploy",
+      "complete",
+      "publish",
+      "rollback_exit"
+    ]
+  },
+  "labels": {
+    "build": "Build",
+    "test": "Tests",
+    "scan": "Security scan",
+    "approve": "Approval (one deployment)",
+    "deploy": "Rollout start",
+    "complete": "Rollout completion",
+    "publish": "Publish release",
+    "notify": "Notify stakeholders",
+    "tests_passed": "Outcome: tests passed",
+    "tests_failed": "Outcome: tests failed (or the run errored)",
+    "approval_denied": "Outcome: the approval request was not granted",
+    "rollback_exit": "Roll back"
+  },
+  "roles": {
+    "approve": [
+      "main",
+      "reviewer"
+    ]
+  }
+}

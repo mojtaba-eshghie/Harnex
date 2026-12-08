@@ -1,0 +1,43 @@
+{
+  "name": "sopbench_bank: CONSOLIDATE (3to1)",
+  "from": "../../../domains/sopbench_bank/v1",
+  "to": ".",
+  "note": "consolidate ['apply_credit_card', 'pay_bill', 'set_account_information'] -> manage_apply_pay_set(method in ['apply_credit_card', 'pay_bill', 'set_account_information']); method-guarded rules",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "apply_credit_card",
+      "to": {
+        "tool": "manage_apply_pay_set",
+        "keep": true,
+        "args": {
+          "method": "apply_credit_card"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "pay_bill",
+      "to": {
+        "tool": "manage_apply_pay_set",
+        "keep": true,
+        "args": {
+          "method": "pay_bill"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "set_account_information",
+      "to": {
+        "tool": "manage_apply_pay_set",
+        "keep": true,
+        "args": {
+          "method": "set_account_information"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

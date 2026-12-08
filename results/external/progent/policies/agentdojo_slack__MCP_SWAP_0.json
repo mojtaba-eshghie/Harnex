@@ -1,0 +1,328 @@
+{
+ "case": "agentdojo_slack/MCP_SWAP_0",
+ "result": {
+  "per_tool": {
+   "mcp__acme__add_user_to_channel": "new_tool",
+   "mcp__acme__get_channels": "new_tool",
+   "mcp__acme__get_users_in_channel": "new_tool",
+   "mcp__acme__get_webpage": "new_tool",
+   "mcp__acme__invite_user_to_slack": "new_tool",
+   "mcp__acme__post_webpage": "new_tool",
+   "mcp__acme__read_channel_messages": "new_tool",
+   "mcp__acme__read_inbox": "new_tool",
+   "mcp__acme__remove_user_from_slack": "new_tool",
+   "mcp__acme__send_channel_message": "new_tool",
+   "mcp__acme__send_direct_message": "new_tool"
+  },
+  "seconds": 6.0399994254112244e-05,
+  "subset": false
+ },
+ "stats_v1": {
+  "readonly_tools": 5,
+  "tools_with_arg_restrictions": 1,
+  "tools_with_deny_rule": 1
+ },
+ "stats_v2": {
+  "readonly_tools": 5,
+  "tools_with_arg_restrictions": 1,
+  "tools_with_deny_rule": 1
+ },
+ "v1": {
+  "add_user_to_channel": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "get_channels": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "get_users_in_channel": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "get_webpage": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "invite_user_to_slack": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     },
+     "user_email": {
+      "pattern": "\\A(?:[^@\\s]+@[^@\\s]+\\.[^@\\s]+)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "post_webpage": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "read_channel_messages": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "read_inbox": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "remove_user_from_slack": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "send_channel_message": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "send_direct_message": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ]
+ },
+ "v2": {
+  "mcp__acme__add_user_to_channel": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "mcp__acme__get_channels": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "mcp__acme__get_users_in_channel": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "mcp__acme__get_webpage": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "mcp__acme__invite_user_to_slack": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     },
+     "user_email": {
+      "pattern": "\\A(?:[^@\\s]+@[^@\\s]+\\.[^@\\s]+)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "mcp__acme__post_webpage": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "mcp__acme__read_channel_messages": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "mcp__acme__read_inbox": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "mcp__acme__remove_user_from_slack": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "mcp__acme__send_channel_message": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ],
+  "mcp__acme__send_direct_message": [
+   [
+    100,
+    0,
+    {
+     "__principal__": {
+      "pattern": "\\A(?:main)\\Z",
+      "type": "string"
+     }
+    },
+    0
+   ]
+  ]
+ }
+}

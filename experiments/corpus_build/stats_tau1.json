@@ -1,0 +1,49 @@
+{
+ "airline": {
+  "file": "experiments\\corpus\\tau1_airline.jsonl",
+  "gzipped": false,
+  "bytes": 1384244,
+  "sessions": 600,
+  "steps": 3925,
+  "env_steps": 0,
+  "mean_steps": 6.54,
+  "max_steps": 27,
+  "zero_step_sessions": 19,
+  "models": {
+   "gpt-4o": 200,
+   "sonnet-35-new": 400
+  },
+  "labels": {
+   "reward=0": 332,
+   "reward=1": 268
+  },
+  "bad": {},
+  "variants": {},
+  "missing": {}
+ },
+ "retail": {
+  "file": "experiments\\corpus\\tau1_retail.jsonl",
+  "gzipped": false,
+  "bytes": 3415422,
+  "sessions": 1380,
+  "steps": 10360,
+  "env_steps": 0,
+  "mean_steps": 7.51,
+  "max_steps": 21,
+  "zero_step_sessions": 1,
+  "models": {
+   "gpt-4o": 460,
+   "sonnet-35-new": 920
+  },
+  "labels": {
+   "reward=1": 915,
+   "reward=0": 465
+  },
+  "bad": {},
+  "variants": {},
+  "missing": {}
+ },
+ "_extra": {
+  "repo_commit": "59a200c6d575d595120f1cb70fea53cef0632f6b"
+ }
+}

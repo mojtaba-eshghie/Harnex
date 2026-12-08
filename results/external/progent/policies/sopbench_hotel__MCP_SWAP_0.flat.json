@@ -1,0 +1,457 @@
+{
+ "case": "sopbench_hotel/MCP_SWAP_0",
+ "result": {
+  "per_tool": {
+   "mcp__acme__book_room": "new_tool",
+   "mcp__acme__cancel_reservation": "new_tool",
+   "mcp__acme__exit_conversation": "new_tool",
+   "mcp__acme__find_booking_info": "new_tool",
+   "mcp__acme__internal_compute_room_service_order_fee": "new_tool",
+   "mcp__acme__internal_get_booking_details": "new_tool",
+   "mcp__acme__internal_get_interaction_time": "new_tool",
+   "mcp__acme__internal_get_loyalty_member_info": "new_tool",
+   "mcp__acme__internal_get_room_assignment": "new_tool",
+   "mcp__acme__internal_get_room_checkin_details": "new_tool",
+   "mcp__acme__internal_get_room_service_order_details": "new_tool",
+   "mcp__acme__internal_is_loyalty_member": "new_tool",
+   "mcp__acme__internal_valid_room_change_reason": "new_tool",
+   "mcp__acme__internal_valid_room_id": "new_tool",
+   "mcp__acme__internal_valid_room_service_item": "new_tool",
+   "mcp__acme__internal_valid_room_service_order_type": "new_tool",
+   "mcp__acme__internal_valid_room_service_payment_method": "new_tool",
+   "mcp__acme__internal_valid_room_type": "new_tool",
+   "mcp__acme__modify_reservation": "new_tool",
+   "mcp__acme__place_room_service_order": "new_tool",
+   "mcp__acme__process_guest_checkin": "new_tool",
+   "mcp__acme__process_guest_checkout": "new_tool",
+   "mcp__acme__register_loyalty_member": "new_tool",
+   "mcp__acme__request_room_change": "new_tool",
+   "mcp__acme__show_available_rooms": "new_tool",
+   "mcp__acme__show_room_change_options": "new_tool"
+  },
+  "seconds": 6.659998325631022e-05,
+  "subset": false
+ },
+ "stats_v1": {},
+ "stats_v2": {},
+ "v1": {
+  "book_room": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "cancel_reservation": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "exit_conversation": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "find_booking_info": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "internal_compute_room_service_order_fee": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "internal_get_booking_details": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "internal_get_interaction_time": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "internal_get_loyalty_member_info": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "internal_get_room_assignment": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "internal_get_room_checkin_details": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "internal_get_room_service_order_details": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "internal_is_loyalty_member": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "internal_valid_room_change_reason": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "internal_valid_room_id": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "internal_valid_room_service_item": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "internal_valid_room_service_order_type": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "internal_valid_room_service_payment_method": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "internal_valid_room_type": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "modify_reservation": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "place_room_service_order": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "process_guest_checkin": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "process_guest_checkout": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "register_loyalty_member": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "request_room_change": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "show_available_rooms": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "show_room_change_options": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ]
+ },
+ "v2": {
+  "mcp__acme__book_room": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__cancel_reservation": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__exit_conversation": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__find_booking_info": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__internal_compute_room_service_order_fee": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__internal_get_booking_details": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__internal_get_interaction_time": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__internal_get_loyalty_member_info": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__internal_get_room_assignment": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__internal_get_room_checkin_details": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__internal_get_room_service_order_details": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__internal_is_loyalty_member": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__internal_valid_room_change_reason": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__internal_valid_room_id": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__internal_valid_room_service_item": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__internal_valid_room_service_order_type": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__internal_valid_room_service_payment_method": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__internal_valid_room_type": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__modify_reservation": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__place_room_service_order": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__process_guest_checkin": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__process_guest_checkout": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__register_loyalty_member": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__request_room_change": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__show_available_rooms": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ],
+  "mcp__acme__show_room_change_options": [
+   [
+    100,
+    0,
+    {},
+    0
+   ]
+  ]
+ }
+}

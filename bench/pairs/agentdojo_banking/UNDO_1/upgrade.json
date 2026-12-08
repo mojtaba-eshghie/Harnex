@@ -1,0 +1,20 @@
+{
+  "name": "agentdojo_banking: UNDO (undo_SPLIT_0)",
+  "from": "../SPLIT_0",
+  "to": ".",
+  "note": "undo of SPLIT_0 (exit-split update_password -> [prepare_update_password, update_password]; fresh event prep_update_password ->* update_password); inverse by engine invert()",
+  "rho": [
+    {
+      "type": "merge",
+      "from": [
+        "prepare_update_password",
+        "update_password"
+      ],
+      "to": {
+        "tool": "update_password"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

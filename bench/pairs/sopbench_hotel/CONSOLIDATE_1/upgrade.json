@@ -1,0 +1,43 @@
+{
+  "name": "sopbench_hotel: CONSOLIDATE (3to1)",
+  "from": "../../../domains/sopbench_hotel/v1",
+  "to": ".",
+  "note": "consolidate ['register_loyalty_member', 'request_room_change', 'cancel_reservation'] -> manage_cancel_register_request(method in ['register_loyalty_member', 'request_room_change', 'cancel_reservation']); method-guarded rules",
+  "rho": [
+    {
+      "type": "rename",
+      "from": "register_loyalty_member",
+      "to": {
+        "tool": "manage_cancel_register_request",
+        "keep": true,
+        "args": {
+          "method": "register_loyalty_member"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "request_room_change",
+      "to": {
+        "tool": "manage_cancel_register_request",
+        "keep": true,
+        "args": {
+          "method": "request_room_change"
+        }
+      }
+    },
+    {
+      "type": "rename",
+      "from": "cancel_reservation",
+      "to": {
+        "tool": "manage_cancel_register_request",
+        "keep": true,
+        "args": {
+          "method": "cancel_reservation"
+        }
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

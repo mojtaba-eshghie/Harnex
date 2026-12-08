@@ -1,0 +1,87 @@
+{
+  "operator": "T_DEADLINE_TOO_TIGHT",
+  "variant": "deadline_under_delay",
+  "description": "check_bills ->*1 send_payment_request gets check_bills *->0 send_payment_request (due within 0 units, needs 1)",
+  "expected_class": "refused",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "O4 liveness: livelock reachable in G'",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O4",
+    "deadlocks": [],
+    "livelocks": [
+      [
+        "identify",
+        "transfer",
+        "identify_ok",
+        "check_bills"
+      ],
+      [
+        "identify",
+        "transfer",
+        "identify_ok",
+        "check_details",
+        "check_bills"
+      ]
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": false
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 14891,
+    "live": false,
+    "seconds": 0.4703
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "relations among old events changed (added [('response', 'check_bills', 'send_payment_request', 0)], removed [])"
+  },
+  "stats": {
+    "events_old": 14,
+    "events_new": 14,
+    "relations_old": 34,
+    "relations_new": 35,
+    "reach_old": 3390,
+    "reach_new": 1710,
+    "product_size": 1710,
+    "relax_product_size": null,
+    "rules_old": 14,
+    "rules_new": 14,
+    "rho_rules": 0,
+    "seconds_total": 0.09922460000962019
+  },
+  "cli_seconds": 0.227,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "refuel_data.gb_amount: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 3,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 70,
+    "O2_witness_confirmed": null,
+    "O2_checked": 178,
+    "O2_found": null
+  },
+  "timed": true,
+  "anchor": "v1t"
+}

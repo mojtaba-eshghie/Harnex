@@ -1,0 +1,83 @@
+{
+  "operator": "DRIFT",
+  "variant": "dropped_rule",
+  "description": "mapping rule(s) of update_scheduled_transaction dropped (with its 1 post rule(s))",
+  "expected_class": "refused",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "O1 coverage: uncovered effectful tools ['update_scheduled_transaction']",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O1",
+    "uncovered": [
+      {
+        "tool": "update_scheduled_transaction",
+        "principal": "main",
+        "args": {
+          "id": 0,
+          "recurring": true
+        },
+        "result": "no mapping rule for effectful tool 'update_scheduled_transaction' (fail-closed)"
+      }
+    ],
+    "unknown_events": []
+  },
+  "obligations": {
+    "O1": false,
+    "O1_exhaustive": false,
+    "O2": false,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 2834,
+    "live": true,
+    "seconds": 0.0417
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "(O): identity on 'update_scheduled_transaction': post rules of 'update_scheduled_transaction' do not list those of 'update_scheduled_transaction'"
+  },
+  "stats": {
+    "events_old": 10,
+    "events_new": 10,
+    "relations_old": 14,
+    "relations_new": 14,
+    "reach_old": 350,
+    "reach_new": 350,
+    "product_size": 350,
+    "relax_product_size": null,
+    "rules_old": 14,
+    "rules_new": 12,
+    "rho_rules": 0,
+    "seconds_total": 0.017611199989914894
+  },
+  "cli_seconds": 0.134,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "O2 with results decided on sampled results (post rules do not agree syntactically) for ['update_scheduled_transaction']",
+    "schedule_transaction.recipient: infinite domain observed by predicates; sampled",
+    "send_money.recipient: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 1,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": true,
+    "O1_checked": 0,
+    "O2_witness_confirmed": true,
+    "O2_checked": 0,
+    "O2_found": null
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "coding_agent: BREAK_SUBPROCESS (dropped_condition)",
+  "from": "../../../domains/coding_agent/v1",
+  "to": ".",
+  "note": "merge refined to sub-graph merge_begin ->* merge_check ->* merge_exit (exit renamed, eta {'merge_exit': 'merge'}); condition open_pr ->* merge dropped from the exit event",
+  "rho": [
+    {
+      "type": "split",
+      "from": "mcp__github__merge_pull_request",
+      "to": [
+        {
+          "tool": "mcp__github__begin_merge_pull_request"
+        },
+        {
+          "tool": "mcp__github__check_merge_pull_request"
+        },
+        {
+          "tool": "mcp__github__merge_pull_request"
+        }
+      ]
+    }
+  ],
+  "eta": {
+    "merge_exit": "merge"
+  },
+  "require_liveness": true
+}

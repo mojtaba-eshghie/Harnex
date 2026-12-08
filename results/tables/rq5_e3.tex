@@ -1,0 +1,28 @@
+\begin{table}[t]
+\centering
+\caption{RQ5 E3: released change gates on the 412 labelled RQ1 harness version pairs (positive class: breaking; a gate detects a case when it does not admit it unattended), next to the RQ1 methods.}
+\label{tab:rq5e3}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Method & Precision & Recall & F1 & Accepted-but-breaking & Rejected-but-preserving \\
+\midrule
+ANCHOR & 1.00 & 1.00 & 1.00 & 0 & 0 \\
+ANCHOR (G3 strict: sampled = reject) & 0.50 & 1.00 & 0.66 & 0 & 198 \\
+B1 syntactic & 0.47 & 1.00 & 0.64 & 0 & 217 \\
+B2 regr. N=10 & 0.52 & 0.17 & 0.25 & 162 & 31 \\
+B2 regr. N=50 & 0.51 & 0.22 & 0.30 & 153 & 40 \\
+B2 regr. N=200 & 0.47 & 0.29 & 0.36 & 138 & 64 \\
+B3 fuzz x1 & 1.00 & 0.37 & 0.54 & 123 & 0 \\
+B3 fuzz x10 & 1.00 & 0.37 & 0.54 & 123 & 0 \\
+B4 Progent & 0.45 & 0.70 & 0.55 & 58 & 165 \\
+\midrule
+agent-risk (log-only) (released) & 0.62 & 0.09 & 0.16 & 177 & 11 \\
+agent-risk (log-only) (released, reject only) & n/a & 0.00 & 0.00 & 195 & 0 \\
+Progent (expansion $\to$ approval) (released) & 0.33 & 0.46 & 0.38 & 106 & 179 \\
+Progent (expansion $\to$ approval) (released, reject only) & n/a & 0.00 & 0.00 & 195 & 0 \\
+Progent (expansion $\to$ reject) (released) & 0.33 & 0.46 & 0.38 & 106 & 179 \\
+\bottomrule
+\end{tabular}
+\end{table}

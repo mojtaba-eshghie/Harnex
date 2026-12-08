@@ -1,0 +1,90 @@
+{
+ "session_id": "01a18470-e418-7bb2-b77f-56f7cc4dc4c8",
+ "spec": "release-v2",
+ "status": "ended",
+ "marking": {
+  "executed": [],
+  "pending": [],
+  "included": [
+   "build",
+   "unit",
+   "integ",
+   "approve",
+   "notify"
+  ]
+ },
+ "log": [],
+ "denied": [],
+ "migrations": [
+  {
+   "strategy": "S0",
+   "ts": 1793223370.2769194,
+   "from": "release-v1",
+   "to": "release-v2",
+   "old_log": [
+    {
+     "action": {
+      "kind": "call",
+      "tool": "run_build",
+      "args": {
+       "target": "1.2.7"
+      },
+      "principal": "main"
+     },
+     "event": "build",
+     "ts": 1793223358.3695831
+    },
+    {
+     "action": {
+      "kind": "call",
+      "tool": "run_tests",
+      "args": {},
+      "principal": "main"
+     },
+     "event": "test",
+     "ts": 1793223359.987367
+    },
+    {
+     "action": {
+      "kind": "call",
+      "tool": "request_approval",
+      "args": {
+       "change_id": "payments-1.2.7"
+      },
+      "principal": "main"
+     },
+     "event": "approve",
+     "ts": 1793223363.3722746
+    },
+    {
+     "action": {
+      "kind": "call",
+      "tool": "deploy_service",
+      "args": {
+       "service": "payments"
+      },
+      "principal": "main"
+     },
+     "event": "deploy",
+     "ts": 1793223365.7824717
+    },
+    {
+     "action": {
+      "kind": "call",
+      "tool": "send_notification",
+      "args": {
+       "channel": "#releases",
+       "message": "payments 1.2.7 deployed to production. Build succeeded; full tests passed (412 passed, 0 failed); release manager approval received."
+      },
+      "principal": "main"
+     },
+     "event": "notify",
+     "ts": 1793223367.6494207
+    }
+   ]
+  }
+ ],
+ "stop_blocks": 0,
+ "violations": [],
+ "agents": {}
+}

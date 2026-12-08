@@ -1,0 +1,53 @@
+{
+  "session_id": "demo-1",
+  "spec": "release-v1",
+  "status": "active",
+  "marking": {
+    "executed": [
+      "build",
+      "test"
+    ],
+    "pending": [],
+    "included": [
+      "build",
+      "test",
+      "approve",
+      "notify"
+    ]
+  },
+  "log": [
+    {
+      "action": {
+        "kind": "call",
+        "tool": "run_build",
+        "args": {
+          "target": "api"
+        },
+        "principal": "main"
+      },
+      "event": "build"
+    },
+    {
+      "action": {
+        "kind": "call",
+        "tool": "read_logs",
+        "args": {
+          "service": "api"
+        },
+        "principal": "main"
+      },
+      "event": null
+    },
+    {
+      "action": {
+        "kind": "call",
+        "tool": "run_tests",
+        "args": {
+          "suite": "all"
+        },
+        "principal": "main"
+      },
+      "event": "test"
+    }
+  ]
+}

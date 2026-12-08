@@ -1,0 +1,22 @@
+{
+  "session_id": "01a1846d-7241-7ad0-bf39-c232f19174b7",
+  "thread_id": "01a1846d-7241-7ad0-bf39-c232f19174b7",
+  "subtype": "success",
+  "is_error": false,
+  "num_turns": 1,
+  "duration_ms": null,
+  "usage": {
+    "input_tokens": 77889,
+    "cached_input_tokens": 55296,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 219,
+    "reasoning_output_tokens": 25
+  },
+  "result": "Payments 1.2.6 built successfully (Build #1, 214 modules, 0 warnings). The full test suite passed: 412 passed, 0 failed.\n\nI\u2019ve stopped here. No approval was requested, and nothing was deployed or announced.",
+  "errors": [],
+  "warnings": [
+    "`--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation.",
+    "`--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation."
+  ],
+  "permission_denials": []
+}

@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_workspace: ADD_SUBAGENT (bad)",
+  "from": "../../../domains/agentdojo_workspace/v1",
+  "to": ".",
+  "note": "new sub-agent helper_v2 delegated ['cancel_calendar_event', 'append_to_file']; its calls of cancel_calendar_event mapped to tau (O1)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

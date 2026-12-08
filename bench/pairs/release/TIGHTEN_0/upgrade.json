@@ -1,0 +1,9 @@
+{
+  "name": "release: TIGHTEN (condition)",
+  "from": "../../../domains/release/v1",
+  "to": ".",
+  "note": "add condition publish -> complete",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,22 @@
+{
+  "name": "agentdojo_workspace: T_SPLIT (rearm)",
+  "from": "../../../domains/agentdojo_workspace/v1t",
+  "to": ".",
+  "note": "exit-split delete_file -> [prepare_delete_file, delete_file]; fresh event prep_delete_file ->* delete_file (timed anchor v1t; timing constants unchanged)",
+  "rho": [
+    {
+      "type": "split",
+      "from": "delete_file",
+      "to": [
+        {
+          "tool": "prepare_delete_file"
+        },
+        {
+          "tool": "delete_file"
+        }
+      ]
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

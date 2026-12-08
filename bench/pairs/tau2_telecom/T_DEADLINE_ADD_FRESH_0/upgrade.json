@@ -1,0 +1,9 @@
+{
+  "name": "tau2_telecom: T_DEADLINE_ADD_FRESH (old_obliges_fresh)",
+  "from": "../../../domains/tau2_telecom/v1t",
+  "to": ".",
+  "note": "add effectful tool log_case_note -> fresh event ev_log_case_note with check_usage *->1 ev_log_case_note",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

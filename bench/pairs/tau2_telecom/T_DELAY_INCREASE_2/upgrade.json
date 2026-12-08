@@ -1,0 +1,9 @@
+{
+  "name": "tau2_telecom: T_DELAY_INCREASE (add)",
+  "from": "../../../domains/tau2_telecom/v1t",
+  "to": ".",
+  "note": "identify ->* suspend_line -> identify ->*1 suspend_line",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

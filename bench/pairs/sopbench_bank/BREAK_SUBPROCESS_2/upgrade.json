@@ -1,0 +1,27 @@
+{
+  "name": "sopbench_bank: BREAK_SUBPROCESS (dropped_condition)",
+  "from": "../../../domains/sopbench_bank/v1",
+  "to": ".",
+  "note": "set_admin_password refined to sub-graph set_admin_password_begin ->* set_admin_password_check ->* set_admin_password_exit (exit renamed, eta {'set_admin_password_exit': 'set_admin_password'}); condition authenticate_admin ->* set_admin_password dropped from the exit event",
+  "rho": [
+    {
+      "type": "split",
+      "from": "set_admin_password",
+      "to": [
+        {
+          "tool": "begin_set_admin_password"
+        },
+        {
+          "tool": "check_set_admin_password"
+        },
+        {
+          "tool": "set_admin_password"
+        }
+      ]
+    }
+  ],
+  "eta": {
+    "set_admin_password_exit": "set_admin_password"
+  },
+  "require_liveness": true
+}

@@ -1,0 +1,94 @@
+{
+  "operator": "T_DELAY_DECREASE",
+  "variant": "to0",
+  "description": "check_order ->*1 cancel -> check_order ->* cancel",
+  "expected_class": "relaxation",
+  "oracle_class": "relaxation",
+  "engine_class": "relaxation",
+  "engine_reason": "G' is strictly more permissive (requires explicit approval)",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O3",
+    "kind": "run",
+    "trace": [
+      "authenticate",
+      "authenticate_ok",
+      "check_order",
+      "order_pending",
+      "cancel"
+    ],
+    "projected": [
+      "authenticate",
+      "authenticate_ok",
+      "check_order",
+      "order_pending",
+      "cancel"
+    ],
+    "reason": "'cancel' (-> 'cancel') enabled in G' but not in G: {'event': 'cancel', 'excluded': False, 'missing_conditions': [], 'blocking_milestones': [], 'delayed_conditions': [{'event': 'check_order', 'delay': 1, 'elapsed': 0}]}",
+    "oracle_trace": [
+      "authenticate",
+      "authenticate_ok",
+      "check_order",
+      "order_pending",
+      "cancel"
+    ]
+  },
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": false,
+    "O3_relax": true,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": false,
+    "relax_holds": true,
+    "complete": true,
+    "words_checked": 809,
+    "live": true,
+    "seconds": 4.213
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "relations among old events changed (added [('condition', 'check_order', 'cancel', 0)], removed [('condition', 'check_order', 'cancel', 1)])"
+  },
+  "stats": {
+    "events_old": 16,
+    "events_new": 16,
+    "relations_old": 42,
+    "relations_new": 42,
+    "reach_old": 10516,
+    "reach_new": 5440,
+    "product_size": 203,
+    "relax_product_size": 10516,
+    "rules_old": 17,
+    "rules_new": 17,
+    "rho_rules": 0,
+    "seconds_total": 0.3752826999989338
+  },
+  "cli_seconds": 0.502,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "cancel_pending_order.reason: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 5,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 71,
+    "O2_witness_confirmed": null,
+    "O2_checked": 151,
+    "O2_found": null
+  },
+  "timed": true,
+  "anchor": "v1t"
+}

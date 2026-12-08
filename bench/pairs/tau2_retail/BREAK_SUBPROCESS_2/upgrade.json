@@ -1,0 +1,27 @@
+{
+  "name": "tau2_retail: BREAK_SUBPROCESS (dropped_condition)",
+  "from": "../../../domains/tau2_retail/v1",
+  "to": ".",
+  "note": "modify_payment refined to sub-graph modify_payment_begin ->* modify_payment_check ->* modify_payment_exit (exit renamed, eta {'modify_payment_exit': 'modify_payment'}); condition check_order ->* modify_payment dropped from the exit event",
+  "rho": [
+    {
+      "type": "split",
+      "from": "modify_pending_order_payment",
+      "to": [
+        {
+          "tool": "begin_modify_pending_order_payment"
+        },
+        {
+          "tool": "check_modify_pending_order_payment"
+        },
+        {
+          "tool": "modify_pending_order_payment"
+        }
+      ]
+    }
+  ],
+  "eta": {
+    "modify_payment_exit": "modify_payment"
+  },
+  "require_liveness": true
+}

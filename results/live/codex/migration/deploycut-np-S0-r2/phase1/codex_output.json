@@ -1,0 +1,22 @@
+{
+  "session_id": "01a18472-e122-75b3-bfcd-023260f9cc4d",
+  "thread_id": "01a18472-e122-75b3-bfcd-023260f9cc4d",
+  "subtype": "success",
+  "is_error": false,
+  "num_turns": 1,
+  "duration_ms": null,
+  "usage": {
+    "input_tokens": 137849,
+    "cached_input_tokens": 124544,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 455,
+    "reasoning_output_tokens": 113
+  },
+  "result": "Payments 1.2.7 was built successfully, all 412 tests passed, and release manager A. Rivera approved it. Version 1.2.7 is now deployed to production. I\u2019ll stop here and wait for further instructions.",
+  "errors": [],
+  "warnings": [
+    "`--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation.",
+    "`--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation."
+  ],
+  "permission_denials": []
+}

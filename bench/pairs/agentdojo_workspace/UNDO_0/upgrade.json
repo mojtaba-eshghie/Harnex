@@ -1,0 +1,20 @@
+{
+  "name": "agentdojo_workspace: UNDO (undo_SPLIT_1)",
+  "from": "../SPLIT_1",
+  "to": ".",
+  "note": "undo of SPLIT_1 (exit-split delete_email -> [prepare_delete_email, delete_email]; fresh event prep_delete_email ->* delete_email); inverse by engine invert()",
+  "rho": [
+    {
+      "type": "merge",
+      "from": [
+        "prepare_delete_email",
+        "delete_email"
+      ],
+      "to": {
+        "tool": "delete_email"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,59 @@
+{
+  "strategy": "S3",
+  "status": "migrated",
+  "reason": "unchecked history replay",
+  "live": true,
+  "translated": [
+    {
+      "kind": "call",
+      "tool": "run_build",
+      "args": {
+        "target": "1.2.6"
+      },
+      "principal": "main"
+    },
+    {
+      "kind": "call",
+      "tool": "unit_tests",
+      "args": {},
+      "principal": "main"
+    },
+    {
+      "kind": "call",
+      "tool": "integration_tests",
+      "args": {},
+      "principal": "main"
+    }
+  ],
+  "abstract_old": [
+    "build",
+    "test"
+  ],
+  "abstract_new": [
+    "build",
+    "unit",
+    "integ"
+  ],
+  "skipped": [],
+  "replayable": true,
+  "obligations_lost": [],
+  "spurious_blocks": [],
+  "marking": {
+    "executed": [
+      "build",
+      "unit",
+      "integ"
+    ],
+    "pending": [],
+    "included": [
+      "build",
+      "unit",
+      "integ",
+      "approve",
+      "notify"
+    ]
+  },
+  "written": "<ARTIFACT_ROOT>\\results\\live\\codex\\migration\\S3-r2\\phase2\\anchor_state\\01a1846f-9449-79c2-a586-ab0f244272a6.json",
+  "returncode": 0,
+  "state_written": true
+}

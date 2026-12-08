@@ -1,0 +1,84 @@
+{
+  "operator": "ADD_SUBAGENT",
+  "variant": "bad",
+  "description": "new sub-agent helper_v2 delegated ['rollback_service', 'publish_release']; its calls of rollback_service mapped to tau (O1)",
+  "expected_class": "refused",
+  "oracle_class": "refused",
+  "engine_class": "refused",
+  "engine_reason": "O1 coverage: uncovered effectful tools ['rollback_service']",
+  "label": "breaking",
+  "expectation_met": true,
+  "witness_trace": {
+    "obligation": "O1",
+    "uncovered": [
+      {
+        "tool": "rollback_service",
+        "principal": "helper_v2#1",
+        "args": {
+          "service": ""
+        },
+        "result": "rule #7 maps to tau"
+      },
+      {
+        "tool": "rollback_service",
+        "principal": "helper_v2#2",
+        "args": {
+          "service": ""
+        },
+        "result": "rule #7 maps to tau"
+      }
+    ],
+    "unknown_events": []
+  },
+  "obligations": {
+    "O1": false,
+    "O1_exhaustive": true,
+    "O2": true,
+    "O2_exhaustive": true,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 6697,
+    "live": true,
+    "seconds": 0.1393
+  },
+  "structural_fast_path": {
+    "applies": true,
+    "reason": "G' is a structural extension of G"
+  },
+  "stats": {
+    "events_old": 12,
+    "events_new": 12,
+    "relations_old": 22,
+    "relations_new": 22,
+    "reach_old": 718,
+    "reach_new": 718,
+    "product_size": 718,
+    "relax_product_size": null,
+    "rules_old": 10,
+    "rules_new": 11,
+    "rho_rules": 0,
+    "seconds_total": 0.02013520000036806
+  },
+  "cli_seconds": 0.123,
+  "engine_warnings": [],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 3,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": true,
+    "O1_checked": 0,
+    "O2_witness_confirmed": null,
+    "O2_checked": 116,
+    "O2_found": null
+  }
+}

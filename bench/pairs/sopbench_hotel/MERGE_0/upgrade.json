@@ -1,0 +1,20 @@
+{
+  "name": "sopbench_hotel: MERGE (seq)",
+  "from": "../../../domains/sopbench_hotel/v1",
+  "to": ".",
+  "note": "merge contiguous [exit_conversation, request_room_change] -> request_room_change_checked (request_room_change removed)",
+  "rho": [
+    {
+      "type": "merge",
+      "from": [
+        "exit_conversation",
+        "request_room_change"
+      ],
+      "to": {
+        "tool": "request_room_change_checked"
+      }
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}

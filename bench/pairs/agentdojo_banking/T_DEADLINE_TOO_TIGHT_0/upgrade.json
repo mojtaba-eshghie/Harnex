@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_banking: T_DEADLINE_TOO_TIGHT (delay_over_deadline)",
+  "from": "../../../domains/agentdojo_banking/v1t",
+  "to": ".",
+  "note": "update_password *->2 view_user_info gets update_password ->*3 view_user_info (due within 2 units, needs 3)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

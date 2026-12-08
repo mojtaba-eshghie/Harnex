@@ -1,0 +1,9 @@
+{
+  "name": "tau2_airline: ADD_SUBAGENT (bad)",
+  "from": "../../../domains/tau2_airline/v1",
+  "to": ".",
+  "note": "new sub-agent helper_v2 delegated ['update_reservation_baggages', 'update_reservation_passengers']; its calls of update_reservation_baggages mapped to tau (O1)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

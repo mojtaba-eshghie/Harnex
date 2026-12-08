@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_banking: DRIFT (wrong_event)",
+  "from": "../../../domains/agentdojo_banking/v1",
+  "to": ".",
+  "note": "rule update_user_info: update_user_info -> wrong event view_user_info",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

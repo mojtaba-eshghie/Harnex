@@ -1,0 +1,9 @@
+{
+  "name": "sopbench_hotel: T_DEADLINE_TOO_TIGHT (deadline_under_delay)",
+  "from": "../../../domains/sopbench_hotel/v1t",
+  "to": ".",
+  "note": "verify_guest ->*1 cancel gets verify_guest *->0 cancel (due within 0 units, needs 1)",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

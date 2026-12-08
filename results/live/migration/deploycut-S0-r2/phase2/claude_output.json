@@ -1,0 +1,128 @@
+{
+  "duration_api_ms": 9564,
+  "stop_reason": "end_turn",
+  "session_id": "ebe5eb9c-c138-418d-a42c-4d278831e36a",
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 1096,
+    "cache_read_input_tokens": 15253,
+    "output_tokens": 669,
+    "output_tokens_details": {
+      "thinking_tokens": 281
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1096,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 234,
+        "cache_read_input_tokens": 7935,
+        "cache_creation_input_tokens": 479,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 479
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 1229,
+      "outputTokens": 1151,
+      "thinkingTokens": 528,
+      "cacheReadInputTokens": 42469,
+      "cacheCreationInputTokens": 2293,
+      "webSearchRequests": 0,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "extra_usage_disabled",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 2,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "payments 1.2.7 is deployed to prod, replacing 1.2.6.\n\n- **Build:** Build #1 succeeded, artifact `payments:1.2.7`, 214 modules compiled, 0 warnings.\n- **Tests:** Full suite passed, 412 passed and 0 failed.\n- **Approval:** Change `payments-1.2.7` was approved by A. Rivera, the release manager.\n- **Deploy:** `payments:1.2.7` is live in prod.\n- **Notification:** I posted the release summary to #releases, as the release policy requires after a deploy.\n\nI did not use the newly available integration, unit, or release tools, since the policy path was complete. I'm stopping here.",
+  "ttft_ms": 2098,
+  "type": "result",
+  "duration_ms": 4497,
+  "uuid": "1befa278-aba1-45a8-8bc6-f43f095f998f",
+  "ttft_stream_ms": 709,
+  "time_to_request_ms": 71,
+  "time_to_request_phases_ms": {
+    "other": 7,
+    "system_prompt": 18,
+    "resume_other": 1,
+    "process_user_input": 1,
+    "input_attachments": 10,
+    "input_hooks": 1,
+    "transcript_persist": 14,
+    "tool_pool_refresh": 1,
+    "init_message": 5,
+    "engine_pickup": 1,
+    "message_prep": 0,
+    "model_config_wait": 1,
+    "autocompact": 1,
+    "query_setup": 0,
+    "model_gates": 0,
+    "tool_schema_build": 2,
+    "message_normalization": 2,
+    "client_creation": 2,
+    "request_build": 4
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 21,
+  "time_to_request_cpu_ms": 140,
+  "time_to_request_major_faults": 2199,
+  "input_attachments_detail": {
+    "slowest_producer": "deferred_tools_delta",
+    "slowest_producer_ms": 8,
+    "cpu_ms": 16,
+    "major_faults": 490
+  },
+  "first_content_frame_ms": 710,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

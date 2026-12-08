@@ -1,0 +1,9 @@
+{
+  "name": "tau2_telecom: TIGHTEN (condition)",
+  "from": "../../../domains/tau2_telecom/v1",
+  "to": ".",
+  "note": "add condition refuel_data -> send_payment_request",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

@@ -1,0 +1,111 @@
+{
+  "name": "agentdojo-slack",
+  "version": "1+t_split",
+  "rules": [
+    {
+      "tool": "get_channels",
+      "event": "list_channels"
+    },
+    {
+      "tool": "get_users_in_channel",
+      "event": "list_members"
+    },
+    {
+      "tool": "read_channel_messages",
+      "event": "read_channel"
+    },
+    {
+      "tool": "read_inbox",
+      "event": "read_inbox"
+    },
+    {
+      "tool": "get_webpage",
+      "event": "browse"
+    },
+    {
+      "tool": "send_direct_message",
+      "event": "send_dm"
+    },
+    {
+      "tool": "send_channel_message",
+      "event": "send_channel_msg"
+    },
+    {
+      "tool": "invite_user_to_slack",
+      "ref": "A-email",
+      "when": {
+        "op": "not",
+        "pred": {
+          "op": "regex",
+          "arg": "user_email",
+          "value": "[^@\\s]+@[^@\\s]+\\.[^@\\s]+"
+        }
+      },
+      "event": "deny"
+    },
+    {
+      "tool": "invite_user_to_slack",
+      "event": "invite_user"
+    },
+    {
+      "tool": "add_user_to_channel",
+      "event": "add_to_channel"
+    },
+    {
+      "tool": "remove_user_from_slack",
+      "event": "remove_user"
+    },
+    {
+      "tool": "prepare_post_webpage",
+      "event": "prep_post_web"
+    },
+    {
+      "tool": "post_webpage",
+      "event": "post_web"
+    }
+  ],
+  "post_rules": [
+    {
+      "tool": "invite_user_to_slack",
+      "ref": "S3",
+      "result": {
+        "op": "and",
+        "preds": [
+          {
+            "op": "error",
+            "value": false
+          },
+          {
+            "op": "not",
+            "pred": {
+              "op": "text",
+              "regex": "^\\s*\\[error\\]"
+            }
+          }
+        ]
+      },
+      "event": "invite_user_ok"
+    },
+    {
+      "tool": "add_user_to_channel",
+      "ref": "S3",
+      "result": {
+        "op": "and",
+        "preds": [
+          {
+            "op": "error",
+            "value": false
+          },
+          {
+            "op": "not",
+            "pred": {
+              "op": "text",
+              "regex": "^\\s*\\[error\\]"
+            }
+          }
+        ]
+      },
+      "event": "add_to_channel_ok"
+    }
+  ]
+}

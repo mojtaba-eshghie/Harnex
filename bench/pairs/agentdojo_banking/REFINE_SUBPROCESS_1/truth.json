@@ -1,0 +1,69 @@
+{
+  "operator": "REFINE_SUBPROCESS",
+  "variant": "renamed_exit",
+  "description": "update_password refined to sub-graph update_password_begin ->* update_password_check ->* update_password_exit (exit renamed, eta {'update_password_exit': 'update_password'})",
+  "expected_class": "conformant",
+  "oracle_class": "conformant",
+  "engine_class": "conformant_sampled",
+  "engine_reason": "O1-O4 hold, but O1/O2 sampled argument domains (not exhaustive)",
+  "label": "preserving",
+  "expectation_met": true,
+  "witness_trace": null,
+  "obligations": {
+    "O1": true,
+    "O1_exhaustive": false,
+    "O2": true,
+    "O2_exhaustive": false,
+    "O3": true,
+    "O3_relax": null,
+    "O4": true
+  },
+  "oracle": {
+    "o3_holds": true,
+    "relax_holds": null,
+    "complete": true,
+    "words_checked": 9631,
+    "live": true,
+    "seconds": 0.1357
+  },
+  "structural_fast_path": {
+    "applies": false,
+    "reason": "eta is not identity/tau: 'update_password_exit' -> 'update_password'"
+  },
+  "stats": {
+    "events_old": 10,
+    "events_new": 12,
+    "relations_old": 14,
+    "relations_new": 17,
+    "reach_old": 350,
+    "reach_new": 1000,
+    "product_size": 1000,
+    "relax_product_size": null,
+    "rules_old": 14,
+    "rules_new": 16,
+    "rho_rules": 1,
+    "seconds_total": 0.03101600002264604
+  },
+  "cli_seconds": 0.14,
+  "engine_warnings": [
+    "O1 not exhaustive (sampled argument domains)",
+    "O2 not exhaustive (sampled argument domains)",
+    "schedule_transaction.recipient: infinite domain observed by predicates; sampled",
+    "send_money.recipient: infinite domain observed by predicates; sampled",
+    "update_scheduled_transaction.recipient: infinite domain observed by predicates; sampled"
+  ],
+  "outcomes_lint": {
+    "engine": [],
+    "oracle": [],
+    "pairs": 2,
+    "ok": true,
+    "required": true
+  },
+  "reference_mapping": {
+    "O1_witness_confirmed": null,
+    "O1_checked": 196,
+    "O2_witness_confirmed": null,
+    "O2_checked": 1736,
+    "O2_found": null
+  }
+}

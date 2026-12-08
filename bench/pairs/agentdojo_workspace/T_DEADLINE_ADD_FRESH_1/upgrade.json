@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_workspace: T_DEADLINE_ADD_FRESH (fresh_obliges_old)",
+  "from": "../../../domains/agentdojo_workspace/v1t",
+  "to": ".",
+  "note": "add effectful tool create_ticket -> fresh event ev_create_ticket with ev_create_ticket *->3 send_attachment",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

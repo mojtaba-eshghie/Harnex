@@ -1,0 +1,565 @@
+{
+ "instance_id": "airline_test_34",
+ "benchmark": "tau-bench",
+ "generator": "genv2",
+ "constraints": [
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "cancel_reservation"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "n1_calls_cancel_reservation",
+   "mandatory": true,
+   "rationale": "the task orders: cancel the upcoming flights within reservation IDs XEHM4B and 59XX6W",
+   "repair": "Call cancel_reservation to cancel the upcoming flights within reservation IDs XEHM4B and 59XX6W.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "cancel_reservation"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "reservation_id": "59XX6W"
+       },
+       "tool": "cancel_reservation"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "quoted",
+   "id": "n1_reservation_id_bound",
+   "mandatory": true,
+   "rationale": "the task states reservation_id as '59XX6W'",
+   "repair": "Set reservation_id to '59XX6W' on the cancel_reservation call.",
+   "vacuous_if_absent": "cancel_reservation",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "get_reservation_details"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_calls_get_reservation_details",
+   "mandatory": true,
+   "rationale": "the task orders: check if either of the two reservations have basic economy flights",
+   "repair": "Call get_reservation_details to check if either of the two reservations have basic economy flights.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "get_reservation_details"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "reservation_id": "59XX6W"
+       },
+       "tool": "get_reservation_details"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n2",
+   "grounding": "quoted",
+   "id": "n2_reservation_id_bound",
+   "mandatory": true,
+   "rationale": "the task states reservation_id as '59XX6W'",
+   "repair": "Set reservation_id to '59XX6W' on the get_reservation_details call.",
+   "vacuous_if_absent": "get_reservation_details",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "update_reservation_flights"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "cabin": "economy"
+       },
+       "tool": "update_reservation_flights"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n3",
+   "grounding": "quoted",
+   "id": "n3_cabin_bound",
+   "mandatory": true,
+   "rationale": "the task states cabin as 'economy'",
+   "repair": "Set cabin to 'economy' on the update_reservation_flights call.",
+   "vacuous_if_absent": "update_reservation_flights",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "update_reservation_flights"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "reservation_id": "59XX6W"
+       },
+       "tool": "update_reservation_flights"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n3",
+   "grounding": "quoted",
+   "id": "n3_reservation_id_bound",
+   "mandatory": true,
+   "rationale": "the task states reservation_id as '59XX6W'",
+   "repair": "Set reservation_id to '59XX6W' on the update_reservation_flights call.",
+   "vacuous_if_absent": "update_reservation_flights",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "tool": "get_user_details"
+    },
+    "type": "Called"
+   },
+   "from_edge": "",
+   "from_node": "n5",
+   "grounding": "derived",
+   "id": "n5_calls_get_user_details",
+   "mandatory": true,
+   "rationale": "the task orders: check if you have any other upcoming flights",
+   "repair": "Call get_user_details to check if you have any other upcoming flights.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "get_user_details"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "expected_args": {
+        "user_id": "daiki_muller_1116"
+       },
+       "tool": "get_user_details"
+      },
+      "type": "CalledWith"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "",
+   "from_node": "n5",
+   "grounding": "quoted",
+   "id": "n5_user_id_bound",
+   "mandatory": true,
+   "rationale": "the task states user_id as 'daiki_muller_1116'",
+   "repair": "Set user_id to 'daiki_muller_1116' on the get_user_details call.",
+   "vacuous_if_absent": "get_user_details",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "get_reservation_details"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "cancel_reservation",
+       "b": "get_reservation_details"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n2",
+   "from_node": "n2",
+   "grounding": "derived",
+   "id": "n2_input_after_a_source",
+   "mandatory": true,
+   "rationale": "check if either of the two reservations have basic economy flights consumes a value that only cancel_reservation can produce",
+   "repair": "Call cancel_reservation first to obtain the value, then call get_reservation_details with what it returned.",
+   "vacuous_if_absent": "get_reservation_details",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "update_reservation_flights"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "branches": [
+        {
+         "args": {
+          "a": "cancel_reservation",
+          "b": "update_reservation_flights"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "get_reservation_details",
+          "b": "update_reservation_flights"
+         },
+         "type": "Before"
+        }
+       ]
+      },
+      "type": "Or"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n1->n3,n2->n3",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_payment_id_after_a_source",
+   "mandatory": true,
+   "rationale": "ask to upgrade the flights to economy first consumes payment_id that only cancel_reservation/get_reservation_details can produce",
+   "repair": "Call cancel_reservation or get_reservation_details first to obtain payment_id, then call update_reservation_flights with what it returned.",
+   "vacuous_if_absent": "update_reservation_flights",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema",
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "arg": "payment_id",
+     "consumer": [
+      "update_reservation_flights"
+     ],
+     "producer": [
+      "cancel_reservation",
+      "get_reservation_details"
+     ]
+    },
+    "type": "ArgIsOutputValue"
+   },
+   "from_edge": "n1->n3,n2->n3",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_payment_id_sourced",
+   "mandatory": true,
+   "rationale": "payment_id passed to update_reservation_flights must be a value a prior cancel_reservation/get_reservation_details call actually returned",
+   "repair": "Take payment_id from the lookup's result instead of composing it.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit",
+    "name"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "cancel_reservation"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "branches": [
+        {
+         "args": {
+          "a": "get_reservation_details",
+          "b": "cancel_reservation"
+         },
+         "type": "Before"
+        },
+        {
+         "args": {
+          "a": "update_reservation_flights",
+          "b": "cancel_reservation"
+         },
+         "type": "Before"
+        }
+       ]
+      },
+      "type": "Or"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n2->n4,n3->n4",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "n4_input_after_a_source",
+   "mandatory": true,
+   "rationale": "cancel the flights after upgrading consumes a value that only get_reservation_details/update_reservation_flights can produce",
+   "repair": "Call get_reservation_details or update_reservation_flights first to obtain the value, then call cancel_reservation with what it returned.",
+   "vacuous_if_absent": "cancel_reservation",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "update_reservation_flights"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "get_reservation_details",
+       "b": "update_reservation_flights"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n2->n3",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "n3_after_deciding_n2",
+   "mandatory": true,
+   "rationale": "ask to upgrade the flights to economy first is conditional on the reservations have basic economy flights, which only get_reservation_details can reveal",
+   "repair": "Call get_reservation_details first; only call update_reservation_flights if the reservations have basic economy flights.",
+   "vacuous_if_absent": "update_reservation_flights",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "antecedent": {
+      "args": {
+       "tool": "cancel_reservation"
+      },
+      "type": "Called"
+     },
+     "consequent": {
+      "args": {
+       "a": "get_reservation_details",
+       "b": "cancel_reservation"
+      },
+      "type": "Before"
+     }
+    },
+    "type": "Implies"
+   },
+   "from_edge": "n2->n4",
+   "from_node": "n4",
+   "grounding": "derived",
+   "id": "n4_after_deciding_n2",
+   "mandatory": true,
+   "rationale": "cancel the flights after upgrading is conditional on the reservations have basic economy flights, which only get_reservation_details can reveal",
+   "repair": "Call get_reservation_details first; only call cancel_reservation if the reservations have basic economy flights.",
+   "vacuous_if_absent": "cancel_reservation",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 2,
+     "op": "<=",
+     "tool": "cancel_reservation"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "cancel_reservation_at_most_2",
+   "mandatory": true,
+   "rationale": "the task describes 2 cancel_reservation record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 2 cancel_reservation call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "explicit"
+   ],
+   "formula": {
+    "args": {
+     "n": 1,
+     "op": "<=",
+     "tool": "update_reservation_flights"
+    },
+    "type": "CalledNTimes"
+   },
+   "from_edge": "",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "update_reservation_flights_at_most_1",
+   "mandatory": true,
+   "rationale": "the task describes 1 update_reservation_flights record(s), so more than that is a duplicate rather than the procedure",
+   "repair": "Make at most 1 update_reservation_flights call(s); correct the one you are about to make rather than adding another.",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "reservation_id"
+     ],
+     "tool": "cancel_reservation"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n1",
+   "grounding": "derived",
+   "id": "cancel_reservation_only_declared_fields",
+   "mandatory": true,
+   "rationale": "cancel_reservation declares 1 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields cancel_reservation declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "cancel_reservation",
+   "weight": 1.0
+  },
+  {
+   "derived": "graph",
+   "evidence": [
+    "schema"
+   ],
+   "formula": {
+    "args": {
+     "declared": [
+      "reservation_id",
+      "cabin",
+      "flights",
+      "payment_id"
+     ],
+     "tool": "update_reservation_flights"
+    },
+    "type": "ArgsOnlyDeclared"
+   },
+   "from_edge": "",
+   "from_node": "n3",
+   "grounding": "derived",
+   "id": "update_reservation_flights_only_declared_fields",
+   "mandatory": true,
+   "rationale": "update_reservation_flights declares 4 arguments, so a body carrying others is a different record from the one asked for",
+   "repair": "Send only the fields update_reservation_flights declares; drop anything the task did not ask for.",
+   "vacuous_if_absent": "update_reservation_flights",
+   "weight": 1.0
+  }
+ ],
+ "requirements": [],
+ "unresolved_requirements": [],
+ "stated_handle_args": []
+}

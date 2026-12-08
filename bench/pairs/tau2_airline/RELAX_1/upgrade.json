@@ -1,0 +1,9 @@
+{
+  "name": "tau2_airline: RELAX (condition)",
+  "from": "../../../domains/tau2_airline/v1",
+  "to": ".",
+  "note": "remove condition authenticate_ok -> update_baggage",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

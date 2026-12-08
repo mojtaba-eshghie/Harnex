@@ -1,0 +1,9 @@
+{
+  "name": "tau2_telecom: TIGHTEN (milestone)",
+  "from": "../../../domains/tau2_telecom/v1",
+  "to": ".",
+  "note": "add milestone transfer -> check_details",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

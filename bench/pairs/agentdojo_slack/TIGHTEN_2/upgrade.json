@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_slack: TIGHTEN (milestone)",
+  "from": "../../../domains/agentdojo_slack/v1",
+  "to": ".",
+  "note": "add milestone add_to_channel_ok -> remove_user",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

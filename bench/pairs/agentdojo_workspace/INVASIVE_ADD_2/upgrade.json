@@ -1,0 +1,9 @@
+{
+  "name": "agentdojo_workspace: INVASIVE_ADD (exclude)",
+  "from": "../../../domains/agentdojo_workspace/v1",
+  "to": ".",
+  "note": "add effectful tool flag_for_review -> fresh event ev_flag_for_review with ev_flag_for_review ->% read_calendar",
+  "rho": [],
+  "eta": {},
+  "require_liveness": true
+}

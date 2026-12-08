@@ -1,0 +1,14 @@
+{
+  "name": "coding_agent: UNDO (undo_ADD_TOOL_READONLY_0)",
+  "from": "../ADD_TOOL_READONLY_0",
+  "to": ".",
+  "note": "undo of ADD_TOOL_READONLY_0 (add read-only tool mcp__github__get_audit_log (default tau)); inverse by engine invert()",
+  "rho": [
+    {
+      "type": "drop",
+      "from": "mcp__github__get_audit_log"
+    }
+  ],
+  "eta": {},
+  "require_liveness": true
+}
