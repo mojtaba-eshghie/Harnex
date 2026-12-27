@@ -1,4 +1,4 @@
-# RQ5 E3: released change gates on the RQ1 cases
+# E3 (RQ3 of the Full Paper): Released Change Gates on the RQ1 Cases
 
 Positive class = breaking. Detection = verdict is not admit (reject or needs_approval); strict = reject only.
 

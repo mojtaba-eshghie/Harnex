@@ -1,4 +1,4 @@
-"""RQ5 E2, upgrade effect only: results/tables/rq5_e2_delta.tex and results/external/e2_delta_common.csv.
+"""E2 of the comparison with existing tools (RQ3 of the full paper), upgrade effect only: results/tables/rq5_e2_delta.tex and results/external/e2_delta_common.csv.
 
 Why: E2 (run_e2.py) judges only the rho-translated v2 traces. Its spurious-block, stall and case-flag counts
 therefore mix two things: the monitor's baseline disagreement with G on the untranslated v1 traces (the E1
@@ -110,7 +110,7 @@ def tex(rows: list[dict], n_traces: int | None = None) -> str:
     def cnt(t, s):
         return X.OC.fmt(t) if s is None else f"{X.OC.fmt(t)} ({X.OC.fmt(s)})"
     lines = ["\\begin{table}[t]", "\\centering",
-             "\\caption{RQ5 E2, upgrade effect only: the released v1 rules on each case's untranslated v1 traces "
+             "\\caption{E2 (RQ3 of the full paper), upgrade effect only: the released v1 rules on each case's untranslated v1 traces "
              f"(B2's first {n_traces or X.B2_N} per case) and on their $\\rho$-translations. v1 flagged: traces the "
              "rules already flag before the upgrade (baseline, not an upgrade effect); lost / introduced: traces with "
              "a detection the upgrade silenced / newly caused (ContrAgent: verdict flips; FORGE: traces with a lost "

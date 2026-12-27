@@ -1,4 +1,4 @@
-# RQ3 exhaustive: potential violations and potential spurious restrictions
+# Session Migration (RQ2), Exhaustive Check: Potential Violations and Potential Spurious Restrictions
 
 Pairs analysed: 412 untimed (timed skipped: 0). Cut x strategy evaluations (migrated): 2679750; distinct (M_S, M_ref, M_G) start triples summed over upgrades: 51934. Sum of per-upgrade CPU seconds: 4425; wall clock 349 s.
 

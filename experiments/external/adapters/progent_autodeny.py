@@ -1,4 +1,4 @@
-"""RQ5 E3 gate variant: Progent's update check with the Auto-Deny approver (a deployment gate): an expansion is
+"""E3 gate variant of the comparison with existing tools: Progent's update check with the Auto-Deny approver (a deployment gate): an expansion is
 rejected instead of sent for approval. Same export and same call as adapters/progent.py (see its docstring)."""
 from __future__ import annotations
 

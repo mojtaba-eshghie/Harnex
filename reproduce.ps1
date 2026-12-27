@@ -1,7 +1,7 @@
 # Reproduce the offline results of the paper (Windows PowerShell, Python 3.11 through the py launcher).
 #   .\reproduce.ps1             quick: tests, the worked release example, RQ1 on 20 pairs      (~50 s)
 #   .\reproduce.ps1 -smoke      tests and the worked release example only                     (~40 s)
-#   .\reproduce.ps1 -full       tests, example, all offline experiments RQ1-RQ4, comparison   (~46 min)
+#   .\reproduce.ps1 -full       tests, example, all offline experiments, comparison           (~46 min)
 #   .\reproduce.ps1 -timed      the timed experiments                                         (~96 min)
 #   .\reproduce.ps1 -noInstall  skip the pip install step (dependencies already installed)
 # Set $env:PYTHON to a python.exe to bypass the py launcher. Live case study: experiments/live/README.md.

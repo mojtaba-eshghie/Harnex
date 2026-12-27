@@ -1,4 +1,4 @@
-# RQ5 E1: released monitors on recorded sessions
+# E1 (Supplementary): Released Monitors on Recorded Sessions
 
 Systems: contragent (+ reference harnex_v1); sessions per domain: all (seed 20271027). Rows: 125360, errors: 0.
 

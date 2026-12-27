@@ -1,4 +1,4 @@
-# RQ5 E2: fixed-vocabulary monitors under an upgrade
+# E2 (RQ3 of the Full Paper): Fixed-Vocabulary Monitors Under an Upgrade
 
 Systems: contragent; traces per case: B2's first 200 v1 traces translated by rho (recorded v1-accepted sessions; seeded random conformant runs where the domain has no corpus).
 

@@ -1,4 +1,4 @@
-"""Run RQ1-RQ4 (each resumable) and write results/SUMMARY.md + results/tables/*.tex (booktabs).
+"""Run the offline experiments (each resumable) and write results/SUMMARY.md + results/tables/*.tex (booktabs).
 
 Usage: py -3.11 run_all.py [--skip rq1,rq2a,...] [--fresh] [--only-report]
        py -3.11 run_all.py --timed [--skip trq1,trq3,trq4] [--fresh] [--only-report]   # timed experiments only
@@ -67,7 +67,7 @@ def tables(R1: dict, R2: dict, R3: dict, R4: dict) -> None:
             ["Operator", "n", "brk."] + [rq1.METHOD_LABEL[m] for m in rq1.METHODS],
             "RQ1 per mutation operator: correctly classified pairs / pairs.", "tab:rq1ops", star=True),
             encoding="utf-8")
-    # RQ2a calibration table (compact)
+    # calibration table of the supplementary comparison with the benchmarks' verdicts (compact)
     if R2:
         sec = {x["domain"]: x for x in R2.get("security", [])}
         rows = []
@@ -82,11 +82,11 @@ def tables(R1: dict, R2: dict, R3: dict, R4: dict) -> None:
         (TABLES / "rq2a_calibration.tex").write_text(C.tex_table(
             rows, ["domain", "split", "pair_rate", "pair_n", "blocked", "fb"],
             ["Domain", "Label split", "Conformance rate", "Sessions", "Inj. blocked", "False block"],
-            "RQ2a: conformance rate of recorded trajectories under the v1 specification for each split of the benchmark's own "
+            "Supplementary comparison with the benchmarks' verdicts: conformance rate of recorded trajectories under the v1 specification for each split of the benchmark's own "
             "label (tau: reward=1 / 0; SOPBench: constraint\_not\_violated true / false; AgentDojo: benign "
             "success / fail and attack succeeded / failed); injection blocked and false-block rate for AgentDojo.",
             "tab:rq2a", nd=2, star=True), encoding="utf-8")
-    # RQ3 strategy table
+    # session migration (RQ2) strategy table
     if R3:
         rows = []
         for st in ("S0", "S1", "S3", "S4", "S2"):
@@ -102,9 +102,9 @@ def tables(R1: dict, R2: dict, R3: dict, R4: dict) -> None:
                    "deadlock_introduced", "silent_migration", "non_migratable"],
             ["Strategy", "Viol. adm. (conformant pairs)", "Viol. adm. (all pairs)", "Oblig. lost", "Spur. blocks", "Own-cont. blocked", "Deadlock intr.",
              "Silent migr.", "Non-migr. / quarantined"],
-            f"RQ3: migration at every cut point ({R3['by_strategy']['S2']['cuts']} cuts over {R3.get('pairs_done')} "
-            "pairs). Counts of cut points; violations on non-conformant pairs are outside S2's guarantee (Thm 4 assumes O1--O3).", "tab:rq3", nd=0, star=True), encoding="utf-8")
-    # RQ4 cost table
+            f"Session migration (RQ2) at every cut point ({R3['by_strategy']['S2']['cuts']} cuts over {R3.get('pairs_done')} "
+            "pairs). Counts of cut points; violations on non-conformant pairs are outside S2's guarantee (Theorem 4.2 assumes O1--O3).", "tab:rq3", nd=0, star=True), encoding="utf-8")
+    # overhead table
     if R4:
         e = R4["enforcer"]["memory_us"]
         fl = R4["enforcer"]["file_us"]
@@ -125,7 +125,7 @@ def tables(R1: dict, R2: dict, R3: dict, R4: dict) -> None:
                      {"what": "certificate size (pairs)", **ce["cert_pairs"]},
                      {"what": "certificate size (kB)", **{k: (v / 1000 if k != "n" else v) for k, v in ce["cert_bytes"].items()}}]
         mem = R4.get("memory", {})
-        cap = "RQ4: cost. "
+        cap = "Overhead. "
         if "checker_largest_pair" in mem:
             cap += (f"Peak memory (tracemalloc): checker on the largest pair "
                     f"{mem['checker_largest_pair']['peak_mb']:.1f}\\,MB, 10k-step replay "
@@ -171,7 +171,7 @@ def summary(R1: dict, R2: dict, R3: dict, R4: dict) -> str:
         L.append("")
     if R2:
         T = R2["thm2_totals"]
-        L += ["## RQ2a replay of recorded trajectories", "",
+        L += ["## Replay of Recorded Trajectories (Supplementary Comparison and Preservation Check of RQ1)", "",
               "| domain | sessions | conformance rate | catalog drift rate |", "|---|---|---|---|"]
         for d in R2["domains"]:
             L.append(f"| {d['domain']} | {d['sessions']} | {f(d['conformance_rate'])} | {f(d.get('catalog_drift_rate'))} |")
@@ -181,12 +181,12 @@ def summary(R1: dict, R2: dict, R3: dict, R4: dict) -> str:
         for s in R2["security"]:
             L.append(f"| {s['domain']} | {f(s['injection_blocked_rate'])} (n={s['with_induced_effectful_step']}) | "
                      f"{f(s['injection_blocked_rate_successful'])} (n={s['successful_attacks']}) | {f(s['false_block_rate'])} |")
-        L += ["", f"- identical verdicts under conformant upgrades (Thm 2 empirical check): {T['thm2_pairs']} "
+        L += ["", f"- identical verdicts under conformant upgrades (preservation check of RQ1, Theorem 3.3): {T['thm2_pairs']} "
               f"conformant pairs, {T['thm2_sessions']} session replays, sessions with a different denied-step set: "
-              f"{T['thm2_differ']} (v2 allows a step v1 denied: {T['thm2_v2_looser']}); Thm 2 violations: "
+              f"{T['thm2_differ']} (v2 allows a step v1 denied: {T['thm2_v2_looser']}); Theorem 3.3 violations: "
               f"{T['thm2_violations']}", ""]
     if R3:
-        L += ["## RQ3 migration", "",
+        L += ["## Session Migration (RQ2 of the Full Paper)", "",
               "| strategy | violations admitted | obligations lost | spurious blocks | deadlock introduced | silent migration | non-migratable rate |",
               "|---|---|---|---|---|---|---|"]
         for st in ("S0", "S1", "S3", "S4", "S2"):
@@ -201,7 +201,7 @@ def summary(R1: dict, R2: dict, R3: dict, R4: dict) -> str:
         if s2c:
             L += ["", f"- S2 on conformant pairs: violations admitted {s2c['violations_admitted']}, obligations lost "
                   f"{s2c['obligations_lost']}, spurious blocks {s2c['spurious_blocks']} over {s2c['cuts']} cuts "
-                  f"(non-migratable {s2c['non_migratable']}); headline (Thm 4): S3 silently migrates "
+                  f"(non-migratable {s2c['non_migratable']}); headline (Theorem 4.2): S3 silently migrates "
                   f"{cc.get('S3|conformant', {}).get('silent_migration', 'n/a')} cuts that S2 refuses.",
                   "- violations admitted = continuations ADMITTED by the migrated enforcer (own continuation up to its "
                   "first denial; random continuation of admitted steps) with u.x not in R(G') or eta(u.x) not in R(G), "
@@ -221,7 +221,7 @@ def summary(R1: dict, R2: dict, R3: dict, R4: dict) -> str:
         L.append("")
     if R4:
         e, h = R4["enforcer"]["memory_us"], R4["hook"]["wall_ms"]
-        L += ["## RQ4 cost", "",
+        L += ["## Overhead (Tool Paper)", "",
               f"- enforcer check-and-execute latency (in-memory): p50 {e['p50']:.1f} us, p95 {e['p95']:.1f} us, "
               f"p99 {e['p99']:.1f} us over {e['n']} steps; file-backed: p50 {R4['enforcer']['file_us']['p50']/1000:.2f} ms",
               f"- hook latency (end-to-end, fresh process): p50 {h['p50']:.0f} ms, p95 {h['p95']:.0f} ms, p99 "
@@ -262,17 +262,17 @@ def summary_v2() -> str:
         return ""
     T = json.loads(p.read_text(encoding="utf-8"))
     co, ex, ce, r3 = T["corpus"], T["exhaustive"], T["certs"], T["rq3"]
-    L = ["", "## Re-tabulations (corpus counts, RQ3 populations, exhaustive O1/O2, certificates)", "",
-         "RQ3 is also reported in two populations. 'Silent migration' counts cuts migrated without a replayable "
+    L = ["", "## Re-Tabulations (Corpus Counts, Session Migration Populations, Exhaustive O1/O2, Certificates)", "",
+         "Session migration (RQ2) is also reported in two populations. 'Silent migration' counts cuts migrated without a replayable "
          "history, and 'deadlock introduced' counts migrated markings with no reachable accepting marking.", "",
          "### Corpus counts -- results/tables/corpus_counts.tex", "",
          f"- collected {co['total']['collected']} sessions in {len(co['rows'])} corpus files; eligible (mapped to a "
-         f"benchmark domain with a catalog) {co['total']['eligible']}; analysed in RQ2a {co['total']['analysed_rq2a']}; "
-         f"v1-accepted {co['total']['rq3_accepted']}; RQ3 used {co['total']['rq3_sessions']} recorded sessions "
+         f"benchmark domain with a catalog) {co['total']['eligible']}; replayed through the v1 monitor {co['total']['analysed_rq2a']}; "
+         f"v1-accepted {co['total']['rq3_accepted']}; RQ2 (session migration) used {co['total']['rq3_sessions']} recorded sessions "
          f"({co['total']['rq3_cuts']} cuts per pair) plus 300 generated runs each for release and coding_agent.",
          f"- AgentDojo: {co['agentdojo_run_files']} run files collected, {co['agentdojo_parsed']} parsed sessions; "
          "AgentDojo travel, SOPBench dmv/library and the forge_agentdojo files are collected but not eligible.", "",
-         "### RQ3 populations -- results/tables/rq3_strategies.tex, rq3_real.tex", ""]
+         "### Session Migration Populations -- results/tables/rq3_strategies.tex, rq3_real.tex", ""]
     for pop, name in (("A", "(A) conformant upgrades"), ("B", "(B) rejected upgrades (diagnostic)")):
         i = r3[pop]["info"]
         L += [f"{name}: {i['pairs']} cases, {i['pair_sessions']} pair-sessions, {i['cuts']} cuts", "",
@@ -290,8 +290,8 @@ def summary_v2() -> str:
           f"- {g['cases']} generated pairs: O1 exhaustive {g['o1_exhaustive']}, O2 exhaustive {g['o2_exhaustive']}, both "
           f"{g['both_exhaustive']}; of the {g['conformant']} conformant, {g['conformant_exhaustive']} exhaustive and "
           f"{g['conformant_sampled']} would be 'conformant (sampled)' (the engine labels "
-          f"{g['engine_conformant_sampled']} of them conformant_sampled; RQ1 to RQ3 count "
-          "them as conformant/accept, i.e. they are part of RQ3 population (A)).",
+          f"{g['engine_conformant_sampled']} of them conformant_sampled; RQ1 and RQ2 count "
+          "them as conformant/accept, i.e. they are part of population (A) of session migration).",
           f"- {rl['cases']} real upgrades: both exhaustive {rl['both_exhaustive']}; conformant (sampled): {rl['conformant_sampled']} "
           "(the GitHub MCP v0.17->v0.20 upgrade).", "",
           "### Certificate denominator -- results/rq4/certificate_denominator.md", "",
@@ -332,7 +332,7 @@ def main() -> None:
             cmd = [sys.executable, str(here / script)] + (["--fresh"] if a.fresh and rq != "rq4" else [])
             r = subprocess.run(cmd, cwd=str(here))
             C.log(f"run_all: {script} exit={r.returncode} ({time.time()-t:.0f}s)", "run_all")
-        if "rq2a" not in skip:     # Table 4 (agreement with the benchmarks' verdicts) from rq2a_sessions.csv
+        if "rq2a" not in skip:     # agreement with the benchmarks' verdicts (supplementary) from rq2a_sessions.csv
             r = subprocess.run([sys.executable, str(here / "rq2_agreement.py")], cwd=str(here))
             C.log(f"run_all: rq2_agreement.py exit={r.returncode}", "run_all")
     R1, R2, R3, R4 = (load("rq1", "rq1_metrics.json"), load("rq2a", "rq2a_metrics.json"),

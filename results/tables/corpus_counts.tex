@@ -1,12 +1,12 @@
 \begin{table*}[t]
 \centering
-\caption{Trace corpus: sessions collected{,} eligible (mapped to a benchmark domain with a catalog){,} analysed in RQ2a (all eligible sessions replayed){,} v1-accepted{,} and used in RQ3 (seeded sample of at most 300 v1-accepted sessions per domain; cuts $k=1..|w|$ per session{,} per upgrade pair). AgentDojo: 36{,}679 run files collected{,} 34{,}813 parsed sessions (1{,}866 unreadable). RQ3 domains without a corpus (release{,} coding agent) use 300 generated random conformant runs.}
+\caption{Trace corpus: sessions collected{,} eligible (mapped to a benchmark domain with a catalog){,} replayed through the v1 monitor (all eligible sessions){,} v1-accepted{,} and used in RQ2 (seeded sample of at most 300 v1-accepted sessions per domain; cuts $k=1..|w|$ per session{,} per upgrade pair). AgentDojo: 36{,}679 run files collected{,} 34{,}813 parsed sessions (1{,}866 unreadable). The two applications without a corpus (release{,} coding agent) use 300 generated random conformant runs in RQ2.}
 \label{tab:corpus}
 \small
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{lrrrrrrr}
 \toprule
-Source & Corpus file & Collected & Eligible & RQ2a & v1-accepted & RQ3 sessions & RQ3 cuts/pair \\
+Source & Corpus file & Collected & Eligible & Replayed & v1-accepted & RQ2 sessions & RQ2 cuts/pair \\
 \midrule
 agentdojo & agentdojo\_banking & 6918 & 6918 & 6918 & 4068 & 300 & 848 \\
 agentdojo & agentdojo\_slack & 5453 & 5453 & 5453 & 2453 & 300 & 1822 \\

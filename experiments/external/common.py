@@ -1,4 +1,4 @@
-"""RQ5 shared interfaces (experiments/external/RQ5-PLAN.md, "Shared interfaces").
+"""Shared interfaces of the comparison with existing tools (RQ3 of the full paper, rq5_* in the file names).
 
 Everything here only *uses* the `harnex` package and the offline helpers in experiments/offline/common.py (loaded
 under the module name ``harnex_offline_common`` so that it does not clash with this module's name); nothing in
@@ -599,7 +599,7 @@ def generated_session(domain: str, k: int, calls: list[Call], results: list | No
 
 @dataclass
 class ResultReplay:
-    """Replay of a session through an enforcer with the post-call hook (results), RQ2a semantics: denied steps
+    """Replay of a session through an enforcer with the post-call hook (results), semantics of the offline replay: denied steps
     are skipped (no result is recorded for a call that was not admitted) and replay continues."""
     denied: list[int]
     denied_reasons: list[str]
@@ -626,7 +626,7 @@ def replay_results(enf, calls: list[Call], results: list[ToolResult | None] | No
     """Replay ``calls`` with their ``results`` through the (in-memory) enforcer: pre_tool_use per call; for an
     admitted call, post_call with its result (outcome event, model error if not enabled) or, without a recorded
     result, close_without_result (no outcome step). Same semantics as offline common.replay(..., results=...)
-    (RQ2a with outcomes); bundles without post rules: identical to the calls-only replay."""
+    (the offline replay with outcomes); bundles without post rules: identical to the calls-only replay."""
     _rsid[0] += 1
     sid = f"rr{_rsid[0]}"
     post = bool(enf.mapping.post_rules)

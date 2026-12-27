@@ -1,4 +1,4 @@
-"""Timed RQ3 -- resumption of in-flight sessions across TIMED upgrades (bench/pairs/<d>/T_*), strategies S0-S4.
+"""Timed session migration -- resumption of in-flight sessions across TIMED upgrades (bench/pairs/<d>/T_*), strategies S0-S4.
 
 Same protocol and metric definitions as rq3_migration.py, with time:
   sessions   v1t-accepted sessions (at most 300 per domain, seeded): corpus sessions in steps mode (no
@@ -311,7 +311,7 @@ def write_outputs(rows: list[dict], wits: list[dict], n_jobs: int, n_done: int) 
     cols = ["strategy", "migrated", "violations_admitted", "obligations_lost", "spurious_blocks", "silent_migration",
             "deadlock_introduced", "deadline_dropped", "deadline_missed_in_history", "missed_history_migrated",
             "missed_history_quarantined", "refusal_rate"]
-    L = ["# Timed RQ3 -- resumption across timed upgrades", "",
+    L = ["# Timed Session Migration -- Resumption Across Timed Upgrades", "",
          f"Pairs: {n_done}/{n_jobs} timed pairs; up to {CAP} v1t-accepted sessions per domain (seeded; corpus sessions "
          "in steps mode, generated runs of release / coding_agent with synthetic timestamps); every cut k = 1..|w|; "
          f"random continuation of {RAND_LEN} choices. S1 copies elapsed times and deadlines by name without rescaling "
@@ -350,7 +350,7 @@ def write_outputs(rows: list[dict], wits: list[dict], n_jobs: int, n_done: int) 
              "deadlock_introduced", "deadline_dropped", "deadline_missed_in_history", "missed_history_migrated",
              "refusal_rate"]
     Ltx = ["\\begin{table*}[t]", "\\centering",
-           "\\caption{Timed RQ3: resumption across timed upgrades (unit: cuts). Deadline dropped: migrated marking with a "
+           "\\caption{Timed session migration: resumption across timed upgrades (unit: cuts). Deadline dropped: migrated marking with a "
            "pending event whose deadline is missing or longer than in $\\delta(M_0',u)$. Missed in history: the "
            "translated timed history misses a deadline of $G'$ (S2 quarantines; S0/S1/S3 migrate silently). S1 copies "
            f"constants without rescaling. (A): {S['population']['A']['pairs']} pairs, {S['population']['A']['cuts']} cuts; "
@@ -383,7 +383,7 @@ def main() -> None:
     t0 = time.time()
     jobs = pair_tasks()
     todo = [j for j in jobs if not (PARTS / j[0]).exists()]
-    T.log(f"timed RQ3 start: {len(jobs)} pairs, {len(todo)} to run", "trq3")
+    T.log(f"timed migration start: {len(jobs)} pairs, {len(todo)} to run", "trq3")
     with ProcessPoolExecutor(max_workers=a.workers) as ex:
         futs = {ex.submit(task, *j[1]): j for j in todo}
         for f in as_completed(futs):
@@ -392,7 +392,7 @@ def main() -> None:
                 res = f.result()
             except Exception as e:
                 import traceback
-                T.log(f"timed RQ3 task {j[0]} failed: {type(e).__name__}: {e} {traceback.format_exc(limit=3)}", "trq3")
+                T.log(f"timed migration task {j[0]} failed: {type(e).__name__}: {e} {traceback.format_exc(limit=3)}", "trq3")
                 continue
             (PARTS / j[0]).write_text(json.dumps(res), encoding="utf-8")
             print(f"  done {j[0]} ({time.time()-t0:.0f}s)", flush=True)
@@ -406,7 +406,7 @@ def main() -> None:
             done += 1
     S = write_outputs(rows, wits, len(jobs), done)
     s2 = S["population"]["A"]["rows"][-1]
-    T.log(f"timed RQ3 done: {done}/{len(jobs)} pairs; (A) S2 violations_admitted={s2['violations_admitted']} "
+    T.log(f"timed migration done: {done}/{len(jobs)} pairs; (A) S2 violations_admitted={s2['violations_admitted']} "
           f"refusals={s2['non_migratable']}; S2 witnesses (A)={len(wits)}; {time.time()-t0:.0f}s", "trq3")
 
 

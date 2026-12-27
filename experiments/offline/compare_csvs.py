@@ -10,7 +10,7 @@ Usage (from the repository root, after `py -3.11 run_all.py full` or experiments
   --show N       differing cells to print per file (default 10)
 
 Compared: every CSV under rq1/, rq2a/, rq3/ and every LaTeX table (`.tex`, cell by cell) under tables/ that exists
-in both (a shipped `.csv.gz` is read as the `.csv`). Skipped: RQ4 (rq4/, tables/rq4_cost) and every column or table
+in both (a shipped `.csv.gz` is read as the `.csv`). Skipped: the overhead experiment (rq4/, tables/rq4_cost) and every column or table
 row whose name marks a time or the timing-budgeted baseline B3, whose values vary between runs by design. Rows are
 matched by position (the scripts write them in a fixed order).
 

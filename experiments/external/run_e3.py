@@ -1,4 +1,5 @@
-"""RQ5 E3: released change gates on the RQ1 upgrade cases (extends the RQ1 table).
+"""E3 of the comparison with existing tools (RQ3 of the full paper): released change gates on the RQ1 upgrade cases
+(extends the RQ1 table).
 
 Each gate adapter judges every labelled case (common.discover_cases: the RQ1 pairs incl. the real upgrades, in
 RQ1's order) via ``judge_case(case.path)`` -> admit | reject | needs_approval. Detection (positive class breaking):
@@ -93,7 +94,7 @@ def write_summary(out: Path, S: dict) -> None:
             "rejected_but_preserving"]
     tab = [{"system": s, **d} for s, d in S["overall"].items()]
     tab_s = [{"system": s, **d} for s, d in S["strict"].items()]
-    L = ["# RQ5 E3: released change gates on the RQ1 cases", "",
+    L = ["# E3 (RQ3 of the Full Paper): Released Change Gates on the RQ1 Cases", "",
          "Positive class = breaking. Detection = verdict is not admit (reject or needs_approval); strict = reject "
          "only.", "", "## Overall", "", X.OC.md_table(tab, cols), "", "## Strict (needs_approval counts as admit)", "",
          X.OC.md_table(tab_s, cols), "", "## Verdict counts", ""]

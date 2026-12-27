@@ -1,8 +1,8 @@
-# RQ2.2: the v1 monitor against an independent assessment of the benchmark's rule text
+# The v1 Monitor Against an Assessment of the Benchmarks' Rule Text
 
-210 sessions, 15 accepted and 15 denied by the monitor per application. A verdict is *violates* or *follows*; *cannot tell* is counted separately and left out of the shares.
+210 sessions, 15 accepted and 15 denied by the monitor per application. A verdict is *violates* or *follows*. The verdict *cannot tell* is counted separately and left out of the shares. Both assessors are LLM agents, not people.
 
-## Assessor opus against the monitor
+## Assessor Opus Against the Monitor
 
 | application | judged | agree | monitor stricter | assessor stricter | cannot tell | same step |
 |---|---|---|---|---|---|---|
@@ -17,7 +17,7 @@
 
 Cohen's kappa with the monitor over all applications: 0.36
 
-## Assessor sonnet against the monitor
+## Assessor Sonnet Against the Monitor
 
 | application | judged | agree | monitor stricter | assessor stricter | cannot tell | same step |
 |---|---|---|---|---|---|---|
@@ -32,7 +32,7 @@ Cohen's kappa with the monitor over all applications: 0.36
 
 Cohen's kappa with the monitor over all applications: 0.27
 
-## Assessors opus and sonnet
+## Assessors Opus and Sonnet
 
 Both gave a verdict on 210 sessions and agree on 178 (85%), Cohen's kappa 0.68.
 

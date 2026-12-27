@@ -1,4 +1,4 @@
-"""Re-tabulations (corpus counts, RQ3 populations, exhaustive O1/O2, certificates): no experiment is re-run.
+"""Re-tabulations (corpus counts, session migration populations, exhaustive O1/O2, certificates): no experiment is re-run.
 
 Writes results/tables/{corpus_counts.tex, rq3_strategies.tex, rq3_real.tex}, results/rq1/exhaustive_counts.md,
 results/rq4/certificate_denominator.md, results/tables_v2.json; mirrored to <root>/results/ by run_all.
@@ -54,15 +54,15 @@ def corpus_counts() -> dict:
                                                 ("collected", "eligible", "analysed_rq2a", "rq3_sessions", "rq3_cuts",
                                                  "rq3_accepted")}}
     ad = sum(r["collected"] for r in rows if r["source"] == "agentdojo")
-    cap = (f"Trace corpus: sessions collected, eligible (mapped to a benchmark domain with a catalog), analysed in RQ2a "
-           f"(all eligible sessions replayed), v1-accepted, and used in RQ3 (seeded sample of at most 300 v1-accepted "
+    cap = (f"Trace corpus: sessions collected, eligible (mapped to a benchmark domain with a catalog), replayed through "
+           f"the v1 monitor (all eligible sessions), v1-accepted, and used in RQ2 (seeded sample of at most 300 v1-accepted "
            f"sessions per domain; cuts $k=1..|w|$ per session, per upgrade pair). AgentDojo: {AGENTDOJO_RUN_FILES:,} run "
-           f"files collected, {ad:,} parsed sessions (1,866 unreadable). RQ3 domains without a corpus (release, "
-           f"coding agent) use 300 generated random conformant runs.").replace(",", "{,}")
+           f"files collected, {ad:,} parsed sessions (1,866 unreadable). The two applications without a corpus "
+           f"(release, coding agent) use 300 generated random conformant runs in RQ2.").replace(",", "{,}")
     rows_t = rows + [{"_rule": True}, tot]
     (TAB / "corpus_counts.tex").write_text(C.tex_table(
         rows_t, ["source", "domain", "collected", "eligible", "analysed_rq2a", "rq3_accepted", "rq3_sessions", "rq3_cuts"],
-        ["Source", "Corpus file", "Collected", "Eligible", "RQ2a", "v1-accepted", "RQ3 sessions", "RQ3 cuts/pair"],
+        ["Source", "Corpus file", "Collected", "Eligible", "Replayed", "v1-accepted", "RQ2 sessions", "RQ2 cuts/pair"],
         cap, "tab:corpus", nd=0, star=True), encoding="utf-8")
     return {"rows": rows, "total": tot, "agentdojo_run_files": AGENTDOJO_RUN_FILES, "agentdojo_parsed": ad}
 
@@ -118,7 +118,7 @@ def rq3_tables() -> dict:
     body = body[:-1]
     # custom table with spanning population rows
     L = ["\\begin{table*}[t]", "\\centering",
-         "\\caption{RQ3: migration of in-flight sessions in two populations. Unit: cuts (prefix positions $k=1..|w|$ of "
+         "\\caption{Migration of in-flight sessions (RQ2) in two populations. Unit: cuts (prefix positions $k=1..|w|$ of "
          "sampled v1-accepted sessions, $\\leq$300 per domain, per upgrade pair). Violations admitted: cuts with at least "
          "one admitted continuation (own suffix up to its first denial, or the random 5-step continuation) whose trace "
          "is outside $R(G')$/$L(G')$ or whose $\\eta$-projection is outside $R(G)$/$L(G)$. Obligations lost and spurious "
@@ -154,7 +154,7 @@ def rq3_tables() -> dict:
         rr.append({"_rule": True})
     rr = rr[:-1]
     L = ["\\begin{table*}[t]", "\\centering",
-         "\\caption{RQ3 on the three real upgrades (units as in Table~\\ref{tab:rq3}).}", "\\label{tab:rq3real}",
+         "\\caption{Session migration (RQ2) on the three real upgrades (units as in Table~\\ref{tab:rq3}).}", "\\label{tab:rq3real}",
          "\\small", "\\setlength{\\tabcolsep}{3pt}", "\\begin{tabular}{lrrrrrrrr}", "\\toprule",
          " & ".join(hdr) + " \\\\", "\\midrule"]
     for r in rr:
@@ -193,8 +193,8 @@ def exhaustive_counts() -> dict:
     L = ["# RQ1: exhaustive vs sampled O1/O2", "",
          "Flags from `check_upgrade` (O1 coverage / O2 consistency `exhaustive`). A conformant verdict with a "
          "non-exhaustive O1 or O2 is *conformant (sampled)*. The engine and the deployment gate use the class "
-         "`conformant_sampled` (column engine_conformant_sampled). RQ1 to RQ3 count these "
-         "cases as conformant (= accept), so they are inside RQ3 population (A).", "",
+         "`conformant_sampled` (column engine_conformant_sampled). RQ1 and RQ2 count these "
+         "cases as conformant (= accept), so they are inside population (A) of session migration (RQ2).", "",
          C.md_table([dict(S["generated"], population=f"{S['generated']['cases']} generated pairs"),
                      dict(S["real"], population=f"{S['real']['cases']} real upgrades")],
                     ["population", "cases", "o1_exhaustive", "o2_exhaustive", "both_exhaustive", "conformant",
@@ -219,7 +219,7 @@ def cert_denominator() -> dict:
          "by_classification": dict(by), "real_with_certificate": len(real),
          "generated_conformant_with_certificate": sum(1 for r in with_c if r["classification"] in ("conformant", "conformant_sampled")
                                                       and "/real:" not in r["pair"])}
-    L = ["# RQ4: certificate denominator", "",
+    L = ["# Certificate Denominator (Overhead Experiment)", "",
          f"Certificates are produced for every case where O3 (G' refines G under eta) holds: {S['with_certificate']} of "
          f"{S['cases']} cases ({S['cases'] - sum(1 for r in rows if '/real:' in r['pair'])} generated pairs + "
          f"{sum(1 for r in rows if '/real:' in r['pair'])} real upgrades); O3 holds in {S['o3_holds']} cases "

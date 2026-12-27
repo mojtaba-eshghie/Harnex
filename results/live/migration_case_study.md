@@ -47,7 +47,7 @@ Phase 1 (v1, haiku): task m_prepare = build + test 1.2.6, then stop. Migration o
 - **S1 (copy-by-name, extra).** Ex ∩ E' = {build}, so the executed `test` is lost (no event of that name in v2). That
   gave 2 spurious denials (release, integration_tests) and a re-run of unit and integ (2/2).
 - **Not shown live:** the case where a naive strategy *admits a violation*, which needs a one-shot event (deploy)
-  before the cut and S0 re-enabling it. The synthetic RQ3 experiments cover this; a live version would be e.g. a
+  before the cut and S0 re-enabling it. The offline session migration experiments (RQ2) cover this; a live version would be e.g. a
   "deploy then migrate then redeploy" scenario.
 
 <!-- deploy-cut section -->

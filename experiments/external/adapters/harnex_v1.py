@@ -1,7 +1,7 @@
 """Reference adapter: our own v1 process-model monitor (the Harnex enforcer on bench/domains/<d>/v1), wrapped as an
 ExternalMonitor so that E1 and E2 compare like with like.
 
-Semantics are those of RQ2 (experiments/offline/rq2a_replay.py), with tool outcomes: every step goes through Enforcer.pre_tool_use; denied steps are recorded and skipped
+Semantics are those of the offline replay (experiments/offline/rq2a_replay.py), with tool outcomes: every step goes through Enforcer.pre_tool_use; denied steps are recorded and skipped
 (their result is not recorded: the call was not admitted), replay continues; an admitted step's result
 (``Step.result``: the turns side file's full text, else result_summary; common.step_results) goes through
 Enforcer.post_call, which executes the outcome event of the bundle's post rules; a step without a
@@ -12,7 +12,7 @@ per_step: deny = the enforcer denies the step (an explicit deny rule of mu, an e
 allow = a pre-call mapping rule matches the tool and the step is allowed; unreferenced = no pre-call mapping rule
 matches the tool (read-only catalog tools pass as tau, tools outside the catalog are denied fail-closed and count
 as deny). final: stall at the first denied step; else violation when the final marking is not accepting (pending
-obligations); else conformant. RQ2a's ``conforms`` equals final != stall; ``accepted_in_full`` equals
+obligations); else conformant. The offline replay's ``conforms`` equals final != stall; ``accepted_in_full`` equals
 final == conformant. Vacuity (referenced_tools) is over the pre-call rules, as before.
 """
 from __future__ import annotations

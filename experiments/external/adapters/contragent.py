@@ -1,4 +1,4 @@
-"""ContrAgent (Xiao and Nuzzo, arXiv 2609.18128; bib key xiao2026symbolic) as an RQ5 monitor.
+"""ContrAgent (Xiao and Nuzzo, arXiv 2609.18128; bib key xiao2026symbolic) as a monitor in the comparison with existing tools.
 
 Repository https://github.com/SponsioLabs/ContrAgent (Apache-2.0), cloned into experiments/external/vendor/contragent
 at commit PINNED below and pip-installed (editable, no extra dependencies) into experiments/external/.venv-contragent.

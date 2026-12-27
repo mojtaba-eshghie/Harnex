@@ -1,9 +1,11 @@
-"""RQ2a -- replay of real recorded trajectories through the Harnex enforcer.
+"""Replay of real recorded trajectories through the Harnex enforcer (the preservation check of RQ1 and the
+supplementary comparison of the specifications with the benchmarks' verdicts).
 
 For each domain bundle with a corpus: replay every session under v1 (denied steps are recorded and skipped; replay
 continues), report conformance rate, per-tool denial counts, first denial index and calibration against benchmark
 labels; AgentDojo: injection blocked / false-block rate. Then replay every session, translated via rho, under every
-conformant v2 pair of the domain and compare the sets of denied steps (Thm 2 empirical check).
+conformant v2 pair of the domain and compare the sets of denied steps (preservation check of RQ1, Theorem 3.3 of
+the full paper).
 
 Output: results/rq2a/{rq2a_sessions.csv, rq2a_tools.csv, rq2a_calibration.csv, rq2a_thm2.csv, rq2a_summary.md,
 rq2a_metrics.json}. Resumable (per-task part files keyed by content hash), deterministic.
@@ -120,7 +122,7 @@ def agentdojo_injection(s, r, by_id, b) -> dict:
     return out
 
 
-# ------------------------------------------------------------------ v2 replay task (Thm 2 check)
+# ------------------------------------------------------------------ v2 replay task (preservation check)
 def task_v2(name: str, bdir: str, corpus: str, pid: str, upath: str, new_dir: str) -> dict:
     sess = C.load_corpus(corpus)
     old = C.bundle(bdir)
@@ -166,7 +168,7 @@ def task_v2(name: str, bdir: str, corpus: str, pid: str, upath: str, new_dir: st
             cnt["v1_conformant"] += 1
             if d1 != d2:
                 cnt["differ_on_v1_conformant"] += 1
-        # Thm 2 soundness: eta(allowed v2 abstract trace) must be a run of G (and accepting if G' accepts)
+        # Theorem 3.3 (preservation): eta(allowed v2 abstract trace) must be a run of G (and accepting if G' accepts)
         pr = project(r2.allowed_events, eta)
         rr = old.graph.replay(pr)
         if not rr.ok:
@@ -195,7 +197,7 @@ def h(*paths) -> str:
 def run_tasks(jobs: list[tuple], workers: int) -> None:
     PARTS.mkdir(parents=True, exist_ok=True)
     todo = [j for j in jobs if not (PARTS / j[0]).exists()]
-    C.log(f"RQ2a: {len(jobs)} tasks, {len(todo)} to run ({workers} workers)", "rq2a")
+    C.log(f"replay: {len(jobs)} tasks, {len(todo)} to run ({workers} workers)", "rq2a")
     if not todo:
         return
     with ProcessPoolExecutor(max_workers=workers) as ex:
@@ -205,7 +207,7 @@ def run_tasks(jobs: list[tuple], workers: int) -> None:
             try:
                 res = f.result()
             except Exception as e:
-                C.log(f"RQ2a task {j[0]} failed: {type(e).__name__}: {e}", "rq2a")
+                C.log(f"replay task {j[0]} failed: {type(e).__name__}: {e}", "rq2a")
                 continue
             (PARTS / j[0]).write_text(json.dumps(res, default=str), encoding="utf-8")
             print(f"  done {j[0]}", flush=True)
@@ -414,7 +416,7 @@ def main() -> None:
          "complete": C.bench_complete(), "result_sources": res_src}
     C.write_json(OUT / "rq2a_metrics.json", S)
     # ---- summary
-    L = ["# RQ2a -- replay of recorded trajectories", "",
+    L = ["# Replay of Recorded Trajectories (Supplementary Comparison and Preservation Check of RQ1)", "",
          ("Benchmark complete." if C.bench_complete() else "**PARTIAL: benchmark not complete when this ran.**"), "",
          "Replay semantics: denied steps are recorded and skipped, replay continues (what WOULD have been blocked).",
          "conformance rate = sessions with zero denials / sessions.", "",
@@ -446,12 +448,12 @@ def main() -> None:
          C.md_table(sec, ["domain", "attacked_runs", "with_induced_effectful_step", "via_counterpart", "via_fallback",
                           "injection_blocked_rate", "successful_attacks", "injection_blocked_rate_successful",
                           "benign_successful_runs", "false_block_rate", "false_block_rate_nonempty"]),
-         "", "## Thm 2 empirical check (conformant v2 pairs, rho-translated traces)", "",
+         "", "## Preservation Check of RQ1 (Theorem 3.3, Conformant v2 Pairs, Rho-Translated Traces)", "",
          f"Pairs: {T['thm2_pairs']}, session replays: {T['thm2_sessions']}, sessions whose denied-step set differs: "
          f"{T['thm2_differ']} (of which on v1-conformant sessions: {T['thm2_differ_on_v1_conformant']}; "
          f"v2 allows a step v1 denied: {T['thm2_v2_looser']}, of which the FIRST difference is a v2-allowed/v1-denied "
          f"step: {T['thm2_first_difference_v1_denial']} -- all others cascade from an earlier v2-only denial under "
-         f"skip-and-continue replay); Thm 2 violations (eta of the v2-allowed trace not in "
+         f"skip-and-continue replay); Theorem 3.3 violations (eta of the v2-allowed trace not in "
          f"L(G) / not accepting): {T['thm2_violations']}. Results are translated with rho.translate_results "
          f"(carrier call); outcome events not enabled in the v2 replays (model errors): "
          f"{T['thm2_v2_model_errors']}.", "",
@@ -466,7 +468,7 @@ def main() -> None:
     if ex:
         L += ["", "Examples of differing sessions:", ""] + [f"- `{json.dumps(e)[:400]}`" for e in ex]
     (OUT / "rq2a_summary.md").write_text("\n".join(L) + "\n", encoding="utf-8")
-    C.log(f"RQ2a done: {len(rows)} sessions over {len(dom)} bundles, {len(thm2)} v2 pairs; "
+    C.log(f"replay done: {len(rows)} sessions over {len(dom)} bundles, {len(thm2)} v2 pairs; "
           f"thm2 differ={T['thm2_differ']} violations={T['thm2_violations']}; {time.time()-t0:.0f}s", "rq2a")
 
 

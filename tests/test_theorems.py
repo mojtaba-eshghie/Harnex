@@ -1,7 +1,8 @@
 """Seeded property tests of the paper's theorem statements on random instances, plus regression witnesses
-from a review of the Section III proofs (see the appendix, appendix/appendix.pdf).
+from a review of the Section 3 proofs (see the appendix, appendix/appendix.pdf).
 
-Theorem numbering follows the paper (Section III/IV):
+The short labels below are internal labels, also used in the code comments, not the numbering of the full paper.
+In the full paper, migration soundness is Theorem 4.2.
   Thm 1(b) interpretation, Thm 3 structural (X => refinement), Thm 4 migration soundness,
   Thm 5(ii)/(iii) replayability, Thm 6 composition.
 These are bounded checks on random instances (graphs <= 6 events); they do not prove the theorems.

@@ -2,9 +2,9 @@
 
 Usage: py -3.11 experiments/offline/compare_with_shipped.py [--all]
 
-Prints, per RQ, the metric values that differ (timings excluded). Expected differences: none. The B3 x1 baseline
-of RQ1, whose budget is the measured checker time, and RQ4, which is timing only, are not compared. With --all
-every differing value is printed, otherwise the first 40 per file.
+Prints, per experiment, the metric values that differ (timings excluded). Expected differences: none. The B3 x1 baseline
+of RQ1, whose budget is the measured checker time, and the overhead experiment, which is timing only, are not
+compared. With --all every differing value is printed, otherwise the first 40 per file.
 """
 from __future__ import annotations
 

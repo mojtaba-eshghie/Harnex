@@ -2,7 +2,7 @@
 # Reproduce the offline results of the paper (Linux, macOS, Git Bash).
 #   ./reproduce.sh              quick: tests, the worked release example, RQ1 on 20 pairs      (~50 s)
 #   ./reproduce.sh --smoke      tests and the worked release example only                     (~40 s)
-#   ./reproduce.sh --full       tests, example, all offline experiments RQ1-RQ4, comparison   (~46 min)
+#   ./reproduce.sh --full       tests, example, all offline experiments, comparison           (~46 min)
 #   ./reproduce.sh --timed      the timed experiments                                         (~96 min)
 #   ./reproduce.sh --no-install ...   skip the pip install step (dependencies already installed)
 # Needs Python 3.11 or newer (set PYTHON to choose the interpreter). Live case study: experiments/live/README.md.

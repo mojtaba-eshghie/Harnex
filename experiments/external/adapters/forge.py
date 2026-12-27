@@ -1,4 +1,4 @@
-"""RQ5 adapter: FORGE / PCAS (palumbo2026forge), the Datalog reference monitor released as SASY.
+"""Adapter for the comparison with existing tools: FORGE / PCAS (palumbo2026forge), the Datalog reference monitor released as SASY.
 
 Released artefacts used unchanged:
   * policies  github.com/sasy-labs/forge @ 8d158733 (experiments/tau2/{airline,retail}_policy.dl + *_functors.cpp,

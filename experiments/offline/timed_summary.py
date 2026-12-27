@@ -97,13 +97,13 @@ def main() -> None:
               f"- B2 sources: {', '.join(R1['b2_sources'])}",
               "- B3 budgets are the measured Harnex wall-clock time (x1, x10), as in the untimed RQ1, so B3 walk counts "
               "(and in principle its verdicts) depend on machine speed; every other RQ1 number is deterministic.", ""]
-    # ---------------------------------------------------------------- RQ3
+    # ---------------------------------------------------------------- session migration
     R3 = load(T.OUT / "rq3" / "timed_rq3_metrics.json")
     if R3:
         cols = ["strategy", "migrated", "violations_admitted", "obligations_lost", "spurious_blocks", "silent_migration",
                 "deadlock_introduced", "deadline_dropped", "deadline_missed_in_history", "missed_history_migrated",
                 "missed_history_quarantined", "refusal_rate"]
-        L += [f"## 4. Timed RQ3: resumption ({R3['pairs_done']}/{R3['pairs']} timed pairs)", ""]
+        L += [f"## 4. Timed Session Migration: Resumption ({R3['pairs_done']}/{R3['pairs']} timed pairs)", ""]
         for pop in ("A", "B"):
             P = R3["population"][pop]
             L += [f"({pop}) {'pairs satisfying O1-O4' if pop == 'A' else 'rejected pairs (diagnostic)'}: {P['pairs']} "
@@ -134,11 +134,11 @@ def main() -> None:
         if dd:
             L += ["Where the timed metrics come from (operator, strategy: deadline_dropped / missed history migrated):", "",
                   "; ".join(f"{op} {st}: {v['deadline_dropped']}/{v['missed_history_migrated']}" for op, st, v in dd), ""]
-    # ---------------------------------------------------------------- RQ4
+    # ---------------------------------------------------------------- overhead
     R4 = load(T.OUT / "rq4" / "timed_rq4_metrics.json")
     if R4:
         ce = R4["certificates"]
-        L += ["## 5. Timed RQ4: cost and state growth", "",
+        L += ["## 5. Timed Overhead: Cost and State Growth", "",
               f"- {R4['timed_pairs']} timed pairs: decided by the structural shortcut (default check) "
               f"{R4['decided_by_shortcut']} ({f(R4['shortcut_share_timed'])}), by exploration {R4['decided_by_exploration']} "
               f"(untimed pairs of the same domains: shortcut share {f(R4['shortcut_share_untimed'])}); default vs full "
@@ -222,12 +222,12 @@ def index_section(R1, R3, R4, n_pairs, labs) -> None:
                  f"{f(b2['precision'])}/{f(b2['recall'])}; B4 name-keyed {f(b4['precision'])}/{f(b4['recall'])}.")
     if R3:
         A = {r["strategy"].split()[0]: r for r in R3["population"]["A"]["rows"]}
-        L.append(f"- RQ3 (upgrades satisfying O1-O4, {R3['population']['A']['cuts']:,} cuts): S2 violations admitted "
+        L.append(f"- Session migration (upgrades satisfying O1-O4, {R3['population']['A']['cuts']:,} cuts): S2 violations admitted "
                  f"{A['S2']['violations_admitted']}, deadlines dropped {A['S2']['deadline_dropped']:,}; S1 deadlines dropped "
                  f"{A['S1']['deadline_dropped']:,}; histories missing a deadline {A['S2']['deadline_missed_in_history']:,} "
                  f"(S2 quarantines all, S0/S1/S3 migrate them silently).")
     if R4:
-        L.append(f"- RQ4: timed check p50 {f(R4['check_ms_timed']['p50'], 2)} ms vs untimed {f(R4['check_ms_untimed']['p50'], 2)} ms; "
+        L.append(f"- Overhead: timed check p50 {f(R4['check_ms_timed']['p50'], 2)} ms vs untimed {f(R4['check_ms_untimed']['p50'], 2)} ms; "
                  f"structural shortcut on {R4['decided_by_shortcut']}/{R4['timed_pairs']} timed pairs.")
     p.write_text(s + "\n".join(L) + "\n", encoding="utf-8")
 

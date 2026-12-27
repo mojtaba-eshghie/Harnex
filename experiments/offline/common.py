@@ -1,4 +1,5 @@
-"""Shared helpers for the offline (replay-based) experiments (RQ1-RQ4).
+"""Shared helpers for the offline (replay-based) experiments (upgrade admission, replay of recorded sessions,
+session migration, overhead).
 
 Everything here only *uses* the `harnex` package (src/harnex is not modified). Helpers that the
 engine does not provide (pair discovery, corpus loading, inverse-mapping action catalogs, random
@@ -56,7 +57,7 @@ def stable_seed(*parts: Any) -> int:
 
 
 # ------------------------------------------------------------------ memoised liveness
-# enforcer.migrate calls accepting_reachable(g, m) for every migration; the BFS dominates RQ3 time.
+# enforcer.migrate calls accepting_reachable(g, m) for every migration; the BFS dominates the time of session migration.
 # We memoise it per (graph object, marking): semantics unchanged (same BFS, results cached).
 _live_cache: dict[tuple[int, Marking], bool] = {}
 

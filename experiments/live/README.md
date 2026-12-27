@@ -1,4 +1,4 @@
-# Live Migration Case Study (the Live Part of RQ3)
+# Live Migration Case Study (the Live Part of RQ2)
 
 This folder holds the scripts of the live migration case study. A real agent (Claude Code with Haiku, or the Codex CLI
 with gpt-6-luna) works on the release application of `bench/examples/release/` through a generated MCP server and a

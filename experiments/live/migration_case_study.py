@@ -1,4 +1,4 @@
-"""Live migration case study (the live part of RQ3): v1 session -> `harnex migrate --strategy S` -> resume on v2.
+"""Live migration case study (the live part of RQ2, session migration): v1 session -> `harnex migrate --strategy S` -> resume on v2.
 
     py -3.11 experiments/live/migration_case_study.py [--strategies S2,S0,S3] [--repeats 2] [--model haiku]
 

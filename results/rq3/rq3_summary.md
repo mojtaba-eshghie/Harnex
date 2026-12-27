@@ -1,4 +1,4 @@
-# RQ3 -- migration of in-flight sessions
+# Migration of In-Flight Sessions (RQ2 of the Full Paper)
 
 Benchmark complete.
 

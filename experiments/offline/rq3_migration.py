@@ -1,4 +1,4 @@
-"""RQ3 -- migration of in-flight sessions under S0 (reset), S1 (copy-by-name), S2 (checked replay, ours) and
+"""Migration of in-flight sessions (RQ2 of the full paper) under S0 (reset), S1 (copy-by-name), S2 (checked replay, ours) and
 S3 (unchecked history replay) and S4 (refuse unless identical).
 
 For each pair (bench/pairs + real tau1->tau2 pairs) take sessions accepted in full by the pair's old bundle
@@ -345,7 +345,7 @@ def main() -> None:
     t0 = time.time()
     jobs = pair_tasks()
     todo = [j for j in jobs if not (PARTS / j[0]).exists()]
-    C.log(f"RQ3 start: {len(jobs)} pairs, {len(todo)} to run", "rq3")
+    C.log(f"migration start: {len(jobs)} pairs, {len(todo)} to run", "rq3")
     with ProcessPoolExecutor(max_workers=a.workers) as ex:
         futs = {ex.submit(task, *j[1]): j for j in todo}
         for f in as_completed(futs):
@@ -354,7 +354,7 @@ def main() -> None:
                 res = f.result()
             except Exception as e:
                 import traceback
-                C.log(f"RQ3 task {j[0]} failed: {type(e).__name__}: {e} {traceback.format_exc(limit=2)}", "rq3")
+                C.log(f"migration task {j[0]} failed: {type(e).__name__}: {e} {traceback.format_exc(limit=2)}", "rq3")
                 continue
             (PARTS / j[0]).write_text(json.dumps(res), encoding="utf-8")
             print(f"  done {j[0]} ({time.time()-t0:.0f}s)", flush=True)
@@ -368,12 +368,12 @@ def main() -> None:
             wits += d.get("witnesses", [])
     wf = C.OFF / "S2-VIOLATION-WITNESS.md"
     if wits:
-        L = ["# S2 violation witnesses on CONFORMANT pairs (RQ3 stopped)", "",
+        L = ["# S2 violation witnesses on CONFORMANT pairs (migration run stopped)", "",
              "Each: pair, session index (in the seeded v1-accepted sample), cut point k, u = alpha_mu'(rho(w[:k])), "
              "admitted continuation (abstract events), which membership fails.", ""]
         L += [f"- `{json.dumps(x)}`" for x in wits]
         wf.write_text(chr(10).join(L) + chr(10), encoding="utf-8")
-        C.log(f"RQ3 STOPPED: {len(wits)} S2 violation witnesses on conformant pairs -> {wf}", "rq3")
+        C.log(f"migration STOPPED: {len(wits)} S2 violation witnesses on conformant pairs -> {wf}", "rq3")
         sys.exit(3)
     elif wf.exists():
         wf.unlink()
@@ -397,7 +397,7 @@ def main() -> None:
              "spurious_block_own_rate", "deadlock_introduced_rate", "non_migratable_rate", "silent_migration_rate",
              "replayable_rate"]
     tab = [dict(S["by_strategy"][st], strategy=st) for st in STRATS]
-    L = ["# RQ3 -- migration of in-flight sessions", "",
+    L = ["# Migration of In-Flight Sessions (RQ2 of the Full Paper)", "",
          ("Benchmark complete." if C.bench_complete() else "**PARTIAL: benchmark not complete when this ran.**"), "",
          f"Pairs: {S['pairs_done']}/{S['pairs']}; sessions per pair: up to {CAP} v1-accepted sessions (seeded); "
          f"cut points k = 1..|w|; random continuation length {RAND_LEN}.", "",
@@ -421,7 +421,7 @@ def main() -> None:
     (OUT / "rq3_summary.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     figures(S)
     s2 = S["by_strategy"]["S2"]
-    C.log(f"RQ3 done: {len(bps)} pairs; S2 violations_admitted={s2['violations_admitted']} non_migratable_rate="
+    C.log(f"migration done: {len(bps)} pairs; S2 violations_admitted={s2['violations_admitted']} non_migratable_rate="
           f"{C.fmt(s2['non_migratable_rate'])}; silent S3={S['by_strategy']['S3']['silent_migration']}; "
           f"{time.time()-t0:.0f}s", "rq3")
 

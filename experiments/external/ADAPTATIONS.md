@@ -1,6 +1,6 @@
 # Adaptations: Every Format Translation Between Our Traces and the Existing Tools
 
-The adapters of the comparison with existing tools (RQ4 of the full paper, RQ5 in the file names) translate
+The adapters of the comparison with existing tools (RQ3 of the full paper, RQ5 in the file names) translate
 formats only, from our trace schema to each tool's input, never semantics. The released rules are never edited.
 Every translation is one row below. The column "effect on fairness" says whether the row can change a verdict and,
 where measured, by how much. How the tools are installed and run is in [README.md](README.md).

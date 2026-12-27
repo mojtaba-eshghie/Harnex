@@ -1,8 +1,9 @@
-"""RQ2 -- agreement between the v1 monitor and the benchmark's own verdict on each recorded session.
+"""Agreement between the v1 monitor and the benchmark's own verdict on each recorded session (the supplementary
+comparison of the specifications with the benchmarks' verdicts).
 
 Reads rq2a_sessions.csv (or .csv.gz; written by rq2a_replay.py) and writes rq2_agreement.csv and .md next to it, in
-experiments/offline/results/rq2a/ by default or in the folder given as the only argument. This is Table 4 of the full
-paper. To rebuild it from the shipped session file: py -3.11 experiments/offline/rq2_agreement.py results/rq2a
+experiments/offline/results/rq2a/ by default or in the folder given as the only argument. The table is reported in the
+supplementary material (appendix/supplement.pdf). To rebuild it from the shipped session file: py -3.11 experiments/offline/rq2_agreement.py results/rq2a
 
 A session has a *benchmark problem* when
   SOPBench:            constraint_not_violated = 0  or  dirgraph_satisfied = 0   (sessions without both flags are skipped)
@@ -103,7 +104,7 @@ def main() -> None:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
-    lines = ["# RQ2: agreement between the v1 monitor and the benchmark's verdict", "",
+    lines = ["# Agreement Between the v1 Monitor and the Benchmark's Verdict (Supplementary Comparison)", "",
              "Written by `experiments/offline/rq2_agreement.py` from `rq2a_sessions.csv`. Percentages of the sessions that carry the verdict; the rounded columns sum to 100 per row.", "",
              "| application | sessions | agree | monitor stricter | benchmark stricter | exact (%) |", "|---|---:|---:|---:|---:|---|"]
     for r in rows:

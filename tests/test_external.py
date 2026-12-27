@@ -1,4 +1,4 @@
-"""RQ5 framework tests (experiments/external): no external package needed (dummy adapters + our v1 model)."""
+"""Framework tests of the comparison with existing tools (experiments/external): no external package needed (dummy adapters + our v1 model)."""
 import json
 import sys
 from pathlib import Path
@@ -211,9 +211,9 @@ def test_harnex_v1_matches_rq2a_replay():
     res = OC.corpus_results(str(X.corpus_path("tau2_airline")))
     pos = {s.id: k for k, s in enumerate(X.load_sessions("tau2_airline"))}
     for s in X.select_sessions("tau2_airline", 40):
-        assert s.results() == res[pos[s.id]]                     # same result precedence as RQ2a
+        assert s.results() == res[pos[s.id]]                     # same result precedence as the offline replay
         v = a.judge(s)
-        r = OC.replay(enf, s.calls(), results=s.results())       # RQ2a with outcomes
+        r = OC.replay(enf, s.calls(), results=s.results())       # offline replay with outcomes
         assert v.denied_steps == r.denied and v.model_errors == len(r.model_errors)
         assert (v.final == X.CONFORMANT) == r.accepted_in_full
         assert (v.final != X.STALL) == r.conforms

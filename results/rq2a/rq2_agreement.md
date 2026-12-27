@@ -1,4 +1,4 @@
-# RQ2: agreement between the v1 monitor and the benchmark's verdict
+# Agreement Between the v1 Monitor and the Benchmark's Verdict (Supplementary Comparison)
 
 Written by `experiments/offline/rq2_agreement.py` from `rq2a_sessions.csv`. Percentages of the sessions that carry the verdict; the rounded columns sum to 100 per row.
 

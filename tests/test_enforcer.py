@@ -190,7 +190,7 @@ def test_s2_non_migratable_detection():
     assert r4.status == "migrated"
 
 
-# ------------------------------------------------------- S3 and uniform RQ3 metrics
+# ------------------------------------------------------- S3 and uniform session migration metrics
 from harnex.enforcer import S3  # noqa: E402
 
 

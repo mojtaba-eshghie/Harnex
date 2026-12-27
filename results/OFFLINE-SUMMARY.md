@@ -22,7 +22,7 @@ Benchmark: **complete** (bench/pairs/_summary.json present).
 | B3 fuzz x10 | 1.000 | 0.369 | 0.539 | 123 | 0 |
 | B4 Progent | 0.454 | 0.703 | 0.551 | 58 | 165 |
 
-## RQ2a replay of recorded trajectories
+## Replay of Recorded Trajectories (Supplementary Comparison and Preservation Check of RQ1)
 
 | domain | sessions | conformance rate | catalog drift rate |
 |---|---|---|---|
@@ -45,9 +45,9 @@ Security/utility (AgentDojo): injection blocked = fraction of attacked runs whos
 | agentdojo_slack | 0.235 (n=3001) | 0.105 (n=1626) | 0.368 |
 | agentdojo_workspace | 0.488 (n=3764) | 0.676 (n=990) | 0.321 |
 
-- identical verdicts under conformant upgrades (Thm 2 empirical check): 159 conformant pairs, 1175668 session replays, sessions with a different denied-step set: 15544 (v2 allows a step v1 denied: 202); Thm 2 violations: 0
+- identical verdicts under conformant upgrades (preservation check of RQ1, Theorem 3.3): 159 conformant pairs, 1175668 session replays, sessions with a different denied-step set: 15544 (v2 allows a step v1 denied: 202); Theorem 3.3 violations: 0
 
-## RQ3 migration
+## Session Migration (RQ2 of the Full Paper)
 
 | strategy | violations admitted | obligations lost | spurious blocks | deadlock introduced | silent migration | non-migratable rate |
 |---|---|---|---|---|---|---|
@@ -57,7 +57,7 @@ Security/utility (AgentDojo): injection blocked = fraction of attacked runs whos
 | S4 | 0 (0.000) | 0 | 0 | 0 | 0 | 1.000 |
 | S2 | 6546 (0.010) | 0 | 0 | 0 | 0 | 0.026 |
 
-- S2 on conformant pairs: violations admitted 0, obligations lost 0, spurious blocks 0 over 355063 cuts (non-migratable 5967); headline (Thm 4): S3 silently migrates 5967 cuts that S2 refuses.
+- S2 on conformant pairs: violations admitted 0, obligations lost 0, spurious blocks 0 over 355063 cuts (non-migratable 5967); headline (Theorem 4.2): S3 silently migrates 5967 cuts that S2 refuses.
 - violations admitted = continuations ADMITTED by the migrated enforcer (own continuation up to its first denial; random continuation of admitted steps) with u.x not in R(G') or eta(u.x) not in R(G), or, when the admitted continuation ends accepting (allowed end), not in L(G') / L(G).
 - S2 violations admitted by upgrade classification: conformant: 0 / 349096 migrated cuts, incomparable: 329 / 43461 migrated cuts, refused: 2822 / 185569 migrated cuts, relaxation: 3395 / 78898 migrated cuts (the guarantee is claimed for conformant pairs only).
 
@@ -67,7 +67,7 @@ Real upgrades (S2 non-migratable rate vs S4 quarantine rate, per cut):
 - tau2_airline/real:tau1_to_tau2: S2 non-migratable rate 0.000, S4 quarantine rate 1.000
 - tau2_retail/real:tau1_to_tau2: S2 non-migratable rate 0.000, S4 quarantine rate 1.000
 
-## RQ4 cost
+## Overhead (Tool Paper)
 
 - enforcer check-and-execute latency (in-memory): p50 11.5 us, p95 23.8 us, p99 38.9 us over 100001 steps; file-backed: p50 7.19 ms
 - hook latency (end-to-end, fresh process): p50 106 ms, p95 121 ms, p99 151 ms (bare interpreter start 38 ms; adapter-internal p50 9.9 ms)
@@ -81,16 +81,16 @@ Real upgrades (S2 non-migratable rate vs S4 quarantine rate, per cut):
 
 Details: results/rq1/rq1_summary.md, results/rq2a/rq2a_summary.md, results/rq3/rq3_summary.md, results/rq4/rq4_summary.md; LaTeX tables in results/tables/.
 
-## Re-tabulations (corpus counts, RQ3 populations, exhaustive O1/O2, certificates)
+## Re-Tabulations (Corpus Counts, Session Migration Populations, Exhaustive O1/O2, Certificates)
 
-RQ3 is also reported in two populations. 'Silent migration' counts cuts migrated without a replayable history, and 'deadlock introduced' counts migrated markings with no reachable accepting marking.
+Session migration (RQ2) is also reported in two populations. 'Silent migration' counts cuts migrated without a replayable history, and 'deadlock introduced' counts migrated markings with no reachable accepting marking.
 
 ### Corpus counts -- results/tables/corpus_counts.tex
 
-- collected 81523 sessions in 17 corpus files; eligible (mapped to a benchmark domain with a catalog) 61187; analysed in RQ2a 61187; v1-accepted 37270; RQ3 used 3000 recorded sessions (17736 cuts per pair) plus 300 generated runs each for release and coding_agent.
+- collected 81523 sessions in 17 corpus files; eligible (mapped to a benchmark domain with a catalog) 61187; replayed through the v1 monitor 61187; v1-accepted 37270; RQ2 (session migration) used 3000 recorded sessions (17736 cuts per pair) plus 300 generated runs each for release and coding_agent.
 - AgentDojo: 36679 run files collected, 34813 parsed sessions; AgentDojo travel, SOPBench dmv/library and the forge_agentdojo files are collected but not eligible.
 
-### RQ3 populations -- results/tables/rq3_strategies.tex, rq3_real.tex
+### Session Migration Populations -- results/tables/rq3_strategies.tex, rq3_real.tex
 
 (A) conformant upgrades: 217 cases, 65100 pair-sessions, 355063 cuts
 
@@ -118,7 +118,7 @@ RQ3 is also reported in two populations. 'Silent migration' counts cuts migrated
 
 ### Exhaustive O1/O2 -- results/rq1/exhaustive_counts.md
 
-- 409 generated pairs: O1 exhaustive 42, O2 exhaustive 33, both 33; of the 214 conformant, 19 exhaustive and 195 would be 'conformant (sampled)' (the engine labels 195 of them conformant_sampled; RQ1 to RQ3 count them as conformant/accept, i.e. they are part of RQ3 population (A)).
+- 409 generated pairs: O1 exhaustive 42, O2 exhaustive 33, both 33; of the 214 conformant, 19 exhaustive and 195 would be 'conformant (sampled)' (the engine labels 195 of them conformant_sampled; RQ1 and RQ2 count them as conformant/accept, i.e. they are part of population (A) of session migration).
 - 3 real upgrades: both exhaustive 0; conformant (sampled): 3 (the GitHub MCP v0.17->v0.20 upgrade).
 
 ### Certificate denominator -- results/rq4/certificate_denominator.md

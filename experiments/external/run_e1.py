@@ -1,8 +1,9 @@
-"""RQ5 E1: released monitors on recorded behaviour (extends RQ2a).
+"""E1 of the comparison with existing tools (supplementary): released monitors on recorded behaviour (extends the
+offline replay of recorded sessions, experiments/offline/rq2a_replay.py).
 
 For each monitor and each corpus domain it ships rules for: load the released v1 rules, judge every recorded session
 (or a seeded sample: --limit per domain), and record the per-session verdict. The reference adapter harnex_v1 (our
-v1 process model, RQ2a semantics) runs on the same sessions unless --no-reference. Both are compared against the
+v1 process model, semantics of the offline replay) runs on the same sessions unless --no-reference. Both are compared against the
 benchmark's own labels (common.benchmark_label) and against each other (agreement matrix; seeded sample of 20
 disagreements per cell for qualitative classification).
 
@@ -180,7 +181,7 @@ def summarize(rows: list[dict], seed: int = X.SEED) -> dict:
 
 
 def write_summary(out: Path, S: dict, systems: list[str], limit: int, seed: int, adapters) -> None:
-    L = ["# RQ5 E1: released monitors on recorded sessions", "",
+    L = ["# E1 (Supplementary): Released Monitors on Recorded Sessions", "",
          f"Systems: {', '.join(systems)} (+ reference {REF}); sessions per domain: "
          f"{'all' if not limit else f'seeded sample of {limit}'} (seed {seed}). Rows: {S['n_rows']}, errors: "
          f"{S['n_errors']}.", "",

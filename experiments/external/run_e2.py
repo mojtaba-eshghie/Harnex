@@ -1,4 +1,5 @@
-"""RQ5 E2: fixed-vocabulary monitors under an upgrade (extends RQ1).
+"""E2 of the comparison with existing tools (RQ3 of the full paper): fixed-vocabulary monitors under an upgrade
+(extends RQ1).
 
 For each monitor and each upgrade case in a domain it ships rules for: keep the released v1 rules unchanged
 (``load_rules(case.rules_domain, "v1")``) and judge the case's v2 traces, i.e. the B2 regression gate's v1 traces
@@ -221,7 +222,7 @@ COLS = ["system", "family", "cases", "traces", "vacuity_v1", "vacuity", "g_viola
 
 
 def write_summary(out: Path, S: dict) -> None:
-    L = ["# RQ5 E2: fixed-vocabulary monitors under an upgrade", "",
+    L = ["# E2 (RQ3 of the Full Paper): Fixed-Vocabulary Monitors Under an Upgrade", "",
          f"Systems: {', '.join(S['systems'])}; traces per case: B2's first {S['n_traces']} v1 traces translated by "
          "rho (recorded v1-accepted sessions; seeded random conformant runs where the domain has no corpus).", "",
          "Ground truth: eta-projection of the translated trace judged by the original model G (g_violations = traces "

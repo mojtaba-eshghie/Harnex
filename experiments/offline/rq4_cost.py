@@ -1,4 +1,4 @@
-"""RQ4 -- cost micro-benchmarks.
+"""Overhead experiment of the tool paper: cost micro-benchmarks.
 
 1. Enforcer check-and-execute latency per call (Enforcer.pre_tool_use, in-memory state) over 100k replayed corpus
    steps (round-robin over all domains with a corpus; generated runs for corpus-less domains), p50/p95/p99; plus a
@@ -347,7 +347,7 @@ def main() -> None:
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
-    C.log("RQ4 start", "rq4")
+    C.log("overhead start", "rq4")
     rows, enf_stats = bench_enforcer(a.steps, a.file_steps)
     import csv
     with open(OUT / "rq4_enforcer_latency.csv", "w", newline="", encoding="utf-8") as fh:
@@ -400,7 +400,7 @@ def main() -> None:
          "certificates": cert}
     C.write_json(OUT / "rq4_metrics.json", S)
     e, f, hk = enf_stats["memory_us"], enf_stats["file_us"], hook_stats
-    L = ["# RQ4 -- cost", "",
+    L = ["# Cost (Overhead Experiment of the Tool Paper)", "",
          ("Benchmark complete." if C.bench_complete() else "**PARTIAL: benchmark not complete when this ran.**"), "",
          f"Machine: {sys.platform}, Python {sys.version.split()[0]}, {os.cpu_count()} logical CPUs.", "",
          "## Enforcer check-and-execute latency (us per PreToolUse call)", "",
@@ -447,7 +447,7 @@ def main() -> None:
               f"{cert.get('cli_release_chain_exit')}, all_conformant={cert.get('cli_release_chain_all_conformant')}"]
     L += ["", "## Peak memory (tracemalloc)", "", "```", json.dumps(mem, indent=1), "```"]
     (OUT / "rq4_summary.md").write_text("\n".join(L) + "\n", encoding="utf-8")
-    C.log(f"RQ4 done: enforcer p50={e['p50']:.1f}us p99={e['p99']:.1f}us; hook p50={hk['wall_ms']['p50']:.0f}ms; "
+    C.log(f"overhead done: enforcer p50={e['p50']:.1f}us p99={e['p99']:.1f}us; hook p50={hk['wall_ms']['p50']:.0f}ms; "
           f"{time.time()-t0:.0f}s", "rq4")
 
 

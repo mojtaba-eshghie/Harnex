@@ -1,4 +1,4 @@
-# RQ4 -- cost
+# Cost (Overhead Experiment of the Tool Paper)
 
 Benchmark complete.
 

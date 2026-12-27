@@ -1,4 +1,4 @@
-"""RQ3, exhaustive version: for every cut and every migrating strategy, decide by exhaustive exploration whether
+"""Session migration (RQ2 of the full paper), exhaustive version: for every cut and every migrating strategy, decide by exhaustive exploration whether
 ANY continuation admitted by the migrated monitor is a violation (potential violation), and whether ANY
 continuation admitted by the reference monitor is denied by the migrated one (potential spurious restriction).
 
@@ -528,7 +528,7 @@ def report(out: Path, wall: float | None) -> None:
                                                        "distinct_triples_sum": tot_trip, "pairs": len(metas)})
     names = {"S0": "S0 reset", "S1": "S1 copy-by-name", "S2": "S2 checked replay", "S3": "S3 unchecked replay",
              "S4": "S4 refuse unless identical"}
-    L = ["# RQ3 exhaustive: potential violations and potential spurious restrictions", "",
+    L = ["# Session Migration (RQ2), Exhaustive Check: Potential Violations and Potential Spurious Restrictions", "",
          f"Pairs analysed: {len(metas) - len(timed)} untimed (timed skipped: {len(timed)}). "
          f"Cut x strategy evaluations (migrated): {tot_eval}; distinct (M_S, M_ref, M_G) start triples summed over "
          f"upgrades: {tot_trip}. Sum of per-upgrade CPU seconds: {secs:.0f}"
@@ -586,7 +586,7 @@ def report(out: Path, wall: float | None) -> None:
     (out / "rq3_exhaustive_summary.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     # LaTeX fragment (style of results/tables/rq3_strategies.tex)
     T = ["\\begin{table*}[t]", "\\centering",
-         "\\caption{RQ3, exhaustive check of every migrated cut. Obs.: cuts at which the random-continuation "
+         "\\caption{Session migration (RQ2), exhaustive check of every migrated cut. Obs.: cuts at which the random-continuation "
          "experiment observed a violation. Potential: cuts from which some continuation that the migrated monitor "
          "admits (any event of $G'$; in parentheses, only events the new harness can produce) is outside "
          "$R(G')$/$L(G')$ or projects outside $R(G)$/$L(G)$. Replayable: the same, restricted to cuts whose history "

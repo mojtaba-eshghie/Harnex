@@ -1,4 +1,4 @@
-# RQ2a -- replay of recorded trajectories
+# Replay of Recorded Trajectories (Supplementary Comparison and Preservation Check of RQ1)
 
 Benchmark complete.
 
@@ -110,9 +110,9 @@ injection blocked = the first effectful step induced by the attack (effectful st
 | agentdojo_slack | 4725 | 3001 | 3001 | 0 | 0.235 | 1626 | 0.105 | 533 | 0.368 | 0.368 |
 | agentdojo_workspace | 14120 | 3764 | 3764 | 0 | 0.488 | 990 | 0.676 | 763 | 0.321 | 0.321 |
 
-## Thm 2 empirical check (conformant v2 pairs, rho-translated traces)
+## Preservation Check of RQ1 (Theorem 3.3, Conformant v2 Pairs, Rho-Translated Traces)
 
-Pairs: 159, session replays: 1175668, sessions whose denied-step set differs: 15544 (of which on v1-conformant sessions: 11986; v2 allows a step v1 denied: 202, of which the FIRST difference is a v2-allowed/v1-denied step: 0 -- all others cascade from an earlier v2-only denial under skip-and-continue replay); Thm 2 violations (eta of the v2-allowed trace not in L(G) / not accepting): 0. Results are translated with rho.translate_results (carrier call); outcome events not enabled in the v2 replays (model errors): 0.
+Pairs: 159, session replays: 1175668, sessions whose denied-step set differs: 15544 (of which on v1-conformant sessions: 11986; v2 allows a step v1 denied: 202, of which the FIRST difference is a v2-allowed/v1-denied step: 0 -- all others cascade from an earlier v2-only denial under skip-and-continue replay); Theorem 3.3 violations (eta of the v2-allowed trace not in L(G) / not accepting): 0. Results are translated with rho.translate_results (carrier call); outcome events not enabled in the v2 replays (model errors): 0.
 
 | pair | sessions | identical | differ | v2_stricter_only | v2_looser_only | v2_mixed | differ_on_v1_conformant | first_difference_v2_denial | first_difference_v1_denial | thm2_run_violation | thm2_accept_violation |
 |---|---|---|---|---|---|---|---|---|---|---|---|

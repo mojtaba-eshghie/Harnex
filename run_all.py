@@ -3,8 +3,10 @@
 Usage (from the repository root, Python 3.11; `py -3.11` on Windows, `python3.11` elsewhere):
   run_all.py smoke           tests + the worked release example                              (~40 s)
   run_all.py quick           smoke + RQ1 on 20 upgrade pairs (the default)                   (~50 s)
-  run_all.py full            tests + example + all offline experiments RQ1-RQ4 + comparison  (~46 min)
-  run_all.py timed           the timed experiments (timed RQ1, RQ3, RQ4 and their summary)    (~96 min)
+  run_all.py full            tests + example + all offline experiments + comparison          (~46 min)
+  run_all.py timed           the timed experiments (timed RQ1, RQ2, overhead and summary)    (~96 min)
+  run_all.py exhaustive      the exhaustive comparison of continuations of RQ2 (the potential column of Table 4
+                             of the full paper)                                              (~6 min)
   run_all.py external-tables regenerate the tables of the comparison with existing tools from the shipped
                              results/external/                                                (seconds)
   run_all.py live            print the commands that re-run the live migration case study (needs Claude Code
@@ -53,13 +55,17 @@ REL = "bench/examples/release"
 
 # step -> (what it does, approximate wall-clock time on the paper's machine)
 STEPS = {
-    "tests": ("the 306 unit and property tests (pytest)", "40 s"),
+    "tests": ("the 327 unit and property tests (pytest)", "40 s"),
     "example": ("worked release example: enforce, check, refuse, migrate, certify + gate, lint, chain", "2 s"),
     "rq1-subset": ("RQ1 on the first 20 upgrade pairs (fresh output in experiments/offline/results/rq1/)", "10 s"),
-    "offline": ("all offline experiments RQ1, RQ2a, RQ3, RQ4, tables, figures, summary", "45 min"),
+    "offline": ("all offline experiments (RQ1 with its preservation check, the supplementary comparison with the "
+                "benchmarks' verdicts, RQ2 session migration, the overhead experiment), tables, figures, summary",
+                "45 min"),
     "compare": ("compare the fresh offline results with the shipped results/ (timings excluded)", "seconds"),
-    "timed": ("timed RQ1, RQ3, RQ4 and results/timed/SUMMARY.md (rewrites results/timed/)", "96 min"),
-    "external-tables": ("RQ4 of the full paper: rebuild results/tables/rq5_*.tex, results/external/SUMMARY.md and "
+    "timed": ("timed RQ1, RQ2 and overhead, and results/timed/SUMMARY.md (rewrites results/timed/)", "96 min"),
+    "rq3-exhaustive": ("RQ2 of the full paper, exhaustive comparison of continuations (fresh output in "
+                       "experiments/offline/results/rq3_exhaustive/)", "6 min"),
+    "external-tables": ("RQ3 of the full paper: rebuild results/tables/rq5_*.tex, results/external/SUMMARY.md and "
                         "e2_delta_common.csv from the shipped results/external/ (the existing tools are not run)",
                         "seconds"),
 }
@@ -69,9 +75,10 @@ MODES = {
     "full": ["tests", "example", "offline", "compare"],
     "timed": ["timed"],
     "external-tables": ["external-tables"],
+    "exhaustive": ["rq3-exhaustive"],
 }
 EXP = {"numpy": "experiments", "pandas": "experiments", "matplotlib": "experiments"}
-NEEDS = {"tests": {"pytest": "test"}, "rq1-subset": EXP, "offline": EXP, "timed": EXP}
+NEEDS = {"tests": {"pytest": "test"}, "rq1-subset": EXP, "offline": EXP, "timed": EXP, "rq3-exhaustive": EXP}
 
 
 def fail(msg: str) -> None:
@@ -162,8 +169,13 @@ def step_external_tables(extra: list[str]) -> None:
     run("experiments/external/tables.py", *extra)
 
 
+def step_rq3_exhaustive(extra: list[str]) -> None:
+    run("experiments/offline/rq3_exhaustive.py", "--out", "experiments/offline/results/rq3_exhaustive", *extra)
+
+
 RUN = {"tests": step_tests, "example": step_example, "rq1-subset": step_rq1_subset, "offline": step_offline,
-       "compare": step_compare, "timed": step_timed, "external-tables": step_external_tables}
+       "compare": step_compare, "timed": step_timed, "external-tables": step_external_tables,
+       "rq3-exhaustive": step_rq3_exhaustive}
 DONE = {
     "smoke": "smoke: done. The engine, its tests and the worked example work.",
     "quick": "quick: done. RQ1 subset in experiments/offline/results/rq1/; the full results are shipped in results/.",
@@ -175,6 +187,9 @@ DONE = {
     "external-tables": "external-tables: done. `git status results/tables results/external` shows any difference "
                        "from the shipped tables and summary (expected: none). The full run, which clones "
                        "and runs the existing tools, is optional: experiments/external/README.md gives its commands.",
+    "exhaustive": "exhaustive: done. Fresh results in experiments/offline/results/rq3_exhaustive/. Compare "
+                  "rq3_exhaustive_summary.md with the shipped results/rq3_exhaustive/ (the counts are deterministic, "
+                  "the CPU and wall-clock times are not).",
 }
 
 

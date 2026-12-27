@@ -1,4 +1,5 @@
-"""RQ2.2 -- the v1 monitor against an independent assessment of the benchmark's own rule text.
+"""Supplementary study, not reported in the paper: the v1 monitor against an independent assessment of the
+benchmarks' own rule text by two LLM assessors (Claude Opus and Claude Sonnet, not people).
 
 Two steps.
 
@@ -106,9 +107,10 @@ def score(out: Path) -> None:
         for v in json.loads(p.read_text(encoding="utf-8")):
             verdicts[assessor][v["item"]] = v
     names = sorted(verdicts)
-    lines = ["# RQ2.2: the v1 monitor against an independent assessment of the benchmark's rule text", "",
+    lines = ["# The v1 Monitor Against an Assessment of the Benchmarks' Rule Text", "",
              f"{len(key)} sessions, {PER_VERDICT} accepted and {PER_VERDICT} denied by the monitor per application. "
-             "A verdict is *violates* or *follows*; *cannot tell* is counted separately and left out of the shares.", ""]
+             "A verdict is *violates* or *follows*. The verdict *cannot tell* is counted separately and left out of the "
+             "shares. Both assessors are LLM agents, not people.", ""]
     rows_csv = []
 
     def viol(a, item):
@@ -116,7 +118,7 @@ def score(out: Path) -> None:
         return None if v is None or v["verdict"] not in ("violates", "follows") else v["verdict"] == "violates"
 
     for a in names:
-        lines += [f"## Assessor {a} against the monitor", "",
+        lines += [f"## Assessor {a.capitalize()} Against the Monitor", "",
                   "| application | judged | agree | monitor stricter | assessor stricter | cannot tell | same step |",
                   "|---|---|---|---|---|---|---|"]
         tot = [0, 0, 0, 0, 0, 0, 0]
@@ -150,7 +152,7 @@ def score(out: Path) -> None:
         pairs = [(viol(a, i), viol(b, i)) for i in key]
         pairs = [p for p in pairs if None not in p]
         same = sum(x == y for x, y in pairs)
-        lines += [f"## Assessors {a} and {b}", "",
+        lines += [f"## Assessors {a.capitalize()} and {b.capitalize()}", "",
                   f"Both gave a verdict on {len(pairs)} sessions and agree on {same} ({100 * same / len(pairs):.0f}%), "
                   f"Cohen's kappa {kappa(pairs):.2f}.", ""]
         lines += ["| application | assessors agree | monitor agrees | monitor stricter | assessors stricter |",

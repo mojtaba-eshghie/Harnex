@@ -1,7 +1,8 @@
 # Findings of the Comparison with Existing Tools
 
-This file collects the findings of the comparison with existing tools (RQ4 of the full paper, RQ5 in the file
-names) with the source of every number. Four existing tools are compared, the runtime monitors ContrAgent and
+This file collects the findings of the comparison with existing tools (RQ3 of the full paper, RQ5 in the file
+names) with the source of every number. E3 and E2 are reported in RQ3 of the full paper, and E1 and its LLM-judge
+adjudication are supplementary. Four existing tools are compared, the runtime monitors ContrAgent and
 FORGE/PCAS and the change gates Progent and agent-risk. Our specifications have argument-level deny rules and
 tool-outcome events. The labelled benchmark has 412 cases (409 generated untimed pairs and 3 real upgrades), of
 which 195 are breaking and 217 preserving. How the tools are installed and run is in
@@ -223,7 +224,7 @@ Why the released gates are weaker than our reconstructions:
    rewriting ContrAgent's contracts are not evaluated. The real tau -> tau2 upgrades run in the reverse direction.
 9. **Replay of unenforced sessions.** The runtime monitors (FORGE, ContrAgent) are replayed on sessions recorded
    without them. After a step they would block, later verdicts are on a history they would not have allowed. This is
-   the same treatment as `harnex_v1` in RQ2a, where a denied step's result is not recorded for our specification. The
+   the same treatment as `harnex_v1` in the offline replay (`experiments/offline/rq2a_replay.py`), where a denied step's result is not recorded for our specification. The
    tau reward measures the outcome, not the procedure.
 10. **RQ1 rows.** The RQ1 rows of `rq5_e3.tex` are read from `results/rq1/rq1_metrics.json` (412 cases), so
     `tables.py` must be run again after a new RQ1 run.

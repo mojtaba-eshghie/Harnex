@@ -1,6 +1,6 @@
 # RQ1: exhaustive vs sampled O1/O2
 
-Flags from `check_upgrade` (O1 coverage / O2 consistency `exhaustive`). A conformant verdict with a non-exhaustive O1 or O2 is *conformant (sampled)*. The engine and the deployment gate use the class `conformant_sampled` (column engine_conformant_sampled). RQ1 to RQ3 count these cases as conformant (= accept), so they are inside RQ3 population (A).
+Flags from `check_upgrade` (O1 coverage / O2 consistency `exhaustive`). A conformant verdict with a non-exhaustive O1 or O2 is *conformant (sampled)*. The engine and the deployment gate use the class `conformant_sampled` (column engine_conformant_sampled). RQ1 and RQ2 count these cases as conformant (= accept), so they are inside population (A) of session migration (RQ2).
 
 | population | cases | o1_exhaustive | o2_exhaustive | both_exhaustive | conformant | conformant_exhaustive | conformant_sampled | engine_conformant_sampled |
 |---|---|---|---|---|---|---|---|---|

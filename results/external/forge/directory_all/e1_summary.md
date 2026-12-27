@@ -1,4 +1,4 @@
-# RQ5 E1: released monitors on recorded sessions
+# E1 (Supplementary): Released Monitors on Recorded Sessions
 
 Systems: forge (+ reference harnex_v1); sessions per domain: seeded sample of 2000 (seed 7). Rows: 10330, errors: 0.
 

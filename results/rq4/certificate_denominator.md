@@ -1,4 +1,4 @@
-# RQ4: certificate denominator
+# Certificate Denominator (Overhead Experiment)
 
 Certificates are produced for every case where O3 (G' refines G under eta) holds: 328 of 412 cases (409 generated pairs + 3 real upgrades); O3 holds in 328 cases (every such case has a certificate: True).
 

@@ -1,7 +1,7 @@
 # Comparison with Existing Tools
 
 This folder holds the comparison of Harnex with four existing tools for agent rules and agent changes. The full
-paper calls it RQ4, and the file names call it RQ5 (`rq5_*`, `RQ5-FINDINGS.md`). Below it is simply "the
+paper calls it RQ3, and the file names call it RQ5 (`rq5_*`, `RQ5-FINDINGS.md`). Below it is simply "the
 comparison". The tools are run with their rules as released. The adapters in this folder translate formats only,
 and every translation is listed in [ADAPTATIONS.md](ADAPTATIONS.md). The headline numbers with their source files
 and the fairness caveats are in [results/external/RQ5-FINDINGS.md](../../results/external/RQ5-FINDINGS.md).
@@ -23,10 +23,10 @@ The comparison has three parts.
   upgrade case of RQ1 contributes up to 200 recorded v1 sessions (the traces of the B2 regression baseline), which
   are translated to the v2 vocabulary by the case's upgrade declaration. The ground truth is the original
   specification G, which judges the projection of each translated trace. E2 reports detections that the upgrade
-  silences or introduces and G-violations that the monitors admit (Table 6, part b, of the full paper).
+  silences or introduces and G-violations that the monitors admit (Table 5, part b, of the full paper).
 - **E3, upgrade admission.** The change gates Progent and agent-risk decide whether each labelled upgrade case of
   RQ1 may be admitted. Their verdicts are scored against the breaking / preserving labels, next to the RQ1 rows of
-  Harnex and the baselines (Table 6, part a).
+  Harnex and the baselines (Table 5, part a).
 
 ## Files in This Folder
 
@@ -34,7 +34,7 @@ The comparison has three parts.
 |---|---|
 | `common.py` | shared interfaces (`Session`/`Step`, `ExternalMonitor`/`ExternalGate`, `MonitorVerdict`/`GateVerdict`, `Case`), B2 traces and their translation, ground truth by G, vacuity, benchmark labels |
 | `adapters/<name>.py` | one adapter per tool; `make()` returns the adapter instance |
-| `adapters/harnex_v1.py` | the reference monitor, our v1 specification with the semantics of RQ2a, so that E1 and E2 compare like with like |
+| `adapters/harnex_v1.py` | the reference monitor, our v1 specification with the semantics of the offline replay of recorded sessions (`experiments/offline/rq2a_replay.py`), so that E1 and E2 compare like with like |
 | `adapters/dummy.py`, `adapters/dummy_gate.py` | an accept-all monitor and an admit-all gate, for the tests |
 | `adapters/_*.py` | helpers that are not adapters: workers that run in a tool's virtual environment, the FORGE calibration, the E2 upgrade-effect analyses, the case-by-case comparisons |
 | `run_e1.py`, `run_e2.py`, `run_e3.py` | the runners (CSV per session or case, Markdown summary, metrics JSON) |

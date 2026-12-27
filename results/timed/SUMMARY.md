@@ -78,7 +78,7 @@ Admissions per operator (pairs accepted / pairs):
 - B2 sources: agentdojo_banking:corpus:200, agentdojo_slack:corpus:200, agentdojo_workspace:corpus:200, coding_agent:generated:200, release:generated:200, sopbench_bank:corpus:200, sopbench_hotel:corpus:200, tau2_airline:corpus:200, tau2_retail:corpus:200, tau2_telecom:corpus:200
 - B3 budgets are the measured Harnex wall-clock time (x1, x10), as in the untimed RQ1, so B3 walk counts (and in principle its verdicts) depend on machine speed; every other RQ1 number is deterministic.
 
-## 4. Timed RQ3: resumption (156/156 timed pairs)
+## 4. Timed Session Migration: Resumption (156/156 timed pairs)
 
 (A) pairs satisfying O1-O4: 112 pairs, 33600 pair-sessions, 257643 cuts
 
@@ -110,7 +110,7 @@ Where the timed metrics come from (operator, strategy: deadline_dropped / missed
 
 T_DEADLINE_ADD_FRESH S0: 0/10427; T_DEADLINE_ADD_FRESH S1: 0/10427; T_DEADLINE_ADD_FRESH S3: 0/10427; T_DEADLINE_TIGHTEN S0: 0/6684; T_DEADLINE_TIGHTEN S1: 2469/6684; T_DEADLINE_TIGHTEN S3: 0/6684; T_DEADLINE_TOO_TIGHT S0: 0/7965; T_DEADLINE_TOO_TIGHT S1: 0/7965; T_DEADLINE_TOO_TIGHT S3: 0/7965
 
-## 5. Timed RQ4: cost and state growth
+## 5. Timed Overhead: Cost and State Growth
 
 - 156 timed pairs: decided by the structural shortcut (default check) 60 (0.385), by exploration 96 (untimed pairs of the same domains: shortcut share 0.428); default vs full disagreements: 0; untimed pairs re-checked in the same run: 409
 - shortcut per timed operator: T_DEADLINE_ADD_FRESH 20/30, T_DEADLINE_LOOSEN 0/10, T_DEADLINE_REMOVE 0/6, T_DEADLINE_TIGHTEN 0/14, T_DEADLINE_TOO_TIGHT 0/15, T_DELAY_DECREASE 0/11, T_DELAY_INCREASE 0/30, T_RENAME 20/20, T_SPLIT 20/20

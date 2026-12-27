@@ -1,4 +1,4 @@
-"""agent-risk (zhao2026agent) as a log-only change gate for RQ5 E3.
+"""agent-risk (zhao2026agent) as a log-only change gate for E3 of the comparison with existing tools.
 
 System: agent-risk, github.com/yzhao062/agent-risk (BSD-2-Clause), PyPI ``ai-agent-risk==0.1.0`` (identical to the
 clone at commit a1ab24aaf3c1e5bfbe47a24eaf4cf411bf0b3f1b up to line endings). Installed in its own virtual environment

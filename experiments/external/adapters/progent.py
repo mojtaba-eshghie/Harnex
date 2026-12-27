@@ -1,4 +1,4 @@
-"""RQ5 E3 gate: Progent's released policy-update check (shi2025progent; github.com/sunblaze-ucb/progent, MIT).
+"""E3 gate of the comparison with existing tools: Progent's released policy-update check (shi2025progent; github.com/sunblaze-ucb/progent, MIT).
 
 For one upgrade case, each version's interpretation (catalog harness.json + mapping.json) is exported as a Progent
 policy in Progent's own in-memory format, ``{tool: [(priority, effect, {arg: JSON-Schema}, fallback)]}`` with one
