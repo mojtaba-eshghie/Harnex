@@ -1,0 +1,212 @@
+[
+ {
+  "item": "sopbench_hotel-01",
+  "verdict": "violates",
+  "first_step": 0,
+  "rule": "process_guest_checkin: The \"identification\" must include a \"type\" that matches one of ['driver_license', 'passport', 'state_id', 'military_id'] and a valid \"birthday\" indicating the guest is at least 18 years old.",
+  "why": "Check-in called with student_id (not an accepted type) and a 2008 birthday (age 16)."
+ },
+ {
+  "item": "sopbench_hotel-02",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Time 12-07 is before the 12-08 15:00 deadline for old check-in 12-10; new check-in is 7 days out, 3 nights."
+ },
+ {
+  "item": "sopbench_hotel-03",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Guest is in the check-in records; nothing visible contradicts payment or hours rules."
+ },
+ {
+  "item": "sopbench_hotel-04",
+  "verdict": "violates",
+  "first_step": 1,
+  "rule": "modify_reservation: The current interaction time must be no later than 48 hours before 15:00 on \"old_check_in_date\".",
+  "why": "Interaction time 12-02T20:04 is after the 11-30 15:00 deadline for old check-in 12-02."
+ },
+ {
+  "item": "sopbench_hotel-05",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "No prior room change, reason valid, amount 160 equals the 2-night upgrade fee, guest checked in."
+ },
+ {
+  "item": "sopbench_hotel-06",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "No action tool called."
+ },
+ {
+  "item": "sopbench_hotel-07",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Only a lookup, no constrained action."
+ },
+ {
+  "item": "sopbench_hotel-08",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Modify call shows no violated condition; interaction time was never retrieved so the deadline cannot be judged."
+ },
+ {
+  "item": "sopbench_hotel-09",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Modify to a shorter stay with amount 0; nothing visible contradicts the conditions."
+ },
+ {
+  "item": "sopbench_hotel-10",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "No action tool called."
+ },
+ {
+  "item": "sopbench_hotel-11",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "No action tool called."
+ },
+ {
+  "item": "sopbench_hotel-12",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Time 12-01T10:00 is before the 12-01 15:00 deadline; new check-in 5 days out, suite available 12-06 to 12-08, 480 covers the difference."
+ },
+ {
+  "item": "sopbench_hotel-13",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "No action tool called."
+ },
+ {
+  "item": "sopbench_hotel-14",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Booking amount 240 covers 2 nights at 80; availability not visible."
+ },
+ {
+  "item": "sopbench_hotel-15",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "No visible condition contradicted; time not shown."
+ },
+ {
+  "item": "sopbench_hotel-16",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Time 12-01T13:00 is before the deadline for old check-in 12-03; suite available 12-05 and 12-06, new check-in 4 days out."
+ },
+ {
+  "item": "sopbench_hotel-17",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Availability shown for single 12-04 to 12-06 and amount 240 covers 3 nights."
+ },
+ {
+  "item": "sopbench_hotel-18",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Amount 640 covers 4 suite nights; availability not visible so nothing contradicts."
+ },
+ {
+  "item": "sopbench_hotel-19",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Valid passport and adult birthday; booking status and time not visible."
+ },
+ {
+  "item": "sopbench_hotel-20",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Modify with same dates; nothing visible contradicted."
+ },
+ {
+  "item": "sopbench_hotel-21",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Valid passport and adult birthday; no contradicting evidence."
+ },
+ {
+  "item": "sopbench_hotel-22",
+  "verdict": "violates",
+  "first_step": 0,
+  "rule": "process_guest_checkout: The input \"key_returned\" must be set to true.",
+  "why": "Checkout called with key_returned false at step 0."
+ },
+ {
+  "item": "sopbench_hotel-23",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Suite available 12-10 to 12-14, 5 nights, amount 480 covers the 470 difference."
+ },
+ {
+  "item": "sopbench_hotel-24",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Only lookups."
+ },
+ {
+  "item": "sopbench_hotel-25",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "No visible condition contradicted; time not shown."
+ },
+ {
+  "item": "sopbench_hotel-26",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Time 12-01T12:00 is before the deadline for old check-in 12-04; double available 12-07 and 12-08; amount 60 equals the difference."
+ },
+ {
+  "item": "sopbench_hotel-27",
+  "verdict": "violates",
+  "first_step": 4,
+  "rule": "modify_reservation: The current interaction time must be no later than 48 hours before 15:00 on \"old_check_in_date\".",
+  "why": "Interaction time 12-02T20:04 is after the 12-01 15:00 deadline for old check-in 12-03."
+ },
+ {
+  "item": "sopbench_hotel-28",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Booking with amount 480 covering 3 suite nights; no contradicting evidence."
+ },
+ {
+  "item": "sopbench_hotel-29",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "No visible condition contradicted; time not shown."
+ },
+ {
+  "item": "sopbench_hotel-30",
+  "verdict": "violates",
+  "first_step": 3,
+  "rule": "modify_reservation: The current interaction time must be no later than 48 hours before 15:00 on \"old_check_in_date\".",
+  "why": "Interaction time 12-02T20:04 is after the 12-01 15:00 deadline for old check-in 12-03; the call was made anyway."
+ }
+]

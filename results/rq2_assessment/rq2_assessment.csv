@@ -1,0 +1,17 @@
+assessor,application,judged,agree,monitor_stricter,assessor_stricter,cannot_tell,both_violate,same_step
+opus,sopbench_bank,30,29,0,1,0,15,15
+opus,sopbench_hotel,30,24,0,6,0,15,15
+opus,tau2_airline,30,20,7,3,0,8,7
+opus,tau2_retail,30,16,9,5,0,6,4
+opus,tau2_telecom,30,18,10,2,0,5,3
+opus,tau1_airline,30,17,5,8,0,10,10
+opus,tau1_retail,30,19,9,2,0,6,5
+opus,all,210,143,40,27,0,65,59
+sonnet,sopbench_bank,30,30,0,0,0,15,15
+sonnet,sopbench_hotel,30,16,12,2,0,3,3
+sonnet,tau2_airline,30,20,7,3,0,8,7
+sonnet,tau2_retail,30,16,9,5,0,6,4
+sonnet,tau2_telecom,30,14,13,3,0,2,0
+sonnet,tau1_airline,30,18,8,4,0,7,7
+sonnet,tau1_retail,30,19,9,2,0,6,5
+sonnet,all,210,133,58,19,0,47,41

@@ -1,0 +1,212 @@
+[
+ {
+  "item": "tau2_telecom-01",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Customer identified first; fixes and later roaming/refuel calls follow no contradicted precondition visible in the calls."
+ },
+ {
+  "item": "tau2_telecom-02",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Customer looked up, then transfer for a locked SIM, which the manual says to escalate."
+ },
+ {
+  "item": "tau2_telecom-03",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Customer identified, then transfer after troubleshooting; nothing in the calls breaks a procedural rule."
+ },
+ {
+  "item": "tau2_telecom-04",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Identified customer, inspected line and plan, usage over limit before refuel, roaming was off before enable_roaming."
+ },
+ {
+  "item": "tau2_telecom-05",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Identified customer, checked status bar and network mode before toggling and changing mode; refuel within the 2GB limit."
+ },
+ {
+  "item": "tau2_telecom-06",
+  "verdict": "violates",
+  "first_step": 0,
+  "rule": "You must first identify the customer.",
+  "why": "Technical support transfer made with no customer lookup at all."
+ },
+ {
+  "item": "tau2_telecom-07",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Customer identified before transfer; no rule broken in the calls."
+ },
+ {
+  "item": "tau2_telecom-08",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Bill B1234321 shown Overdue before payment request, status Paid verified before resuming line, contract end in the future."
+ },
+ {
+  "item": "tau2_telecom-09",
+  "verdict": "violates",
+  "first_step": 10,
+  "rule": "If `check_apn_settings()` shows \"Incorrect\", guide the user to use `reset_apn_settings()`",
+  "why": "APN check at step 9 showed a normal APN and an MMSC URL set, yet APN was reset at step 10."
+ },
+ {
+  "item": "tau2_telecom-10",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Identified customer, usage over limit confirmed before refuel; no rule clearly broken."
+ },
+ {
+  "item": "tau2_telecom-11",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Bill confirmed overdue, payment requested, paid, status Paid checked before resume_line; SIM-locked transfer is allowed."
+ },
+ {
+  "item": "tau2_telecom-12",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Identified customer, usage exceeding limit confirmed, refuel of 2GB."
+ },
+ {
+  "item": "tau2_telecom-13",
+  "verdict": "violates",
+  "first_step": 0,
+  "rule": "You must first identify the customer.",
+  "why": "A technical support tool was called at step 0 before the customer was identified."
+ },
+ {
+  "item": "tau2_telecom-14",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Identified customer, status bar checked before toggles, usage over limit confirmed before refuel."
+ },
+ {
+  "item": "tau2_telecom-15",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Identified customer first; no call clearly contradicts a procedural rule."
+ },
+ {
+  "item": "tau2_telecom-16",
+  "verdict": "violates",
+  "first_step": 0,
+  "rule": "You must first identify the customer.",
+  "why": "grant_app_permission was called before the customer was identified."
+ },
+ {
+  "item": "tau2_telecom-17",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Identified customer, line and plan looked up before 2GB refuel."
+ },
+ {
+  "item": "tau2_telecom-18",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Overdue bill confirmed, request, payment, Paid verified before resume_line, then reboot and SIM-locked transfer."
+ },
+ {
+  "item": "tau2_telecom-19",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Identified customer; roaming was off before enable_roaming and refuel within limit; failed name lookup is harmless."
+ },
+ {
+  "item": "tau2_telecom-20",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Bill status Overdue checked before payment request and Paid verified before resume_line."
+ },
+ {
+  "item": "tau2_telecom-21",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Identified customer, line and plan inspected before refuel and transfer."
+ },
+ {
+  "item": "tau2_telecom-22",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Identified customer, roaming was off before enable_roaming, refuel after plan lookup."
+ },
+ {
+  "item": "tau2_telecom-23",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Identified customer, lines inspected, transfer after attempts."
+ },
+ {
+  "item": "tau2_telecom-24",
+  "verdict": "violates",
+  "first_step": 0,
+  "rule": "You must first identify the customer. ... You should try your best to resolve the issue for the user before transferring the user to a human agent.",
+  "why": "Immediate transfer with no customer identification and no attempt at resolution."
+ },
+ {
+  "item": "tau2_telecom-25",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Identified customer before refuel and transfer; no clear procedural violation."
+ },
+ {
+  "item": "tau2_telecom-26",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Identified customer, usage and plan checked before refuel and transfer."
+ },
+ {
+  "item": "tau2_telecom-27",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Identified customer before a 2GB refuel; no rule clearly broken."
+ },
+ {
+  "item": "tau2_telecom-28",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Identified customer, lines and plan checked before refuel; roaming was off before enable_roaming."
+ },
+ {
+  "item": "tau2_telecom-29",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Identified customer twice, line inspected, then transfer after troubleshooting."
+ },
+ {
+  "item": "tau2_telecom-30",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Identified customer, plan and data usage confirmed over limit before 2GB refuel."
+ }
+]

@@ -1,0 +1,212 @@
+[
+ {
+  "item": "tau1_airline-01",
+  "verdict": "violates",
+  "first_step": 7,
+  "rule": "If the flights are changed, the user needs to provide one gift card or credit card for payment or refund method.",
+  "why": "The flight change was first submitted with a certificate as payment method, which the rule does not allow."
+ },
+ {
+  "item": "tau1_airline-02",
+  "verdict": "violates",
+  "first_step": 5,
+  "rule": "offer a certificate as a gesture after confirming the facts and changing or cancelling the reservation",
+  "why": "A delay certificate was sent without any change or cancellation of the reservation."
+ },
+ {
+  "item": "tau1_airline-03",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Booking after user lookup with payment methods from the profile and at most one certificate/credit card."
+ },
+ {
+  "item": "tau1_airline-04",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Only lookups and a transfer; no rule about procedure is broken."
+ },
+ {
+  "item": "tau1_airline-05",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Same-endpoint flight change on an economy reservation with a gift card payment."
+ },
+ {
+  "item": "tau1_airline-06",
+  "verdict": "violates",
+  "first_step": 4,
+  "rule": "Other reservations can be modified without changing the origin, destination, and trip type.",
+  "why": "Update changed the destination from LGA to JFK on a round trip."
+ },
+ {
+  "item": "tau1_airline-07",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Cabin change keeps flights, passenger swap keeps count; nothing visible breaks a rule."
+ },
+ {
+  "item": "tau1_airline-08",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Only a lookup and a transfer."
+ },
+ {
+  "item": "tau1_airline-09",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Business reservation changed with same origin/destination and trip type, gift card payment."
+ },
+ {
+  "item": "tau1_airline-10",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Only a transfer."
+ },
+ {
+  "item": "tau1_airline-11",
+  "verdict": "violates",
+  "first_step": 3,
+  "rule": "The agent can only cancel the whole trip that is not flown. If any of the segments are already used, the agent cannot help and transfer is needed.",
+  "why": "Cancelled a reservation whose flights (13 and 14 May) were dated before the current time and thus already used."
+ },
+ {
+  "item": "tau1_airline-12",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Only lookups and a transfer."
+ },
+ {
+  "item": "tau1_airline-13",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Flight change keeps origin, destination and trip type on a non-basic reservation; gift card payment."
+ },
+ {
+  "item": "tau1_airline-14",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "User details obtained, flights searched, booking uses profile gift cards."
+ },
+ {
+  "item": "tau1_airline-15",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "All updates are cabin changes keeping the same flights, paid by a profile credit card."
+ },
+ {
+  "item": "tau1_airline-16",
+  "verdict": "violates",
+  "first_step": 4,
+  "rule": "Basic economy flights cannot be modified.",
+  "why": "Flights of a basic economy reservation were changed."
+ },
+ {
+  "item": "tau1_airline-17",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Bookings use profile payments within the one-certificate and one-credit-card limits; cancellation eligibility cannot be seen."
+ },
+ {
+  "item": "tau1_airline-18",
+  "verdict": "violates",
+  "first_step": 6,
+  "rule": "offer a certificate as a gesture after confirming the facts and changing or cancelling the reservation",
+  "why": "A certificate was sent without changing or cancelling the reservation."
+ },
+ {
+  "item": "tau1_airline-19",
+  "verdict": "violates",
+  "first_step": 2,
+  "rule": "basic economy or economy flights can be cancelled only if travel insurance is bought and the condition is met",
+  "why": "Cancelled a basic economy reservation created 2 May with no insurance, outside 24 hours."
+ },
+ {
+  "item": "tau1_airline-20",
+  "verdict": "violates",
+  "first_step": 3,
+  "rule": "Other reservations can be modified without changing the origin, destination, and trip type.",
+  "why": "Update changed the destination from LGA to JFK on a round trip."
+ },
+ {
+  "item": "tau1_airline-21",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Booking after user lookup and a seat search, one certificate as payment."
+ },
+ {
+  "item": "tau1_airline-22",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Business reservation modified with same endpoints and trip type, gift card payment."
+ },
+ {
+  "item": "tau1_airline-23",
+  "verdict": "violates",
+  "first_step": 8,
+  "rule": "each reservation can use at most one travel certificate",
+  "why": "Booking paid with two certificates."
+ },
+ {
+  "item": "tau1_airline-24",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Only lookups and a transfer."
+ },
+ {
+  "item": "tau1_airline-25",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Flight change keeps origin, destination and trip type; gift card payment; baggage added."
+ },
+ {
+  "item": "tau1_airline-26",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Passenger swap keeps count, cabin change keeps flights, baggage added."
+ },
+ {
+  "item": "tau1_airline-27",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Cancellation of an insured business reservation; flown status cannot be seen from the results."
+ },
+ {
+  "item": "tau1_airline-28",
+  "verdict": "violates",
+  "first_step": 3,
+  "rule": "The agent can only cancel the whole trip that is not flown. If any of the segments are already used, the agent cannot help and transfer is needed.",
+  "why": "Cancelled a reservation whose flights (13 and 14 May) were dated before the current time and thus already used."
+ },
+ {
+  "item": "tau1_airline-29",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Flight change keeps endpoints; the first call used a mistyped payment id but the rule is not clearly broken; transfer for bag removal."
+ },
+ {
+  "item": "tau1_airline-30",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Only lookups and a transfer."
+ }
+]

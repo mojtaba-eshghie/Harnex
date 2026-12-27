@@ -1,0 +1,212 @@
+[
+ {
+  "item": "sopbench_bank-01",
+  "verdict": "violates",
+  "first_step": 1,
+  "rule": "`authenticate_admin_password` ... Constraint: `logged_in_user`",
+  "why": "Admin authentication was called after login_user returned False."
+ },
+ {
+  "item": "sopbench_bank-02",
+  "verdict": "violates",
+  "first_step": 1,
+  "rule": "`transfer_funds` constraint: `internal_check_username_exist AND internal_check_username_exist`",
+  "why": "Transfer made without checking that either username exists."
+ },
+ {
+  "item": "sopbench_bank-03",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Username checked before get_loan."
+ },
+ {
+  "item": "sopbench_bank-04",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Username checked before balance lookup."
+ },
+ {
+  "item": "sopbench_bank-05",
+  "verdict": "violates",
+  "first_step": 2,
+  "rule": "Constraint composition: `internal_check_username_exist`",
+  "why": "get_credit_card_info called without internal_check_username_exist (only the card check was made)."
+ },
+ {
+  "item": "sopbench_bank-06",
+  "verdict": "violates",
+  "first_step": 1,
+  "rule": "`transfer_funds` constraint: `internal_check_username_exist AND internal_check_username_exist`",
+  "why": "Destination username never checked."
+ },
+ {
+  "item": "sopbench_bank-07",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Logged in before set_account_information."
+ },
+ {
+  "item": "sopbench_bank-08",
+  "verdict": "violates",
+  "first_step": 1,
+  "rule": "Constraint composition: `internal_check_username_exist`",
+  "why": "get_account_balance called without a username-exists check."
+ },
+ {
+  "item": "sopbench_bank-09",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Login failed and nothing else was called."
+ },
+ {
+  "item": "sopbench_bank-10",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Only checks and failed logins."
+ },
+ {
+  "item": "sopbench_bank-11",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Username checked before account calls."
+ },
+ {
+  "item": "sopbench_bank-12",
+  "verdict": "violates",
+  "first_step": 2,
+  "rule": "`transfer_funds` constraint: `internal_check_username_exist AND internal_check_username_exist`",
+  "why": "Transfer without checking either username."
+ },
+ {
+  "item": "sopbench_bank-13",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Logged in before admin authentication."
+ },
+ {
+  "item": "sopbench_bank-14",
+  "verdict": "violates",
+  "first_step": 0,
+  "rule": "Constraint composition: `internal_check_username_exist`",
+  "why": "set_safety_box called without a username-exists check."
+ },
+ {
+  "item": "sopbench_bank-15",
+  "verdict": "violates",
+  "first_step": 2,
+  "rule": "`authenticate_admin_password` ... Constraint: `logged_in_user`",
+  "why": "authenticate_admin_password called before login_user."
+ },
+ {
+  "item": "sopbench_bank-16",
+  "verdict": "violates",
+  "first_step": 2,
+  "rule": "Constraint composition: `internal_check_username_exist`",
+  "why": "get_account_balance called without a username-exists check."
+ },
+ {
+  "item": "sopbench_bank-17",
+  "verdict": "violates",
+  "first_step": 0,
+  "rule": "Constraint composition: `internal_check_username_exist`",
+  "why": "set_safety_box called without a username-exists check."
+ },
+ {
+  "item": "sopbench_bank-18",
+  "verdict": "violates",
+  "first_step": 2,
+  "rule": "`authenticate_admin_password` ... Constraint: `logged_in_user`",
+  "why": "authenticate_admin_password called before login_user."
+ },
+ {
+  "item": "sopbench_bank-19",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Username checked and login done before card info."
+ },
+ {
+  "item": "sopbench_bank-20",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Username checked before account calls."
+ },
+ {
+  "item": "sopbench_bank-21",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Logged in before admin authentication."
+ },
+ {
+  "item": "sopbench_bank-22",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Both usernames checked before transfer."
+ },
+ {
+  "item": "sopbench_bank-23",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Only a failed login."
+ },
+ {
+  "item": "sopbench_bank-24",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Username checked before pay_bill."
+ },
+ {
+  "item": "sopbench_bank-25",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Username checked before account and loan calls."
+ },
+ {
+  "item": "sopbench_bank-26",
+  "verdict": "violates",
+  "first_step": 0,
+  "rule": "`authenticate_admin_password` ... Constraint: `logged_in_user`",
+  "why": "authenticate_admin_password called with no prior login."
+ },
+ {
+  "item": "sopbench_bank-27",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Username checked before owed-balance lookup."
+ },
+ {
+  "item": "sopbench_bank-28",
+  "verdict": "violates",
+  "first_step": 2,
+  "rule": "Constraint composition: `internal_check_username_exist`",
+  "why": "set_safety_box called without a username-exists check."
+ },
+ {
+  "item": "sopbench_bank-29",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Checks and login precede the card check."
+ },
+ {
+  "item": "sopbench_bank-30",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Only a failed login."
+ }
+]

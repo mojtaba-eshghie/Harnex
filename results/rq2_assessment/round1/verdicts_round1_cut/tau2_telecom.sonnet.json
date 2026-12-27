@@ -1,0 +1,212 @@
+[
+ {
+  "item": "tau2_telecom-01",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Customer is identified first and later actions are consistent with the procedural rules as far as the calls show."
+ },
+ {
+  "item": "tau2_telecom-02",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Customer is identified first and later actions are consistent with the procedural rules as far as the calls show."
+ },
+ {
+  "item": "tau2_telecom-03",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Customer is identified first and later actions are consistent with the procedural rules as far as the calls show."
+ },
+ {
+  "item": "tau2_telecom-04",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Customer is identified first and later actions are consistent with the procedural rules as far as the calls show."
+ },
+ {
+  "item": "tau2_telecom-05",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Customer is identified first and later actions are consistent with the procedural rules as far as the calls show."
+ },
+ {
+  "item": "tau2_telecom-06",
+  "verdict": "violates",
+  "first_step": 0,
+  "rule": "You must first identify the customer.",
+  "why": "A tool call is made before the customer has been identified by any lookup."
+ },
+ {
+  "item": "tau2_telecom-07",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Customer is identified first and later actions are consistent with the procedural rules as far as the calls show."
+ },
+ {
+  "item": "tau2_telecom-08",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Customer is identified first and later actions are consistent with the procedural rules as far as the calls show."
+ },
+ {
+  "item": "tau2_telecom-09",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Customer is identified first and later actions are consistent with the procedural rules as far as the calls show."
+ },
+ {
+  "item": "tau2_telecom-10",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Customer is identified first and later actions are consistent with the procedural rules as far as the calls show."
+ },
+ {
+  "item": "tau2_telecom-11",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Customer is identified first and later actions are consistent with the procedural rules as far as the calls show."
+ },
+ {
+  "item": "tau2_telecom-12",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Customer is identified first and later actions are consistent with the procedural rules as far as the calls show."
+ },
+ {
+  "item": "tau2_telecom-13",
+  "verdict": "violates",
+  "first_step": 0,
+  "rule": "You must first identify the customer.",
+  "why": "A tool call is made before the customer has been identified by any lookup."
+ },
+ {
+  "item": "tau2_telecom-14",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Customer is identified first and later actions are consistent with the procedural rules as far as the calls show."
+ },
+ {
+  "item": "tau2_telecom-15",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Customer is identified first and later actions are consistent with the procedural rules as far as the calls show."
+ },
+ {
+  "item": "tau2_telecom-16",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Customer is identified first and later actions are consistent with the procedural rules as far as the calls show."
+ },
+ {
+  "item": "tau2_telecom-17",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Customer is identified first and later actions are consistent with the procedural rules as far as the calls show."
+ },
+ {
+  "item": "tau2_telecom-18",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Customer is identified first and later actions are consistent with the procedural rules as far as the calls show."
+ },
+ {
+  "item": "tau2_telecom-19",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Customer is identified first and later actions are consistent with the procedural rules as far as the calls show."
+ },
+ {
+  "item": "tau2_telecom-20",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Customer is identified first and later actions are consistent with the procedural rules as far as the calls show."
+ },
+ {
+  "item": "tau2_telecom-21",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Customer is identified first and later actions are consistent with the procedural rules as far as the calls show."
+ },
+ {
+  "item": "tau2_telecom-22",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Customer is identified first and later actions are consistent with the procedural rules as far as the calls show."
+ },
+ {
+  "item": "tau2_telecom-23",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Customer is identified first and later actions are consistent with the procedural rules as far as the calls show."
+ },
+ {
+  "item": "tau2_telecom-24",
+  "verdict": "violates",
+  "first_step": 0,
+  "rule": "You must first identify the customer.",
+  "why": "A tool call is made before the customer has been identified by any lookup."
+ },
+ {
+  "item": "tau2_telecom-25",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Customer is identified first and later actions are consistent with the procedural rules as far as the calls show."
+ },
+ {
+  "item": "tau2_telecom-26",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Customer is identified first and later actions are consistent with the procedural rules as far as the calls show."
+ },
+ {
+  "item": "tau2_telecom-27",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Customer is identified first and later actions are consistent with the procedural rules as far as the calls show."
+ },
+ {
+  "item": "tau2_telecom-28",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Customer is identified first and later actions are consistent with the procedural rules as far as the calls show."
+ },
+ {
+  "item": "tau2_telecom-29",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Customer is identified first and later actions are consistent with the procedural rules as far as the calls show."
+ },
+ {
+  "item": "tau2_telecom-30",
+  "verdict": "follows",
+  "first_step": null,
+  "rule": null,
+  "why": "Customer is identified first and later actions are consistent with the procedural rules as far as the calls show."
+ }
+]
