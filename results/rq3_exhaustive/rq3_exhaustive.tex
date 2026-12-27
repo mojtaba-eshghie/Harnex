@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering
+\caption{RQ3, exhaustive check of every migrated cut. Obs.: cuts at which the random-continuation experiment observed a violation. Potential: cuts from which some continuation that the migrated monitor admits (any event of $G'$; in parentheses, only events the new harness can produce) is outside $R(G')$/$L(G')$ or projects outside $R(G)$/$L(G)$. Replayable: the same, restricted to cuts whose history replays on $G'$. Spur.\ restr.: replayable cuts from which some continuation or stop that the reference marking $\delta(M_0',u)$ allows is denied. $\leq 3$: potential violations on replayable cuts with a shortest witness of at most 3 events; max: longest shortest witness.}
+\label{tab:rq3exhaustive}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Strategy & Migrated & Obs.\ viol. & Potential viol. & Replayable & Spur.\ restr. & $\leq 3$ & max \\
+\midrule
+\multicolumn{8}{l}{\emph{A (preserving): 217 upgrades}} \\
+S0 reset & 355063 & 16638 & 65648 (65648) & 61008 (61008) & 310789 & 37099 & 7 \\
+S1 copy-by-name & 355063 & 12480 & 14045 (14045) & 9604 (9604) & 6635 & 9437 & 7 \\
+S3 unchecked replay & 355063 & 4247 & 4247 (4247) & 0 (0) & 0 & 0 & -- \\
+S4 refuse unless identical & 0 & 0 & 0 (0) & 0 (0) & 0 & 0 & -- \\
+S2 checked replay & 349096 & 0 & 0 (0) & 0 (0) & 0 & 0 & -- \\
+\midrule
+\multicolumn{8}{l}{\emph{B (breaking): 195 upgrades}} \\
+S0 reset & 319179 & 18837 & 129620 (127776) & 121544 (119700) & 274664 & 48249 & 7 \\
+S1 copy-by-name & 319179 & 19056 & 99301 (98989) & 91613 (91613) & 6669 & 57378 & 7 \\
+S3 unchecked replay & 319179 & 13312 & 91635 (91635) & 84706 (84706) & 0 & 51002 & 7 \\
+S4 refuse unless identical & 0 & 0 & 0 (0) & 0 (0) & 0 & 0 & -- \\
+S2 checked replay & 307928 & 6546 & 84706 (84706) & 84706 (84706) & 0 & 51002 & 7 \\
+\bottomrule
+\end{tabular}
+\end{table*}
