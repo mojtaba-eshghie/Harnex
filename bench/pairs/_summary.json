@@ -1179,7 +1179,7 @@
   },
   "timed": {
     "seed": 20261027,
-    "anchor": "v1t",
+    "reference": "v1t",
     "domains": {
       "release": {
         "pairs": 20,

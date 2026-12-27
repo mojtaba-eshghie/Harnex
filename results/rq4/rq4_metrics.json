@@ -18,7 +18,7 @@
   },
   "chains": [
    {
-    "against_anchor": "conformant;conformant",
+    "against_reference": "conformant;conformant",
     "all_conformant": true,
     "chain": "release v1->v2->v3",
     "composed_cert_bytes": 2634,
@@ -28,7 +28,7 @@
     "steps": 2
    },
    {
-    "against_anchor": "conformant_sampled",
+    "against_reference": "conformant_sampled",
     "all_conformant": true,
     "chain": "coding_agent/real:gh017_to_gh020",
     "composed_cert_bytes": 914642,
@@ -38,7 +38,7 @@
     "steps": 1
    },
    {
-    "against_anchor": "conformant_sampled",
+    "against_reference": "conformant_sampled",
     "all_conformant": true,
     "chain": "tau2_airline/real:tau1_to_tau2",
     "composed_cert_bytes": 24442,
@@ -48,7 +48,7 @@
     "steps": 1
    },
    {
-    "against_anchor": "conformant_sampled",
+    "against_reference": "conformant_sampled",
     "all_conformant": true,
     "chain": "tau2_retail/real:tau1_to_tau2",
     "composed_cert_bytes": 257158,
@@ -199,7 +199,7 @@
    "p95": 120.06919999839738,
    "p99": 146.77940000547096
   },
-  "python_import_anchor_ms": {
+  "python_import_harnex_ms": {
    "max": 95.34770000027493,
    "mean": 91.24031500541605,
    "n": 20,

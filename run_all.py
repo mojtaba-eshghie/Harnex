@@ -82,8 +82,8 @@ def check_prerequisites(steps: list[str]) -> None:
     if sys.version_info[:2] < (3, 11):
         fail(f"Python 3.11 or newer is required; this is {sys.version.split()[0]} ({PY}).\n"
              "       On Windows run `py -3.11 run_all.py ...`, elsewhere `python3.11 run_all.py ...`.")
-    if not (ROOT / "src" / "anchor" / "cli.py").exists():
-        fail(f"src/anchor/ not found under {ROOT}; run this script from an unpacked copy of the package.")
+    if not (ROOT / "src" / "harnex" / "cli.py").exists():
+        fail(f"src/harnex/ not found under {ROOT}; run this script from an unpacked copy of the package.")
     missing: dict[str, str] = {}
     for s in steps:
         for mod, extra in NEEDS.get(s, {}).items():
@@ -117,7 +117,7 @@ def step_tests(extra: list[str]) -> None:
 
 
 def step_example(extra: list[str]) -> None:
-    a = ["-m", "anchor.cli"]
+    a = ["-m", "harnex.cli"]
     print("# 0. enforce: replay a v1 session through the enforcer; the premature deploy and the stop before the\n"
           "#    announcement are denied: expect '\"denied\": 2' and '\"accepting\": true', exit code 1 (denials)")
     run(*a, "replay", "--spec", f"{REL}/v1/spec.dcr.json", "--mapping", f"{REL}/v1/mapping.json", "--harness",
@@ -131,7 +131,7 @@ def step_example(extra: list[str]) -> None:
         "--strategy", "S2")
     with tempfile.TemporaryDirectory() as td:
         cert = str(Path(td) / "c12.json")
-        print("\n# 4. emit a refinement certificate, then pass the deployment gate: expect 'ANCHOR gate: PASS'")
+        print("\n# 4. emit a refinement certificate, then pass the deployment gate: expect 'Harnex gate: PASS'")
         run(*a, "check", "--upgrade", f"{REL}/upgrades/v1_to_v2.json", "--emit-cert", cert, "--format", "text")
         run(*a, "gate", f"{REL}/v1", f"{REL}/v2", "--upgrade", f"{REL}/upgrades/v1_to_v2.json", "--cert", cert,
             "--format", "text")
@@ -139,7 +139,7 @@ def step_example(extra: list[str]) -> None:
     run(*a, "lint", f"{REL}/v2/spec.dcr.json", "--realizable", f"{REL}/v2")
     print("\n# 6. a chain v1 -> v2 -> v3 with composed certificates: expect 'composed certificate G_n <= G_0: verified=True'")
     run(*a, "check-chain", f"{REL}/v1", f"{REL}/v2", f"{REL}/v3", "--upgrades", f"{REL}/upgrades/v1_to_v2.json",
-        f"{REL}/upgrades/v2_to_v3.json", "--against-anchor", "--certs")
+        f"{REL}/upgrades/v2_to_v3.json", "--against-reference", "--certs")
 
 
 def step_rq1_subset(extra: list[str]) -> None:

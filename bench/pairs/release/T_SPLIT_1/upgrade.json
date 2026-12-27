@@ -2,7 +2,7 @@
   "name": "release: T_SPLIT (rearm)",
   "from": "../../../domains/release/v1t",
   "to": ".",
-  "note": "exit-split security_scan -> [prepare_security_scan, security_scan]; fresh event prep_scan ->* scan (timed anchor v1t; timing constants unchanged)",
+  "note": "exit-split security_scan -> [prepare_security_scan, security_scan]; fresh event prep_scan ->* scan (timed reference v1t; timing constants unchanged)",
   "rho": [
     {
       "type": "split",

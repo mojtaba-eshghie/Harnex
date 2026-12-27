@@ -217,8 +217,8 @@
   "subagents": [],
   "prompts": {},
   "hooks": {
-    "PreToolUse": "anchor",
-    "Stop": "anchor",
-    "SubagentStop": "anchor"
+    "PreToolUse": "harnex",
+    "Stop": "harnex",
+    "SubagentStop": "harnex"
   }
 }

@@ -509,8 +509,8 @@
     "system": "You are a coding agent working on a GitHub repository."
   },
   "hooks": {
-    "PreToolUse": "anchor",
-    "Stop": "anchor",
-    "SubagentStop": "anchor"
+    "PreToolUse": "harnex",
+    "Stop": "harnex",
+    "SubagentStop": "harnex"
   }
 }

@@ -242,12 +242,12 @@ def write_summary(out: Path, S: dict) -> None:
 
 
 def main() -> None:
-    ap = X.base_parser(__doc__, "anchor_v1")
+    ap = X.base_parser(__doc__, "harnex_v1")
     ap.add_argument("--n-traces", type=int, default=X.B2_N, help="B2 traces per case (default 200 = B2_200)")
     ap.add_argument("--operators", default="", help="comma-separated operator names (e.g. RENAME,SPLIT)")
     a = ap.parse_args()
     t0 = time.time()
-    rows = run(X.parse_list(a.systems) or ["anchor_v1"], X.parse_list(a.domains), a.limit, a.seed, Path(a.out),
+    rows = run(X.parse_list(a.systems) or ["harnex_v1"], X.parse_list(a.domains), a.limit, a.seed, Path(a.out),
                a.fresh, a.n_traces, X.parse_list(a.operators))
     X.log(f"E2 done: {len(rows)} rows, {time.time() - t0:.0f}s", "rq5-e2")
 

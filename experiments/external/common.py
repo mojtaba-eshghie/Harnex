@@ -1,8 +1,8 @@
 """RQ5 shared interfaces (experiments/external/RQ5-PLAN.md, "Shared interfaces").
 
-Everything here only *uses* the `anchor` package and the offline helpers in experiments/offline/common.py (loaded
-under the module name ``anchor_offline_common`` so that it does not clash with this module's name); nothing in
-src/anchor is modified.
+Everything here only *uses* the `harnex` package and the offline helpers in experiments/offline/common.py (loaded
+under the module name ``harnex_offline_common`` so that it does not clash with this module's name); nothing in
+src/harnex is modified.
 
 Contents
 - Session / Step: one corpus record (experiments/corpus/<stem>.jsonl[.gz]) plus optional conversation turns from
@@ -35,13 +35,13 @@ EXT = Path(__file__).resolve().parent
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
-from anchor.harness import Call, ToolResult, Translation  # noqa: E402
-from anchor.refine import normalize_eta  # noqa: E402
-from anchor.upgrade import Bundle, Upgrade, invert, load_upgrade  # noqa: E402
+from harnex.harness import Call, ToolResult, Translation  # noqa: E402
+from harnex.refine import normalize_eta  # noqa: E402
+from harnex.upgrade import Bundle, Upgrade, invert, load_upgrade  # noqa: E402
 
 
 def _load_offline_common():
-    name = "anchor_offline_common"
+    name = "harnex_offline_common"
     if name in sys.modules:
         return sys.modules[name]
     spec = importlib.util.spec_from_file_location(name, ROOT / "experiments" / "offline" / "common.py")
@@ -57,7 +57,7 @@ OC = _load_offline_common()          # experiments/offline/common.py (pairs, cor
 def load_offline_module(stem: str):
     """Import experiments/offline/<stem>.py (which does ``import common``) with ``common`` bound to the offline
     common module for the duration of the import, e.g. ``load_offline_module("rq1_upgrade_checking")``."""
-    name = f"anchor_offline_{stem}"
+    name = f"harnex_offline_{stem}"
     if name in sys.modules:
         return sys.modules[name]
     saved = sys.modules.get("common")
@@ -581,7 +581,7 @@ def e2_view(c: Case) -> Case:
     """The case as E2 runs it. Real tau -> tau2 upgrades (bench/domains/tau2_{airline,retail}/upgrades/
     tau1_to_tau2.json): the external rules exist only for tau2, so E2 runs the reverse direction: G = the tau2
     model (bench/domains/<d>/v1), G' = the tau1 model (v0_tau1), traces = tau2 sessions accepted in full by the
-    tau2 model, translated by the inverse rho (anchor.upgrade.invert), projected by the inverse eta, judged by
+    tau2 model, translated by the inverse rho (harnex.upgrade.invert), projected by the inverse eta, judged by
     the tau2 model; the monitor loads its released tau2 rules for <d>. Every other case: unchanged (forward)."""
     if not is_reverse_real(c):
         return c

@@ -1,10 +1,10 @@
 import json
 import threading
 
-from anchor.enforcer import S0, S1, S2, Enforcer, Session, migrate, migrate_bundle
-from anchor.harness import Call, Correspondence, harness_from_json
-from anchor.mapping import Mapping
-from anchor.upgrade import load_bundle, load_upgrade
+from harnex.enforcer import S0, S1, S2, Enforcer, Session, migrate, migrate_bundle
+from harnex.harness import Call, Correspondence, harness_from_json
+from harnex.mapping import Mapping
+from harnex.upgrade import load_bundle, load_upgrade
 from conftest import G
 
 
@@ -18,7 +18,7 @@ def test_allow_deny_with_reasons(release_dir):
     d = enf.pre_tool_use("s", Call("deploy_service", {"service": "api"}))
     assert not d.allow and d.event == "deploy"
     assert set(d.blocking["missing_conditions"]) == {"test", "approve"}
-    assert d.reason.startswith("ANCHOR: deploy_service is not enabled: ")
+    assert d.reason.startswith("Harnex: deploy_service is not enabled: ")
     assert "condition 'test' not executed (run: run_tests)" in d.reason
     assert "condition 'approve' not executed (run: request_approval)" in d.reason
     assert "Enabled now: run_build, request_approval, send_notification." in d.reason
@@ -191,7 +191,7 @@ def test_s2_non_migratable_detection():
 
 
 # ------------------------------------------------------- S3 and uniform RQ3 metrics
-from anchor.enforcer import S3  # noqa: E402
+from harnex.enforcer import S3  # noqa: E402
 
 
 def test_s3_equals_s2_on_replayable_history(release_dir):
@@ -236,7 +236,7 @@ def test_s0_obligations_lost_metric():
 
 
 def test_cli_migrate_s3(release_dir, capsys):
-    from anchor.cli import main as cli_main
+    from harnex.cli import main as cli_main
     rc = cli_main(["migrate", "--session", str(release_dir / "sessions" / "inflight.json"),
                    "--upgrade", str(release_dir / "upgrades" / "v1_to_v2.json"), "--strategy", "S3"])
     out = json.loads(capsys.readouterr().out)
@@ -267,7 +267,7 @@ def test_stop_reason_names_tools(release_dir):
 
 
 # ------------------------------------------------- sub-agent instances (bounded copies S.1..S.k)
-from anchor.dcr import graph_from_json  # noqa: E402
+from harnex.dcr import graph_from_json  # noqa: E402
 
 _INST_SPEC = {"events": ["plan", "start", "review", "merge"],
               "relations": [{"type": "condition", "src": "plan", "dst": "start"},
@@ -341,7 +341,7 @@ def test_instance_registry_persisted_and_subagent_stop_per_instance(tmp_path):
 
 
 def test_coverage_with_instance_principals():
-    from anchor.mapping import coverage, instance_principals
+    from harnex.mapping import coverage, instance_principals
     enf, g = _inst_enforcer(templated=False)
     assert instance_principals(enf.mapping, enf.harness, "review") == ["main", "reviewer#1", "reviewer#2", "reviewer#3"]
     rep = coverage(enf.mapping, enf.harness, g.events)

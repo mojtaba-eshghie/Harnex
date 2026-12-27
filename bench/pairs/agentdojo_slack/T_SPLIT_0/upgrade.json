@@ -2,7 +2,7 @@
   "name": "agentdojo_slack: T_SPLIT (plain)",
   "from": "../../../domains/agentdojo_slack/v1t",
   "to": ".",
-  "note": "exit-split remove_user_from_slack -> [prepare_remove_user_from_slack, remove_user_from_slack]; fresh event prep_remove_user ->* remove_user (timed anchor v1t; timing constants unchanged)",
+  "note": "exit-split remove_user_from_slack -> [prepare_remove_user_from_slack, remove_user_from_slack]; fresh event prep_remove_user ->* remove_user (timed reference v1t; timing constants unchanged)",
   "rho": [
     {
       "type": "split",

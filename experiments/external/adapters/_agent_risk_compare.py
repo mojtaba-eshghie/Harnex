@@ -61,7 +61,7 @@ def main() -> None:
                "b2_fail_traces": st["b2_fail"], "tr_fail": st["tr_fail"], "g_reject": st["g_reject"],
                "g_not_accepting": st["g_not_accepting"], "declared_harm_unblocked": st["declared_harm_unblocked"],
                "a1_cp_upper": round(A["cp_upper"], 4), "declared_cp_upper": round(D["cp_upper"], 4),
-               "declared_k_lo": D["k_lo"], "ANCHOR": q["ANCHOR"]}
+               "declared_k_lo": D["k_lo"], "Harnex": q["Harnex"]}
         for var, key in VARIANTS:
             row[f"{var}_{key}"] = d["results"][var][key]
         ar_flag = r["verdict"] != "admit"
@@ -81,7 +81,7 @@ def main() -> None:
         m = prf([(br(r), f) for r, f in zip(rows, flags)])
         L.append(f"| {name} | {m['n']} | {m['tp']} | {m['fp']} | {m['fn']} | {m['tn']} | {m['precision']} | {m['recall']} | {m['f1']} |")
     add("B2 N=200", [r["B2_200"] == "reject" for r in rows])
-    add("ANCHOR", [r["ANCHOR"] == "reject" for r in rows])
+    add("Harnex", [r["Harnex"] == "reject" for r in rows])
     for var, key in VARIANTS:
         add(f"agent-risk {var}/{key}", [r[f"{var}_{key}"] != "admit" for r in rows])
         add(f"agent-risk {var}/{key} strict", [r[f"{var}_{key}"] == "reject" for r in rows])

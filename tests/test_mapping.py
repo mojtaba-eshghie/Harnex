@@ -1,7 +1,7 @@
 import pytest
 
-from anchor.harness import Call, End, Spawn, StopAgent, harness_from_json
-from anchor.mapping import Mapping, MappingError, arg_vectors, coverage, eval_pred, validate_pred
+from harnex.harness import Call, End, Spawn, StopAgent, harness_from_json
+from harnex.mapping import Mapping, MappingError, arg_vectors, coverage, eval_pred, validate_pred
 
 H = harness_from_json({
     "tools": [

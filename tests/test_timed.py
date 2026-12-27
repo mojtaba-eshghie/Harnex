@@ -9,13 +9,13 @@ import re
 
 import pytest
 
-from anchor.dcr import (TICK, DCRError, Graph, Marking, Relation, graph_from_json, iter_runs, liveness, reachable)
-from anchor.enforcer import S0, S1, S2, S3, Enforcer, Session, migrate
-from anchor.harness import Call, Correspondence, harness_from_json
-from anchor.mapping import Mapping
-from anchor.refine import (compose_certificates, language_inclusion_bounded, normalize_eta, project, refines,
+from harnex.dcr import (TICK, DCRError, Graph, Marking, Relation, graph_from_json, iter_runs, liveness, reachable)
+from harnex.enforcer import S0, S1, S2, S3, Enforcer, Session, migrate
+from harnex.harness import Call, Correspondence, harness_from_json
+from harnex.mapping import Mapping
+from harnex.refine import (compose_certificates, language_inclusion_bounded, normalize_eta, project, refines,
                            verify_certificate)
-from anchor.upgrade import (CONFORMANT, RELAXATION, Bundle, Upgrade, check_structural, check_upgrade,
+from harnex.upgrade import (CONFORMANT, RELAXATION, Bundle, Upgrade, check_structural, check_upgrade,
                             structural_graph)
 
 _SYM = {"->*": "condition", "*->": "response", "->+": "include", "->%": "exclude", "-><>": "milestone"}
@@ -141,7 +141,7 @@ def test_clock_cap_keeps_reach_finite_hand_computed():
 
 
 def test_untimed_graph_never_ticks_and_reach_unchanged(release_dir):
-    from anchor.upgrade import load_bundle
+    from harnex.upgrade import load_bundle
     b1, b2 = load_bundle(release_dir / "v1"), load_bundle(release_dir / "v2")
     for b, size in ((b1, 24), (b2, 28)):          # snapshot taken with the pre-timed engine
         g = b.graph
@@ -185,7 +185,7 @@ def test_spec_validation_and_json_roundtrip():
     assert g.time_unit == 60 and g.time_source == "steps"
     assert g.m0.clk == (1, 0, 0) and g.m0.dl == (None, 2, None)
     g2 = graph_from_json(g.to_json())
-    from anchor.refine import graph_hash
+    from harnex.refine import graph_hash
     assert g2.m0 == g.m0 and graph_hash(g2) == graph_hash(g)
     assert g2.to_json() == g.to_json()
     # the hash covers the constants
@@ -221,8 +221,8 @@ def test_liveness_counts_deadline_dead_ends():
 
 
 def test_lint_and_cli_report_timing(tmp_path, capsys, release_dir):
-    from anchor.cli import main
-    from anchor.dcr import lint
+    from harnex.cli import main
+    from harnex.dcr import lint
     g = TG(["a", "b"], ["a ->*2 b", "a *->1 b"], excluded=["a"])
     res = lint(g)
     assert res["timed"] and res["time_constants"] == {"max_delay": 2, "max_deadline": 1}
@@ -503,7 +503,7 @@ def test_enforcer_time_source_steps():
 
 def test_hook_adapter_logs_missed_deadline(tmp_path, monkeypatch):
     import time as _time
-    from anchor.hooks import claude_code
+    from harnex.hooks import claude_code
     g = TG(["a", "b"], ["a *->1 b"], name="timed")
     b = bundle(g)
     (tmp_path / "spec.dcr.json").write_text(json.dumps(g.to_json()), encoding="utf-8")
@@ -511,7 +511,7 @@ def test_hook_adapter_logs_missed_deadline(tmp_path, monkeypatch):
     (tmp_path / "harness.json").write_text(json.dumps({"tools": [{"name": "do_a"}, {"name": "do_b"},
                                                                  {"name": "look", "effect": "none"}]}),
                                            encoding="utf-8")
-    env = {"ANCHOR_BUNDLE": str(tmp_path), "ANCHOR_STATE_DIR": str(tmp_path / "state")}
+    env = {"HARNEX_BUNDLE": str(tmp_path), "HARNEX_STATE_DIR": str(tmp_path / "state")}
     now = [1000.0]
     monkeypatch.setattr(_time, "time", lambda: now[0])
     pre = {"hook_event_name": "PreToolUse", "session_id": "h", "tool_input": {}}
@@ -570,11 +570,11 @@ def test_migration_timestamps_missed_deadline_quarantined_by_s2_only():
 
 
 def test_migration_untimed_result_has_no_timed_keys(release_dir):
-    from anchor.upgrade import load_bundle
+    from harnex.upgrade import load_bundle
     b1, b2 = load_bundle(release_dir / "v1"), load_bundle(release_dir / "v2")
     with open(release_dir / "sessions" / "inflight.json", encoding="utf-8") as f:
         s = Session.from_json(json.load(f), b1.graph)
-    from anchor.upgrade import load_upgrade
+    from harnex.upgrade import load_upgrade
     up = load_upgrade(release_dir / "upgrades" / "v1_to_v2.json")
     r = migrate(s, b1.graph, b1.mapping, b1.harness, b2.graph, b2.mapping, b2.harness, up.rho, up.eta, S2)
     j = r.to_json(b2.graph)

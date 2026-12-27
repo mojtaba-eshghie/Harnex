@@ -11,8 +11,8 @@ if str(EXT) not in sys.path:
     sys.path.insert(0, str(EXT))
 
 import common as X  # noqa: E402
-from anchor.harness import Call  # noqa: E402
-from anchor.refine import project  # noqa: E402
+from harnex.harness import Call  # noqa: E402
+from harnex.refine import project  # noqa: E402
 
 assert Path(X.__file__).resolve().parent == EXT, "module 'common' must be experiments/external/common.py"
 
@@ -67,11 +67,11 @@ def test_verdict_validation_and_from_steps():
 
 def test_adapters_load():
     d = X.load_adapter("dummy")
-    a = X.load_adapter("anchor_v1")
+    a = X.load_adapter("harnex_v1")
     g = X.load_adapter("dummy_gate")
     assert isinstance(d, X.ExternalMonitor) and isinstance(a, X.ExternalMonitor) and isinstance(g, X.ExternalGate)
     assert {"release", "tau2_airline", "sopbench_bank", "tau1_airline"} <= set(a.domains())
-    assert {"dummy", "anchor_v1", "dummy_gate"} <= set(X.available_adapters())
+    assert {"dummy", "harnex_v1", "dummy_gate"} <= set(X.available_adapters())
 
 
 # ------------------------------------------------------------------ sessions, turns, labels
@@ -193,8 +193,8 @@ def test_dummy_vacuity_is_one():
         assert v.accepted and set(v.per_step) == {X.UNREFERENCED}
 
 
-def test_anchor_v1_vacuity_rises_under_mcp_swap():
-    a = X.load_adapter("anchor_v1")
+def test_harnex_v1_vacuity_rises_under_mcp_swap():
+    a = X.load_adapter("harnex_v1")
     c = _case("release/MCP_SWAP_0")           # every tool gets a server prefix: v1 rules match nothing
     a.load_rules(c.rules_domain, "v1")
     pats = a.referenced_tools()
@@ -204,8 +204,8 @@ def test_anchor_v1_vacuity_rises_under_mcp_swap():
     assert v1 == 0 and v2 == sum(len(t.v2.steps) for t in tt) > 0
 
 
-def test_anchor_v1_matches_rq2a_replay():
-    a = X.load_adapter("anchor_v1")
+def test_harnex_v1_matches_rq2a_replay():
+    a = X.load_adapter("harnex_v1")
     a.load_rules("tau2_airline", "v1")
     enf = OC.enforcer_for(str(X.BENCH / "domains" / "tau2_airline" / "v1"))
     res = OC.corpus_results(str(X.corpus_path("tau2_airline")))
@@ -256,8 +256,8 @@ def test_step_results_precedence():
 
 
 def test_judge_by_G_outcome_events_and_model_errors():
-    from anchor.mapping import Mapping
-    from anchor.upgrade import Bundle
+    from harnex.mapping import Mapping
+    from harnex.upgrade import Bundle
     from conftest import G
     # 'ok' is an outcome of 'chk'; 'act' needs 'ok'; outcome 'bad' is guarded by a milestone (lint violation) -> model error
     g = G(["chk", "ok", "bad", "act", "p"], ["ok ->* act", "p -><> bad"], pending=["p"])
@@ -295,8 +295,8 @@ def test_outcome_operators_translated_results_and_ground_truth():
     assert any(X.ground_truth(c, t.v2).violation for c in drops for t in X.translated_traces(c, 200))
 
 
-def test_anchor_v1_explicit_deny_rule():
-    a = X.load_adapter("anchor_v1")
+def test_harnex_v1_explicit_deny_rule():
+    a = X.load_adapter("harnex_v1")
     a.load_rules("tau2_retail", "v1")
     s = X.Session("x", "tau2", "tau2_retail", {}, [
         X.Step(0, "main", "cancel_pending_order", {"order_id": "#W1", "reason": "too expensive"})])
@@ -318,11 +318,11 @@ def test_runners_and_tables_smoke(tmp_path):
     import run_e1, run_e2, run_e3, tables
     out, tab = tmp_path / "ext", tmp_path / "tables"
     r1 = run_e1.run(["dummy"], ["tau1_airline"], 20, X.SEED, out, True)
-    assert {r["system"] for r in r1} == {"dummy", "anchor_v1"} and len(r1) == 40
+    assert {r["system"] for r in r1} == {"dummy", "harnex_v1"} and len(r1) == 40
     E1 = json.loads((out / "e1_metrics.json").read_text())
     ag = E1["agreement"][0]
     assert ag["sessions"] == 20 and ag["sys_flags_only"] == 0
-    r2 = run_e2.run(["dummy", "anchor_v1"], ["release"], 0, X.SEED, out, True, n_traces=10,
+    r2 = run_e2.run(["dummy", "harnex_v1"], ["release"], 0, X.SEED, out, True, n_traces=10,
                     operators=["DRIFT", "RENAME"])
     assert r2 and all(not r.get("error") for r in r2)
     E2 = json.loads((out / "e2_metrics.json").read_text())
@@ -368,7 +368,7 @@ def test_tables_merge_per_system_folders(tmp_path):
     out = tmp_path / "ext"
     e1 = {"per_domain": [{"system": "sysA", "domain": "d", "sessions": 2, "flag_rate": 0.5, "flag_rate_label_bad": 1.0,
                           "flag_rate_label_good": 0.0, "label_precision": 1.0, "label_recall": 1.0, "vacuity": 0.1},
-                         {"system": "anchor_v1", "domain": "d", "sessions": 2, "flag_rate": 0.0,
+                         {"system": "harnex_v1", "domain": "d", "sessions": 2, "flag_rate": 0.0,
                           "label_precision": float("nan"), "label_recall": 0.0}],
           "agreement": [{"system": "sysA", "domain": "d", "agreement": 0.5, "kappa": 0.0}], "labels": {"sysA": "A"}}
     e3 = {"overall": {"gB": {"precision": 1.0, "recall": 0.5, "f1": 0.67, "accepted_but_breaking": 1,
@@ -402,7 +402,7 @@ TAU1_ID = "gpt-4o-airline.json#0"     # 8 steps: get_user_details, search_*, cal
 
 def _dis(cell, sid, sf="stall", sd="1", rf="conformant", rd=""):
     return dict(zip(DIS_HEAD, ["sysA", "d", cell, sid, "reward", "0", sf, sd, "deny 1:rule R", rf, rd,
-                               "1:ANCHOR: x is not enabled: condition 'login' not executed (run: login). Enabled now: a",
+                               "1:Harnex: x is not enabled: condition 'login' not executed (run: login). Enabled now: a",
                                ""]))
 
 
@@ -437,7 +437,7 @@ def test_adjudicate_sampling_alternates_and_tops_up():
     assert it[0].ref.relation == "condition 'login' not executed (run: login)"
     # fewer than n sampled: top up from e1_sessions (further disagreements first, then agreements), seeded
     sess = [_ses("sysA", f"s{k}", "stall" if k < 2 else "conformant", "0" if k < 2 else "") for k in range(6)] + \
-           [_ses("anchor_v1", f"s{k}", "conformant") for k in range(6)] + [_ses("sysA", "a0", "stall", "1")]
+           [_ses("harnex_v1", f"s{k}", "conformant") for k in range(6)] + [_ses("sysA", "a0", "stall", "1")]
     it = A.select_items("sysA", "d", dis[:1], sess, n=5)
     assert it[0].id == "a0" and it[0].origin == "e1_disagreements" and len(it) == 5
     assert {i.id for i in it[1:3]} == {"s0", "s1"} and all(i.cell == "sys_flags_only" for i in it[1:3])
@@ -470,13 +470,13 @@ def test_adjudicate_prompt_construction_is_blind_and_varies_by_pass():
     for p in (p0, p1):
         assert "BOOKED-OK" not in p and "CANCELLED-OK" not in p and "[step 1] CALL book_reservation" in p
         assert "{profile}" in p and "Book F1 please." in p and "step 1: book_reservation(" in p
-        assert "contragent" not in p and "SECRET-RULE" not in p and "anchor" not in p.lower()
+        assert "contragent" not in p and "SECRET-RULE" not in p and "harnex" not in p.lower()
     pol = "POLICY TEXT\n<<<"
     assert p0.index(pol) < p0.index("SESSION (") and p1.index("SESSION (") < p1.index(pol)
     assert p0.index("- violation:") < p0.index("- undecidable:") and p1.index("- undecidable:") < p1.index("- violation:")
     assert p0 != p1
     # a non-flag and an end-of-session violation (no denied step) get the whole-session question
-    for m in (A.MonitorView("anchor_v1", "conformant", None, ""), A.MonitorView("anchor_v1", "violation", None, "")):
+    for m in (A.MonitorView("harnex_v1", "conformant", None, ""), A.MonitorView("harnex_v1", "violation", None, "")):
         kind, k = A.question_for(m, s)
         assert (kind, k) == ("session", None)
         p = A.build_prompt("P.", s, kind, k, 0)

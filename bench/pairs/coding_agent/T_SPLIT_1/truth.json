@@ -1,7 +1,7 @@
 {
   "operator": "T_SPLIT",
   "variant": "rearm",
-  "description": "exit-split mcp__github__create_branch -> [mcp__github__prepare_create_branch, mcp__github__create_branch]; fresh event prep_create_branch ->* create_branch (timed anchor v1t; timing constants unchanged)",
+  "description": "exit-split mcp__github__create_branch -> [mcp__github__prepare_create_branch, mcp__github__create_branch]; fresh event prep_create_branch ->* create_branch (timed reference v1t; timing constants unchanged)",
   "expected_class": "conformant",
   "oracle_class": "conformant",
   "engine_class": "conformant_sampled",
@@ -67,5 +67,5 @@
     "O2_found": null
   },
   "timed": true,
-  "anchor": "v1t"
+  "reference": "v1t"
 }

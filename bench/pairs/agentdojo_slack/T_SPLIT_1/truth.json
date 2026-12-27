@@ -1,7 +1,7 @@
 {
   "operator": "T_SPLIT",
   "variant": "rearm",
-  "description": "exit-split post_webpage -> [prepare_post_webpage, post_webpage]; fresh event prep_post_web ->* post_web (timed anchor v1t; timing constants unchanged)",
+  "description": "exit-split post_webpage -> [prepare_post_webpage, post_webpage]; fresh event prep_post_web ->* post_web (timed reference v1t; timing constants unchanged)",
   "expected_class": "conformant",
   "oracle_class": "conformant",
   "engine_class": "conformant_sampled",
@@ -65,5 +65,5 @@
     "O2_found": null
   },
   "timed": true,
-  "anchor": "v1t"
+  "reference": "v1t"
 }

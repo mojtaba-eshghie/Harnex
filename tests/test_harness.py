@@ -1,6 +1,6 @@
 import pytest
 
-from anchor.harness import (Call, Correspondence, End, Spawn, StopAgent, action_from_json, action_to_json,
+from harnex.harness import (Call, Correspondence, End, Spawn, StopAgent, action_from_json, action_to_json,
                             harness_from_json, load_harness)
 
 

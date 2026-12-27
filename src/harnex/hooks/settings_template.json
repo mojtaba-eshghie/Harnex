@@ -1,0 +1,44 @@
+{
+  "env": {
+    "HARNEX_BUNDLE": "{{BUNDLE}}",
+    "HARNEX_STATE_DIR": "{{STATE_DIR}}",
+    "HARNEX_LOG": "{{LOG}}"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{COMMAND}}",
+            "timeout": 20,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{COMMAND}}",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{COMMAND}}",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}

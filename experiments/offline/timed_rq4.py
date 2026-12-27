@@ -27,9 +27,9 @@ from collections import defaultdict
 import common as C
 import rq4_cost as R4
 import timed_common as T
-from anchor.dcr import graph_from_json, reachable
-from anchor.enforcer import Enforcer
-from anchor.upgrade import check_upgrade
+from harnex.dcr import graph_from_json, reachable
+from harnex.enforcer import Enforcer
+from harnex.upgrade import check_upgrade
 
 OUT = T.OUT / "rq4"
 DOMAINS = ["tau2_airline", "tau2_retail", "sopbench_bank", "sopbench_hotel", "agentdojo_banking", "release",
@@ -230,7 +230,7 @@ def main() -> None:
          C.md_table([dict(v, domain=k) for k, v in S["by_domain"].items()],
                     ["domain", "timed_pairs", "untimed_pairs", "timed_check_ms_p50", "untimed_check_ms_p50", "time_ratio",
                      "timed_product_p50", "untimed_product_p50", "product_ratio", "timed_product_max", "untimed_product_max"], 2), "",
-         "## State growth: reach of the anchors vs the constants", "",
+         "## State growth: reach of the reference specifications vs the constants", "",
          "reach_c<k>: v1t with every timing constant (deadline and delay) set to k.", "",
          C.md_table(growth, ["domain", "time_source", "n_delays", "n_deadlines", "max_delay", "max_deadline", "reach_v1",
                              "reach_v1t", "growth", "reach_c1", "reach_c2", "reach_c3"], 2), "",
@@ -255,7 +255,7 @@ def main() -> None:
                       "same run.", "tab:timed-rq4", nd=1)
     tex += "\n" + C.tex_table(growth, ["domain", "reach_v1", "reach_v1t", "reach_c1", "reach_c2", "reach_c3"],
                               ["Domain", "reach(v1)", "reach(v1t)", "all constants 1", "2", "3"],
-                              "Timed RQ4: reachable markings of the anchors without and with timing constants, and "
+                              "Timed RQ4: reachable markings of the reference specifications without and with timing constants, and "
                               "with every constant set to 1, 2, 3.", "tab:timed-rq4-growth", nd=0)
     T.TABLES.mkdir(parents=True, exist_ok=True)
     (T.TABLES / "timed_rq4.tex").write_text(tex, encoding="utf-8")

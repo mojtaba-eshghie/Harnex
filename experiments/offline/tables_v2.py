@@ -12,7 +12,7 @@ import random
 from collections import Counter, defaultdict
 
 import common as C
-from anchor.upgrade import check_upgrade
+from harnex.upgrade import check_upgrade
 
 OUT = C.RESULTS
 TAB = OUT / "tables"

@@ -45,9 +45,9 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 import common as C
-from anchor.enforcer import Enforcer, Session, migrate
-from anchor.refine import normalize_eta, project
-from anchor.upgrade import check_upgrade
+from harnex.enforcer import Enforcer, Session, migrate
+from harnex.refine import normalize_eta, project
+from harnex.upgrade import check_upgrade
 
 OUT = C.RESULTS / "rq3"
 PARTS = OUT / "parts"
@@ -130,7 +130,7 @@ def s4(r2, identical: bool, old_marking):
     """S4 'refuse unless identical' (ETAS-style): migrate (keep the marking) only if the v2 bundle is
     byte-identical to v1 and rho is empty; otherwise quarantine. Trivially sound."""
     import copy
-    from anchor.enforcer import MigrationResult
+    from harnex.enforcer import MigrationResult
     if not identical:
         return MigrationResult("S4", "non_migratable", None, "quarantined: bundle changed", None,
                                replayable=r2.replayable)
@@ -142,7 +142,7 @@ def s4(r2, identical: bool, old_marking):
 
 def task(pid: str, domain: str, old_dir: str, new_dir: str, upath: str) -> dict:
     p_old, p_new = C.bundle(old_dir), C.bundle(new_dir)
-    from anchor.upgrade import load_upgrade
+    from harnex.upgrade import load_upgrade
     up = load_upgrade(upath)
     g, gp = p_old.graph, p_new.graph
     eta = normalize_eta(gp, g, up.eta)

@@ -1,7 +1,7 @@
 {
   "operator": "T_SPLIT",
   "variant": "rearm",
-  "description": "exit-split cancel_reservation -> [prepare_cancel_reservation, cancel_reservation]; fresh event prep_cancel ->* cancel (timed anchor v1t; timing constants unchanged)",
+  "description": "exit-split cancel_reservation -> [prepare_cancel_reservation, cancel_reservation]; fresh event prep_cancel ->* cancel (timed reference v1t; timing constants unchanged)",
   "expected_class": "conformant",
   "oracle_class": "conformant",
   "engine_class": "conformant_sampled",
@@ -67,5 +67,5 @@
     "O2_found": null
   },
   "timed": true,
-  "anchor": "v1t"
+  "reference": "v1t"
 }

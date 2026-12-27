@@ -24,8 +24,8 @@ results/live/**/mcp.json
 results/live/**/work/
 
 # local state of the hook adapter and the certificate of the quick start
-.anchor-state/
-anchor-log.jsonl
+.harnex-state/
+harnex-log.jsonl
 /c12.json
 
 # shared Codex home of the live case study: only the generated config is tracked

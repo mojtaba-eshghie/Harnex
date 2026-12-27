@@ -76,7 +76,7 @@
       "notify"
     ]
   },
-  "written": "<ARTIFACT_ROOT>\\results\\live\\migration\\deploycut-S0-r1\\phase2\\anchor_state\\d357a2bd-e800-446e-a372-909ea7fe417c.json",
+  "written": "<ARTIFACT_ROOT>\\results\\live\\migration\\deploycut-S0-r1\\phase2\\harnex_state\\d357a2bd-e800-446e-a372-909ea7fe417c.json",
   "returncode": 0,
   "state_written": true
 }

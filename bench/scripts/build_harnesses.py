@@ -1,7 +1,7 @@
 """Build the harness.json catalogs of the benchmark domains from the raw tool catalogs in bench/raw/.
 
 The tool catalogs are REAL (extracted from the benchmark repositories, see bench/raw/*/SOURCE or the "source"
-field of each raw file).  This script only (i) converts the parameter schemas to the ANCHOR harness format
+field of each raw file).  This script only (i) converts the parameter schemas to the Harnex harness format
 (the tool catalog described in README.md) and (ii) assigns the `effect` flag:
 
     effect = "none"   read-only / query tools (default mapping: tau)
@@ -31,7 +31,7 @@ TAU2_ENUMS = {
     "Insurance": ["yes", "no"],
 }
 
-HOOKS = {"PreToolUse": "anchor", "Stop": "anchor", "SubagentStop": "anchor"}
+HOOKS = {"PreToolUse": "harnex", "Stop": "harnex", "SubagentStop": "harnex"}
 
 
 def py_type_to_schema(t: str) -> dict:

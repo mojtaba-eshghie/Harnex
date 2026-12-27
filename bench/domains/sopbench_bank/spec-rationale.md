@@ -109,8 +109,8 @@ These are evaluated on the database. They are what SOPBench's `constraint_not_vi
 
 The specification has two outcome events (post-call rules on the tools' results) and two argument-level pre-call
 **deny** rules (`"event": "deny"`, the engine's forbidden target: the call is refused, no event is needed). It has
-17 events and a reach of 20,896. `anchor lint` passes (no dead event, no deadlock/livelock, O1 coverage ok),
-`anchor lint --outcomes` passes (2 call/outcome pairs, no violation), `anchor lint --realizable` reports no
+17 events and a reach of 20,896. `harnex lint` passes (no dead event, no deadlock/livelock, O1 coverage ok),
+`harnex lint --outcomes` passes (2 call/outcome pairs, no violation), `harnex lint --realizable` reports no
 unrealizable event, and the identity upgrade is CONFORMANT_SAMPLED (O1-O4 hold; "sampled" only because `amount`
 is observed by a numeric predicate).
 **Summary vs. full result text (offline replay).** The corpus `result_summary` field is cut at 160 characters; the replay uses the fullest text available (turns side file). Per post rule:

@@ -47,10 +47,10 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 import common as C
 import rq3_migration as R3
 import timed_common as T
-from anchor.dcr import TICK
-from anchor.enforcer import Enforcer, Session, migrate
-from anchor.refine import normalize_eta
-from anchor.upgrade import check_upgrade
+from harnex.dcr import TICK
+from harnex.enforcer import Enforcer, Session, migrate
+from harnex.refine import normalize_eta
+from harnex.upgrade import check_upgrade
 
 OUT = T.OUT / "rq3"
 PARTS = OUT / "parts"
@@ -128,7 +128,7 @@ def rand_cont_t(gp, cat: C.Catalog, m, rng: random.Random, steps_mode: bool, pat
 
 def task(pid: str, domain: str, old_dir: str, new_dir: str, upath: str) -> dict:
     p_old, p_new = C.bundle(old_dir), C.bundle(new_dir)
-    from anchor.upgrade import load_upgrade
+    from harnex.upgrade import load_upgrade
     up = load_upgrade(upath)
     g, gp = p_old.graph, p_new.graph
     eta = normalize_eta(gp, g, up.eta)

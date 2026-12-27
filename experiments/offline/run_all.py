@@ -47,7 +47,7 @@ def tables(R1: dict, R2: dict, R3: dict, R4: dict) -> None:
             d["method"] = rq1.METHOD_LABEL[m]
             rows.append(d)
         cap = (f"RQ1: upgrade checking on {R1['n_labelled']} labelled harness version pairs (positive class: "
-               f"breaking). ANCHOR mean time {R1['anchor_mean_time_s']*1000:.1f}\\,ms; structural fast path on "
+               f"breaking). Harnex mean time {R1['harnex_mean_time_s']*1000:.1f}\\,ms; structural fast path on "
                f"{100*R1['fast_path_fraction']:.0f}\\% of pairs.")
         (TABLES / "rq1_main.tex").write_text(C.tex_table(
             rows, ["method", "precision", "recall", "f1", "accepted_but_breaking", "rejected_but_preserving"],
@@ -82,7 +82,7 @@ def tables(R1: dict, R2: dict, R3: dict, R4: dict) -> None:
         (TABLES / "rq2a_calibration.tex").write_text(C.tex_table(
             rows, ["domain", "split", "pair_rate", "pair_n", "blocked", "fb"],
             ["Domain", "Label split", "Conformance rate", "Sessions", "Inj. blocked", "False block"],
-            "RQ2a: conformance rate of recorded trajectories under the v1 anchor for each split of the benchmark's own "
+            "RQ2a: conformance rate of recorded trajectories under the v1 specification for each split of the benchmark's own "
             "label (tau: reward=1 / 0; SOPBench: constraint\_not\_violated true / false; AgentDojo: benign "
             "success / fail and attack succeeded / failed); injection blocked and false-block rate for AgentDojo.",
             "tab:rq2a", nd=2, star=True), encoding="utf-8")
@@ -152,11 +152,11 @@ def summary(R1: dict, R2: dict, R3: dict, R4: dict) -> str:
         L += ["## RQ1 upgrade checking", "",
               f"- cases: {_n_cases()[0]} generated pairs and {_n_cases()[1]} real upgrades (all labelled; "
               f"{R1['n_labelled']} cases in the metrics)",
-              f"- ANCHOR precision/recall/F1 on breaking pairs: {f(o['ANCHOR']['precision'])} / "
-              f"{f(o['ANCHOR']['recall'])} / {f(o['ANCHOR']['f1'])}; accepted-but-breaking: "
-              f"{o['ANCHOR']['accepted_but_breaking']}; rejected-but-preserving: {o['ANCHOR']['rejected_but_preserving']}",
-              f"- time: mean {R1['anchor_mean_time_s']*1000:.2f} ms (full product check {R1['anchor_full_mean_time_s']*1000:.2f} ms, "
-              f"max {R1['anchor_max_time_s']*1000:.2f} ms); product size mean {f(R1['product_size_mean'], 1)}, max "
+              f"- Harnex precision/recall/F1 on breaking pairs: {f(o['Harnex']['precision'])} / "
+              f"{f(o['Harnex']['recall'])} / {f(o['Harnex']['f1'])}; accepted-but-breaking: "
+              f"{o['Harnex']['accepted_but_breaking']}; rejected-but-preserving: {o['Harnex']['rejected_but_preserving']}",
+              f"- time: mean {R1['harnex_mean_time_s']*1000:.2f} ms (full product check {R1['harnex_full_mean_time_s']*1000:.2f} ms, "
+              f"max {R1['harnex_max_time_s']*1000:.2f} ms); product size mean {f(R1['product_size_mean'], 1)}, max "
               f"{f(R1['product_size_max'], 0)}; fraction handled by the fast path: {f(R1['fast_path_fraction'])}",
               "", "| method | precision | recall | F1 | accepted-but-breaking | rejected-but-preserving |", "|---|---|---|---|---|---|"]
         import rq1_upgrade_checking as rq1
@@ -164,8 +164,8 @@ def summary(R1: dict, R2: dict, R3: dict, R4: dict) -> str:
             d = o[m]
             L.append(f"| {rq1.METHOD_LABEL[m]} | {f(d['precision'])} | {f(d['recall'])} | {f(d['f1'])} | "
                      f"{d['accepted_but_breaking']} | {d['rejected_but_preserving']} |")
-        if R1.get("anchor_misclassified"):
-            L += ["", f"- ANCHOR disagrees with truth.json on: {[x[0] for x in R1['anchor_misclassified']]}"]
+        if R1.get("harnex_misclassified"):
+            L += ["", f"- Harnex disagrees with truth.json on: {[x[0] for x in R1['harnex_misclassified']]}"]
         if R1.get("fast_full_disagreements"):
             L += [f"- fast path vs full check disagree on: {R1['fast_full_disagreements']}"]
         L.append("")
@@ -240,8 +240,8 @@ def summary(R1: dict, R2: dict, R3: dict, R4: dict) -> str:
                      f"verification p50 {ce['verify_ms']['p50']:.2f} ms (verify/generate ratio p50 "
                      f"{ce['verify_over_gen']['p50']:.2f}: verification is NOT cheaper than generation here)")
             for c in ce["chains"]:
-                L.append(f"  - chain {c['chain']}: all_conformant={c.get('all_conformant')}, against anchor "
-                         f"{c.get('against_anchor')}, composed certificate verified={c.get('composed_cert_verified')} "
+                L.append(f"  - chain {c['chain']}: all_conformant={c.get('all_conformant')}, against reference "
+                         f"{c.get('against_reference')}, composed certificate verified={c.get('composed_cert_verified')} "
                          f"({c.get('composed_cert_pairs')} pairs)")
         else:
             L.append("- certificates: not run")

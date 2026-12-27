@@ -1,7 +1,7 @@
 {
   "operator": "T_SPLIT",
   "variant": "rearm",
-  "description": "exit-split resume_line -> [prepare_resume_line, resume_line]; fresh event prep_resume_line ->* resume_line (timed anchor v1t; timing constants unchanged)",
+  "description": "exit-split resume_line -> [prepare_resume_line, resume_line]; fresh event prep_resume_line ->* resume_line (timed reference v1t; timing constants unchanged)",
   "expected_class": "conformant",
   "oracle_class": "conformant",
   "engine_class": "conformant_sampled",
@@ -65,5 +65,5 @@
     "O2_found": null
   },
   "timed": true,
-  "anchor": "v1t"
+  "reference": "v1t"
 }

@@ -52,7 +52,7 @@
       "notify"
     ]
   },
-  "written": "<ARTIFACT_ROOT>\\results\\live\\migration\\S0-r1\\phase2\\anchor_state\\8c57eaaa-da80-45d4-9220-f47870b6ae27.json",
+  "written": "<ARTIFACT_ROOT>\\results\\live\\migration\\S0-r1\\phase2\\harnex_state\\8c57eaaa-da80-45d4-9220-f47870b6ae27.json",
   "returncode": 0,
   "state_written": true
 }

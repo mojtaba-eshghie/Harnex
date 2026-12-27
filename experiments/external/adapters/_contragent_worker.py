@@ -56,7 +56,7 @@ from contragent.tracer.grounding import collect_content_atoms  # noqa: E402
 
 SOP_OUTPUT = Path(os.environ.get(
     "CONTRAGENT_SOPBENCH_OUTPUT",
-    os.path.join(os.environ.get("ANCHOR_REPOS", str(Path(__file__).resolve().parents[3] / "experiments"
+    os.path.join(os.environ.get("HARNEX_REPOS", str(Path(__file__).resolve().parents[3] / "experiments"
                                                 / "corpus_build" / "repos")), "SOPBench", "output")))
 
 

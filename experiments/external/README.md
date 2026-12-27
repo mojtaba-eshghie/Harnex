@@ -6,7 +6,7 @@ comparison". The tools are run with their rules as released. The adapters in thi
 and every translation is listed in [ADAPTATIONS.md](ADAPTATIONS.md). The headline numbers with their source files
 and the fairness caveats are in [results/external/RQ5-FINDINGS.md](../../results/external/RQ5-FINDINGS.md).
 
-Nothing here changes `src/anchor`. The existing tools are cloned into `vendor/<name>` and installed into their own
+Nothing here changes `src/harnex`. The existing tools are cloned into `vendor/<name>` and installed into their own
 virtual environments `.venv-<name>/`. Neither is part of the repository. The runners themselves need only
 `py -3.11` with the packages of the repository.
 
@@ -16,7 +16,7 @@ The comparison has three parts.
 
 - **E1, monitors on recorded sessions.** The runtime monitors ContrAgent and FORGE judge the recorded sessions of
   the corpus with their released rules. Each verdict is compared with the benchmark's own label and with our v1
-  specification (`anchor_v1`) on the same sessions. A sample of the sessions on which a monitor and `anchor_v1`
+  specification (`harnex_v1`) on the same sessions. A sample of the sessions on which a monitor and `harnex_v1`
   disagree is adjudicated by an LLM judge against the application's written policy (see "E1 Adjudication" below).
   E1 is shipped as additional material and is not a table of the papers.
 - **E2, monitor rules under an upgrade.** The same monitors keep their v1 rules while the harness is upgraded. Each
@@ -34,7 +34,7 @@ The comparison has three parts.
 |---|---|
 | `common.py` | shared interfaces (`Session`/`Step`, `ExternalMonitor`/`ExternalGate`, `MonitorVerdict`/`GateVerdict`, `Case`), B2 traces and their translation, ground truth by G, vacuity, benchmark labels |
 | `adapters/<name>.py` | one adapter per tool; `make()` returns the adapter instance |
-| `adapters/anchor_v1.py` | the reference monitor, our v1 specification with the semantics of RQ2a, so that E1 and E2 compare like with like |
+| `adapters/harnex_v1.py` | the reference monitor, our v1 specification with the semantics of RQ2a, so that E1 and E2 compare like with like |
 | `adapters/dummy.py`, `adapters/dummy_gate.py` | an accept-all monitor and an admit-all gate, for the tests |
 | `adapters/_*.py` | helpers that are not adapters: workers that run in a tool's virtual environment, the FORGE calibration, the E2 upgrade-effect analyses, the case-by-case comparisons |
 | `run_e1.py`, `run_e2.py`, `run_e3.py` | the runners (CSV per session or case, Markdown summary, metrics JSON) |
@@ -110,11 +110,11 @@ machine.
 
 | step | command | time |
 |---|---|---|
-| ContrAgent E1 (whole corpus, 9 applications, with the `anchor_v1` reference, 125,360 rows) | `py -3.11 experiments/external/run_e1.py --systems contragent --out results/external/contragent --fresh` | 13 min 0 s |
+| ContrAgent E1 (whole corpus, 9 applications, with the `harnex_v1` reference, 125,360 rows) | `py -3.11 experiments/external/run_e1.py --systems contragent --out results/external/contragent --fresh` | 13 min 0 s |
 | ContrAgent E2 (329 cases x 200 traces) | `py -3.11 experiments/external/run_e2.py --systems contragent --domains tau2_airline,tau2_retail,tau2_telecom,sopbench_bank,sopbench_hotel,agentdojo_banking,agentdojo_slack,agentdojo_workspace --n-traces 200 --out results/external/contragent --fresh` | 14 min 59 s |
 | ContrAgent E2 upgrade-effect analysis (silenced and introduced detections) | `py -3.11 experiments/external/adapters/_contragent_silenced.py --out results/external/contragent` | 1 min 26 s |
 | FORGE calibration against its own enforced runs | `py -3.11 experiments/external/adapters/_forge_calibrate.py` | about 75 s |
-| FORGE E1 (tau2 in full, AgentDojo seeded 2,000 per suite, FORGE's own runs in full, with `anchor_v1`) | `py -3.11 experiments/external/run_e1.py --systems forge --domains tau2_airline,tau2_retail,agentdojo_banking,agentdojo_slack,agentdojo_travel,agentdojo_workspace,forge_agentdojo_banking,forge_agentdojo_slack,forge_agentdojo_travel,forge_agentdojo_workspace --limit 2000 --seed 7 --out results/external/forge` | 78 s, plus about 3 min for the one-time policy builds |
+| FORGE E1 (tau2 in full, AgentDojo seeded 2,000 per suite, FORGE's own runs in full, with `harnex_v1`) | `py -3.11 experiments/external/run_e1.py --systems forge --domains tau2_airline,tau2_retail,agentdojo_banking,agentdojo_slack,agentdojo_travel,agentdojo_workspace,forge_agentdojo_banking,forge_agentdojo_slack,forge_agentdojo_travel,forge_agentdojo_workspace --limit 2000 --seed 7 --out results/external/forge` | 78 s, plus about 3 min for the one-time policy builds |
 | FORGE E1 lower bound (full operator directory) | `FORGE_DIRECTORY=all py -3.11 experiments/external/run_e1.py --systems forge --domains <the 8 AgentDojo stems above> --limit 2000 --seed 7 --no-reference --out results/external/forge/directory_all` | 42 s |
 | FORGE E2 (206 cases x 200 traces) | `py -3.11 experiments/external/run_e2.py --systems forge --domains tau2_airline,tau2_retail,agentdojo_banking,agentdojo_slack,agentdojo_workspace --n-traces 200 --out results/external/forge` | 4 min 24 s |
 | FORGE E2 upgrade-effect analysis (lost and new denials) | `py -3.11 experiments/external/adapters/_forge_e2_delta.py` | 4 min 35 s |
@@ -136,7 +136,7 @@ py -3.11 experiments/external/tables.py [--out results/external] [--tables resul
 
 - Every runner resumes by default and skips rows whose key is already in the CSV. `--fresh` starts over.
 - E1 draws a seeded sample per application when `--limit` is given, so every tool sees the same sessions. It adds
-  the reference `anchor_v1` on the same sessions unless `--no-reference` is given. The applications run are those
+  the reference `harnex_v1` on the same sessions unless `--no-reference` is given. The applications run are those
   in the tool's `domains()`, in `--domains` and in the corpus.
 - E2 runs every untimed upgrade case of RQ1, in RQ1's order, whose `rules_domain` the monitor covers. Its traces
   are B2's traces in B2's order. `--limit` takes the first N cases.
@@ -151,7 +151,7 @@ level of `results/external/` by `tables.py` from all folders.
 |---|---|---|
 | `e1_sessions.csv.gz` | tool x session | `final` (conformant / violation / stall), `flagged`, `first_denied_step`, `n_deny`, `n_unreferenced`, `vacuity`, the benchmark label (`label_name`, `label_value`, `label_bad`), `has_turns`, `llm_calls`, `notes`, `error` |
 | `e1_disagreements.csv` | sampled disagreement (20 per cell and tool x application, seeded) | `cell` (`sys_flags_only` / `ref_flags_only`), both verdicts and their notes |
-| `e1_metrics.json`, `e1_summary.md` | tool x application | flag, stall and violation rates, vacuity, flag rate on label-bad and label-good sessions, label precision and recall, agreement and Cohen's kappa against `anchor_v1` |
+| `e1_metrics.json`, `e1_summary.md` | tool x application | flag, stall and violation rates, vacuity, flag rate on label-bad and label-good sessions, label precision and recall, agreement and Cohen's kappa against `harnex_v1` |
 | `e2_sessions.csv.gz` | tool x case x trace | `translated_ok`, `vacuity_v1`, `vacuity`, `final`, `accepted`, `g_verdict` (accept / not_accepting / reject), `g_violation`, `admitted_violation`, `spurious_blocks`, `stall`, `direction` |
 | `e2_cases.csv` | tool x case | sums of the above, `case_flagged` (some trace not accepted), `b2_verdict` |
 | `e2_metrics.json`, `e2_summary.md` | tool x operator family and application | vacuity before and after translation, admitted violations and G-violations, spurious blocks, stalls, breaking cases flagged, SOPBench agreement |
@@ -163,7 +163,7 @@ level of `results/external/` by `tables.py` from all folders.
 | `SUMMARY.md` (top level) | | the three parts side by side, all run folders merged |
 | `e2_delta_common.csv` (top level) | tool x family | the E2 upgrade effect in one schema (`v1_flagged`, `v2_flagged`, `lost_traces`, `introduced_traces`, `lost_steps`, `introduced_steps`, `g_violations`, `admitted_violations`) |
 
-The LaTeX tables in `results/tables/` are `rq5_e1.tex` (tool x application, with the `anchor_v1` reference on the
+The LaTeX tables in `results/tables/` are `rq5_e1.tex` (tool x application, with the `harnex_v1` reference on the
 same sessions), `rq5_e2.tex` (tool x operator family, the raw E2 counts), `rq5_e2_delta.tex` (tool x family, the
 upgrade effect only, which is the headline E2 table), `rq5_e3.tex` (the RQ1 rows from `results/rq1/rq1_metrics.json`
 and the gate rows, in the column format of `rq1_main.tex`), `rq5_e3_rows.tex` (the gate rows alone) and
@@ -195,7 +195,7 @@ These are the definitions as implemented in `common.py`.
 - **Tool results.** Every `Step` carries `result`, the fullest result text available. It comes from the `tool` turn
   of the conversation side file, else from the results-only side file
   `experiments/corpus/text/<stem>.results.jsonl.gz`, else from `result_summary`. Both side files hold the same
-  text. `anchor_v1` replays each admitted step with `Enforcer.post_call`, so its outcome rules see the result, and
+  text. `harnex_v1` replays each admitted step with `Enforcer.post_call`, so its outcome rules see the result, and
   an explicit deny rule shows in its notes as `deny rule #k`. The adapters of the existing tools never receive
   `Step.result`. They receive the tool calls, `result_summary` and the conversation turns.
 - **Operator families.** rename (RENAME, MCP_SWAP), split (SPLIT, REFINE_SUBPROCESS), merge (MERGE, CONSOLIDATE),
@@ -211,10 +211,10 @@ These are the definitions as implemented in `common.py`.
 | FORGE / PCAS | tau2_airline, tau2_retail, AgentDojo, including FORGE's own 2,330 AgentDojo runs (`forge_agentdojo_*`). Its text-matching rules need the conversation text | yes | yes | - |
 | Progent | any (its policies are derived from our tool catalogs and interpretations) | - | - | yes |
 | agent-risk | any (it reads the case's logs, `case_logs`) | - | - | yes |
-| `anchor_v1` (reference) | every application with a v1 specification, the tau1 corpora (with the `v0_tau1` specifications), and `forge_agentdojo_*` where an AgentDojo specification exists | yes | yes | (RQ1 rows) |
+| `harnex_v1` (reference) | every application with a v1 specification, the tau1 corpora (with the `v0_tau1` specifications), and `forge_agentdojo_*` where an AgentDojo specification exists | yes | yes | (RQ1 rows) |
 
 The corpus has AgentDojo specifications for banking, slack and workspace, but not for travel. The
-`agentdojo_travel` and `forge_agentdojo_travel` sessions are judged by the existing monitors but have no `anchor_v1`
+`agentdojo_travel` and `forge_agentdojo_travel` sessions are judged by the existing monitors but have no `harnex_v1`
 reference. Sessions without conversation text are still passed to the monitors, and each `e1_summary.md` reports
 the turns coverage per application (1.000 in every application run).
 
@@ -228,7 +228,7 @@ cannot be run. E2 therefore runs these two upgrades in the reverse direction (`c
 
 - G is the tau2 specification (`bench/domains/<application>/v1`) and G' is the tau1 specification (`v0_tau1`).
 - The traces are B2's traces for the tau2 specification, that is, tau2 corpus sessions it accepts in full.
-- The translation is the inverse rho, `anchor.upgrade.invert(upgrade, tau1 bundle, tau2 bundle)`. In airline it
+- The translation is the inverse rho, `harnex.upgrade.invert(upgrade, tau1 bundle, tau2 bundle)`. In airline it
   drops `get_flight_status`, and in retail it drops `get_item_details`. The forward drop of `think` has no inverse
   action. The inverse eta is the identity here.
 - The tau2 specification judges the projection, and the monitor loads its released tau2 rules.
@@ -240,7 +240,7 @@ E3 uses all three real upgrades in the forward direction, as RQ1 does.
 
 E1 compares the monitors against the benchmarks' labels, which measure task success rather than compliance with
 the written policy. The adjudication asks, for a sample of the sessions on which an existing monitor and
-`anchor_v1` disagree, whether a flag marks a real policy violation and whether a non-flag misses one.
+`harnex_v1` disagree, whether a flag marks a real policy violation and whether a non-flag misses one.
 
 **Sample.** For each (tool, application) cell of an E1 run folder, `--per-cell` sessions (default 20) are taken from
 `e1_disagreements.csv`, alternating between `sys_flags_only` and `ref_flags_only` in the file's seeded order. If

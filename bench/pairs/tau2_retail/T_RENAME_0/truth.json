@@ -1,7 +1,7 @@
 {
   "operator": "T_RENAME",
   "variant": "name",
-  "description": "rename tool modify_pending_order_items -> items_order_pending_modify (timed anchor v1t; timing constants unchanged)",
+  "description": "rename tool modify_pending_order_items -> items_order_pending_modify (timed reference v1t; timing constants unchanged)",
   "expected_class": "conformant",
   "oracle_class": "conformant",
   "engine_class": "conformant_sampled",
@@ -65,5 +65,5 @@
     "O2_found": null
   },
   "timed": true,
-  "anchor": "v1t"
+  "reference": "v1t"
 }

@@ -10,16 +10,16 @@ from pathlib import Path
 
 import pytest
 
-from anchor.cli import main as cli_main, render_codex_config, render_settings
-from anchor.dcr import Graph, Relation, graph_from_json, liveness
-from anchor.enforcer import Enforcer, Session, migrate_bundle
-from anchor.harness import Call, Correspondence, ToolResult, harness_from_json, result_of_record
-from anchor.hooks import claude_code, codex
-from anchor.hooks.common import result_from_payload
-from anchor.mapping import (Mapping, MappingError, eval_result_pred, outcome_lint, outcome_rule_pairs,
+from harnex.cli import main as cli_main, render_codex_config, render_settings
+from harnex.dcr import Graph, Relation, graph_from_json, liveness
+from harnex.enforcer import Enforcer, Session, migrate_bundle
+from harnex.harness import Call, Correspondence, ToolResult, harness_from_json, result_of_record
+from harnex.hooks import claude_code, codex
+from harnex.hooks.common import result_from_payload
+from harnex.mapping import (Mapping, MappingError, eval_result_pred, outcome_lint, outcome_rule_pairs,
                             validate_result_pred)
-from anchor.refine import language_inclusion_bounded, normalize_eta, reference_alpha, reference_outcome_lint, refines
-from anchor.upgrade import Bundle, Upgrade, check_consistency, check_structural, check_upgrade, load_bundle, \
+from harnex.refine import language_inclusion_bounded, normalize_eta, reference_alpha, reference_outcome_lint, refines
+from harnex.upgrade import Bundle, Upgrade, check_consistency, check_structural, check_upgrade, load_bundle, \
     load_upgrade
 
 from conftest import G
@@ -406,7 +406,7 @@ def test_outcome_lint_refuses_upgrade_unless_waived():
 
 
 def test_gate_applies_outcome_lint(tmp_path):
-    from anchor.upgrade import gate
+    from harnex.upgrade import gate
     d = tmp_path / "v2bad"
     d.mkdir()
     bad = _lint_failing_v2()
@@ -567,7 +567,7 @@ def test_result_from_payload_both_platforms():
 
 
 def _claude_env(tmp_path, version="v1"):
-    return {"ANCHOR_BUNDLE": str(RO / version), "ANCHOR_STATE_DIR": str(tmp_path / "state")}
+    return {"HARNEX_BUNDLE": str(RO / version), "HARNEX_STATE_DIR": str(tmp_path / "state")}
 
 
 def test_claude_posttooluse_records_outcome(tmp_path):
@@ -597,9 +597,9 @@ def test_claude_posttooluse_records_outcome(tmp_path):
 def test_codex_posttooluse_records_outcome(tmp_path):
     out = tmp_path / "sess"
     (out / "work").mkdir(parents=True)
-    (out / "anchor_session.json").write_text(json.dumps(
-        {"platform": "codex", "anchor": True, "env": {"ANCHOR_BUNDLE": str(RO / "v1"),
-                                                      "ANCHOR_STATE_DIR": "anchor_state"}}), encoding="utf-8")
+    (out / "harnex_session.json").write_text(json.dumps(
+        {"platform": "codex", "harnex": True, "env": {"HARNEX_BUNDLE": str(RO / "v1"),
+                                                      "HARNEX_STATE_DIR": "harnex_state"}}), encoding="utf-8")
     base = {"session_id": "X1", "cwd": str(out / "work"), "turn_id": "t", "tool_input": {}}
     for ev, tool, extra in (("PreToolUse", "run_build", {"tool_input": {"target": "a"}}),
                             ("PostToolUse", "run_build", {"tool_input": {"target": "a"}, "tool_response": "ok"}),
@@ -614,7 +614,7 @@ def test_init_hooks_register_posttooluse(tmp_path):
     s = render_settings(RO / "v1", python="C:\\Py\\python.exe")
     assert set(s["hooks"]) == {"PreToolUse", "PostToolUse", "PostToolUseFailure", "Stop", "SubagentStop"}
     h = s["hooks"]["PostToolUse"][0]
-    assert h["matcher"] == "*" and h["hooks"][0]["command"] == '"C:/Py/python.exe" -m anchor.hooks.claude_code'
+    assert h["matcher"] == "*" and h["hooks"][0]["command"] == '"C:/Py/python.exe" -m harnex.hooks.claude_code'
     assert "PostToolUse" not in render_settings(RELEASE / "v1")["hooks"]            # bundle without post rules
     assert "PostToolUse" in render_settings(RELEASE / "v1", post_tool_use=True)["hooks"]
     assert "PostToolUse" not in render_settings(RO / "v1", post_tool_use=False)["hooks"]
@@ -701,7 +701,7 @@ def _deny_bundle(alias="deny", dst_tool="deploy_service"):
 
 
 def test_deny_target_first_class():
-    from anchor.mapping import coverage, unrealizable_events
+    from harnex.mapping import coverage, unrealizable_events
     b = _deny_bundle("forbidden")
     assert b.mapping.rules[0].event == "deny" and b.mapping.to_json()["rules"][0]["event"] == "deny"   # canonical
     a = Call("deploy_service", {"service": "x", "env": "prod"})
@@ -760,7 +760,7 @@ def test_null_result_is_a_result():
 
 
 def test_when_contradictory():
-    from anchor.mapping import when_contradictory as wc
+    from harnex.mapping import when_contradictory as wc
     eq = lambda a, v: {"op": "eq", "arg": a, "value": v}  # noqa: E731
     assert wc(eq("k", 1), eq("k", 2)) and not wc(eq("k", 1), eq("k", 1)) and not wc(eq("k", 1), eq("j", 2))
     assert wc(eq("k", 1), {"op": "in", "arg": "k", "values": [2, 3]})
@@ -783,7 +783,7 @@ def _o2(old, new):
 
 
 def test_sampler_value_outside_not_in_set_and_dropped_deny_refused():
-    from anchor.mapping import arg_vectors
+    from harnex.mapping import arg_vectors
     rules = [{"tool": "t", "when": {"op": "not", "pred": {"op": "in", "arg": "reason",
                                                           "values": ["no longer needed", "ordered by mistake"]}},
               "event": "deny"},
@@ -791,7 +791,7 @@ def test_sampler_value_outside_not_in_set_and_dropped_deny_refused():
     old = _one_tool_bundle(rules, {"reason": {"type": "string"}}, ["cancel"])
     vs = arg_vectors(old.harness.tools["t"], [rules[0]["when"]])
     outside = [v for v in vs.vectors if v.get("reason") not in (None, "no longer needed", "ordered by mistake")]
-    assert outside and any(v.get("reason") == "__anchor_other__" for v in vs.vectors)
+    assert outside and any(v.get("reason") == "__harnex_other__" for v in vs.vectors)
     rep = _o2(old, old)
     assert rep.ok and not any("never exercised" in w for w in rep.warnings)
     # a dropped deny rule (the old forbidden call becomes allowed) is an O2 failure with a witness
@@ -807,7 +807,7 @@ def test_sampler_value_outside_not_in_set_and_dropped_deny_refused():
 
 
 def test_sampler_regex_and_prefix_samples():
-    from anchor.mapping import regex_samples
+    from harnex.mapping import regex_samples
     push_main = r"(?s)\s*git\s+push\b.*(\s|:)(main|master)(\s.*)?"
     m, n = regex_samples(push_main)
     assert m and n and all(__import__("re").fullmatch(push_main, s) for s in m)

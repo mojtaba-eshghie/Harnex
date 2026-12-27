@@ -1,10 +1,10 @@
 """Shared helpers for the TIMED offline experiments (timed_rq1.py, timed_rq3.py, timed_rq4.py).
 
-Timed anchors: bench/domains/<d>/v1t (v1 + timing constants, bench/scripts/build_timed.py); timed pairs:
+Timed reference specifications: bench/domains/<d>/v1t (v1 + timing constants, bench/scripts/build_timed.py); timed pairs:
 bench/pairs/<d>/T_* (bench/scripts/gen_pairs.py --timed). Semantics: the timed DCR graphs of appendix/appendix.pdf.
 
 Sessions are timed words of concrete actions: (actions, ts) with ts = None for corpus sessions (the corpora carry
-no timestamps; the v1t anchors of the corpus domains use time_source "steps": one unit after every executed
+no timestamps; the v1t reference specifications of the corpus domains use time_source "steps": one unit after every executed
 event) and a list of synthetic timestamps for the generated runs of release / coding_agent (time_source
 "timestamps", 60 s per unit).
 
@@ -20,7 +20,7 @@ Outcomes: every session carries its results (corpus: common.corpus_results, full
 generated runs: common.sample_result per call). treplay passes each allowed call's result through
 Enforcer.post_call at the call's time; outcome events add no time step (R22), so in steps mode the word is
 e TICK o (the enforcer ticks after the call event, the result arrives after that) -- the same word
-anchor.enforcer.timed_history builds for the migration replay.
+harnex.enforcer.timed_history builds for the migration replay.
 
 Replays are deterministic: the enforcer's clock is a fake clock set to the action's timestamp before every hook
 (steps mode ignores it). Seeds are location independent (common._seed_path / stable_seed on repo-relative names).
@@ -35,8 +35,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import common as C
-from anchor.dcr import TICK, Graph, Marking
-from anchor.enforcer import Enforcer, Session
+from harnex.dcr import TICK, Graph, Marking
+from harnex.enforcer import Enforcer, Session
 
 P_TICK = 0.3
 P_STOP = 0.05           # untimed generator: 0.3 (see module doc)
@@ -251,7 +251,7 @@ def timed_random_runs(path: str, n: int, seed: int, max_len: int | None = None, 
 
 
 def v1t_accepted(domain: str, path: Path, corpus: Path) -> list[int]:
-    """Indices of corpus sessions accepted in full by the timed anchor (steps mode; no deadline missed)."""
+    """Indices of corpus sessions accepted in full by the timed reference specification (steps mode; no deadline missed)."""
     key = C.bundle_hash(path) + f"_{corpus.stat().st_size}_res{C._results_key(corpus)}"
     cp = C.CACHE / f"accepted_timed_{domain}_{path.name}_{key}.json"
     if cp.exists():
@@ -289,7 +289,7 @@ def timed_sessions(domain: str, path: Path, n: int, purpose: str) -> tuple[list[
 
 def translate_ts(rho, actions: list, ts: list | None, harness):
     """rho(w) with timestamps: a translated action inherits the timestamp of the last source action of its
-    segment (as anchor.enforcer.timed_history)."""
+    segment (as harnex.enforcer.timed_history)."""
     tr = rho.translate(actions, harness)
     if ts is None:
         return tr, None

@@ -1,7 +1,7 @@
 {
   "operator": "T_SPLIT",
   "variant": "plain",
-  "description": "exit-split place_room_service_order -> [prepare_place_room_service_order, place_room_service_order]; fresh event prep_room_service ->* room_service (timed anchor v1t; timing constants unchanged)",
+  "description": "exit-split place_room_service_order -> [prepare_place_room_service_order, place_room_service_order]; fresh event prep_room_service ->* room_service (timed reference v1t; timing constants unchanged)",
   "expected_class": "conformant",
   "oracle_class": "conformant",
   "engine_class": "conformant_sampled",
@@ -65,5 +65,5 @@
     "O2_found": null
   },
   "timed": true,
-  "anchor": "v1t"
+  "reference": "v1t"
 }

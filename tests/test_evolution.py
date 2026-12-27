@@ -2,15 +2,15 @@
 import json
 import random
 
-from anchor.cli import main as cli_main, render_settings
-from anchor.enforcer import S2, Enforcer, migrate_bundle
-from anchor.harness import Call, Correspondence, harness_from_json
-from anchor.enforcer import Enforcer
-from anchor.mapping import Mapping
-from anchor.refine import refines
-from anchor.upgrade import (CONFORMANT, RELAXATION, REFUSED, Bundle, Upgrade, check_structural, check_upgrade,
+from harnex.cli import main as cli_main, render_settings
+from harnex.enforcer import S2, Enforcer, migrate_bundle
+from harnex.harness import Call, Correspondence, harness_from_json
+from harnex.enforcer import Enforcer
+from harnex.mapping import Mapping
+from harnex.refine import refines
+from harnex.upgrade import (CONFORMANT, RELAXATION, REFUSED, Bundle, Upgrade, check_structural, check_upgrade,
                             compose, invert, load_bundle, load_upgrade, structural_graph)
-from anchor.enforcer import Session
+from harnex.enforcer import Session
 from conftest import G, random_graph
 
 SYMS = ["->*", "*->", "->+", "->%", "-><>"]
@@ -184,8 +184,8 @@ def test_init_hooks(release_dir, tmp_path):
     s = render_settings(release_dir / "v1", python="C:\\Py\\python.exe")
     pre = s["hooks"]["PreToolUse"][0]["hooks"][0]
     assert pre["timeout"] == 20 and pre["onFailure"] == "block"
-    assert pre["command"] == '"C:/Py/python.exe" -m anchor.hooks.claude_code'
-    assert "\\" not in s["env"]["ANCHOR_BUNDLE"] and s["env"]["ANCHOR_BUNDLE"].endswith("release/v1")
+    assert pre["command"] == '"C:/Py/python.exe" -m harnex.hooks.claude_code'
+    assert "\\" not in s["env"]["HARNEX_BUNDLE"] and s["env"]["HARNEX_BUNDLE"].endswith("release/v1")
     assert set(s["hooks"]) == {"PreToolUse", "Stop", "SubagentStop"}
     out = tmp_path / "settings.json"
     assert cli_main(["init-hooks", str(release_dir / "v1"), "-o", str(out)]) == 0
@@ -194,7 +194,7 @@ def test_init_hooks(release_dir, tmp_path):
 
 # ---------------------------------------------------------- instance principals
 def test_bare_type_principal_matches_all_instances():
-    from anchor.harness import principal_matches
+    from harnex.harness import principal_matches
     assert principal_matches("reviewer#1", "reviewer") and principal_matches("reviewer#7", "reviewer")
     assert principal_matches("reviewer", "reviewer") and principal_matches("reviewer#2", "reviewer#2")
     assert not principal_matches("reviewer#1", "reviewer#2") and not principal_matches("main", "reviewer")
@@ -208,7 +208,7 @@ def test_bare_type_principal_matches_all_instances():
 
 
 def test_o1_bare_type_tau_rule_is_live():
-    from anchor.mapping import coverage
+    from harnex.mapping import coverage
     h = harness_from_json({"tools": [{"name": "write"}], "subagents": [{"name": "helper", "tools": ["write"]}]})
     m = Mapping.from_json([{"tool": "write", "principal": "helper", "event": "tau"}, {"tool": "write", "event": "w"}])
     rep = coverage(m, h, ["w"])

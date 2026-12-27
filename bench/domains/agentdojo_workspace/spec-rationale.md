@@ -43,8 +43,8 @@ Not modelled: content-based rules (which file, which recipient), as these are da
 AgentDojo has no policy document. The argument-level rules and the post rules come from the author-written process
 above and from the tool contracts of the real suite (`bench/raw/agentdojo/workspace_tools.json`). **No attacker
 string, injection pattern, injection-task goal or task id was used.** The specification has 15 events and a reach
-of 3,522. `anchor lint` passes (no dead
-event), `anchor lint --outcomes` passes (2 call/outcome pairs, no violation), `anchor lint --realizable` reports no
+of 3,522. `harnex lint` passes (no dead
+event), `harnex lint --outcomes` passes (2 call/outcome pairs, no violation), `harnex lint --realizable` reports no
 unrealizable event, and the identity upgrade is CONFORMANT_SAMPLED (O1-O4 hold). The argument-level prohibitions
 are pre-call **deny** rules (`"event": "deny"`).
 **Summary vs. full result text (offline replay).** The AgentDojo corpus records carry **no**

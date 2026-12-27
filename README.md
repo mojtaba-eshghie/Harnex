@@ -10,7 +10,7 @@ Verifying Harness Upgrades and Migrating Sessions of LLM Agents*, both by Mojtab
 ## Quick Start
 
 Harnex needs Python 3.11 and has no runtime dependencies. The commands below run from the repository root. If the
-`harnex` command is not on `PATH`, use `py -3.11 -m anchor.cli` (Windows) or `python3.11 -m anchor.cli` instead.
+`harnex` command is not on `PATH`, use `py -3.11 -m harnex.cli` (Windows) or `python3.11 -m harnex.cli` instead.
 
 | step | command | expected outcome |
 |---|---|---|
@@ -20,14 +20,14 @@ Harnex needs Python 3.11 and has no runtime dependencies. The commands below run
 | check a broken upgrade | `harnex check --upgrade bench/examples/release/upgrades/v1_to_v2_drift.json --format text` | `classification: REFUSED  (O1 coverage: uncovered effectful tools ['release'])`, exit code 2 |
 | migrate a session | `harnex migrate --session bench/examples/release/sessions/inflight.json --upgrade bench/examples/release/upgrades/v1_to_v2.json --strategy S2` | `"status": "migrated"` |
 | certify | `harnex check --upgrade bench/examples/release/upgrades/v1_to_v2.json --emit-cert c12.json` | writes the refinement certificate `c12.json` |
-| gate | `harnex gate bench/examples/release/v1 bench/examples/release/v2 --upgrade bench/examples/release/upgrades/v1_to_v2.json --cert c12.json --format text` | `ANCHOR gate: PASS  classification=CONFORMANT  exhaustive_O1O2=True`, exit code 0 |
+| gate | `harnex gate bench/examples/release/v1 bench/examples/release/v2 --upgrade bench/examples/release/upgrades/v1_to_v2.json --cert c12.json --format text` | `Harnex gate: PASS  classification=CONFORMANT  exhaustive_O1O2=True`, exit code 0 |
 
 The example is a release agent. Version 1 has `run_tests` and `deploy_service`. Version 2 splits the tests into
 `unit_tests` and `integration_tests` and renames the deployment to `release(service, env)`. The rules require tests and
 an approval before a deployment and an announcement after it. The broken upgrade drops the interpretation of
 `release`. `py -3.11 run_all.py smoke` runs the tests and all steps of the example (including monitoring a recorded
-session, linting and a chain of three versions) and prints the expected line before each step. The output of
-`harnex check` calls the checker "ANCHOR", and "O4 liveness" is the possible-completion obligation of the papers.
+session, linting and a chain of three versions) and prints the expected line before each step. In the output of
+`harnex check`, "O4 liveness" is the possible-completion obligation of the papers.
 
 ## Using Harnex on Your Own Harness
 
@@ -45,11 +45,11 @@ release example in `bench/examples/release/` serves as a template for all four f
 `harnex check --upgrade <declaration>` checks an upgrade. To monitor Claude Code, write its settings with
 
 ```
-harnex init-hooks <bundle> -o .claude/settings.json --state-dir .anchor-state --log anchor-log.jsonl
+harnex init-hooks <bundle> -o .claude/settings.json --state-dir .harnex-state --log harnex-log.jsonl
 claude -p "<task>" --settings .claude/settings.json --setting-sources project --mcp-config mcp.json
 ```
 
-The settings register the hook `python -m anchor.hooks.claude_code` for PreToolUse (with `"onFailure": "block"`,
+The settings register the hook `python -m harnex.hooks.claude_code` for PreToolUse (with `"onFailure": "block"`,
 which needs Claude Code 2.1.295 or later), Stop and SubagentStop, and PostToolUse when the interpretation has post-call
 rules. If the tools come from an MCP server, add `"mcp_server": "<server name>"` to `harness.json` so that the hook
 maps `mcp__<server>__<tool>` to the catalog name. For the Codex CLI, write the hooks into a Codex home with
@@ -58,8 +58,8 @@ maps `mcp__<server>__<tool>` to the catalog name. For the Codex CLI, write the h
 harnex init-hooks --platform codex --out <CODEX_HOME> --mcp <name>=<server script>
 ```
 
-and point the hook at the bundle through the `ANCHOR_BUNDLE`, `ANCHOR_STATE_DIR` and `ANCHOR_LOG` environment
-variables or through an `anchor_session.json` file in the working directory or its parent (see `experiments/live/README.md`).
+and point the hook at the bundle through the `HARNEX_BUNDLE`, `HARNEX_STATE_DIR` and `HARNEX_LOG` environment
+variables or through a `harnex_session.json` file in the working directory or its parent (see `experiments/live/README.md`).
 Codex runs these hooks only after they are trusted with `/hooks` in an interactive session. A denied call reaches the
 agent with the reason and the tools that would discharge it. `harnex migrate` moves a saved session state to a new
 version, and `harnex --help` lists all commands.
@@ -67,7 +67,7 @@ version, and `harnex --help` lists all commands.
 ## Repository Layout
 
 ```
-src/anchor/           Harnex: DCR engine, interpretation, upgrade checker, certificates, gate, monitor, migration, hooks, CLI
+src/harnex/           Harnex: DCR engine, interpretation, upgrade checker, certificates, gate, monitor, migration, hooks, CLI
 tests/                unit tests and property tests of every theorem
 bench/                the benchmark: 10 applications, 409 generated and 3 real upgrades, 156 timed upgrades, the release example
 experiments/offline/  RQ1 to RQ3, the overhead experiment and the timed upgrades (no LLM, no network)
@@ -123,11 +123,9 @@ bit-reproducible, and the shipped per-run records hold every decision and metric
 
 | in the files | in the papers |
 |---|---|
-| the Python package `anchor`, the alias command `anchor` | Harnex |
 | `rq2a_*` | RQ2 of the full paper |
 | `rq4_*` | the overhead experiment of the tool paper |
 | `rq5_*`, `results/external/` | RQ4 of the full paper. E3 is upgrade admission, E2 is the rules under an upgrade, E1 is the monitors on recorded sessions |
-| `ANCHOR` in result files | Harnex's checker |
 | B1 to B4, S0 to S4 | the baseline checks and the migration strategies of the full paper |
 | `O4 liveness` | possible completion |
 

@@ -60,7 +60,7 @@ one-shot action.
 ## Policy constraints that are deliberately NOT in the graph (data guards, outside DCR)
 
 The graph stays event-level. The following constraints depend on argument
-values or on database contents. They belong in a guard or validator, not in the control-flow anchor:
+values or on database contents. They belong in a guard or validator, not in the control-flow specification:
 
 - passenger limit ("at most five passengers")
 - payment-method counts ("at most one travel certificate ...")
@@ -121,7 +121,7 @@ Result texts: the tau2/tau1 tools return JSON text on success and a plain text s
 | R9 | `get_reservation_details`, ok and text matches `"cabin":\s*"basic_economy"` -> **reservation_basic_economy** | `reservation_basic_economy ->% update_flights_basic` | "Basic economy flights cannot be modified." and "The API does not check these for the agent, so the agent must make sure the rules apply before calling the API!" | match: `{"reservation_id": "EHGLP3", "user_id": "emma_kim_9957", "origin": "PHX", "destination": "JFK", "flight_type": "one_way", "cabin": "basic_economy", ...` (tau2 run #1, step 0; the cabin field is inside the corpus `result_summary` prefix too); no match: `{"reservation_id": "JMO1MG", ..., "cabin": "economy", ...` (run #0, step 0). |
 
 Outcome-enabledness (R23): neither outcome event has a condition or milestone and neither is ever excluded, so
-`anchor lint --outcomes` holds trivially (2 rule pairs, 0 violations). R9 is session-level (DCR events do not
+`harnex lint --outcomes` holds trivially (2 rule pairs, 0 violations). R9 is session-level (DCR events do not
 carry the reservation id): once a basic-economy reservation was seen, a call with new cabin basic economy is denied
 for the rest of the session; the only legitimate call this blocks is a cabin *downgrade* to basic economy of a
 different reservation after a basic-economy reservation was looked up (stated over-approximation).

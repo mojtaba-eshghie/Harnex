@@ -1,0 +1,13 @@
+{
+  "platform": "codex",
+  "harnex": true,
+  "env": {
+    "HARNEX_BUNDLE": "<ARTIFACT_ROOT>/bench/examples/release/v1",
+    "HARNEX_STATE_DIR": "<ARTIFACT_ROOT>/results/live/codex/migration/deploycut-S2-r2/phase1/harnex_state",
+    "HARNEX_LOG": "<ARTIFACT_ROOT>/results/live/codex/migration/deploycut-S2-r2/phase1/harnex_log.jsonl",
+    "HARNEX_HARNESS": "<ARTIFACT_ROOT>/results/live/codex/migration/deploycut-S2-r2/phase1/harness_mcp.json",
+    "HARNEX_MAX_STOP_BLOCKS": "8",
+    "HARNEX_STOP_MODE": "suspend"
+  },
+  "session_dir": "<ARTIFACT_ROOT>/results/live/codex/migration/deploycut-S2-r2/phase1"
+}

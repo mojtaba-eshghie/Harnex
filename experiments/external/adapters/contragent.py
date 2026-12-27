@@ -16,7 +16,7 @@ Inputs = the released converters (tau2 convert.py, SOPBench convert.py incl. its
 the task's constraints tree, AgentDojo run_eval._trace_from_messages) fed with the upstream message structure
 rebuilt from our corpus record + turns side file. Adaptations: experiments/external/ADAPTATIONS.md.
 
-Verdict semantics (blocking monitor, like anchor_v1): per step, deny = some guarantee's automaton is violated at
+Verdict semantics (blocking monitor, like harnex_v1): per step, deny = some guarantee's automaton is violated at
 this call (the online gate would refuse it) -> final ``stall``; a guarantee still owed at the end of the trace
 (finish_session) -> ``violation``; else ``conformant``. ``unreferenced`` = the step's tool, under ContrAgent's own
 alias rule (contragent/formulas/tool_names.py: case, whitespace and the mcp__<server>__ prefix), matches no tool

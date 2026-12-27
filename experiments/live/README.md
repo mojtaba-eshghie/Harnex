@@ -73,8 +73,8 @@ claude -p <task> --model haiku --append-system-prompt <system prompt and applica
   --tools "" --allowedTools mcp__<server>__<tool>,... --max-turns N --output-format stream-json --verbose
 ```
 
-`settings.json` is written by `harnex init-hooks <bundle> --state-dir <session>/anchor_state --log
-<session>/anchor_log.jsonl` and registers the PreToolUse, Stop and SubagentStop hooks. The runner gives the hook a copy
+`settings.json` is written by `harnex init-hooks <bundle> --state-dir <session>/harnex_state --log
+<session>/harnex_log.jsonl` and registers the PreToolUse, Stop and SubagentStop hooks. The runner gives the hook a copy
 of the harness with `"mcp_server": "rel"`, so that the MCP tool names (`mcp__rel__deploy_service`) are mapped to the
 catalog names (`deploy_service`).
 
@@ -83,11 +83,11 @@ catalog names (`deploy_service`).
 All Codex sessions share one `CODEX_HOME`, `experiments/live/codex_home/`. Its `config.toml` is written once by
 
 ```
-py -3.11 -m anchor.cli init-hooks --platform codex --out experiments/live/codex_home --mcp rel=experiments/live/codex_mcp_server.py
+py -3.11 -m harnex.cli init-hooks --platform codex --out experiments/live/codex_home --mcp rel=experiments/live/codex_mcp_server.py
 ```
 
-It defines one PreToolUse hook and one Stop hook (`py -3.11 -m anchor.hooks.codex`) and the MCP server `rel`. The
-per-session parameters reach the fixed hook command through the file `anchor_session.json` next to the session's
+It defines one PreToolUse hook and one Stop hook (`py -3.11 -m harnex.hooks.codex`) and the MCP server `rel`. The
+per-session parameters reach the fixed hook command through the file `harnex_session.json` next to the session's
 working directory, which the hook finds from its working directory. The runners copy `~/.codex/auth.json` into
 `codex_home/` before each session. That copy is not tracked.
 
@@ -98,12 +98,12 @@ with `CODEX_HOME` set to `experiments/live/codex_home` and typing `/hooks`.
 On the Codex CLI the built-in shell and patch tools cannot be removed. The hook therefore denies them, and the sandbox
 is read-only. Phase 1 ends by a suspended Stop (`--stop-mode suspend`). The Stop is allowed and logged as `suspend`,
 and the session state is left as it is, with the announcement still owed after a deployment cut. Before phase 2 the
-runner replaces the session's `anchor_session.json` with the phase-2 parameters (v2 harness, migrated state) and keeps
-the phase-1 file as `anchor_session.phase1.json`.
+runner replaces the session's `harnex_session.json` with the phase-2 parameters (v2 harness, migrated state) and keeps
+the phase-1 file as `harnex_session.phase1.json`.
 
 ## Shipped Session Records
 
-Each phase folder holds `summary.json` (all metrics), `anchor_log.jsonl` (every hook decision with its reason and
-latency), `anchor_state/` (the final monitor state), `backend_state.json` (the backend state and every executed call),
+Each phase folder holds `summary.json` (all metrics), `harnex_log.jsonl` (every hook decision with its reason and
+latency), `harnex_state/` (the final monitor state), `backend_state.json` (the backend state and every executed call),
 `prompt.txt`, `cmd.json` (the command line and harness hashes), `session_config.json`, `settings.json` and the final
 output of the agent. The stream transcripts, the generated server scripts and the process logs are not shipped.

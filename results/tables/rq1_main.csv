@@ -1,6 +1,6 @@
 Method,Precision,Recall,F1,Accepted-but-breaking,Rejected-but-preserving
-ANCHOR,1.00,1.00,1.00,0,0
-ANCHOR (G3 strict: sampled = reject),0.50,1.00,0.66,0,198
+Harnex,1.00,1.00,1.00,0,0
+Harnex (G3 strict: sampled = reject),0.50,1.00,0.66,0,198
 B1 syntactic,0.47,1.00,0.64,0,217
 B2 regr. N=10,0.52,0.17,0.25,162,31
 B2 regr. N=50,0.51,0.22,0.30,153,40

@@ -3,10 +3,10 @@ import copy
 import json
 import random
 
-from anchor.cli import main as cli_main
-from anchor.dcr import Marking
-from anchor.refine import compose_certificates, normalize_eta, refines, verify_certificate
-from anchor.upgrade import CONFORMANT, check_chain, check_upgrade, compose, load_bundle, load_upgrade
+from harnex.cli import main as cli_main
+from harnex.dcr import Marking
+from harnex.refine import compose_certificates, normalize_eta, refines, verify_certificate
+from harnex.upgrade import CONFORMANT, check_chain, check_upgrade, compose, load_bundle, load_upgrade
 from conftest import G, random_graph
 from test_refine import _random_pair
 
@@ -107,12 +107,12 @@ def test_composed_certificate_release_chain(release_dir):
         pass
 
 
-def test_check_chain_against_anchor_with_certs(release_dir):
+def test_check_chain_against_reference_with_certs(release_dir):
     (b1, b2, b3), (u12, u23) = _release(release_dir)
-    res = check_chain([b1, b2, b3], [u12, u23], against_anchor=True, certificate=True)
+    res = check_chain([b1, b2, b3], [u12, u23], against_reference=True, certificate=True)
     assert res["all_conformant"]
     s0, s1 = res["steps"]
-    assert s1["against_anchor"]["classification"] == CONFORMANT
+    assert s1["against_reference"]["classification"] == CONFORMANT
     for k in ("cert_pairs", "cert_bytes", "cert_gen_seconds", "cert_verify_seconds"):
         assert k in s0 and k in s1
     assert s1["cert_verified"] and res["composed_certificate"]["verified"]
@@ -140,9 +140,9 @@ def test_cli_cert_commands(release_dir, tmp_path, capsys):
     capsys.readouterr()
     rc = cli_main(["check-chain", str(R / "v1"), str(R / "v2"), str(R / "v3"), "--upgrades",
                    str(R / "upgrades" / "v1_to_v2.json"), str(R / "upgrades" / "v2_to_v3.json"),
-                   "--against-anchor", "--certs", "--format", "text"])
+                   "--against-reference", "--certs", "--format", "text"])
     out = capsys.readouterr().out
-    assert rc == 0 and "vs anchor G0: CONFORMANT" in out and "verified=True" in out
+    assert rc == 0 and "vs reference G0: CONFORMANT" in out and "verified=True" in out
     # drift in the chain is reported
     rc = cli_main(["check-chain", str(R / "v1"), str(R / "v2_drift"), "--upgrades",
                    str(R / "upgrades" / "v1_to_v2_drift.json"), "--format", "json"])

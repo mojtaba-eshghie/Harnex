@@ -1,4 +1,4 @@
-# ANCHOR Benchmark: Harness Version Pairs with Ground Truth
+# Harnex Benchmark: Harness Version Pairs with Ground Truth
 
 The benchmark has ten applications. Each application has a base bundle (tool catalog, specification and
 interpretation), a timed variant of it, real upgrades where they exist, and generated upgrade pairs that are
@@ -12,12 +12,12 @@ bench/
                                    AgentLTL), with their sources; mcp-evolution.md (real MCP server and harness changes)
   domains/<d>/v1/                  base bundle: harness.json (real catalog + effect flags), spec.dcr.json, mapping.json
   domains/<d>/spec-rationale.md    every relation and rule traced to the policy sentence it comes from
-  domains/<d>/v1t/                 timed anchor: v1 with timing constants only
+  domains/<d>/v1t/                 timed reference specification: v1 with timing constants only
   domains/<d>/timed-rationale.md   the justification of every timing constant
   domains/<d>/upgrades/            real upgrades: tau2_airline|tau2_retail/tau1_to_tau2.json, coding_agent/gh017_to_gh020.json
   domains/tau2_*/v0_tau1/          tau-bench v1 harness (14 / 16 tools incl. `think`) and specification
   domains/coding_agent/v2_gh020/   GitHub MCP v0.20 harness (consolidated tools)
-  domains/_timed_lint.json         anchor lint, O4 (engine + oracle), reach of v1 / v1t per application
+  domains/_timed_lint.json         harnex lint, O4 (engine + oracle), reach of v1 / v1t per application
   pairs/<d>/<OP>_<k>/              untimed pairs: v2 bundle + upgrade.json + truth.json
   pairs/<d>/T_<OP>_<k>/            timed pairs (v1t -> v2), truth.json as for the untimed pairs (+ "timed": true)
   pairs/_summary.json              per-application counts of the generation run
@@ -38,14 +38,14 @@ sessions use fewer than 10 times (model hallucinations such as `internal_check_u
 
 ## Regenerating the Benchmark
 
-Python 3.11 with `anchor` installed editable:
+Python 3.11 with `harnex` installed editable:
 
 ```
 py -3.11 bench/scripts/build_harnesses.py      # harness.json from bench/raw (applications with raw catalogs)
 py -3.11 bench/scripts/build_coding_agent.py   # coding-agent bundles + real GitHub-MCP upgrade
-py -3.11 bench/scripts/lint_all.py             # anchor lint (+ O1 coverage) on every application bundle
+py -3.11 bench/scripts/lint_all.py             # harnex lint (+ O1 coverage) on every application bundle
 py -3.11 bench/scripts/gen_pairs.py            # untimed pairs + ground truth (seed 20261027, deterministic)
-py -3.11 bench/scripts/build_timed.py          # timed anchors v1t + timed-rationale.md + domains/_timed_lint.json
+py -3.11 bench/scripts/build_timed.py          # timed reference specifications v1t + timed-rationale.md + domains/_timed_lint.json
 py -3.11 bench/scripts/gen_pairs.py --timed    # timed pairs T_* (seed 20261027)
 py -3.11 bench/scripts/summarize.py            # results/bench_summary.{csv,md}
 ```
@@ -64,7 +64,7 @@ Each `truth.json` records the following fields:
 - `oracle_class` and `label`: the **label** is `preserving` iff `oracle_class == conformant`. Refused,
   relaxation and incomparable are all `breaking`. A relaxation needs explicit approval, so it does not preserve
   the invariant automatically.
-- `engine_class` (`anchor check --full`): `conformant`, `conformant_sampled` (O1-O4 and the outcome lint hold,
+- `engine_class` (`harnex check --full`): `conformant`, `conformant_sampled` (O1-O4 and the outcome lint hold,
   but O1/O2 were decided on sampled argument or result domains), `refused`, `relaxation`, `incomparable`. For the
   label, `conformant_sampled` counts as `conformant`.
 - `engine_reason`, `witness_trace`: for O1/O2, the offending action (with its result for O2 with results); for O3,
@@ -82,19 +82,19 @@ Each `truth.json` records the following fields:
 `oracle_class` combines these sources:
 - the engine's O1 (coverage) and O2 (mapping consistency, with results). These are mapping-level; each is
   re-decided independently by `reference_mapping_check` in gen_pairs.py with the oracle's reference abstraction
-  `anchor.refine.reference_alpha` (its own rule matcher and argument / result predicate evaluator): the engine's
+  `harnex.refine.reference_alpha` (its own rule matcher and argument / result predicate evaluator): the engine's
   first O1/O2 witness must be a violation for the reference, and where the engine says O1/O2 hold, the reference
   must find no violation on its samples (up to 64 argument vectors per tool and principal times up to 48 results
   plus "no result", merge windows with rotated results). Shared with the engine are only rho's translation of a
   call group with results (`translate_results`, i.e. the declaration's semantics incl. `result_carrier`) and the
   generators that pick the samples.
-- the **independent oracle** `anchor.refine.language_inclusion_bounded(G', G, eta, bound=None, prune=True)`
+- the **independent oracle** `harnex.refine.language_inclusion_bounded(G', G, eta, bound=None, prune=True)`
   (exhaustive). It is run for O3 (G' ⊑η G) and, when that fails, for O3' (G ⊑ G' with the inverted η). It uses
   separate set-based DCR semantics, together with a set-semantics liveness check (O4).
 - the outcome lint, oracle side (`reference_outcome_lint`): when O1-O4 hold, a violation refuses the pair (as in
-  `anchor check`), unless the declaration sets `require_outcome_lint: false` (no generated pair does).
+  `harnex check`), unless the declaration sets `require_outcome_lint: false` (no generated pair does).
 
-Every pair is also checked with the CLI `anchor check --full` (product BFS). A pair on which the two disagree
+Every pair is also checked with the CLI `harnex check --full` (product BFS). A pair on which the two disagree
 (O3, O3', O4, reach size, counterexample length, outcome-lint violations, an unconfirmed O1/O2 witness, a
 reference O1/O2 violation the engine missed, or final class) counts as an engine bug. It would be moved to
 `bench/disagreements/` and listed in `DISAGREEMENTS.md`. There are no such pairs, so that directory does not exist.
@@ -128,7 +128,7 @@ Real-event references are rows of `bench/raw/mcp-evolution.md` (§2 numbered row
 
 ## Real Upgrades
 
-The real upgrades are hand-built and checked separately with `anchor check --full`. They are not in `pairs/`.
+The real upgrades are hand-built and checked separately with `harnex check --full`. They are not in `pairs/`.
 Both sides carry the same argument rules and post rules, and rho translates every result-reading tool to itself
 (default carrier), so O2 with results is decided syntactically wherever the post rules agree. The class is
 `conformant_sampled` because argument predicates range over infinite domains (regexes, free strings).
@@ -199,7 +199,7 @@ Notes for users of the benchmark:
   (`check_upgrade`). The oracle liveness limit is 400,000 (`ORACLE_REACH_DEFAULT`). `ORACLE_REACH_LIMIT` can raise
   it per application and records `oracle.reach_limit` in truth.json, and it is empty.
 
-## Timed Anchors and Timed Pairs
+## Timed Reference Specifications and Timed Pairs
 
 `domains/<d>/v1t/` is v1 with timing constants only. Its harness.json and mapping.json are byte-identical to v1,
 and stripping the constants gives the v1 graph (checked by graph_hash). `domains/<d>/timed-rationale.md` justifies
@@ -220,7 +220,7 @@ timestamps.
 | tau2_airline / tau2_retail / tau2_telecom | lookup_reservation ->*1 cancel / check_order ->*1 cancel / check_bills ->*1 send_payment_request |
 | sopbench_bank / sopbench_hotel | authenticate_admin ->*1 close_account / verify_guest ->*1 cancel |
 
-The tau2 and SOPBench v1 specifications have no response relation, so their timed anchors carry a delay only (a
+The tau2 and SOPBench v1 specifications have no response relation, so their timed reference specifications carry a delay only (a
 deadline would need a new relation, i.e. more than a timing constant).
 
 Timed operators (applied to v1t):
@@ -234,13 +234,13 @@ Timed operators (applied to v1t):
 | T_DELAY_DECREASE | an existing delay lowered | relaxation |
 | T_DEADLINE_ADD_FRESH | new effectful tool -> fresh event with a deadline: e *->d f / f *->d e / e *->d f plus f ->% or ->+ an old event (d in 1..3) | oracle |
 | T_DEADLINE_TOO_TIGHT | a *->d b gets a ->*(d+1) b, or c ->*k e gets c *->(k-1) e (due before it can be enabled); candidates where neither event can ever be excluded come first | refused (O4) |
-| T_RENAME, T_SPLIT | the structural operators RENAME / SPLIT on the timed anchor (constants unchanged) | conformant |
+| T_RENAME, T_SPLIT | the structural operators RENAME / SPLIT on the timed reference specification (constants unchanged) | conformant |
 
-The ground truth is computed as for the untimed pairs (CLI `anchor check --full` + independent oracle, label
+The ground truth is computed as for the untimed pairs (CLI `harnex check --full` + independent oracle, label
 preserving iff the oracle class is conformant, with the outcome lint and the reference O1/O2 check). There are two
 timed adaptations in gen_pairs.py. (1) The oracle letters include the shared `tick`, and the oracle is
 `_SetDCRRel`, the oracle's `_SetDCR` (global clock cap of JLAP 2013) storing elapsed times only for sources of
-delayed conditions. The full global-cap oracle is infeasible on the anchors (release v1t 17,953 markings vs 666,
+delayed conditions. The full global-cap oracle is infeasible on the reference specifications (release v1t 17,953 markings vs 666,
 coding_agent > 400,000 vs 1,304). The engine's reach size is compared with the oracle's markings projected onto
 per-event caps. (2) The engine class `conformant_sampled` (O1-O4 hold, O1/O2 decided on sampled argument vectors)
 counts as agreeing with the oracle-based `conformant`. The reduced timed oracle is used for the outcome lint too,
@@ -290,7 +290,7 @@ post-call rules. `scripts/gen_pairs.py` treats post rules as follows.
   `no_carrier` pairs are refused on O2 with results, because the recorded result reaches the receipt call, which
   has no post rule (`result_carriers` in the witness names it).
 - **Classification.** `oracle_class` includes the outcome lint (oracle side `reference_outcome_lint`, which must
-  agree with the engine's `outcome_lint`). When O1-O4 hold, a violation refuses the pair as `anchor check` does.
+  agree with the engine's `outcome_lint`). When O1-O4 hold, a violation refuses the pair as `harnex check` does.
   One untimed pair is refused by the lint alone (`agentdojo_banking/INVASIVE_ADD_0`).
 - **Reference O1/O2.** `reference_mapping_check` re-decides O1 and O2 with results with `refine.reference_alpha`
   (see "Ground Truth") and finds 0 differences.

@@ -92,7 +92,7 @@ w("upgrades/v1_to_v2.json", up)
 import sys  # noqa: E402
 
 sys.path.insert(0, str(root.parents[2] / "src"))
-from anchor.dcr import load_graph  # noqa: E402
+from harnex.dcr import load_graph  # noqa: E402
 
 g1 = load_graph(root / "v1/spec.dcr.json")
 marking = g1.describe(g1.replay(["build", "test", "tests_failed", "test", "tests_passed", "approve"]).marking)

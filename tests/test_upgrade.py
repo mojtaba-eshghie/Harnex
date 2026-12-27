@@ -1,9 +1,9 @@
 import copy
 import json
 
-from anchor.harness import Correspondence, harness_from_json
-from anchor.mapping import Mapping
-from anchor.upgrade import (CONFORMANT, INCOMPARABLE, RELAXATION, REFUSED, Bundle, Upgrade, check_consistency,
+from harnex.harness import Correspondence, harness_from_json
+from harnex.mapping import Mapping
+from harnex.upgrade import (CONFORMANT, INCOMPARABLE, RELAXATION, REFUSED, Bundle, Upgrade, check_consistency,
                             check_upgrade, check_upgrade_files, load_bundle, load_upgrade)
 from conftest import G
 
@@ -136,7 +136,7 @@ def test_breaking_spec_variant(release_dir):
     up = load_upgrade(release_dir / "upgrades" / "v1_to_v2.json")
     g = copy.deepcopy(new.graph.to_json())
     g["relations"] = [r for r in g["relations"] if not (r["src"] == "integ" and r["dst"] == "deploy")]
-    from anchor.dcr import graph_from_json
+    from harnex.dcr import graph_from_json
     broken = Bundle(new.harness, graph_from_json(g), new.mapping)
     rep = check_upgrade(old, broken, up)
     assert rep.classification == INCOMPARABLE or rep.classification == RELAXATION
@@ -173,7 +173,7 @@ def test_consolidate_o2_uses_template():
 
 
 def test_consolidate_s2_replay_uses_template():
-    from anchor.enforcer import S2, Session, migrate_bundle
+    from harnex.enforcer import S2, Session, migrate_bundle
     old, new, up = _consolidation()
     log = [{"action": {"kind": "call", "tool": t, "args": {"number": 3, "repo": "o/r"}}, "event": e}
            for t, e in [("get_pr_files", "files"), ("get_pr_diff", "diff")]]

@@ -53,7 +53,7 @@
       "notify"
     ]
   },
-  "written": "<ARTIFACT_ROOT>\\results\\live\\migration\\S1-r2\\phase2\\anchor_state\\63851629-61e7-4704-9cfd-6cf25a5b2bba.json",
+  "written": "<ARTIFACT_ROOT>\\results\\live\\migration\\S1-r2\\phase2\\harnex_state\\63851629-61e7-4704-9cfd-6cf25a5b2bba.json",
   "returncode": 0,
   "state_written": true
 }

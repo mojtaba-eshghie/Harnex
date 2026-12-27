@@ -2,7 +2,7 @@
 import json, os, glob, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 B = os.path.join(ROOT, "experiments", "corpus_build")
-REPOS = os.environ.get("ANCHOR_REPOS", os.path.join(B, "repos"))
+REPOS = os.environ.get("HARNEX_REPOS", os.path.join(B, "repos"))
 SRC = {"tau2": ("tau2-bench", "data/tau2/results/final/*.json"), "tau1": ("tau-bench", "historical_trajectories/*.json"),
        "agentdojo": ("agentdojo", "runs/**/*.json"), "sopbench": ("SOPBench", "output/<domain>/*.json"),
        "forge_agentdojo": ("forge", "results/agentdojo/agentdojo/runs/**/*.json")}

@@ -30,7 +30,7 @@ Outcome events executed in the in-memory workload: 16323.
 | PostToolUse end-to-end wall (ms) | 183 | 108.4 | 105.7 | 120.1 | 146.8 | 301.3 |
 | PostToolUse adapter internal latency_ms | 183 | 12.3 | 10.0 | 16.3 | 24.1 | 195.1 |
 | bare `py -3.11 -c pass` (ms) | 20 | 37.4 | 37.8 | 39.7 | 39.9 | 39.9 |
-| `import anchor.hooks.claude_code` (ms) | 20 | 91.2 | 90.9 | 94.4 | 95.3 | 95.3 |
+| `import harnex.hooks.claude_code` (ms) | 20 | 91.2 | 90.9 | 94.4 | 95.3 | 95.3 |
 
 Decisions: {'allow': 183, 'deny': 17}
 
@@ -57,16 +57,16 @@ Pairs: 412, with a certificate (O3 holds, full product check): 328, verified: 32
 | verification ms | 328 | 135.090 | 40.259 | 535.804 | 1217.676 | 1540.530 |
 | verify / generate time | 328 | 1.278 | 1.170 | 1.714 | 5.020 | 14.523 |
 
-Chained checks (`check_chain(..., against_anchor=True, certificate=True)`):
+Chained checks (`check_chain(..., against_reference=True, certificate=True)`):
 
-| chain | steps | all_conformant | against_anchor | composed_cert_verified | composed_cert_pairs | composed_cert_bytes | seconds | error |
+| chain | steps | all_conformant | against_reference | composed_cert_verified | composed_cert_pairs | composed_cert_bytes | seconds | error |
 |---|---|---|---|---|---|---|---|---|
 | release v1->v2->v3 | 2 | True | conformant;conformant | True | 68 | 2634 | 0.011 | - |
 | coding_agent/real:gh017_to_gh020 | 1 | True | conformant_sampled | True | 23008 | 914642 | 3.582 | - |
 | tau2_airline/real:tau1_to_tau2 | 1 | True | conformant_sampled | True | 636 | 24442 | 0.371 | - |
 | tau2_retail/real:tau1_to_tau2 | 1 | True | conformant_sampled | True | 6392 | 257158 | 0.712 | - |
 
-CLI `anchor check-chain --against-anchor --certs` on release v1->v2->v3: exit 0, all_conformant=True
+CLI `harnex check-chain --against-reference --certs` on release v1->v2->v3: exit 0, all_conformant=True
 
 ## Peak memory (tracemalloc)
 

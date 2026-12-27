@@ -1,4 +1,4 @@
-Operator,n,brk.,ANCHOR,ANCHOR (G3 strict: sampled = reject),B1 syntactic,B2 regr. N=10,B2 regr. N=50,B2 regr. N=200,B3 fuzz x1,B3 fuzz x10,B4 Progent
+Operator,n,brk.,Harnex,Harnex (G3 strict: sampled = reject),B1 syntactic,B2 regr. N=10,B2 regr. N=50,B2 regr. N=200,B3 fuzz x1,B3 fuzz x10,B4 Progent
 ADD_SUBAGENT,20,10,20/20,11/20,10/20,10/20,10/20,10/20,10/20,10/20,20/20
 ADD_TOOL_EFFECTFUL_MAPPED,20,0,20/20,2/20,0/20,15/20,12/20,9/20,20/20,20/20,0/20
 ADD_TOOL_EFFECTFUL_UNMAPPED,20,20,20/20,20/20,20/20,0/20,0/20,2/20,0/20,0/20,20/20

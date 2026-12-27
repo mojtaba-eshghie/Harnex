@@ -1,7 +1,7 @@
 {
   "operator": "T_SPLIT",
   "variant": "plain",
-  "description": "exit-split request_approval -> [prepare_request_approval, request_approval]; fresh event prep_approve ->* approve (timed anchor v1t; timing constants unchanged)",
+  "description": "exit-split request_approval -> [prepare_request_approval, request_approval]; fresh event prep_approve ->* approve (timed reference v1t; timing constants unchanged)",
   "expected_class": "conformant",
   "oracle_class": "conformant",
   "engine_class": "conformant",
@@ -61,5 +61,5 @@
     "O2_found": null
   },
   "timed": true,
-  "anchor": "v1t"
+  "reference": "v1t"
 }

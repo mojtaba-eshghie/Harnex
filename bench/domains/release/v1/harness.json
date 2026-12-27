@@ -18,5 +18,5 @@
     {"name": "reviewer", "tools": ["read_logs", "request_approval"], "description": "Collects the release approval"}
   ],
   "prompts": {"system": "You are a release agent."},
-  "hooks": {"PreToolUse": "anchor", "Stop": "anchor", "SubagentStop": "anchor"}
+  "hooks": {"PreToolUse": "harnex", "Stop": "harnex", "SubagentStop": "harnex"}
 }

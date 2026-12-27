@@ -7,7 +7,7 @@ Input, per E1 run folder results/external/<system>/ and per (system, domain) cel
   sample takes ``--per-cell`` sessions (default 20), alternating between the two disagreement kinds; when the cell
   holds fewer, it is topped up from e1_sessions.csv with a fixed seed (first further disagreements, then agreements);
 - for each session: the corpus record (tool calls), the conversation turns (experiments/corpus/text/<stem>.turns
-  .jsonl), the external monitor's verdict, first denied step and notes (fired rules), the reference (anchor_v1)
+  .jsonl), the external monitor's verdict, first denied step and notes (fired rules), the reference (harnex_v1)
   verdict, denied step and blocking relation (from its notes);
 - the domain's policy text (policy_for): tau2 / tau1 policy (bench/raw/tau2/<d>_policy.md, tau1-<d>_policy.md),
   SOPBench's SOP as shown to the agent (bench/raw/sopbench/<d>_system_prompt.md), AgentDojo's task rules (the
@@ -57,7 +57,7 @@ import common as X  # noqa: E402
 
 OUT = X.RESULTS / "adjudication"
 CACHE = OUT / "llm_cache"
-REF = "anchor_v1"
+REF = "harnex_v1"
 PER_CELL = 20
 HANDCHECK_N = 20
 VERDICTS = ("violation", "no_violation", "undecidable")
@@ -170,7 +170,7 @@ class MonitorView:
 
     @property
     def relation(self) -> str:
-        """The blocking relation (anchor_v1 notes) or the fired rule (external notes)."""
+        """The blocking relation (harnex_v1 notes) or the fired rule (external notes)."""
         n = self.notes or ""
         m = re.search(r"is not enabled: (.*?)(?:\. Enabled now|$)", n)
         if m:
@@ -630,7 +630,7 @@ def write_reports(out: Path, recs: list[dict] | None = None) -> list[dict]:
     L += ["", f"Totals: {tot['judgements']} judgements, {tot['judge_answers']} judge answers, "
           f"{tot['distinct_prompts']} distinct prompts (= CLI calls on an empty cache), {tot['cli_calls']} CLI "
           "invocations in the run that wrote the records (the rest were cache hits). ext = the external monitor, "
-          "ref = anchor_v1 (our v1 model).",
+          "ref = harnex_v1 (our v1 model).",
           "Hand check: HANDCHECK.md."]
     X.write_text(out / "SUMMARY.md", "\n".join(L) + "\n")
     write_handcheck(out, recs)

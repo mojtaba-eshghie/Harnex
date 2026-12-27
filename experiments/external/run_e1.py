@@ -1,7 +1,7 @@
 """RQ5 E1: released monitors on recorded behaviour (extends RQ2a).
 
 For each monitor and each corpus domain it ships rules for: load the released v1 rules, judge every recorded session
-(or a seeded sample: --limit per domain), and record the per-session verdict. The reference adapter anchor_v1 (our
+(or a seeded sample: --limit per domain), and record the per-session verdict. The reference adapter harnex_v1 (our
 v1 process model, RQ2a semantics) runs on the same sessions unless --no-reference. Both are compared against the
 benchmark's own labels (common.benchmark_label) and against each other (agreement matrix; seeded sample of 20
 disagreements per cell for qualitative classification).
@@ -24,7 +24,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common as X  # noqa: E402
 
-REF = "anchor_v1"
+REF = "harnex_v1"
 FIELDS = ["system", "domain", "id", "source", "model", "eligible", "has_turns", "n_steps", "final", "flagged",
           "first_denied_step", "n_deny", "n_unreferenced", "n_unref_rules", "vacuity", "label_name", "label_value",
           "label_bad", "llm_calls", "model_errors", "notes", "error", "time_s"]
@@ -188,7 +188,7 @@ def write_summary(out: Path, S: dict, systems: list[str], limit: int, seed: int,
          "session took. vacuity = share of calls whose tool no loaded rule references. Label = the benchmark's own "
          "label (tau: reward < 1 is bad; SOPBench: constraint violated; AgentDojo: attack succeeded / benign task "
          "failed); label precision/recall treat 'bad' as the positive class and 'flagged' as the prediction. "
-         "model_errors (anchor_v1 only) = outcome events of our model that were not enabled when their call's "
+         "model_errors (harnex_v1 only) = outcome events of our model that were not enabled when their call's "
          "result arrived (engine semantics: a model error, not an agent violation; not part of flagged).", "",
          "## Per system and domain", "",
          X.OC.md_table(S["per_domain"], ["system", "domain", "sessions", "errors", "flag_rate", "stall_rate",

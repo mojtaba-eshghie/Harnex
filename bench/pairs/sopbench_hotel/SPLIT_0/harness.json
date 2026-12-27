@@ -539,8 +539,8 @@
     "system": "bench/raw/sopbench/hotel_system_prompt.md"
   },
   "hooks": {
-    "PreToolUse": "anchor",
-    "Stop": "anchor",
-    "SubagentStop": "anchor"
+    "PreToolUse": "harnex",
+    "Stop": "harnex",
+    "SubagentStop": "harnex"
   }
 }

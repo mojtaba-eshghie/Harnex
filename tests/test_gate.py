@@ -3,9 +3,9 @@ import copy
 import json
 import shutil
 
-from anchor.cli import main as cli_main
-from anchor.refine import refines
-from anchor.upgrade import (CONFORMANT, CONFORMANT_SAMPLED, REFUSED, check_upgrade, gate, load_bundle,
+from harnex.cli import main as cli_main
+from harnex.refine import refines
+from harnex.upgrade import (CONFORMANT, CONFORMANT_SAMPLED, REFUSED, check_upgrade, gate, load_bundle,
                             load_upgrade)
 
 
@@ -34,7 +34,7 @@ def test_gate_passes_on_untouched_bundle(release_dir, tmp_path, capsys):
     rc = cli_main(["gate", str(R / "v1"), str(R / "v2"), "--upgrade", str(R / "upgrades" / "v1_to_v2.json"),
                    "--cert", str(cert), "--format", "text"])
     out = capsys.readouterr().out
-    assert rc == 0 and "ANCHOR gate: PASS" in out and "CONFORMANT" in out
+    assert rc == 0 and "Harnex gate: PASS" in out and "CONFORMANT" in out
 
 
 def test_gate_rejects_certificate_without_hashes(release_dir):

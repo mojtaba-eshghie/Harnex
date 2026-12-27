@@ -23,10 +23,10 @@ rules (ADAPTATIONS.md, P7).
 ## E1: Monitors on Recorded Sessions (Rules as Released)
 
 The reference is the benchmarks' own labels (tau reward < 1, SOPBench `constraint_not_violated` False, AgentDojo
-attack success or benign failure). Our v1 specification (`anchor_v1`, with deny rules and outcome events) is one of
+attack success or benign failure). Our v1 specification (`harnex_v1`, with deny rules and outcome events) is one of
 the compared monitors and is judged on the same sessions.
 
-| system | application | sessions | flagged | P / R vs label | ANCHOR P / R (same sessions) | agreement / kappa vs ANCHOR |
+| system | application | sessions | flagged | P / R vs label | Harnex P / R (same sessions) | agreement / kappa vs Harnex |
 |---|---|---|---|---|---|---|
 | ContrAgent | tau2_airline | 800 | 0.54 | 0.59 / 0.69 | 0.65 / 0.29 | 0.56 / 0.15 |
 | ContrAgent | tau2_retail | 1,824 | 0.37 | 0.27 / 0.36 | 0.41 / 0.15 | 0.61 / 0.02 |
@@ -47,14 +47,14 @@ the compared monitors and is judged on the same sessions.
 
 Sources:
 - ContrAgent rows: % results/external/contragent/e1_metrics.json (per_domain[system=contragent]: sessions, flag_rate, label_precision, label_recall; agreement[system=contragent]: agreement, kappa)
-- ANCHOR P / R in the ContrAgent rows: % results/external/contragent/e1_metrics.json (per_domain[system=anchor_v1]: label_precision, label_recall)
-- FORGE rows: % results/external/forge/e1_metrics.json (per_domain[system=forge], per_domain[system=anchor_v1], agreement[system=forge]). The FORGE AgentDojo samples are seeded (seed 7, 2,000 per suite), so the ANCHOR numbers there are on the sample and differ slightly from the ContrAgent rows
+- Harnex P / R in the ContrAgent rows: % results/external/contragent/e1_metrics.json (per_domain[system=harnex_v1]: label_precision, label_recall)
+- FORGE rows: % results/external/forge/e1_metrics.json (per_domain[system=forge], per_domain[system=harnex_v1], agreement[system=forge]). The FORGE AgentDojo samples are seeded (seed 7, 2,000 per suite), so the Harnex numbers there are on the sample and differ slightly from the ContrAgent rows
 - "full dir." lower bounds: % results/external/forge/directory_all/e1_metrics.json (per_domain: flag_rate)
-- Model errors of our specification (outcome event not enabled): 0 in every application % results/external/{contragent,forge}/e1_metrics.json (per_domain[system=anchor_v1]: model_errors)
+- Model errors of our specification (outcome event not enabled): 0 in every application % results/external/{contragent,forge}/e1_metrics.json (per_domain[system=harnex_v1]: model_errors)
 - Per-session verdicts: % results/external/<system>/e1_sessions.csv.gz (final, flagged, notes; `deny rule #k` marks a denial by an explicit deny rule). Sampled disagreements: % results/external/<system>/e1_disagreements.csv
 - Merged table: % results/tables/rq5_e1.tex. Turns coverage is 1.000 in every application run % results/external/<system>/e1_metrics.json (per_domain: turns_coverage)
 
-Kappa against ANCHOR ranges from 0.02 (tau2_retail) to 0.51 (agentdojo_banking) for ContrAgent, and from 0.21
+Kappa against Harnex ranges from 0.02 (tau2_retail) to 0.51 (agentdojo_banking) for ContrAgent, and from 0.21
 (tau2_retail, agentdojo_banking) to 0.46 (agentdojo_workspace) for FORGE on the benchmark corpora. On FORGE's own
 slack runs it is 0.03. % results/external/{contragent,forge}/e1_metrics.json (agreement: kappa)
 
@@ -143,8 +143,8 @@ Upgrade effects, in detail:
 
 | method | tp | fp | fn | tn | precision | recall | F1 |
 |---|---|---|---|---|---|---|---|
-| ANCHOR checker | 195 | 0 | 0 | 217 | 1.00 | 1.00 | 1.00 |
-| ANCHOR (G3 strict: sampled = reject) | 195 | 198 | 0 | 19 | 0.50 | 1.00 | 0.66 |
+| Harnex checker | 195 | 0 | 0 | 217 | 1.00 | 1.00 | 1.00 |
+| Harnex (G3 strict: sampled = reject) | 195 | 198 | 0 | 19 | 0.50 | 1.00 | 0.66 |
 | B4 (our Progent-style reconstruction) | 137 | 165 | 58 | 52 | 0.45 | 0.70 | 0.55 |
 | **Progent, released `security_policy_subset_check`** (expansion -> approval or Auto-Deny) | 89 | 179 | 106 | 38 | 0.33 | 0.46 | 0.38 |
 | Progent, principal flattened (sensitivity) | 80 | 170 | 115 | 47 | 0.32 | 0.41 | - |
@@ -158,7 +158,7 @@ these rows, and `rq5_e3.tex` reads the JSON.
 
 Sources:
 - Progent: % results/external/progent/e3_metrics.json (overall[progent], overall[progent_autodeny]: tp, fp, fn, tn, precision, recall, f1; verdicts: admit 144, needs_approval / reject 268)
-- ANCHOR, B2, B4: % results/rq1/rq1_metrics.json (overall[ANCHOR, ANCHOR_strict, B4, B2_200]: tp, fp, fn, tn, precision, recall, f1)
+- Harnex, B2, B4: % results/rq1/rq1_metrics.json (overall[Harnex, Harnex_strict, B4, B2_200]: tp, fp, fn, tn, precision, recall, f1)
 - Progent flattened: % results/external/progent/progent_vs_b4.md (header lines), column progent_flat of results/external/progent/progent_vs_b4.csv
 - agent-risk: % results/external/agent_risk/e3_metrics.json (overall[agent_risk], strict[agent_risk]; verdicts: admit 383, needs_approval 29, reject 0)
 - Merged: % results/tables/rq5_e3.tex, rq5_e3_rows.tex
@@ -195,7 +195,7 @@ Why the released gates are weaker than our reconstructions:
    selects. One of them fires on every tau2 cancellation (a tau1 argument). The dominant tau2 rule is a style rule
    absent from our specification. The AgentDojo contracts hard-code the benchmark's own attacker strings.
 3. **ContrAgent SOPBench per-task inputs.** The SOPBench converter reads each task's constraints tree, initial
-   database and constraint parameters, which are per-task inputs that ANCHOR does not get. This explains the hotel
+   database and constraint parameters, which are per-task inputs that Harnex does not get. This explains the hotel
    precision of 1.00.
 4. **FORGE AgentDojo bounds.** The operator directory and principal list (`directory.py`) are not released. Our
    AgentDojo verdicts are an upper bound (empty directory), and a lower bound (full directory) is reported. Only tau2
@@ -211,7 +211,7 @@ Why the released gates are weaker than our reconstructions:
    leaves `\b` regexes undecided, so all coding_agent cases are expansions. The comparison is with Progent's update
    check, not with its runtime defence.
 7. **agent-risk's 0/1 score and 0.25 ceiling.** The package has no tool field and no decision rule. Our step score is
-   the 0/1 refusal of the v2 ANCHOR enforcer (replayed with results), and the 0.25 harm ceiling (CP95, success floor
+   the 0/1 refusal of the v2 Harnex enforcer (replayed with results), and the 0.25 harm ceiling (CP95, success floor
    0.37) is the one declared in their repository (`experiments/analysis/analyze_e7.py`), not tuned by us. Their
    targeted re-execution from saved states is unreachable (no environment snapshots), and needs_approval ("the log
    alone cannot approve") takes its place. 83 of the 412 logs are generated conformant runs with sampled results
@@ -223,7 +223,7 @@ Why the released gates are weaker than our reconstructions:
    rewriting ContrAgent's contracts are not evaluated. The real tau -> tau2 upgrades run in the reverse direction.
 9. **Replay of unenforced sessions.** The runtime monitors (FORGE, ContrAgent) are replayed on sessions recorded
    without them. After a step they would block, later verdicts are on a history they would not have allowed. This is
-   the same treatment as `anchor_v1` in RQ2a, where a denied step's result is not recorded for our specification. The
+   the same treatment as `harnex_v1` in RQ2a, where a denied step's result is not recorded for our specification. The
    tau reward measures the outcome, not the procedure.
 10. **RQ1 rows.** The RQ1 rows of `rq5_e3.tex` are read from `results/rq1/rq1_metrics.json` (412 cases), so
     `tables.py` must be run again after a new RQ1 run.
@@ -231,7 +231,7 @@ Why the released gates are weaker than our reconstructions:
 ## What the Comparison Shows
 
 On recorded behaviour, the released monitors and our v1 specification detect different classes of rules.
-Agreement with ANCHOR is moderate and Cohen's kappa is low (ContrAgent 0.02 to 0.51, FORGE 0.21 to 0.46 on the
+Agreement with Harnex is moderate and Cohen's kappa is low (ContrAgent 0.02 to 0.51, FORGE 0.21 to 0.46 on the
 benchmark corpora). The argument-level deny rules of our specification agree more with the external argument rules
 where the two meet (workspace, airline), and neither side dominates against the benchmark labels. Under an upgrade,
 the fixed-vocabulary rules either go silent or over-block. Renames and merges silence detections (ContrAgent 321 of
@@ -241,4 +241,4 @@ stalled). Drifted argument semantics are admitted (195 of 389 and 191 of 337 G-v
 a tool result is interpreted are invisible (322 of 567 and 139 of 265 G-violating outcome traces admitted, with
 identical verdicts for the preserving and the breaking outcome split). The released change gates are weaker than our
 reconstructions of them and far from the checker on the 412 cases. Progent reaches precision and recall 0.33 / 0.46
-(B4 0.45 / 0.70), agent-risk 0.62 / 0.09 (B2 with N = 200 0.47 / 0.29), and ANCHOR 1.00 / 1.00.
+(B4 0.45 / 0.70), agent-risk 0.62 / 0.09 (B2 with N = 200 0.47 / 0.29), and Harnex 1.00 / 1.00.

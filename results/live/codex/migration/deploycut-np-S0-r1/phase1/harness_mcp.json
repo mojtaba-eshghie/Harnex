@@ -110,9 +110,9 @@
     "system": "You are a release agent."
   },
   "hooks": {
-    "PreToolUse": "anchor",
-    "Stop": "anchor",
-    "SubagentStop": "anchor"
+    "PreToolUse": "harnex",
+    "Stop": "harnex",
+    "SubagentStop": "harnex"
   },
   "mcp_server": "rel"
 }

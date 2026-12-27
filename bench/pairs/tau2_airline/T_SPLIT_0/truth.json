@@ -1,7 +1,7 @@
 {
   "operator": "T_SPLIT",
   "variant": "plain",
-  "description": "exit-split update_reservation_passengers -> [prepare_update_reservation_passengers, update_reservation_passengers]; fresh event prep_update_passengers ->* update_passengers (timed anchor v1t; timing constants unchanged)",
+  "description": "exit-split update_reservation_passengers -> [prepare_update_reservation_passengers, update_reservation_passengers]; fresh event prep_update_passengers ->* update_passengers (timed reference v1t; timing constants unchanged)",
   "expected_class": "conformant",
   "oracle_class": "conformant",
   "engine_class": "conformant_sampled",
@@ -67,5 +67,5 @@
     "O2_found": null
   },
   "timed": true,
-  "anchor": "v1t"
+  "reference": "v1t"
 }

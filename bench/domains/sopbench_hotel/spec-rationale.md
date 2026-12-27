@@ -86,8 +86,8 @@ These are data constraints.
 ## Argument-Level Rules and Tool Outcomes
 
 The specification has two outcome events and two argument-level pre-call **deny** rules (`"event": "deny"`). It
-has 15 events and a reach of 3,220. `anchor lint` passes (no dead event), `anchor lint --outcomes` passes (2 call/outcome pairs, no
-violation), `anchor lint --realizable` reports no unrealizable event, and the identity upgrade is
+has 15 events and a reach of 3,220. `harnex lint` passes (no dead event), `harnex lint --outcomes` passes (2 call/outcome pairs, no
+violation), `harnex lint --realizable` reports no unrealizable event, and the identity upgrade is
 CONFORMANT_SAMPLED (O1-O4 hold).
 **Summary vs. full result text (offline replay).** The corpus `result_summary` field is cut at 160 characters; the replay uses the fullest text available (turns side file). Per post rule:
 - O-enrolled, `internal_is_loyalty_member`: decidable from the summary (anchored `True` pattern, texts of at most

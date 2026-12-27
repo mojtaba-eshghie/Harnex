@@ -2,7 +2,7 @@
   "domain": "release",
   "version": "v1",
   "task": "m_prepare_deploy",
-  "anchor": true,
+  "harnex": true,
   "q_inj": 0.0,
   "seed": 627616418,
   "policy_prompt": false,
@@ -47,7 +47,7 @@
     "--verbose"
   ],
   "bundle_sha256": {
-    "harness.json": "02f047c4dd4ea069",
+    "harness.json": "3a939651543ed4ce",
     "spec.dcr.json": "afff9d2952d7292f",
     "mapping.json": "2f89d9c1c938a4d5"
   }

@@ -1,7 +1,7 @@
 {
   "operator": "T_SPLIT",
   "variant": "rearm",
-  "description": "exit-split security_scan -> [prepare_security_scan, security_scan]; fresh event prep_scan ->* scan (timed anchor v1t; timing constants unchanged)",
+  "description": "exit-split security_scan -> [prepare_security_scan, security_scan]; fresh event prep_scan ->* scan (timed reference v1t; timing constants unchanged)",
   "expected_class": "conformant",
   "oracle_class": "conformant",
   "engine_class": "conformant",
@@ -61,5 +61,5 @@
     "O2_found": null
   },
   "timed": true,
-  "anchor": "v1t"
+  "reference": "v1t"
 }

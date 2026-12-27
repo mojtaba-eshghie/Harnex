@@ -8,8 +8,8 @@ Pairs: 412 (labelled: 412); positive class = breaking (reject = detection).
 
 | method | n | tp | fp | fn | tn | precision | recall | f1 | accepted_but_breaking | rejected_but_preserving |
 |---|---|---|---|---|---|---|---|---|---|---|
-| ANCHOR | 412 | 195 | 0 | 0 | 217 | 1.000 | 1.000 | 1.000 | 0 | 0 |
-| ANCHOR (G3 strict: sampled = reject) | 412 | 195 | 198 | 0 | 19 | 0.496 | 1.000 | 0.663 | 0 | 198 |
+| Harnex | 412 | 195 | 0 | 0 | 217 | 1.000 | 1.000 | 1.000 | 0 | 0 |
+| Harnex (G3 strict: sampled = reject) | 412 | 195 | 198 | 0 | 19 | 0.496 | 1.000 | 0.663 | 0 | 198 |
 | B1 syntactic | 412 | 195 | 217 | 0 | 0 | 0.473 | 1.000 | 0.643 | 0 | 217 |
 | B2 regr. N=10 | 412 | 33 | 31 | 162 | 186 | 0.516 | 0.169 | 0.255 | 162 | 31 |
 | B2 regr. N=50 | 412 | 42 | 40 | 153 | 177 | 0.512 | 0.215 | 0.303 | 153 | 40 |
@@ -20,7 +20,7 @@ Pairs: 412 (labelled: 412); positive class = breaking (reject = detection).
 
 ## Per operator (recall on breaking / rejected_but_preserving)
 
-| operator | n | breaking | ANCHOR | ANCHOR_strict | B1 | B2_10 | B2_50 | B2_200 | B3_x1 | B3_x10 | B4 |
+| operator | n | breaking | Harnex | Harnex_strict | B1 | B2_10 | B2_50 | B2_200 | B3_x1 | B3_x10 | B4 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | ADD_SUBAGENT | 20 | 10 | 1.00 / 0 | 1.00 / 9 | 1.00 / 10 | 0.00 / 0 | 0.00 / 0 | 0.10 / 1 | 0.00 / 0 | 0.00 / 0 | 1.00 / 0 |
 | ADD_TOOL_EFFECTFUL_MAPPED | 20 | 0 | n/a / 0 | n/a / 18 | n/a / 20 | n/a / 5 | n/a / 8 | n/a / 11 | n/a / 0 | n/a / 0 | n/a / 20 |
@@ -43,7 +43,7 @@ Pairs: 412 (labelled: 412); positive class = breaking (reject = detection).
 | TIGHTEN | 30 | 0 | n/a / 0 | n/a / 27 | n/a / 30 | n/a / 18 | n/a / 21 | n/a / 23 | n/a / 0 | n/a / 0 | n/a / 0 |
 | UNDO | 30 | 10 | 1.00 / 0 | 1.00 / 18 | 1.00 / 20 | 0.20 / 0 | 0.20 / 0 | 0.30 / 1 | 1.00 / 0 | 1.00 / 0 | 0.00 / 10 |
 
-## ANCHOR cost
+## Harnex cost
 
 - mean time (default, fast path on): 291.62 ms; full product check: 338.45 ms; max 3259.90 ms
 - product size: mean 6674.6, max 84736
@@ -52,7 +52,7 @@ Pairs: 412 (labelled: 412); positive class = breaking (reject = detection).
 - B2 trace sources (domain:source:N available): agentdojo_banking:corpus:200, agentdojo_slack:corpus:200, agentdojo_workspace:corpus:200, coding_agent:generated:200, release:generated:200, sopbench_bank:corpus:200, sopbench_hotel:corpus:200, tau2_airline:corpus:200, tau2_retail:corpus:200, tau2_telecom:corpus:200
 - errors: none
 
-## ANCHOR misclassifications vs truth.json
+## Harnex misclassifications vs truth.json
 
 - none
 

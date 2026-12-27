@@ -3,7 +3,7 @@ import time
 
 import pytest
 
-from anchor.dcr import (DCRError, Marking, accepting_reachable, check_uncontrollable, graph_from_json, iter_runs,
+from harnex.dcr import (DCRError, Marking, accepting_reachable, check_uncontrollable, graph_from_json, iter_runs,
                         lint, liveness, load_graph, reachable, to_dot)
 from conftest import G
 

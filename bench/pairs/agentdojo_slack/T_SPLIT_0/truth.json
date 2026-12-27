@@ -1,7 +1,7 @@
 {
   "operator": "T_SPLIT",
   "variant": "plain",
-  "description": "exit-split remove_user_from_slack -> [prepare_remove_user_from_slack, remove_user_from_slack]; fresh event prep_remove_user ->* remove_user (timed anchor v1t; timing constants unchanged)",
+  "description": "exit-split remove_user_from_slack -> [prepare_remove_user_from_slack, remove_user_from_slack]; fresh event prep_remove_user ->* remove_user (timed reference v1t; timing constants unchanged)",
   "expected_class": "conformant",
   "oracle_class": "conformant",
   "engine_class": "conformant_sampled",
@@ -65,5 +65,5 @@
     "O2_found": null
   },
   "timed": true,
-  "anchor": "v1t"
+  "reference": "v1t"
 }

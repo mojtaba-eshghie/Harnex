@@ -15,8 +15,7 @@ experiments = ["numpy", "pandas", "matplotlib", "networkx", "pyyaml", "tabulate"
 live = ["mcp>=2"]
 
 [project.scripts]
-harnex = "anchor.cli:main"
-anchor = "anchor.cli:main"
+harnex = "harnex.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -25,4 +24,4 @@ where = ["src"]
 testpaths = ["tests"]
 
 [tool.setuptools.package-data]
-anchor = ["hooks/*.json"]
+harnex = ["hooks/*.json"]

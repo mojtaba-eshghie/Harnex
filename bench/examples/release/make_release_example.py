@@ -46,7 +46,7 @@ sub = [{"name": "reviewer", "tools": ["read_logs", "request_approval"], "descrip
 for v, tools in (("v1", v1_tools), ("v2", v2_tools)):
     w(f"{v}/harness.json", {"name": "release-agent", "version": v[1:], "tools": tools, "subagents": sub,
                             "prompts": {"system": "You are a release agent."},
-                            "hooks": {"PreToolUse": "anchor", "Stop": "anchor", "SubagentStop": "anchor"}})
+                            "hooks": {"PreToolUse": "harnex", "Stop": "harnex", "SubagentStop": "harnex"}})
 
 
 def R(t, a, b):
@@ -117,7 +117,7 @@ v3_tools = [dict(t, name="notify_channel") if t["name"] == "send_notification" e
      "params": {"service": s()}, "required": ["service"]}]
 w("v3/harness.json", {"name": "release-agent", "version": "3", "tools": v3_tools, "subagents": sub,
                       "prompts": {"system": "You are a release agent."},
-                      "hooks": {"PreToolUse": "anchor", "Stop": "anchor", "SubagentStop": "anchor"}})
+                      "hooks": {"PreToolUse": "harnex", "Stop": "harnex", "SubagentStop": "harnex"}})
 w("v3/spec.dcr.json", {
     "name": "release-v3", "events": ["build", "unit", "integ", "approve", "deploy", "rollback", "notify", "verify"],
     "relations": v2_rel + [R("response", "deploy", "verify")],

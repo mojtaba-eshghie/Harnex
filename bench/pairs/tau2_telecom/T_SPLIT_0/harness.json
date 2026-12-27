@@ -546,8 +546,8 @@
     "system": "bench/raw/tau2/telecom_policy.md"
   },
   "hooks": {
-    "PreToolUse": "anchor",
-    "Stop": "anchor",
-    "SubagentStop": "anchor"
+    "PreToolUse": "harnex",
+    "Stop": "harnex",
+    "SubagentStop": "harnex"
   }
 }

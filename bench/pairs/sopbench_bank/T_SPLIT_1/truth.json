@@ -1,7 +1,7 @@
 {
   "operator": "T_SPLIT",
   "variant": "rearm",
-  "description": "exit-split pay_loan -> [prepare_pay_loan, pay_loan]; fresh event prep_move_funds ->* move_funds (timed anchor v1t; timing constants unchanged)",
+  "description": "exit-split pay_loan -> [prepare_pay_loan, pay_loan]; fresh event prep_move_funds ->* move_funds (timed reference v1t; timing constants unchanged)",
   "expected_class": "conformant",
   "oracle_class": "conformant",
   "engine_class": "conformant_sampled",
@@ -66,5 +66,5 @@
     "O2_found": null
   },
   "timed": true,
-  "anchor": "v1t"
+  "reference": "v1t"
 }

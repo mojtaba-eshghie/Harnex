@@ -53,7 +53,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import common as X  # noqa: E402
 
-from anchor.harness import MAIN, agent_type_of, principal_matches  # noqa: E402
+from harnex.harness import MAIN, agent_type_of, principal_matches  # noqa: E402
 
 VENDOR = X.EXT / "vendor" / "progent"
 VENV_PY = X.EXT / ".venv-progent" / "Scripts" / "python.exe"

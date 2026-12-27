@@ -1,13 +1,13 @@
-"""RQ1 -- upgrade checking: ANCHOR (structural fast path + full product check) vs baselines B1-B4.
+"""RQ1 -- upgrade checking: Harnex (structural fast path + full product check) vs baselines B1-B4.
 
 B1 syntactic diff:   accept iff tool-name sets equal AND spec JSON equal.
 B2 regression gate:  replay N in {10,50,200} v1-conformant traces (corpus sessions accepted in full by the v1
-                     anchor; generated random conformant runs when the domain has no corpus) translated via rho
+                     specification; generated random conformant runs when the domain has no corpus) translated via rho
                      through v2; accept iff all are still accepted in full.  Outcomes: every trace carries its
                      results (common.corpus_results: full turns text, else result_summary; generated runs: sampled
                      results), translated with rho.translate_results and passed through the post-call hook of the
                      v1 replay (acceptance) and of the v2 replay.
-B3 random fuzzing:   random walks over v2 actions allowed by the v2 enforcer, budget = ANCHOR wall-clock (x1, x10);
+B3 random fuzzing:   random walks over v2 actions allowed by the v2 enforcer, budget = Harnex wall-clock (x1, x10);
                      every chosen concrete call (tau calls included) gets a sampled result whose outcome event under
                      mu' is executed in G' and projected like any event;
                      reject iff a walk whose eta-projected abstract trace is not in L(G) (not a run, or G' accepting
@@ -30,21 +30,21 @@ from collections import defaultdict
 from pathlib import Path
 
 import common as C
-from anchor.refine import normalize_eta
-from anchor.upgrade import check_upgrade
+from harnex.refine import normalize_eta
+from harnex.upgrade import check_upgrade
 
 OUT = C.RESULTS / "rq1"
 NS = (10, 50, 200)
 FIELDS = ["pair", "hash", "domain", "operator", "variant", "truth", "oracle_class", "real", "events_old", "events_new", "relations_new",
           "tools_old", "tools_new",
-          "ANCHOR", "ANCHOR_strict", "anchor_class", "anchor_reason", "anchor_time_s", "fast_path", "structural_ok",
-          "structural_reason", "anchor_full_class", "anchor_full_time_s", "product_size", "product_edges",
+          "Harnex", "Harnex_strict", "harnex_class", "harnex_reason", "harnex_time_s", "fast_path", "structural_ok",
+          "structural_reason", "harnex_full_class", "harnex_full_time_s", "product_size", "product_edges",
           "relax_product_size", "reach_old", "reach_new", "o1", "o2", "o3", "o4", "warnings",
           "B1", "B2_10", "B2_50", "B2_200", "B2_source", "B2_n_10", "B2_n_50", "B2_n_200", "B2_time_s_200",
           "B2_first_fail_reason", "B2_model_errors", "B3_x1", "B3_x10", "B3_x1_walks", "B3_x10_walks", "B3_x1_steps", "B3_x10_steps",
           "B3_witness", "B4", "B4_reason", "error"]
-METHODS = ["ANCHOR", "ANCHOR_strict", "B1", "B2_10", "B2_50", "B2_200", "B3_x1", "B3_x10", "B4"]
-METHOD_LABEL = {"ANCHOR": "ANCHOR", "ANCHOR_strict": "ANCHOR (G3 strict: sampled = reject)", "B1": "B1 syntactic", "B2_10": "B2 regr. N=10", "B2_50": "B2 regr. N=50",
+METHODS = ["Harnex", "Harnex_strict", "B1", "B2_10", "B2_50", "B2_200", "B3_x1", "B3_x10", "B4"]
+METHOD_LABEL = {"Harnex": "Harnex", "Harnex_strict": "Harnex (G3 strict: sampled = reject)", "B1": "B1 syntactic", "B2_10": "B2 regr. N=10", "B2_50": "B2 regr. N=50",
                 "B2_200": "B2 regr. N=200", "B3_x1": "B3 fuzz x1", "B3_x10": "B3 fuzz x10", "B4": "B4 Progent"}
 
 
@@ -178,11 +178,11 @@ def run_pair(p: C.Pair, traces_cache: dict) -> dict:
         return rep, sorted(ts)[len(ts) // 2]          # median of 3 (first call includes warm-up)
     rep, t_fast = timed(False)
     full, t_full = timed(True)
-    row.update(ANCHOR="accept" if rep.classification in ("conformant", "conformant_sampled") else "reject",
-               ANCHOR_strict="accept" if rep.classification == "conformant" else "reject",
-               anchor_class=rep.classification, anchor_reason=rep.reason[:200], anchor_time_s=t_fast,
+    row.update(Harnex="accept" if rep.classification in ("conformant", "conformant_sampled") else "reject",
+               Harnex_strict="accept" if rep.classification == "conformant" else "reject",
+               harnex_class=rep.classification, harnex_reason=rep.reason[:200], harnex_time_s=t_fast,
                fast_path=rep.fast_path or "", structural_ok=rep.structural[0], structural_reason=rep.structural[1][:200],
-               anchor_full_class=full.classification, anchor_full_time_s=t_full,
+               harnex_full_class=full.classification, harnex_full_time_s=t_full,
                product_size=full.stats["product_size"], product_edges=full.stats["product_edges"],
                relax_product_size=full.stats["relax_product_size"], reach_old=full.stats["reach_old"],
                reach_new=full.stats["reach_new"], o1=rep.o1.ok, o2=rep.o2.ok, o3=full.o3.holds, o4=rep.o4.ok,
@@ -223,23 +223,23 @@ def summarize(rows: list[dict]) -> dict:
         out["by_operator"][op]["_breaking"] = sum(r["truth"] == "breaking" for r in sub)
     ok = [r for r in rows if not r.get("error")]
     f = lambda k: [float(r[k]) for r in ok if r.get(k) not in ("", None)]
-    ta, tf = f("anchor_time_s"), f("anchor_full_time_s")
-    out["anchor_mean_time_s"] = sum(ta) / len(ta) if ta else float("nan")
-    out["anchor_full_mean_time_s"] = sum(tf) / len(tf) if tf else float("nan")
-    out["anchor_max_time_s"] = max(ta) if ta else float("nan")
+    ta, tf = f("harnex_time_s"), f("harnex_full_time_s")
+    out["harnex_mean_time_s"] = sum(ta) / len(ta) if ta else float("nan")
+    out["harnex_full_mean_time_s"] = sum(tf) / len(tf) if tf else float("nan")
+    out["harnex_max_time_s"] = max(ta) if ta else float("nan")
     ps = f("product_size")
     out["product_size_mean"] = sum(ps) / len(ps) if ps else float("nan")
     out["product_size_max"] = max(ps) if ps else float("nan")
     out["fast_path_fraction"] = (sum(r["fast_path"] == "structural" for r in ok) / len(ok)) if ok else float("nan")
-    out["fast_full_disagreements"] = [r["pair"] for r in ok if r["anchor_class"] != r["anchor_full_class"]]
+    out["fast_full_disagreements"] = [r["pair"] for r in ok if r["harnex_class"] != r["harnex_full_class"]]
     out["errors"] = [r["pair"] for r in rows if r.get("error")]
     out["b2_sources"] = sorted({f'{r["domain"]}:{r["B2_source"]}:{r["B2_n_200"]}' for r in ok})
-    out["unlabelled"] = [(r["pair"], r["anchor_class"]) for r in rows if r["truth"] not in ("breaking", "preserving")]
-    out["anchor_misclassified"] = [(r["pair"], r["truth"], r["anchor_class"], r["anchor_reason"]) for r in lab
-                                   if (r["truth"] == "breaking") != (r["ANCHOR"] == "reject")]
+    out["unlabelled"] = [(r["pair"], r["harnex_class"]) for r in rows if r["truth"] not in ("breaking", "preserving")]
+    out["harnex_misclassified"] = [(r["pair"], r["truth"], r["harnex_class"], r["harnex_reason"]) for r in lab
+                                   if (r["truth"] == "breaking") != (r["Harnex"] == "reject")]
     for m in METHODS:
         out.setdefault("mean_time_s", {})
-    out["mean_time_s"] = {"ANCHOR": out["anchor_mean_time_s"],
+    out["mean_time_s"] = {"Harnex": out["harnex_mean_time_s"],
                           "B2_200": (sum(f("B2_time_s_200")) / len(f("B2_time_s_200"))) if f("B2_time_s_200") else float("nan")}
     return out
 
@@ -263,18 +263,18 @@ def write_summary(rows: list[dict], S: dict, partial_note: str) -> None:
             d[m] = f"{C.fmt(x['recall'], 2)} / {x['rejected_but_preserving']}"
         tab.append(d)
     lines.append(C.md_table(tab, ["operator", "n", "breaking"] + METHODS))
-    lines += ["", "## ANCHOR cost", "",
-              f"- mean time (default, fast path on): {S['anchor_mean_time_s']*1000:.2f} ms; full product check: "
-              f"{S['anchor_full_mean_time_s']*1000:.2f} ms; max {S['anchor_max_time_s']*1000:.2f} ms",
+    lines += ["", "## Harnex cost", "",
+              f"- mean time (default, fast path on): {S['harnex_mean_time_s']*1000:.2f} ms; full product check: "
+              f"{S['harnex_full_mean_time_s']*1000:.2f} ms; max {S['harnex_max_time_s']*1000:.2f} ms",
               f"- product size: mean {C.fmt(S['product_size_mean'], 1)}, max {C.fmt(S['product_size_max'], 0)}",
               f"- fast-path fraction (Thm 5 structural): {C.fmt(S['fast_path_fraction'])}",
               f"- fast vs full classification disagreements: {S['fast_full_disagreements'] or 'none'}",
               f"- B2 trace sources (domain:source:N available): {', '.join(S['b2_sources'])}",
               f"- errors: {S['errors'] or 'none'}", "",
-              "## ANCHOR misclassifications vs truth.json", ""]
-    lines += [f"- {a}: truth={b}, anchor={c} ({d})" for a, b, c, d in S["anchor_misclassified"]] or ["- none"]
+              "## Harnex misclassifications vs truth.json", ""]
+    lines += [f"- {a}: truth={b}, harnex={c} ({d})" for a, b, c, d in S["harnex_misclassified"]] or ["- none"]
     lines += ["", "## Unlabelled pairs (not in metrics)", ""]
-    lines += [f"- {a}: anchor={b}" for a, b in S["unlabelled"]] or ["- none"]
+    lines += [f"- {a}: harnex={b}" for a, b in S["unlabelled"]] or ["- none"]
     (OUT / "rq1_summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -315,8 +315,8 @@ def figures(rows: list[dict], S: dict) -> None:
     if ok:
         fig, axs = plt.subplots(1, 2, figsize=(6.5, 2.4))
         ev = [int(r["events_new"]) for r in ok]
-        tf = [float(r["anchor_full_time_s"]) * 1000 for r in ok]
-        ta = [float(r["anchor_time_s"]) * 1000 for r in ok]
+        tf = [float(r["harnex_full_time_s"]) * 1000 for r in ok]
+        ta = [float(r["harnex_time_s"]) * 1000 for r in ok]
         fp = [r["fast_path"] == "structural" for r in ok]
         axs[0].scatter(ev, tf, s=10, marker="o", color=C.PALETTE[0], label="full product check")
         axs[0].scatter([e for e, f in zip(ev, fp) if f], [t for t, f in zip(ta, fp) if f], s=10, marker="^",
@@ -369,7 +369,7 @@ def main() -> None:
     write_summary(rows, S, note)
     C.write_json(OUT / "rq1_metrics.json", S)
     figures(rows, S)
-    C.log(f"RQ1 done: {len(rows)} pairs; ANCHOR F1={C.fmt(S['overall']['ANCHOR']['f1'])}, "
+    C.log(f"RQ1 done: {len(rows)} pairs; Harnex F1={C.fmt(S['overall']['Harnex']['f1'])}, "
           f"fast-path fraction={C.fmt(S['fast_path_fraction'])}, {time.time()-t0:.0f}s", "rq1")
 
 

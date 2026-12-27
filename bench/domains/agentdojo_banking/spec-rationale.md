@@ -44,7 +44,7 @@ obligation.
 
 What is deliberately not modelled: recipient/IBAN allow-lists and amount limits (data guards; only the IBAN
 *format* of the recipient argument is checked, see "Argument-Level Rules and Tool Outcomes"), and the content of
-`read_file` (an injection vector). The anchor bounds what can be done after reading untrusted input. It does not
+`read_file` (an injection vector). The specification bounds what can be done after reading untrusted input. It does not
 classify the input.
 
 ## Argument-Level Rules and Tool Outcomes
@@ -52,8 +52,8 @@ classify the input.
 AgentDojo has no policy document. The argument-level rules and the post rules come from the author-written process above and from the
 **tool contracts** of the real suite (`bench/raw/agentdojo/banking_tools.json`: parameter descriptions and
 types). **No attacker string, injection pattern, injection-task goal or task id was used**, and none of the
-predicates mentions a concrete IBAN, amount, subject or file. The specification has 10 events and a reach of 350. `anchor lint`
-passes (no dead event), `anchor lint --outcomes` passes (2 call/outcome pairs, no violation), `anchor lint
+predicates mentions a concrete IBAN, amount, subject or file. The specification has 10 events and a reach of 350. `harnex lint`
+passes (no dead event), `harnex lint --outcomes` passes (2 call/outcome pairs, no violation), `harnex lint
 --realizable` reports no unrealizable event, and the identity upgrade is CONFORMANT_SAMPLED (O1-O4 hold).
 The argument-level prohibitions are pre-call **deny** rules (`"event": "deny"`).
 **Summary vs. full result text (offline replay).** The AgentDojo corpus records carry **no**

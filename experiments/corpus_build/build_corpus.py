@@ -23,7 +23,7 @@ if "--turns" in sys.argv:
     sys.argv.remove("--turns")
 SIDE = "results" if RESULTS else "turns"   # side-file kind: <stem>.<SIDE>.jsonl, stats_<SIDE>_<source>.json
 # Upstream repositories (tau2-bench, tau-bench, agentdojo, SOPBench, forge) cloned side by side into REPOS.
-REPOS = os.environ.get("ANCHOR_REPOS", os.path.join(os.path.dirname(os.path.abspath(__file__)), "repos"))
+REPOS = os.environ.get("HARNEX_REPOS", os.path.join(os.path.dirname(os.path.abspath(__file__)), "repos"))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "experiments", "corpus")
 TEXT = os.path.join(OUT, "text")

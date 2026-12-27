@@ -13,12 +13,12 @@ import itertools
 import json
 import random
 
-from anchor.dcr import Graph, graph_from_json, iter_runs, reachable
-from anchor.enforcer import S2, Enforcer, Session, migrate_bundle
-from anchor.harness import Call, Correspondence, harness_from_json
-from anchor.mapping import Mapping, coverage, unrealizable_events
-from anchor.refine import language_inclusion_bounded, normalize_eta, project, refines, verify_certificate
-from anchor.upgrade import (CONFORMANT, Bundle, Upgrade, check_consistency, check_structural, check_upgrade,
+from harnex.dcr import Graph, graph_from_json, iter_runs, reachable
+from harnex.enforcer import S2, Enforcer, Session, migrate_bundle
+from harnex.harness import Call, Correspondence, harness_from_json
+from harnex.mapping import Mapping, coverage, unrealizable_events
+from harnex.refine import language_inclusion_bounded, normalize_eta, project, refines, verify_certificate
+from harnex.upgrade import (CONFORMANT, Bundle, Upgrade, check_consistency, check_structural, check_upgrade,
                             compose, structural_graph)
 from conftest import random_graph
 from test_timed import FakeClock, _rand_timed_graph, random_timed_pair
@@ -416,8 +416,8 @@ def test_witness_merge_breaks_token_level_o2():
 
 def test_witness_realizability_lint(tmp_path, capsys):
     import json
-    from anchor.cli import main as cli_main
-    from anchor.dcr import accepting_reachable, liveness
+    from harnex.cli import main as cli_main
+    from harnex.dcr import accepting_reachable, liveness
     spec = {"events": ["p", "q"], "relations": [], "marking0": {"pending": ["q"]}}
     g = graph_from_json(spec)
     h = harness_from_json({"tools": [{"name": "do_p"}]})

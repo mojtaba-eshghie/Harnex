@@ -2,8 +2,8 @@ import random
 
 import pytest
 
-from anchor.dcr import DCRError
-from anchor.refine import invert_eta, language_inclusion_bounded, normalize_eta, project, refines
+from harnex.dcr import DCRError
+from harnex.refine import invert_eta, language_inclusion_bounded, normalize_eta, project, refines
 from conftest import G, random_graph
 
 

@@ -1,6 +1,6 @@
 """Shared helpers for the offline (replay-based) experiments (RQ1-RQ4).
 
-Everything here only *uses* the `anchor` package (src/anchor is not modified). Helpers that the
+Everything here only *uses* the `harnex` package (src/harnex is not modified). Helpers that the
 engine does not provide (pair discovery, corpus loading, inverse-mapping action catalogs, random
 conformant runs, metrics, table writers) live here.
 """
@@ -16,12 +16,12 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable, Iterator
 
-import anchor.enforcer as _enf
-from anchor.dcr import Graph, Marking, reachable
-from anchor.enforcer import Enforcer, Session
-from anchor.harness import Action, Call, ToolResult
-from anchor.mapping import arg_vectors, result_vectors
-from anchor.upgrade import Bundle, Upgrade, load_bundle, load_upgrade
+import harnex.enforcer as _enf
+from harnex.dcr import Graph, Marking, reachable
+from harnex.enforcer import Enforcer, Session
+from harnex.harness import Action, Call, ToolResult
+from harnex.mapping import arg_vectors, result_vectors
+from harnex.upgrade import Bundle, Upgrade, load_bundle, load_upgrade
 
 ROOT = Path(__file__).resolve().parents[2]
 OFF = ROOT / "experiments" / "offline"
@@ -168,9 +168,9 @@ def bench_pair_dirs() -> list[Path]:
 
 
 def use_fixtures() -> bool:
-    """Development fixtures (release example pairs) are used iff bench/pairs has no pairs, or ANCHOR_FIXTURES=1."""
+    """Development fixtures (release example pairs) are used iff bench/pairs has no pairs, or HARNEX_FIXTURES=1."""
     import os
-    v = os.environ.get("ANCHOR_FIXTURES")
+    v = os.environ.get("HARNEX_FIXTURES")
     if v is not None:
         return v == "1"
     return not bench_pair_dirs()
@@ -578,7 +578,7 @@ def bundle_hash(d: Path) -> str:
 
 
 def v1_accepted(domain: str, v1_dir: Path, corpus: Path) -> list[int]:
-    """Indices of corpus sessions the v1 anchor accepts in full (non-empty, zero denials, accepting at end), replayed
+    """Indices of corpus sessions the v1 specification accepts in full (non-empty, zero denials, accepting at end), replayed
     with their results (corpus_results)."""
     key = bundle_hash(v1_dir) + f"_{corpus.stat().st_size}_res{_results_key(corpus)}"
     cp = CACHE / f"accepted_{domain}_{v1_dir.name}_{key}.json"
@@ -646,7 +646,7 @@ _RES_GROUPS: dict = {}
 
 
 def result_groups(path: str, call: Call) -> list[tuple[str | None, list[ToolResult]]]:
-    """Sampled results of ``call`` under the post rules of bundle ``path`` (anchor.mapping.result_vectors over the
+    """Sampled results of ``call`` under the post rules of bundle ``path`` (harnex.mapping.result_vectors over the
     result predicates of the post rules matching the call), grouped by the outcome event they produce (None = tau),
     in a deterministic order; [] when no post rule matches the call (the call gets no result)."""
     b = bundle(path)

@@ -7,13 +7,13 @@ Benchmark: **complete** (bench/pairs/_summary.json present).
 ## RQ1 upgrade checking
 
 - cases: 409 generated pairs and 3 real upgrades (all labelled; 412 cases in the metrics)
-- ANCHOR precision/recall/F1 on breaking pairs: 1.000 / 1.000 / 1.000; accepted-but-breaking: 0; rejected-but-preserving: 0
+- Harnex precision/recall/F1 on breaking pairs: 1.000 / 1.000 / 1.000; accepted-but-breaking: 0; rejected-but-preserving: 0
 - time: mean 291.62 ms (full product check 338.45 ms, max 3259.90 ms); product size mean 6674.6, max 84736; fraction handled by the fast path: 0.425
 
 | method | precision | recall | F1 | accepted-but-breaking | rejected-but-preserving |
 |---|---|---|---|---|---|
-| ANCHOR | 1.000 | 1.000 | 1.000 | 0 | 0 |
-| ANCHOR (G3 strict: sampled = reject) | 0.496 | 1.000 | 0.663 | 0 | 198 |
+| Harnex | 1.000 | 1.000 | 1.000 | 0 | 0 |
+| Harnex (G3 strict: sampled = reject) | 0.496 | 1.000 | 0.663 | 0 | 198 |
 | B1 syntactic | 0.473 | 1.000 | 0.643 | 0 | 217 |
 | B2 regr. N=10 | 0.516 | 0.169 | 0.255 | 162 | 31 |
 | B2 regr. N=50 | 0.512 | 0.215 | 0.303 | 153 | 40 |
@@ -73,10 +73,10 @@ Real upgrades (S2 non-migratable rate vs S4 quarantine rate, per cut):
 - hook latency (end-to-end, fresh process): p50 106 ms, p95 121 ms, p99 151 ms (bare interpreter start 38 ms; adapter-internal p50 9.9 ms)
 - checker time: p50 92.27 ms, max 4226.7 ms (full); corr(log time, log product size) = 0.513
 - certificates: 328 of 412 pairs have one (O3 holds), 328 verified; size p50 3220 pairs / 127.8 kB (max 84736 / 3.67 MB); generation p50 35.25 ms vs verification p50 40.26 ms (verify/generate ratio p50 1.17: verification is NOT cheaper than generation here)
-  - chain release v1->v2->v3: all_conformant=True, against anchor conformant;conformant, composed certificate verified=True (68 pairs)
-  - chain coding_agent/real:gh017_to_gh020: all_conformant=True, against anchor conformant_sampled, composed certificate verified=True (23008 pairs)
-  - chain tau2_airline/real:tau1_to_tau2: all_conformant=True, against anchor conformant_sampled, composed certificate verified=True (636 pairs)
-  - chain tau2_retail/real:tau1_to_tau2: all_conformant=True, against anchor conformant_sampled, composed certificate verified=True (6392 pairs)
+  - chain release v1->v2->v3: all_conformant=True, against reference conformant;conformant, composed certificate verified=True (68 pairs)
+  - chain coding_agent/real:gh017_to_gh020: all_conformant=True, against reference conformant_sampled, composed certificate verified=True (23008 pairs)
+  - chain tau2_airline/real:tau1_to_tau2: all_conformant=True, against reference conformant_sampled, composed certificate verified=True (636 pairs)
+  - chain tau2_retail/real:tau1_to_tau2: all_conformant=True, against reference conformant_sampled, composed certificate verified=True (6392 pairs)
 - memory: checker peak 102.07 MB on coding_agent/REFINE_SUBPROCESS_0; replay peak 0.04 MB
 
 Details: results/rq1/rq1_summary.md, results/rq2a/rq2a_summary.md, results/rq3/rq3_summary.md, results/rq4/rq4_summary.md; LaTeX tables in results/tables/.

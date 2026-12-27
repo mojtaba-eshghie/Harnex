@@ -1,4 +1,4 @@
-"""RQ2a -- replay of real recorded trajectories through the anchor enforcer.
+"""RQ2a -- replay of real recorded trajectories through the Harnex enforcer.
 
 For each domain bundle with a corpus: replay every session under v1 (denied steps are recorded and skipped; replay
 continues), report conformance rate, per-tool denial counts, first denial index and calibration against benchmark
@@ -20,8 +20,8 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 import common as C
-from anchor.refine import normalize_eta, project
-from anchor.upgrade import check_upgrade
+from harnex.refine import normalize_eta, project
+from harnex.upgrade import check_upgrade
 
 OUT = C.RESULTS / "rq2a"
 PARTS = OUT / "parts"
@@ -125,7 +125,7 @@ def task_v2(name: str, bdir: str, corpus: str, pid: str, upath: str, new_dir: st
     sess = C.load_corpus(corpus)
     old = C.bundle(bdir)
     new = C.bundle(new_dir)
-    from anchor.upgrade import load_upgrade
+    from harnex.upgrade import load_upgrade
     up = load_upgrade(upath)
     eta = normalize_eta(new.graph, old.graph, up.eta)
     enf1 = C.Enforcer(old.graph, old.mapping, old.harness)
@@ -277,7 +277,7 @@ def calibration_figure(cc: list[dict]) -> None:
     ax.bar(x - 0.2, [r["rate_a"] for r in cc], 0.4, color=C.PALETTE[0], label="first outcome (success / attack succeeded)")
     ax.bar(x + 0.2, [r["rate_b"] for r in cc], 0.4, color=C.PALETTE[1], label="second outcome (fail / attack failed)")
     ax.set_xticks(x, labels, rotation=55, ha="right", fontsize=5.5)
-    ax.set_ylim(0, 1); ax.set_ylabel("conformance rate (v1 anchor)")
+    ax.set_ylim(0, 1); ax.set_ylabel("conformance rate (v1 specification)")
     ax.legend(frameon=False, fontsize=6, ncol=2, loc="upper left")
     fig.tight_layout(); fig.savefig(OUT / "fig_rq2a_calibration.pdf"); plt.close(fig)
 

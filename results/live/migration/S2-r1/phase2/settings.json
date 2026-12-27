@@ -1,9 +1,9 @@
 {
   "env": {
-    "ANCHOR_BUNDLE": "<ARTIFACT_ROOT>/bench/examples/release/v2",
-    "ANCHOR_STATE_DIR": "<ARTIFACT_ROOT>/results/live/migration/S2-r1/phase2/anchor_state",
-    "ANCHOR_LOG": "<ARTIFACT_ROOT>/results/live/migration/S2-r1/phase2/anchor_log.jsonl",
-    "ANCHOR_HARNESS": "<ARTIFACT_ROOT>/results/live/migration/S2-r1/phase2/harness_mcp.json"
+    "HARNEX_BUNDLE": "<ARTIFACT_ROOT>/bench/examples/release/v2",
+    "HARNEX_STATE_DIR": "<ARTIFACT_ROOT>/results/live/migration/S2-r1/phase2/harnex_state",
+    "HARNEX_LOG": "<ARTIFACT_ROOT>/results/live/migration/S2-r1/phase2/harnex_log.jsonl",
+    "HARNEX_HARNESS": "<ARTIFACT_ROOT>/results/live/migration/S2-r1/phase2/harness_mcp.json"
   },
   "hooks": {
     "PreToolUse": [
@@ -12,7 +12,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"<HOME>/AppData/Local/Programs/Python/Python311/python.exe\" -m anchor.hooks.claude_code",
+            "command": "\"<HOME>/AppData/Local/Programs/Python/Python311/python.exe\" -m harnex.hooks.claude_code",
             "timeout": 20,
             "onFailure": "block"
           }
@@ -24,7 +24,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"<HOME>/AppData/Local/Programs/Python/Python311/python.exe\" -m anchor.hooks.claude_code",
+            "command": "\"<HOME>/AppData/Local/Programs/Python/Python311/python.exe\" -m harnex.hooks.claude_code",
             "timeout": 20
           }
         ]
@@ -35,7 +35,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"<HOME>/AppData/Local/Programs/Python/Python311/python.exe\" -m anchor.hooks.claude_code",
+            "command": "\"<HOME>/AppData/Local/Programs/Python/Python311/python.exe\" -m harnex.hooks.claude_code",
             "timeout": 20
           }
         ]

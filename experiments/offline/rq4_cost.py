@@ -7,8 +7,8 @@
    runs) passes Enforcer.post_call (or the call is closed when none was recorded), timed separately ("post" rows);
    the pre-call numbers stay the headline decision latency.  The hook benchmark sends the result of every allowed
    call through a PostToolUse process as well.
-2. Hook adapter end-to-end latency: 200 PreToolUse payloads piped through `py -3.11 -m anchor.hooks.claude_code`
-   (fresh process each, as Claude Code does), wall-clock and the adapter's own latency_ms from ANCHOR_LOG.
+2. Hook adapter end-to-end latency: 200 PreToolUse payloads piped through `py -3.11 -m harnex.hooks.claude_code`
+   (fresh process each, as Claude Code does), wall-clock and the adapter's own latency_ms from HARNEX_LOG.
 3. Checker time vs |E| and product size over all pairs (from results/rq1/rq1_pairs.csv), scatter.
 4. Peak memory (tracemalloc) of the checker on the largest pair and of a 10k-step replay.
 
@@ -31,9 +31,9 @@ import tracemalloc
 from pathlib import Path
 
 import common as C
-from anchor.enforcer import Enforcer
-from anchor.harness import Call
-from anchor.upgrade import check_upgrade
+from harnex.enforcer import Enforcer
+from harnex.harness import Call
+from harnex.upgrade import check_upgrade
 
 OUT = C.RESULTS / "rq4"
 
@@ -115,7 +115,7 @@ def bench_enforcer(total: int, file_steps: int) -> tuple[list[dict], dict]:
         enf._locks.pop(s, None)
     lat_file: list[float] = []
     post_file: list[float] = []
-    tmp = Path(tempfile.mkdtemp(prefix="anchor_rq4_"))
+    tmp = Path(tempfile.mkdtemp(prefix="harnex_rq4_"))
     try:
         fenfs: dict[str, Enforcer] = {}
         n = 0
@@ -147,9 +147,9 @@ def bench_hook(n: int) -> tuple[list[dict], dict]:
         acts = [(a, cres[k][i]) for k, s in enumerate(C.load_corpus(str(corpus))[:200]) for i, a in enumerate(s.actions)]
     else:
         acts = [x for w, rs in C.random_conformant_runs_r(str(rel), 50, 1) for x in zip(w, rs)]
-    tmp = Path(tempfile.mkdtemp(prefix="anchor_hook_"))
+    tmp = Path(tempfile.mkdtemp(prefix="harnex_hook_"))
     logp = tmp / "decisions.jsonl"
-    env = dict(os.environ, ANCHOR_BUNDLE=str(rel), ANCHOR_STATE_DIR=str(tmp / "state"), ANCHOR_LOG=str(logp))
+    env = dict(os.environ, HARNEX_BUNDLE=str(rel), HARNEX_STATE_DIR=str(tmp / "state"), HARNEX_LOG=str(logp))
     rows = []
     wall = []
     post_wall = []
@@ -159,7 +159,7 @@ def bench_hook(n: int) -> tuple[list[dict], dict]:
             payload = {"hook_event_name": "PreToolUse", "session_id": f"hook-{k // 10}", "tool_name": a.tool,
                        "tool_input": a.args, "tool_use_id": f"t{k}", "cwd": str(tmp)}
             t = time.perf_counter()
-            p = subprocess.run(["py", "-3.11", "-m", "anchor.hooks.claude_code"], input=json.dumps(payload),
+            p = subprocess.run(["py", "-3.11", "-m", "harnex.hooks.claude_code"], input=json.dumps(payload),
                                capture_output=True, text=True, env=env, timeout=60)
             dt = (time.perf_counter() - t) * 1000
             wall.append(dt)
@@ -172,7 +172,7 @@ def bench_hook(n: int) -> tuple[list[dict], dict]:
                 # the call's recorded result through the PostToolUse hook (fresh process, as Claude Code does)
                 pp = dict(payload, hook_event_name="PostToolUse", tool_response=res.value)
                 t = time.perf_counter()
-                p = subprocess.run(["py", "-3.11", "-m", "anchor.hooks.claude_code"], input=json.dumps(pp),
+                p = subprocess.run(["py", "-3.11", "-m", "harnex.hooks.claude_code"], input=json.dumps(pp),
                                    capture_output=True, text=True, env=env, timeout=60)
                 dt = (time.perf_counter() - t) * 1000
                 post_wall.append(dt)
@@ -203,12 +203,12 @@ def bench_hook(n: int) -> tuple[list[dict], dict]:
     imp = []
     for _ in range(20):
         t = time.perf_counter()
-        subprocess.run(["py", "-3.11", "-c", "import anchor.hooks.claude_code"], capture_output=True)
+        subprocess.run(["py", "-3.11", "-c", "import harnex.hooks.claude_code"], capture_output=True)
         imp.append((time.perf_counter() - t) * 1000)
     pre = [r for r in rows if r["hook"] == "PreToolUse"]
     return rows, {"bundle": str(rel.relative_to(C.ROOT)), "wall_ms": stats(wall), "internal_ms": stats(internal),
                   "post_wall_ms": stats(post_wall), "post_internal_ms": stats(internal_post),
-                  "python_startup_ms": stats(base), "python_import_anchor_ms": stats(imp),
+                  "python_startup_ms": stats(base), "python_import_harnex_ms": stats(imp),
                   "decisions": {d: sum(r["decision"] == d for r in pre) for d in {r["decision"] for r in pre}}}
 
 
@@ -218,8 +218,8 @@ def checker_scatter() -> dict:
         return {}
     plt = C.mpl()
     ev = [int(r["events_new"]) for r in rows]
-    tf = [float(r["anchor_full_time_s"]) * 1000 for r in rows]
-    ta = [float(r["anchor_time_s"]) * 1000 for r in rows]
+    tf = [float(r["harnex_full_time_s"]) * 1000 for r in rows]
+    ta = [float(r["harnex_time_s"]) * 1000 for r in rows]
     ps = [max(1, int(float(r["product_size"] or 0))) for r in rows]
     fig, axs = plt.subplots(1, 2, figsize=(6.5, 2.3))
     axs[0].scatter(ev, tf, s=9, color=C.PALETTE[0], label="full (product BFS)")
@@ -269,14 +269,14 @@ def memory() -> dict:
 
 
 def certs_available() -> bool:
-    """Certificates are part of the engine (anchor.refine.verify_certificate)."""
-    import anchor.refine as _r
+    """Certificates are part of the engine (harnex.refine.verify_certificate)."""
+    import harnex.refine as _r
     return hasattr(_r, "verify_certificate")
 
 
 def certificates() -> tuple[list[dict], dict]:
     """Certificate size / generation vs verification time over all pairs, and chained checks."""
-    from anchor.upgrade import check_chain, load_bundle, load_upgrade
+    from harnex.upgrade import check_chain, load_bundle, load_upgrade
     rows = []
     for p in C.discover_pairs():
         try:
@@ -312,21 +312,21 @@ def certificates() -> tuple[list[dict], dict]:
     for name, bs, ups in specs:
         try:
             t = time.perf_counter()
-            out = check_chain([load_bundle(b) for b in bs], [load_upgrade(u) for u in ups], against_anchor=True,
+            out = check_chain([load_bundle(b) for b in bs], [load_upgrade(u) for u in ups], against_reference=True,
                               certificate=True)
             dt = time.perf_counter() - t
             cc = out.get("composed_certificate", {})
             chains.append({"chain": name, "steps": len(ups), "all_conformant": out["all_conformant"],
-                           "against_anchor": ";".join(s.get("against_anchor", {}).get("classification", "?")
+                           "against_reference": ";".join(s.get("against_reference", {}).get("classification", "?")
                                                       for s in out["steps"]),
                            "composed_cert_verified": cc.get("verified"), "composed_cert_pairs": cc.get("pairs"),
                            "composed_cert_bytes": cc.get("bytes"), "seconds": dt})
         except Exception as e:
             chains.append({"chain": name, "error": f"{type(e).__name__}: {e}"[:200]})
-    # CLI cross-check on the release chain (check-chain --against-anchor)
+    # CLI cross-check on the release chain (check-chain --against-reference)
     try:
-        cmd = ["py", "-3.11", "-m", "anchor.cli", "check-chain", *map(str, specs[0][1]), "--upgrades",
-               *map(str, specs[0][2]), "--against-anchor", "--certs", "--format", "json"]
+        cmd = ["py", "-3.11", "-m", "harnex.cli", "check-chain", *map(str, specs[0][1]), "--upgrades",
+               *map(str, specs[0][2]), "--against-reference", "--certs", "--format", "json"]
         pr = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
         S["cli_release_chain_exit"] = pr.returncode
         try:
@@ -418,7 +418,7 @@ def main() -> None:
                      dict(hk["post_wall_ms"], what="PostToolUse end-to-end wall (ms)"),
                      dict(hk["post_internal_ms"], what="PostToolUse adapter internal latency_ms"),
                      dict(hk["python_startup_ms"], what="bare `py -3.11 -c pass` (ms)"),
-                     dict(hk["python_import_anchor_ms"], what="`import anchor.hooks.claude_code` (ms)")],
+                     dict(hk["python_import_harnex_ms"], what="`import harnex.hooks.claude_code` (ms)")],
                     ["what", "n", "mean", "p50", "p95", "p99", "max"], 1), "",
          f"Decisions: {hk['decisions']}", "",
          "## Checker time vs size (all RQ1 pairs)", ""]
@@ -439,11 +439,11 @@ def main() -> None:
                           dict(cert["verify_ms"], what="verification ms"),
                           dict(cert["verify_over_gen"], what="verify / generate time")],
                          ["what", "n", "mean", "p50", "p95", "p99", "max"], 3), "",
-              "Chained checks (`check_chain(..., against_anchor=True, certificate=True)`):", "",
-              C.md_table(cert["chains"], ["chain", "steps", "all_conformant", "against_anchor",
+              "Chained checks (`check_chain(..., against_reference=True, certificate=True)`):", "",
+              C.md_table(cert["chains"], ["chain", "steps", "all_conformant", "against_reference",
                                           "composed_cert_verified", "composed_cert_pairs", "composed_cert_bytes",
                                           "seconds", "error"]), "",
-              f"CLI `anchor check-chain --against-anchor --certs` on release v1->v2->v3: exit "
+              f"CLI `harnex check-chain --against-reference --certs` on release v1->v2->v3: exit "
               f"{cert.get('cli_release_chain_exit')}, all_conformant={cert.get('cli_release_chain_all_conformant')}"]
     L += ["", "## Peak memory (tracemalloc)", "", "```", json.dumps(mem, indent=1), "```"]
     (OUT / "rq4_summary.md").write_text("\n".join(L) + "\n", encoding="utf-8")

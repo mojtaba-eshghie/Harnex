@@ -6,10 +6,10 @@ file is absent) and results/external/SUMMARY.md.
 Re-tabulation only. Reads e1_metrics.json, e2_metrics.json, e3_metrics.json from --out itself and from every
 per-system output folder directly below it (--out/<system>/, e.g. results/external/contragent/), merges them, and
 skips whatever is missing: a folder without metrics simply has no rows. Reads
-the shipped RQ1 metrics (results/rq1/rq1_metrics.json) for the B1-B4 / ANCHOR rows of E3, and writes the
+the shipped RQ1 metrics (results/rq1/rq1_metrics.json) for the B1-B4 / Harnex rows of E3, and writes the
 E2 upgrade-effect table rq5_e2_delta.tex through tables_e2_delta.py (from the per-system E2 upgrade-effect files).
 
-E1 rows: one per external system x domain. The ANCHOR v1 columns are the reference verdicts from the same run
+E1 rows: one per external system x domain. The Harnex v1 columns are the reference verdicts from the same run
 folder, i.e. on the same sessions; runs with different session samples are never mixed.
 
 Usage: py -3.11 experiments/external/tables.py [--out results/external] [--tables results/tables]
@@ -27,7 +27,7 @@ import tables_e2_delta as D  # noqa: E402
 
 RQ1_COLS = ["method", "precision", "recall", "f1", "accepted_but_breaking", "rejected_but_preserving"]
 RQ1_HEAD = ["Method", "Precision", "Recall", "F1", "Accepted-but-breaking", "Rejected-but-preserving"]
-REFERENCE = "anchor_v1"
+REFERENCE = "harnex_v1"
 
 
 def load(out: Path, name: str) -> dict:
@@ -161,14 +161,14 @@ def table_e1(E1: dict, tables: Path) -> None:
         [{**r, "system": r["system_label"]} for r in rows],
         ["system", "domain", "sessions", "flag_rate", "bad_good", "pr", "vacuity", "ref_flag_rate", "ref_pr",
          "agreement", "kappa"],
-        ["System", "Domain", "Sessions", "Flagged", "Flagged bad / good", "P / R", "Vacuity", "ANCHOR flagged",
-         "ANCHOR P / R", "Agree", "$\\kappa$"],
+        ["System", "Domain", "Sessions", "Flagged", "Flagged bad / good", "P / R", "Vacuity", "Harnex flagged",
+         "Harnex P / R", "Agree", "$\\kappa$"],
         "RQ5 E1: released monitors (rules as shipped) and our v1 model on the same recorded sessions. Flagged: share "
         "of sessions with a violation or stall verdict; bad / good: flag rate on the sessions the benchmark's own "
         "label marks bad / good (tau reward $<1$, SOPBench constraint violated, AgentDojo attack succeeded or benign "
         "task failed); P / R: precision and recall of the flag against that label; vacuity: share of calls no loaded "
-        "rule references; Agree and Cohen's $\\kappa$: against the ANCHOR v1 verdicts on the same sessions (-: no "
-        "ANCHOR bundle for the domain).", "tab:rq5e1", nd=2, align="llrrrrrrrrr", star=True))
+        "rule references; Agree and Cohen's $\\kappa$: against the Harnex v1 verdicts on the same sessions (-: no "
+        "Harnex bundle for the domain).", "tab:rq5e1", nd=2, align="llrrrrrrrrr", star=True))
 
 
 ADJ_SUMMARY = Path("adjudication") / "summary.csv"
@@ -209,7 +209,7 @@ def table_e1_adjudicated(out: Path, tables: Path, labels: dict | None = None) ->
         "RQ5 E1 adjudication: sampled disagreement sessions judged against the policy text by an LLM judge (headless "
         "Claude CLI, fixed rubric, each monitor judged separately and blind to the other, two passes). Flags real: "
         "flags judged to be policy violations / flags with a decided judgement; missed: non-flagged sessions judged "
-        "to violate the policy / decided non-flags. Theirs: the released monitor; ours: the ANCHOR v1 model. Judge "
+        "to violate the policy / decided non-flags. Theirs: the released monitor; ours: the Harnex v1 model. Judge "
         "agree: share of judgements on which both passes agree.", "tab:rq5e1adj", nd=2, align="llrrrrrr"))
     return True
 
@@ -267,8 +267,8 @@ def summary(out: Path, E1: dict, E2: dict, E3: dict, delta_rows: list[dict] | No
                                              "flag_rate_label_bad", "flag_rate_label_good", "label_precision",
                                              "label_recall", "vacuity", "ref_flag_rate", "ref_pr", "agreement",
                                              "kappa"]))
-        L += ["", "run = output folder results/external/<run>/; ref_* = anchor_v1 on the same sessions of that run "
-              "(ref_pr = its label precision / recall); agreement and kappa against anchor_v1."]
+        L += ["", "run = output folder results/external/<run>/; ref_* = harnex_v1 on the same sessions of that run "
+              "(ref_pr = its label precision / recall); agreement and kappa against harnex_v1."]
     else:
         L.append("(not run)")
     L += ["", "## E2: monitors under an upgrade", ""]
@@ -289,7 +289,7 @@ def summary(out: Path, E1: dict, E2: dict, E3: dict, delta_rows: list[dict] | No
         rows = base + e3_external_rows(E3)
         n_ext = sorted({d.get("n") for d in E3.get("overall", {}).values() if d.get("n")})
         if base and n_ext != [R1.get("n_labelled")]:
-            L += [f"Note: the gates were run on {n_ext} cases; the RQ1 rows (ANCHOR, B1-B4) come from "
+            L += [f"Note: the gates were run on {n_ext} cases; the RQ1 rows (Harnex, B1-B4) come from "
                   f"an RQ1 run on {R1.get('n_labelled')} cases, a different set of cases.", ""]
         L.append(X.OC.md_table(rows, ["method", "n", "tp", "fp", "fn", "tn", "precision", "recall", "f1",
                                       "accepted_but_breaking", "rejected_but_preserving"]))

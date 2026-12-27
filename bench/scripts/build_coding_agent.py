@@ -97,7 +97,7 @@ def harness(ver, gh, review_tools):
                                      P + "issue_read"] + review_tools,
                            "description": "Reviews the pull request and approves or requests changes"}],
             "prompts": {"system": "You are a coding agent working on a GitHub repository."},
-            "hooks": {"PreToolUse": "anchor", "Stop": "anchor", "SubagentStop": "anchor"}}
+            "hooks": {"PreToolUse": "harnex", "Stop": "harnex", "SubagentStop": "harnex"}}
 
 
 PYTEST_RX = "(?s).*\\b(pytest|python -m pytest|py -3\\.11 -m pytest)\\b.*"

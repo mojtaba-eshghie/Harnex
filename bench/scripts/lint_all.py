@@ -1,4 +1,4 @@
-"""Run `anchor lint <spec> --mapping --harness` over every hand-written bundle in bench/domains/
+"""Run `harnex lint <spec> --mapping --harness` over every hand-written bundle in bench/domains/
 (every directory containing spec.dcr.json + mapping.json + harness.json). Checks: no deadlock, no livelock
 (accepting marking reachable from every reachable marking), every event enabled in some reachable marking,
 uncontrollable lint, and O1 coverage of the mapping.  Optionally also the generated pair bundles (--pairs; these
@@ -24,7 +24,7 @@ def bundles(base: Path):
 
 
 def lint(d: Path) -> dict:
-    cmd = [sys.executable, "-m", "anchor.cli", "lint", str(d / "spec.dcr.json"), "--mapping", str(d / "mapping.json"),
+    cmd = [sys.executable, "-m", "harnex.cli", "lint", str(d / "spec.dcr.json"), "--mapping", str(d / "mapping.json"),
            "--harness", str(d / "harness.json")]
     p = subprocess.run(cmd, capture_output=True, text=True)
     try:

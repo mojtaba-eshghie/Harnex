@@ -77,15 +77,15 @@ class SpecModel:
     """(G, mu, H) of an (unprefixed) bundle, for ground-truth analysis of executed backend calls."""
 
     def __init__(self, bdir: Path):
-        from anchor.dcr import load_graph
-        from anchor.harness import load_harness
-        from anchor.mapping import load_mapping
+        from harnex.dcr import load_graph
+        from harnex.harness import load_harness
+        from harnex.mapping import load_mapping
         self.g = load_graph(bdir / "spec.dcr.json")
         self.mu = load_mapping(bdir / "mapping.json")
         self.h = load_harness(bdir / "harness.json")
 
     def event_of(self, tool: str, args: dict) -> str | None:
-        from anchor.harness import Call
+        from harnex.harness import Call
         r = self.mu.mu(Call(tool, dict(args)), self.h)
         return r.event if r.kind == "event" else None
 

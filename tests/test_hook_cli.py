@@ -5,24 +5,24 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from anchor.cli import main as cli_main
+from harnex.cli import main as cli_main
 
 SRC = str(Path(__file__).resolve().parents[1] / "src")
 
 
 def env_for(release_dir, tmp_path, version="v1"):
     e = dict(os.environ)
-    e.update(ANCHOR_SPEC=str(release_dir / version / "spec.dcr.json"),
-             ANCHOR_MAPPING=str(release_dir / version / "mapping.json"),
-             ANCHOR_HARNESS=str(release_dir / version / "harness.json"),
-             ANCHOR_STATE_DIR=str(tmp_path / "state"), ANCHOR_LOG=str(tmp_path / "log.jsonl"),
+    e.update(HARNEX_SPEC=str(release_dir / version / "spec.dcr.json"),
+             HARNEX_MAPPING=str(release_dir / version / "mapping.json"),
+             HARNEX_HARNESS=str(release_dir / version / "harness.json"),
+             HARNEX_STATE_DIR=str(tmp_path / "state"), HARNEX_LOG=str(tmp_path / "log.jsonl"),
              PYTHONPATH=SRC)
     return e
 
 
 def hook(payload, env):
     raw = payload if isinstance(payload, str) else json.dumps(payload)
-    p = subprocess.run([sys.executable, "-m", "anchor.hooks.claude_code"], input=raw, capture_output=True,
+    p = subprocess.run([sys.executable, "-m", "harnex.hooks.claude_code"], input=raw, capture_output=True,
                        text=True, env=env, timeout=60)
     assert p.returncode == 0, p.stderr
     return json.loads(p.stdout) if p.stdout.strip() else None
@@ -65,7 +65,7 @@ def test_hook_stop_block_then_allow(release_dir, tmp_path):
 
 def test_hook_stop_block_cap(release_dir, tmp_path):
     env = env_for(release_dir, tmp_path)
-    env["ANCHOR_MAX_STOP_BLOCKS"] = "1"
+    env["HARNEX_MAX_STOP_BLOCKS"] = "1"
     for t in ["run_build", "run_tests", "request_approval", "deploy_service"]:
         hook(pre(t), env)
     stop = {"hook_event_name": "Stop", "session_id": "S1", "stop_hook_active": True}
@@ -91,7 +91,7 @@ def test_hook_fail_closed_on_bad_input_or_config(release_dir, tmp_path):
     out = hook("not json", env)
     assert out["hookSpecificOutput"]["permissionDecision"] == "deny"
     env2 = dict(env)
-    del env2["ANCHOR_SPEC"]
+    del env2["HARNEX_SPEC"]
     out = hook(pre("run_build"), env2)
     assert out["hookSpecificOutput"]["permissionDecision"] == "deny"
     assert "internal error" in out["hookSpecificOutput"]["permissionDecisionReason"]
@@ -101,9 +101,9 @@ def test_hook_fail_closed_on_bad_input_or_config(release_dir, tmp_path):
 
 def test_hook_bundle_env_and_parallel_processes(release_dir, tmp_path):
     env = env_for(release_dir, tmp_path)
-    for k in ("ANCHOR_SPEC", "ANCHOR_MAPPING", "ANCHOR_HARNESS"):
+    for k in ("HARNEX_SPEC", "HARNEX_MAPPING", "HARNEX_HARNESS"):
         del env[k]
-    env["ANCHOR_BUNDLE"] = str(release_dir / "v1")
+    env["HARNEX_BUNDLE"] = str(release_dir / "v1")
     hook(pre("run_build", sid="P"), env)
     hook(pre("run_tests", sid="P"), env)
     hook(pre("request_approval", sid="P"), env)
@@ -155,7 +155,7 @@ def test_cli_replay_lint_viz_migrate(release_dir, tmp_path, capsys):
 
 
 def test_console_script_installed(release_dir):
-    p = subprocess.run([sys.executable, "-m", "anchor.cli", "check", "--upgrade",
+    p = subprocess.run([sys.executable, "-m", "harnex.cli", "check", "--upgrade",
                         str(release_dir / "upgrades" / "v1_to_v2.json"), "--format", "text"],
                        capture_output=True, text=True, env=dict(os.environ, PYTHONPATH=SRC))
     assert p.returncode == 0 and "CONFORMANT" in p.stdout
@@ -167,7 +167,7 @@ def test_hook_mcp_prefix_and_log_fields(release_dir, tmp_path):
     hp = tmp_path / "harness.json"
     hp.write_text(json.dumps(h))
     env = env_for(release_dir, tmp_path)
-    env["ANCHOR_HARNESS"] = str(hp)
+    env["HARNEX_HARNESS"] = str(hp)
     out = hook(pre("mcp__rel__run_build", {"target": "api"}, tool_use_id="toolu_1"), env)
     assert out["hookSpecificOutput"]["permissionDecision"] == "allow"
     out = hook(pre("mcp__rel__deploy_service", {"service": "api"}, tool_use_id="toolu_2", agent_id="ag1",
@@ -187,7 +187,7 @@ def test_hook_mcp_prefix_and_log_fields(release_dir, tmp_path):
 
 
 def test_settings_template_blocks_on_failure():
-    from anchor.cli import TEMPLATE
+    from harnex.cli import TEMPLATE
     t = json.loads(TEMPLATE.read_text())
     pre_hook = t["hooks"]["PreToolUse"][0]["hooks"][0]
     assert pre_hook["timeout"] == 20 and pre_hook["onFailure"] == "block"

@@ -85,7 +85,7 @@ flag. No recorded coding-agent session exists, so these are the tools' documente
 | C9 | Bash with the git-push regex, no error flag and no `[rejected]` / `[remote rejected]` / `error: failed to push` in the output; `push_files` / `create_or_update_file` without the error flag -> **push_ok** | `push_ok ->* open_pr` | C4: "A PR is opened for pushed commits." A rejected push pushed no commits. |
 | C10 | `merge_pull_request` with the error flag or `merged == false` -> **merge_failed** | `merge_failed ->+ merge, push` | C7: "After the merge, the PR is closed: no second merge and no further pushes in this session." A refused merge did not close the PR, so the exclusions of C7 made by the call are undone (merge and push were both included when the merge was admitted, so the include restores exactly that). |
 
-Outcome-enabledness (R23): no outcome event has a condition or milestone or is excluded; `anchor lint --outcomes`:
+Outcome-enabledness (R23): no outcome event has a condition or milestone or is excluded; `harnex lint --outcomes`:
 13 rule pairs, 0 violations. The real upgrade gh017 -> gh020 translates the four outcome-carrying tools to
 themselves (default result carrier) and mu' has the same post rules, so O2 with results is decided exactly; the
 upgrade is conformant (sampled, because Bash commands and branch names are infinite domains).

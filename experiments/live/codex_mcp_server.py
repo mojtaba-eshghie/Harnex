@@ -4,7 +4,7 @@
 
 The shared config.toml cannot name a per-session server, so this launcher finds the session config
 (written by run_session.py) from, in order: its first argument (the runner adds it per session with
-`-c mcp_servers.<name>.args=[...]`), the ANCHOR_SESSION_CONFIG environment variable (forwarded by Codex via
+`-c mcp_servers.<name>.args=[...]`), the HARNEX_SESSION_CONFIG environment variable (forwarded by Codex via
 `env_vars`), and runs the session's generated server.py (mcp_from_harness.py output for that harness version)
 next to it, exactly as the Claude runs do (`py -3.11 <server.py> <session_config.json>`).
 """
@@ -17,9 +17,9 @@ from pathlib import Path
 
 
 def main() -> None:
-    cfg = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("ANCHOR_SESSION_CONFIG")
+    cfg = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("HARNEX_SESSION_CONFIG")
     if not cfg or not Path(cfg).is_file():
-        sys.stderr.write("codex_mcp_server: no session config (argument or ANCHOR_SESSION_CONFIG)\n")
+        sys.stderr.write("codex_mcp_server: no session config (argument or HARNEX_SESSION_CONFIG)\n")
         sys.exit(2)
     server = Path(cfg).resolve().parent / "server.py"
     sys.argv = [str(server), str(Path(cfg).resolve())]

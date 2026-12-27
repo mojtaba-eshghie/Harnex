@@ -6,8 +6,8 @@ For every domain bundle bench/domains/<d>/v1 this script generates upgrade pairs
 
 with the operators below (seeded, deterministic), and labels each pair by
   (i)  the operator's EXPECTED class (by construction; "oracle" when the operator has no a-priori class), and
-  (ii) the GROUND TRUTH: `anchor check --full` (CLI, exhaustive product BFS) AND the independent oracle
-       `anchor.refine.language_inclusion_bounded` in exhaustive mode (bound=None, prune=True) for O3 and O3',
+  (ii) the GROUND TRUTH: `harnex check --full` (CLI, exhaustive product BFS) AND the independent oracle
+       `harnex.refine.language_inclusion_bounded` in exhaustive mode (bound=None, prune=True) for O3 and O3',
        plus an independent set-semantics liveness check (O4).  O1/O2 come from the engine only (they are
        mapping-level obligations, by construction for DRIFT / UNMAPPED / CONSOLIDATE_DRIFT / ADD_SUBAGENT_bad).
 If engine and oracle disagree, the pair is moved to bench/disagreements/ and logged in bench/DISAGREEMENTS.md
@@ -41,7 +41,7 @@ Usage:  py -3.11 bench/scripts/gen_pairs.py [domain ...] [--seed N] [--keep]
 
 Timed family: operators T_DEADLINE_TIGHTEN, T_DEADLINE_LOOSEN, T_DEADLINE_REMOVE,
 T_DELAY_INCREASE, T_DELAY_DECREASE, T_DEADLINE_ADD_FRESH, T_DEADLINE_TOO_TIGHT and the structural T_RENAME /
-T_SPLIT applied to the timed anchors; same ground truth (CLI check --full + oracle with ticks); each family's
+T_SPLIT applied to the timed reference specifications; same ground truth (CLI check --full + oracle with ticks); each family's
 generation leaves the other family's pair directories untouched.
 """
 from __future__ import annotations
@@ -58,9 +58,9 @@ import time
 from collections import deque
 from pathlib import Path
 
-from anchor.dcr import TICK, graph_from_json
-from anchor.refine import _SetDCR, invert_eta, language_inclusion_bounded, normalize_eta
-from anchor.upgrade import invert, load_bundle, load_upgrade
+from harnex.dcr import TICK, graph_from_json
+from harnex.refine import _SetDCR, invert_eta, language_inclusion_bounded, normalize_eta
+from harnex.upgrade import invert, load_bundle, load_upgrade
 
 ROOT = Path(__file__).resolve().parents[1]
 DOMAINS = ROOT / "domains"
@@ -218,8 +218,8 @@ def rename_pred_args(p, ren: dict):
     return p
 
 
-def insert_rule_before(M: dict, tool_anchor: str, rule: dict) -> None:
-    idx = rules_matching(M, tool_anchor)
+def insert_rule_before(M: dict, before_tool: str, rule: dict) -> None:
+    idx = rules_matching(M, before_tool)
     pos = idx[0] if idx else len(M["rules"])
     M["rules"].insert(pos, rule)
 
@@ -278,11 +278,11 @@ def excluded_possible(S: dict, e: str) -> bool:
 
 # ======================================================================= independent liveness (set semantics)
 class _SetDCRRel(_SetDCR):
-    """The oracle's set semantics (anchor.refine._SetDCR, global clock cap of JLAP 2013) with one reduction for
+    """The oracle's set semantics (harnex.refine._SetDCR, global clock cap of JLAP 2013) with one reduction for
     the benchmark's timed graphs: elapsed times are stored only for events that are the source of a condition
     with delay > 0 (no other clock is ever read). The cap stays the GLOBAL maximal delay, so the oracle remains
     independent of the engine's per-event cap. Without the reduction the oracle's state space is infeasible on
-    the domain anchors (release v1t: 17953 oracle markings vs 666 engine markings; coding_agent v1t: > 400000 vs 1304). On untimed graphs it
+    the domain reference specifications (release v1t: 17953 oracle markings vs 666 engine markings; coding_agent v1t: > 400000 vs 1304). On untimed graphs it
     is exactly _SetDCR."""
 
     def __init__(self, g) -> None:
@@ -301,7 +301,7 @@ class _SetDCRRel(_SetDCR):
 def _oracle_semantics(*graphs):
     """Context: language_inclusion_bounded uses _SetDCRRel when a graph is timed (else the unchanged _SetDCR)."""
     import contextlib
-    import anchor.refine as _R
+    import harnex.refine as _R
 
     @contextlib.contextmanager
     def ctx():
@@ -384,7 +384,7 @@ def set_liveness(spec: dict, limit: int = ORACLE_REACH_DEFAULT) -> dict:
 
 
 def engine_live(spec: dict) -> bool:
-    from anchor.dcr import liveness
+    from harnex.dcr import liveness
     return liveness(graph_from_json(spec)).ok
 
 
@@ -619,7 +619,7 @@ def op_ADD_SUBAGENT(b: Base, rng, k) -> Pair:
     reads = [t["name"] for t in b.H["tools"] if t["effect"] == "none"][:3]
     name = "helper_v2"
     H.setdefault("subagents", []).append({"name": name, "tools": reads + sub, "description": "new delegate (v2)"})
-    from anchor.harness import principal_matches
+    from harnex.harness import principal_matches
     if k % 2 == 0:
         for t in sub:
             insert_rule_before(M, t, {"tool": t, "principal": name, "event": simple_event(b.M, t)})
@@ -935,7 +935,7 @@ def write_pair(pdir: Path, p: Pair, domain: str) -> None:
 
 
 def run_cli_check(pdir: Path) -> dict:
-    cmd = [sys.executable, "-m", "anchor.cli", "check", "--upgrade", str(pdir / "upgrade.json"), "--format", "json", "--full"]
+    cmd = [sys.executable, "-m", "harnex.cli", "check", "--upgrade", str(pdir / "upgrade.json"), "--format", "json", "--full"]
     t = time.perf_counter()
     # fixed hash seed: some engine reason strings list a set (e.g. check_structural's "maps to [...]"), whose order
     # otherwise varies between processes; pinning it makes truth.json byte-stable across runs
@@ -945,7 +945,7 @@ def run_cli_check(pdir: Path) -> dict:
     try:
         rep = json.loads(r.stdout)
     except json.JSONDecodeError:
-        raise RuntimeError(f"anchor check failed for {pdir}: {r.stderr[-2000:]}")
+        raise RuntimeError(f"harnex check failed for {pdir}: {r.stderr[-2000:]}")
     rep["_cli_seconds"] = dt
     return rep
 
@@ -978,7 +978,7 @@ def oracle(pdir: Path) -> dict:
 
 # ----------------------------------------------------------------------- reference O1 / O2 (with results)
 # Independent re-decision of the mapping-level obligations with the oracle's reference abstraction
-# `anchor.refine.reference_alpha` (separate rule matcher, predicate and result-predicate evaluator; R22/R25).
+# `harnex.refine.reference_alpha` (separate rule matcher, predicate and result-predicate evaluator; R22/R25).
 # Shared with the engine: rho's translation of a call group with results (`Correspondence.translate_results`,
 # the declaration's semantics incl. result_carrier) and the sample generators (`arg_vectors`, `result_vectors`)
 # that pick the call groups and results to test. The verdict on each group is the reference one. Used two ways:
@@ -998,7 +998,7 @@ class _RefSide:
 
 
 def _ref_first_pre(Mj: dict, call: dict):
-    from anchor.refine import _ref_pred, _ref_principal
+    from harnex.refine import _ref_pred, _ref_principal
     for r in Mj.get("rules", []):
         if r.get("phase", "pre") != "pre":
             continue
@@ -1030,7 +1030,7 @@ def ref_o2_group(old: _RefSide, new: _RefSide, rho, eta: dict, calls: list, resu
     """Reference O2 (R25) on one old call group with results (results[i] None = no result recorded): the
     violation text, or None. Old call forbidden by an explicit rule: the translation must stay forbidden;
     forbidden by default (unmapped effectful): no obligation; allowed: eta(alpha_mu'(rho(a, r))) = alpha_mu(a, r)."""
-    from anchor.refine import reference_alpha
+    from harnex.refine import reference_alpha
     tr, carried = rho.translate_results(calls, results, new.bundle.harness)
     a_old = reference_alpha(old.Mj, [(_cj(c), _rj(r)) for c, r in zip(calls, results)], old.Hj)
     hist_new = [(_cj(b), _rj(r)) for b, r in zip(tr.actions, carried) if hasattr(b, "tool")]
@@ -1071,16 +1071,16 @@ def ref_kinds(old: _RefSide, new: _RefSide, eta: dict) -> list[str]:
 
 
 def _ref_principals(old: _RefSide, new: _RefSide, tool: str) -> list[str]:
-    from anchor.mapping import instance_principals
+    from harnex.mapping import instance_principals
     ps = instance_principals(old.bundle.mapping, old.bundle.harness, tool)
     return ps + [x for x in instance_principals(new.bundle.mapping, old.bundle.harness, tool) if x not in ps]
 
 
 def reference_mapping_check(pdir: Path, rep: dict) -> tuple[dict, list[str]]:
     """Reference O1 and O2-with-results for one pair (see the block comment above). Returns (summary, issues)."""
-    from anchor.harness import Call, ToolResult
-    from anchor.mapping import arg_vectors, result_vectors
-    from anchor.upgrade import _extra_constants
+    from harnex.harness import Call, ToolResult
+    from harnex.mapping import arg_vectors, result_vectors
+    from harnex.upgrade import _extra_constants
     up_json = json.loads((pdir / "upgrade.json").read_text(encoding="utf-8"))
     up = load_upgrade(pdir / "upgrade.json")
     old, new = _RefSide((pdir / up_json["from"]).resolve()), _RefSide(pdir)
@@ -1097,7 +1097,7 @@ def reference_mapping_check(pdir: Path, rep: dict) -> tuple[dict, list[str]]:
     nb = new.bundle
 
     def covered(c: dict) -> bool:
-        from anchor.refine import reference_alpha
+        from harnex.refine import reference_alpha
         if _ref_first_pre(new.Mj, c) in ("deny", "forbidden"):
             return True
         a = reference_alpha(new.Mj, [(c, None)], new.Hj)
@@ -1112,7 +1112,7 @@ def reference_mapping_check(pdir: Path, rep: dict) -> tuple[dict, list[str]]:
         if not o1_witness_ok:
             issues.append(f"O1 witness not confirmed by the reference: {unc[:1] or ob['O1_coverage']['unknown_events']}")
     else:
-        from anchor.mapping import instance_principals
+        from harnex.mapping import instance_principals
         for t in nb.harness.tools.values():
             if not t.effectful:
                 continue
@@ -1314,8 +1314,8 @@ def ground_truth(pdir: Path, p: Pair) -> tuple[dict, list[str]]:
 def outcome_cross_check(pdir: Path) -> dict | None:
     """Engine `outcome_lint` vs the oracle `reference_outcome_lint` on G' of a pair (None without post rules):
     the violating (pre-event, outcome-event) pairs of both, which must agree."""
-    from anchor.mapping import outcome_lint
-    from anchor.refine import reference_outcome_lint
+    from harnex.mapping import outcome_lint
+    from harnex.refine import reference_outcome_lint
     b = load_bundle(pdir)
     if not b.mapping.post_rules:
         return None
@@ -1365,7 +1365,7 @@ def make_undo(domain: str, fwd_dir: Path, fwd_truth: dict, k: int):
 
 
 # ======================================================================= timed operators
-# Applied to the timed anchors bench/domains/<d>/v1t (built by build_timed.py). Pairs: bench/pairs/<d>/T_<OP>_<k>/.
+# Applied to the timed reference specifications bench/domains/<d>/v1t (built by build_timed.py). Pairs: bench/pairs/<d>/T_<OP>_<k>/.
 TIMED_PREFIX = "T_"
 TIMED_PLAN = [("T_DEADLINE_TIGHTEN", 3), ("T_DEADLINE_LOOSEN", 2), ("T_DEADLINE_REMOVE", 2), ("T_DELAY_INCREASE", 3),
               ("T_DELAY_DECREASE", 2), ("T_DEADLINE_ADD_FRESH", 3), ("T_DEADLINE_TOO_TIGHT", 2), ("T_RENAME", 2),
@@ -1414,7 +1414,7 @@ def _timed_cands(b: Base, op: str, rng) -> list:
         c += [("too_tight_deadline", i) for i in dly]
     rng.shuffle(c)
     if op in ("T_DEADLINE_TIGHTEN", "T_DELAY_INCREASE"):
-        # prefer changing the anchor's own constants; adding a constant to an untimed relation comes after
+        # prefer changing the reference specification's own constants; adding a constant to an untimed relation comes after
         c.sort(key=lambda x: (R[x[1]].get("deadline") is None and not R[x[1]].get("delay", 0)))
     if op == "T_DEADLINE_TOO_TIGHT":
         # completion is impossible only if neither the source (whose delayed condition must stay active) nor the
@@ -1540,7 +1540,7 @@ def _structural_on_timed(op_fn, name: str):
     def f(b: Base, rng, k) -> Pair:
         p = op_fn(b, rng, k)
         p.op, p.from_dir = name, b.dir
-        p.desc += " (timed anchor v1t; timing constants unchanged)"
+        p.desc += " (timed reference v1t; timing constants unchanged)"
         return p
     return f
 
@@ -1579,7 +1579,7 @@ def gen_timed_domain(domain: str, seed: int, log) -> dict:
             write_pair(pdir, p, domain)
             truth, dis = ground_truth(pdir, p)
             truth["timed"] = True
-            truth["anchor"] = "v1t"
+            truth["reference"] = "v1t"
             if dis:
                 dest = dis_dir / pdir.name
                 dest.parent.mkdir(parents=True, exist_ok=True)
@@ -1642,7 +1642,7 @@ def main_timed(doms: list[str], seed: int) -> int:
                               + ("" if rows else "\n(none)\n"), encoding="utf-8")
     sp = ROOT / "pairs" / "_summary.json"
     S = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else {"seed": seed, "domains": {}}
-    T = S.get("timed", {"seed": seed, "anchor": "v1t", "domains": {}})
+    T = S.get("timed", {"seed": seed, "reference": "v1t", "domains": {}})
     T["seed"] = seed
     T["domains"].update(summary)
     S["timed"] = T

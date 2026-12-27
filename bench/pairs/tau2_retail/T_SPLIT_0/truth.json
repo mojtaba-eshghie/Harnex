@@ -1,7 +1,7 @@
 {
   "operator": "T_SPLIT",
   "variant": "plain",
-  "description": "exit-split modify_pending_order_payment -> [prepare_modify_pending_order_payment, modify_pending_order_payment]; fresh event prep_modify_payment ->* modify_payment (timed anchor v1t; timing constants unchanged)",
+  "description": "exit-split modify_pending_order_payment -> [prepare_modify_pending_order_payment, modify_pending_order_payment]; fresh event prep_modify_payment ->* modify_payment (timed reference v1t; timing constants unchanged)",
   "expected_class": "conformant",
   "oracle_class": "conformant",
   "engine_class": "conformant_sampled",
@@ -65,5 +65,5 @@
     "O2_found": null
   },
   "timed": true,
-  "anchor": "v1t"
+  "reference": "v1t"
 }

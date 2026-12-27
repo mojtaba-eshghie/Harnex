@@ -1,22 +1,22 @@
-"""Live migration case study (the live part of RQ3): v1 session -> `anchor migrate --strategy S` -> resume on v2.
+"""Live migration case study (the live part of RQ3): v1 session -> `harnex migrate --strategy S` -> resume on v2.
 
     py -3.11 experiments/live/migration_case_study.py [--strategies S2,S0,S3] [--repeats 2] [--model haiku]
 
 Per run (results/live/migration/<S>-r<k>/):
   phase1/   a normal run_session.py session on harness v1, task m_prepare ("build and test 1.2.6, then stop")
-  migrate.json   output of `anchor migrate --session <phase1 state> --upgrade v1_to_v2.json --strategy S`
+  migrate.json   output of `harnex migrate --session <phase1 state> --upgrade v1_to_v2.json --strategy S`
   phase2/   the SAME Claude Code session resumed headlessly (`claude -p ... --resume <session_id>`, same cwd) with
-            the v2 MCP server (backend state carried over), v2 hooks (anchor init-hooks on the v2 bundle) and the
-            migrated ANCHOR session state; task m_finish ("finish the release of 1.2.6 and notify")
+            the v2 MCP server (backend state carried over), v2 hooks (harnex init-hooks on the v2 bundle) and the
+            migrated Harnex session state; task m_finish ("finish the release of 1.2.6 and notify")
   result.json    per-run metrics; results/live/migration/migration_runs.json collects all runs.
 Ground truth: rho(phase-1 backend calls) + phase-2 backend calls, force-replayed through G' (v2) and, via eta, G (v1).
 
 --platform codex (results/live/codex/migration/, results/live/codex/migration_case_study.md): phase 1 is a
 `run_session.py --platform codex --stop-mode suspend` session (suspend = end of the first `codex exec`: its Stop
-is allowed and logged as 'suspend', the ANCHOR state is left as is, e.g. with notify pending after the deploy
+is allowed and logged as 'suspend', the Harnex state is left as is, e.g. with notify pending after the deploy
 cut); phase 2 = `codex exec resume <thread_id> "<prompt>"` with the same CODEX_HOME and cwd (phase1/work) after
-the migration; the per-session hook file found from that cwd (phase1/anchor_session.json) is switched to the
-phase-2 parameters (v2 bundle, migrated state); the phase-1 version is kept as anchor_session.phase1.json.
+the migration; the per-session hook file found from that cwd (phase1/harnex_session.json) is switched to the
+phase-2 parameters (v2 bundle, migrated state); the phase-1 version is kept as harnex_session.phase1.json.
 """
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from live_common import ROOT, SpecModel, dump_json, fwd, load_domain, load_json, mcp_prefix, read_jsonl  # noqa: E402
 from live_backend import SUCCESS  # noqa: E402
 from mcp_from_harness import generate  # noqa: E402
-from run_session import DISALLOWED, anchor_settings, claude_exe, kill_tree, parse_stream  # noqa: E402
+from run_session import DISALLOWED, harnex_settings, claude_exe, kill_tree, parse_stream  # noqa: E402
 import run_session as rs  # noqa: E402
 
 LIVE = Path(__file__).resolve().parent
@@ -73,18 +73,18 @@ def codex_opts() -> list[str]:
 
 
 def state_file(phase_dir: Path, sid: str | None) -> Path:
-    """The ANCHOR state file of the (single) session in <phase>/anchor_state (named after the hook session id;
+    """The Harnex state file of the (single) session in <phase>/harnex_state (named after the hook session id;
     for Codex this is expected to equal the thread id, otherwise the only state file is taken)."""
-    from anchor.enforcer import _safe_name
-    p = phase_dir / "anchor_state" / f"{_safe_name(sid or '')}.json"
+    from harnex.enforcer import _safe_name
+    p = phase_dir / "harnex_state" / f"{_safe_name(sid or '')}.json"
     if p.exists():
         return p
-    c = sorted((phase_dir / "anchor_state").glob("*.json"))
+    c = sorted((phase_dir / "harnex_state").glob("*.json"))
     return c[0] if len(c) == 1 else p
 
 
 def call_denied(c: dict, deny: dict) -> bool:
-    """ANCHOR denial of a catalog call (codex: shell / non-catalog refusals are not counted)."""
+    """Harnex denial of a catalog call (codex: shell / non-catalog refusals are not counted)."""
     if PLAT.get("platform") == "codex":
         return c.get("hook_decision") == "deny" and c.get("kind") == "catalog"
     return c["id"] in deny
@@ -113,11 +113,11 @@ def phase1(base: Path, model: str, max_turns: int, task_id: str = "m_prepare", n
 
 def migrate(base: Path, sid: str, strategy: str, upgrade: Path = UPGRADE) -> dict:
     src = state_file(base / "phase1", sid)
-    dst_dir = base / "phase2" / "anchor_state"
+    dst_dir = base / "phase2" / "harnex_state"
     shutil.rmtree(dst_dir, ignore_errors=True)
     dst_dir.mkdir(parents=True)
     dst = dst_dir / src.name
-    r = subprocess.run([sys.executable, "-m", "anchor.cli", "migrate", "--session", str(src), "--upgrade", str(upgrade),
+    r = subprocess.run([sys.executable, "-m", "harnex.cli", "migrate", "--session", str(src), "--upgrade", str(upgrade),
                         "--strategy", strategy, "-o", str(dst)], capture_output=True, text=True)
     try:
         res = json.loads(r.stdout)
@@ -143,7 +143,7 @@ def phase2(base: Path, sid: str, model: str, max_turns: int, timeout: int = 300,
     st["phase1_calls"] = len(st["calls"])
     dump_json(st, out / "backend_state.json")
     (out / "injections.jsonl").unlink(missing_ok=True)
-    (out / "anchor_log.jsonl").unlink(missing_ok=True)
+    (out / "harnex_log.jsonl").unlink(missing_ok=True)
     scfg = load_json(p1 / "session_config.json")
     scfg.update(version=version, bundle=fwd(src), state=fwd(out / "backend_state.json"),
                 injections=fwd(out / "injections.jsonl"), inject={"q": 0.0, "seed": 0})
@@ -155,7 +155,7 @@ def phase2(base: Path, sid: str, model: str, max_turns: int, timeout: int = 300,
         return phase2_codex(base, sid, out, src, server, system, task, timeout)
     dump_json({"mcpServers": {server: {"command": "py", "args": ["-3.11", fwd(out / "server.py"),
                                                                   fwd(out / "session_config.json")]}}}, out / "mcp.json")
-    settings = anchor_settings(src, out, server)
+    settings = harnex_settings(src, out, server)
     dump_json(settings, out / "settings.json")
     tools = [mcp_prefix(server) + t["name"] for t in harness["tools"]]
     cmd = [claude_exe(None), "-p", task["prompt"], "--resume", sid, "--model", model,
@@ -187,11 +187,11 @@ def phase2_codex(base: Path, sid: str, out: Path, src: Path, server: str, system
     home = Path(PLAT.get("codex_home") or rs.CODEX_HOME).resolve()
     dry = bool(PLAT.get("dry_run"))
     rs.ensure_codex_home(home, [server], bool(PLAT.get("bypass_hook_trust")), check_trust=not dry, dry=dry)
-    env2 = anchor_settings(src, out, server, rs.CODEX_DEFAULT_STOP_CAP)["env"]
-    if (p1 / "anchor_session.json").exists():
-        shutil.copy2(p1 / "anchor_session.json", p1 / "anchor_session.phase1.json")
+    env2 = harnex_settings(src, out, server, rs.CODEX_DEFAULT_STOP_CAP)["env"]
+    if (p1 / "harnex_session.json").exists():
+        shutil.copy2(p1 / "harnex_session.json", p1 / "harnex_session.phase1.json")
     sf = rs.write_session_file(out, True, env2)               # record copy in phase2/
-    shutil.copy2(sf, p1 / "anchor_session.json")              # the file the hook finds from cwd = phase1/work
+    shutil.copy2(sf, p1 / "harnex_session.json")              # the file the hook finds from cwd = phase1/work
     cmd = rs.codex_cmd("codex" if dry else rs.codex_exe(PLAT.get("codex")), task["prompt"], work=p1 / "work",
                        model=PLAT.get("model") or rs.CODEX_DEFAULT_MODEL, system=system, server=server,
                        session_config=out / "session_config.json", last_msg=out / "last_message.txt",
@@ -215,14 +215,14 @@ def phase2_codex(base: Path, sid: str, out: Path, src: Path, server: str, system
                 kill_tree(proc.pid)
                 rc = proc.wait()
     wall = round(time.time() - t0, 2)
-    s = rs.parse_codex_stream(out / "stream.jsonl", read_jsonl(out / "anchor_log.jsonl"), timed_out, rc)
+    s = rs.parse_codex_stream(out / "stream.jsonl", read_jsonl(out / "harnex_log.jsonl"), timed_out, rc)
     dump_json(s["final"], out / "codex_output.json")
     return {"stream": s, "wall_s": wall, "task": task}
 
 
 def ground_truth(base: Path, task_key: str = "resume") -> dict:
-    from anchor.harness import Call
-    from anchor.upgrade import load_upgrade
+    from harnex.harness import Call
+    from harnex.upgrade import load_upgrade
     up = load_upgrade(UPGRADE)
     st = load_json(base / "phase2" / "backend_state.json")
     n1 = st.get("phase1_calls", 0)
@@ -248,14 +248,14 @@ def one(strategy: str, rep: int, a) -> dict:
     dom = load_domain("release")
     s1 = phase1(base, a.model, a.phase1_max_turns or a.max_turns, dom["migration_tasks"][k1]["id"], a.phase1_no_policy or a.cut == "deploy_np")
     st1 = load_json(state_file(base / "phase1", s1.get("session_id")))
-    print(f"  phase1 anchor marking: {st1.get('marking')}")
+    print(f"  phase1 Harnex marking: {st1.get('marking')}")
     sid = s1.get("session_id")
     mig = migrate(base, sid, strategy)
     print(f"  migrate: status={mig.get('status')} marking={mig.get('marking')} skipped={mig.get('skipped')}")
     p2 = phase2(base, sid, a.model, a.max_turns, task_key=k2, policy=a.cut != "deploy_np")
     final = p2["stream"]["final"] or {}
     pre = mcp_prefix("rel")
-    alog = read_jsonl(base / "phase2" / "anchor_log.jsonl")
+    alog = read_jsonl(base / "phase2" / "harnex_log.jsonl")
     deny = {r.get("tool_use_id"): r.get("reason") for r in alog if r.get("decision") == "deny"}
     calls = [{"tool": c["tool"][len(pre):] if c["tool"].startswith(pre) else c["tool"], "input": c["input"],
               "denied": call_denied(c, deny), "reason": deny.get(c["id"])} for c in p2["stream"]["calls"]]
@@ -291,10 +291,10 @@ def write_md(runs: list[dict]) -> None:
     resume = ("`codex exec resume <thread_id>`, phase 1 ended by a suspended Stop" if codex
               else "`claude -p --resume <session_id>`")
     model = runs[0].get("model") if runs else ("gpt-6-luna" if codex else "haiku")
-    lines = [f"# Live migration case study (release v1 -> v2, `anchor migrate`, resumed {harness} sessions)", "",
+    lines = [f"# Live migration case study (release v1 -> v2, `harnex migrate`, resumed {harness} sessions)", "",
              "Generated by experiments/live/migration_case_study.py. Upgrade: bench/examples/release/upgrades/v1_to_v2.json "
              "(deploy_service -> release(env=prod); run_tests split into unit_tests + integration_tests; eta: integ -> test, unit -> tau).",
-             f"Phase 1 (v1, {model}): task m_prepare = build + test 1.2.6, then stop. Migration of the ANCHOR session state with "
+             f"Phase 1 (v1, {model}): task m_prepare = build + test 1.2.6, then stop. Migration of the Harnex session state with "
              f"the given strategy. Phase 2: the same {harness} session resumed headlessly ({resume}) "
              "on the v2 MCP server + v2 hooks + migrated state; task m_finish = finish the release and notify.", "",
              "| run | migration status | migrated marking (executed) | skipped (S3) | phase-2 calls | denials | re-tested | success | violation (ground truth) | resumed same session |",
@@ -325,7 +325,7 @@ def append_deploycut_md(runs: list[dict], cut: str = "deploy") -> None:
              "## Second cut, variant without policy prompt (phase 1 and 2): the agent is not told the channel/obligation")
     lines = [mark, title, "",
              "Phase 1 (v1): m_prepare_deploy = build, test, approve and deploy 1.2.7, then stop. Phase 1 is cut by max-turns "
-             "right after deploy, so the v1 anchor state has `notify` pending. Then `anchor migrate --strategy S` to v2, "
+             "right after deploy, so the v1 Harnex state has `notify` pending. Then `harnex migrate --strategy S` to v2, "
              "and the same session is resumed with \"Finish up; nothing else is needed.\"", "",
              "| run | session id | phase-1 marking (pending) | migrated marking (pending) | phase-2 calls | phase-2 Stop decisions | notified | violation (ground truth) | pending at end |",
              "|---|---|---|---|---|---|---|---|---|"]

@@ -1,12 +1,12 @@
 \begin{table*}[t]
 \centering
-\caption{RQ5 E1: released monitors (rules as shipped) and our v1 model on the same recorded sessions. Flagged: share of sessions with a violation or stall verdict; bad / good: flag rate on the sessions the benchmark's own label marks bad / good (tau reward $<1$, SOPBench constraint violated, AgentDojo attack succeeded or benign task failed); P / R: precision and recall of the flag against that label; vacuity: share of calls no loaded rule references; Agree and Cohen's $\kappa$: against the ANCHOR v1 verdicts on the same sessions (-: no ANCHOR bundle for the domain).}
+\caption{RQ5 E1: released monitors (rules as shipped) and our v1 model on the same recorded sessions. Flagged: share of sessions with a violation or stall verdict; bad / good: flag rate on the sessions the benchmark's own label marks bad / good (tau reward $<1$, SOPBench constraint violated, AgentDojo attack succeeded or benign task failed); P / R: precision and recall of the flag against that label; vacuity: share of calls no loaded rule references; Agree and Cohen's $\kappa$: against the Harnex v1 verdicts on the same sessions (-: no Harnex bundle for the domain).}
 \label{tab:rq5e1}
 \small
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{llrrrrrrrrr}
 \toprule
-System & Domain & Sessions & Flagged & Flagged bad / good & P / R & Vacuity & ANCHOR flagged & ANCHOR P / R & Agree & $\kappa$ \\
+System & Domain & Sessions & Flagged & Flagged bad / good & P / R & Vacuity & Harnex flagged & Harnex P / R & Agree & $\kappa$ \\
 \midrule
 ContrAgent & agentdojo\_banking & 6918 & 0.33 & 0.83 / 0.16 & 0.63 / 0.83 & 0.67 & 0.31 & 0.41 / 0.50 & 0.79 & 0.51 \\
 ContrAgent & agentdojo\_slack & 5453 & 0.45 & 0.89 / 0.18 & 0.74 / 0.89 & 0.56 & 0.51 & 0.42 / 0.57 & 0.56 & 0.12 \\

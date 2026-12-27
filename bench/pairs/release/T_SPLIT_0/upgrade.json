@@ -2,7 +2,7 @@
   "name": "release: T_SPLIT (plain)",
   "from": "../../../domains/release/v1t",
   "to": ".",
-  "note": "exit-split request_approval -> [prepare_request_approval, request_approval]; fresh event prep_approve ->* approve (timed anchor v1t; timing constants unchanged)",
+  "note": "exit-split request_approval -> [prepare_request_approval, request_approval]; fresh event prep_approve ->* approve (timed reference v1t; timing constants unchanged)",
   "rho": [
     {
       "type": "split",

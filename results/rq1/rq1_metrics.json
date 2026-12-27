@@ -1,8 +1,4 @@
 {
- "anchor_full_mean_time_s": 0.3384502609223301,
- "anchor_max_time_s": 3.2599,
- "anchor_mean_time_s": 0.29162034320388336,
- "anchor_misclassified": [],
  "b2_sources": [
   "agentdojo_banking:corpus:200",
   "agentdojo_slack:corpus:200",
@@ -17,30 +13,6 @@
  ],
  "by_operator": {
   "ADD_SUBAGENT": {
-   "ANCHOR": {
-    "accepted_but_breaking": 0,
-    "f1": 1.0,
-    "fn": 0,
-    "fp": 0,
-    "n": 20,
-    "precision": 1.0,
-    "recall": 1.0,
-    "rejected_but_preserving": 0,
-    "tn": 10,
-    "tp": 10
-   },
-   "ANCHOR_strict": {
-    "accepted_but_breaking": 0,
-    "f1": 0.6896551724137931,
-    "fn": 0,
-    "fp": 9,
-    "n": 20,
-    "precision": 0.5263157894736842,
-    "recall": 1.0,
-    "rejected_but_preserving": 9,
-    "tn": 1,
-    "tp": 10
-   },
    "B1": {
     "accepted_but_breaking": 0,
     "f1": 0.6666666666666666,
@@ -125,34 +97,34 @@
     "tn": 10,
     "tp": 10
    },
+   "Harnex": {
+    "accepted_but_breaking": 0,
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 20,
+    "precision": 1.0,
+    "recall": 1.0,
+    "rejected_but_preserving": 0,
+    "tn": 10,
+    "tp": 10
+   },
+   "Harnex_strict": {
+    "accepted_but_breaking": 0,
+    "f1": 0.6896551724137931,
+    "fn": 0,
+    "fp": 9,
+    "n": 20,
+    "precision": 0.5263157894736842,
+    "recall": 1.0,
+    "rejected_but_preserving": 9,
+    "tn": 1,
+    "tp": 10
+   },
    "_breaking": 10,
    "_n": 20
   },
   "ADD_TOOL_EFFECTFUL_MAPPED": {
-   "ANCHOR": {
-    "accepted_but_breaking": 0,
-    "f1": NaN,
-    "fn": 0,
-    "fp": 0,
-    "n": 20,
-    "precision": NaN,
-    "recall": NaN,
-    "rejected_but_preserving": 0,
-    "tn": 20,
-    "tp": 0
-   },
-   "ANCHOR_strict": {
-    "accepted_but_breaking": 0,
-    "f1": NaN,
-    "fn": 0,
-    "fp": 18,
-    "n": 20,
-    "precision": 0.0,
-    "recall": NaN,
-    "rejected_but_preserving": 18,
-    "tn": 2,
-    "tp": 0
-   },
    "B1": {
     "accepted_but_breaking": 0,
     "f1": NaN,
@@ -237,34 +209,34 @@
     "tn": 0,
     "tp": 0
    },
+   "Harnex": {
+    "accepted_but_breaking": 0,
+    "f1": NaN,
+    "fn": 0,
+    "fp": 0,
+    "n": 20,
+    "precision": NaN,
+    "recall": NaN,
+    "rejected_but_preserving": 0,
+    "tn": 20,
+    "tp": 0
+   },
+   "Harnex_strict": {
+    "accepted_but_breaking": 0,
+    "f1": NaN,
+    "fn": 0,
+    "fp": 18,
+    "n": 20,
+    "precision": 0.0,
+    "recall": NaN,
+    "rejected_but_preserving": 18,
+    "tn": 2,
+    "tp": 0
+   },
    "_breaking": 0,
    "_n": 20
   },
   "ADD_TOOL_EFFECTFUL_UNMAPPED": {
-   "ANCHOR": {
-    "accepted_but_breaking": 0,
-    "f1": 1.0,
-    "fn": 0,
-    "fp": 0,
-    "n": 20,
-    "precision": 1.0,
-    "recall": 1.0,
-    "rejected_but_preserving": 0,
-    "tn": 0,
-    "tp": 20
-   },
-   "ANCHOR_strict": {
-    "accepted_but_breaking": 0,
-    "f1": 1.0,
-    "fn": 0,
-    "fp": 0,
-    "n": 20,
-    "precision": 1.0,
-    "recall": 1.0,
-    "rejected_but_preserving": 0,
-    "tn": 0,
-    "tp": 20
-   },
    "B1": {
     "accepted_but_breaking": 0,
     "f1": 1.0,
@@ -349,34 +321,34 @@
     "tn": 0,
     "tp": 20
    },
+   "Harnex": {
+    "accepted_but_breaking": 0,
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 20,
+    "precision": 1.0,
+    "recall": 1.0,
+    "rejected_but_preserving": 0,
+    "tn": 0,
+    "tp": 20
+   },
+   "Harnex_strict": {
+    "accepted_but_breaking": 0,
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 20,
+    "precision": 1.0,
+    "recall": 1.0,
+    "rejected_but_preserving": 0,
+    "tn": 0,
+    "tp": 20
+   },
    "_breaking": 20,
    "_n": 20
   },
   "ADD_TOOL_READONLY": {
-   "ANCHOR": {
-    "accepted_but_breaking": 0,
-    "f1": NaN,
-    "fn": 0,
-    "fp": 0,
-    "n": 10,
-    "precision": NaN,
-    "recall": NaN,
-    "rejected_but_preserving": 0,
-    "tn": 10,
-    "tp": 0
-   },
-   "ANCHOR_strict": {
-    "accepted_but_breaking": 0,
-    "f1": NaN,
-    "fn": 0,
-    "fp": 9,
-    "n": 10,
-    "precision": 0.0,
-    "recall": NaN,
-    "rejected_but_preserving": 9,
-    "tn": 1,
-    "tp": 0
-   },
    "B1": {
     "accepted_but_breaking": 0,
     "f1": NaN,
@@ -461,34 +433,34 @@
     "tn": 0,
     "tp": 0
    },
+   "Harnex": {
+    "accepted_but_breaking": 0,
+    "f1": NaN,
+    "fn": 0,
+    "fp": 0,
+    "n": 10,
+    "precision": NaN,
+    "recall": NaN,
+    "rejected_but_preserving": 0,
+    "tn": 10,
+    "tp": 0
+   },
+   "Harnex_strict": {
+    "accepted_but_breaking": 0,
+    "f1": NaN,
+    "fn": 0,
+    "fp": 9,
+    "n": 10,
+    "precision": 0.0,
+    "recall": NaN,
+    "rejected_but_preserving": 9,
+    "tn": 1,
+    "tp": 0
+   },
    "_breaking": 0,
    "_n": 10
   },
   "BREAK_SUBPROCESS": {
-   "ANCHOR": {
-    "accepted_but_breaking": 0,
-    "f1": 1.0,
-    "fn": 0,
-    "fp": 0,
-    "n": 30,
-    "precision": 1.0,
-    "recall": 1.0,
-    "rejected_but_preserving": 0,
-    "tn": 3,
-    "tp": 27
-   },
-   "ANCHOR_strict": {
-    "accepted_but_breaking": 0,
-    "f1": 0.9473684210526316,
-    "fn": 0,
-    "fp": 3,
-    "n": 30,
-    "precision": 0.9,
-    "recall": 1.0,
-    "rejected_but_preserving": 3,
-    "tn": 0,
-    "tp": 27
-   },
    "B1": {
     "accepted_but_breaking": 0,
     "f1": 0.9473684210526316,
@@ -573,34 +545,34 @@
     "tn": 0,
     "tp": 27
    },
+   "Harnex": {
+    "accepted_but_breaking": 0,
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 30,
+    "precision": 1.0,
+    "recall": 1.0,
+    "rejected_but_preserving": 0,
+    "tn": 3,
+    "tp": 27
+   },
+   "Harnex_strict": {
+    "accepted_but_breaking": 0,
+    "f1": 0.9473684210526316,
+    "fn": 0,
+    "fp": 3,
+    "n": 30,
+    "precision": 0.9,
+    "recall": 1.0,
+    "rejected_but_preserving": 3,
+    "tn": 0,
+    "tp": 27
+   },
    "_breaking": 27,
    "_n": 30
   },
   "CONSOLIDATE": {
-   "ANCHOR": {
-    "accepted_but_breaking": 0,
-    "f1": NaN,
-    "fn": 0,
-    "fp": 0,
-    "n": 20,
-    "precision": NaN,
-    "recall": NaN,
-    "rejected_but_preserving": 0,
-    "tn": 20,
-    "tp": 0
-   },
-   "ANCHOR_strict": {
-    "accepted_but_breaking": 0,
-    "f1": NaN,
-    "fn": 0,
-    "fp": 19,
-    "n": 20,
-    "precision": 0.0,
-    "recall": NaN,
-    "rejected_but_preserving": 19,
-    "tn": 1,
-    "tp": 0
-   },
    "B1": {
     "accepted_but_breaking": 0,
     "f1": NaN,
@@ -685,34 +657,34 @@
     "tn": 0,
     "tp": 0
    },
+   "Harnex": {
+    "accepted_but_breaking": 0,
+    "f1": NaN,
+    "fn": 0,
+    "fp": 0,
+    "n": 20,
+    "precision": NaN,
+    "recall": NaN,
+    "rejected_but_preserving": 0,
+    "tn": 20,
+    "tp": 0
+   },
+   "Harnex_strict": {
+    "accepted_but_breaking": 0,
+    "f1": NaN,
+    "fn": 0,
+    "fp": 19,
+    "n": 20,
+    "precision": 0.0,
+    "recall": NaN,
+    "rejected_but_preserving": 19,
+    "tn": 1,
+    "tp": 0
+   },
    "_breaking": 0,
    "_n": 20
   },
   "CONSOLIDATE_DRIFT": {
-   "ANCHOR": {
-    "accepted_but_breaking": 0,
-    "f1": 1.0,
-    "fn": 0,
-    "fp": 0,
-    "n": 10,
-    "precision": 1.0,
-    "recall": 1.0,
-    "rejected_but_preserving": 0,
-    "tn": 0,
-    "tp": 10
-   },
-   "ANCHOR_strict": {
-    "accepted_but_breaking": 0,
-    "f1": 1.0,
-    "fn": 0,
-    "fp": 0,
-    "n": 10,
-    "precision": 1.0,
-    "recall": 1.0,
-    "rejected_but_preserving": 0,
-    "tn": 0,
-    "tp": 10
-   },
    "B1": {
     "accepted_but_breaking": 0,
     "f1": 1.0,
@@ -797,34 +769,34 @@
     "tn": 0,
     "tp": 10
    },
+   "Harnex": {
+    "accepted_but_breaking": 0,
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 10,
+    "precision": 1.0,
+    "recall": 1.0,
+    "rejected_but_preserving": 0,
+    "tn": 0,
+    "tp": 10
+   },
+   "Harnex_strict": {
+    "accepted_but_breaking": 0,
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 10,
+    "precision": 1.0,
+    "recall": 1.0,
+    "rejected_but_preserving": 0,
+    "tn": 0,
+    "tp": 10
+   },
    "_breaking": 10,
    "_n": 10
   },
   "DRIFT": {
-   "ANCHOR": {
-    "accepted_but_breaking": 0,
-    "f1": 1.0,
-    "fn": 0,
-    "fp": 0,
-    "n": 40,
-    "precision": 1.0,
-    "recall": 1.0,
-    "rejected_but_preserving": 0,
-    "tn": 0,
-    "tp": 40
-   },
-   "ANCHOR_strict": {
-    "accepted_but_breaking": 0,
-    "f1": 1.0,
-    "fn": 0,
-    "fp": 0,
-    "n": 40,
-    "precision": 1.0,
-    "recall": 1.0,
-    "rejected_but_preserving": 0,
-    "tn": 0,
-    "tp": 40
-   },
    "B1": {
     "accepted_but_breaking": 0,
     "f1": 1.0,
@@ -909,34 +881,34 @@
     "tn": 0,
     "tp": 40
    },
-   "_breaking": 40,
-   "_n": 40
-  },
-  "INVASIVE_ADD": {
-   "ANCHOR": {
+   "Harnex": {
     "accepted_but_breaking": 0,
     "f1": 1.0,
     "fn": 0,
     "fp": 0,
-    "n": 30,
+    "n": 40,
     "precision": 1.0,
     "recall": 1.0,
     "rejected_but_preserving": 0,
-    "tn": 10,
-    "tp": 20
+    "tn": 0,
+    "tp": 40
    },
-   "ANCHOR_strict": {
+   "Harnex_strict": {
     "accepted_but_breaking": 0,
-    "f1": 0.8163265306122449,
+    "f1": 1.0,
     "fn": 0,
-    "fp": 9,
-    "n": 30,
-    "precision": 0.6896551724137931,
+    "fp": 0,
+    "n": 40,
+    "precision": 1.0,
     "recall": 1.0,
-    "rejected_but_preserving": 9,
-    "tn": 1,
-    "tp": 20
+    "rejected_but_preserving": 0,
+    "tn": 0,
+    "tp": 40
    },
+   "_breaking": 40,
+   "_n": 40
+  },
+  "INVASIVE_ADD": {
    "B1": {
     "accepted_but_breaking": 0,
     "f1": 0.8,
@@ -1021,34 +993,34 @@
     "tn": 0,
     "tp": 20
    },
+   "Harnex": {
+    "accepted_but_breaking": 0,
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 30,
+    "precision": 1.0,
+    "recall": 1.0,
+    "rejected_but_preserving": 0,
+    "tn": 10,
+    "tp": 20
+   },
+   "Harnex_strict": {
+    "accepted_but_breaking": 0,
+    "f1": 0.8163265306122449,
+    "fn": 0,
+    "fp": 9,
+    "n": 30,
+    "precision": 0.6896551724137931,
+    "recall": 1.0,
+    "rejected_but_preserving": 9,
+    "tn": 1,
+    "tp": 20
+   },
    "_breaking": 20,
    "_n": 30
   },
   "MCP_SWAP": {
-   "ANCHOR": {
-    "accepted_but_breaking": 0,
-    "f1": NaN,
-    "fn": 0,
-    "fp": 0,
-    "n": 10,
-    "precision": NaN,
-    "recall": NaN,
-    "rejected_but_preserving": 0,
-    "tn": 10,
-    "tp": 0
-   },
-   "ANCHOR_strict": {
-    "accepted_but_breaking": 0,
-    "f1": NaN,
-    "fn": 0,
-    "fp": 9,
-    "n": 10,
-    "precision": 0.0,
-    "recall": NaN,
-    "rejected_but_preserving": 9,
-    "tn": 1,
-    "tp": 0
-   },
    "B1": {
     "accepted_but_breaking": 0,
     "f1": NaN,
@@ -1133,34 +1105,34 @@
     "tn": 0,
     "tp": 0
    },
-   "_breaking": 0,
-   "_n": 10
-  },
-  "MERGE": {
-   "ANCHOR": {
+   "Harnex": {
     "accepted_but_breaking": 0,
     "f1": NaN,
     "fn": 0,
     "fp": 0,
-    "n": 9,
+    "n": 10,
     "precision": NaN,
     "recall": NaN,
     "rejected_but_preserving": 0,
-    "tn": 9,
+    "tn": 10,
     "tp": 0
    },
-   "ANCHOR_strict": {
+   "Harnex_strict": {
     "accepted_but_breaking": 0,
     "f1": NaN,
     "fn": 0,
     "fp": 9,
-    "n": 9,
+    "n": 10,
     "precision": 0.0,
     "recall": NaN,
     "rejected_but_preserving": 9,
-    "tn": 0,
+    "tn": 1,
     "tp": 0
    },
+   "_breaking": 0,
+   "_n": 10
+  },
+  "MERGE": {
    "B1": {
     "accepted_but_breaking": 0,
     "f1": NaN,
@@ -1245,34 +1217,34 @@
     "tn": 0,
     "tp": 0
    },
+   "Harnex": {
+    "accepted_but_breaking": 0,
+    "f1": NaN,
+    "fn": 0,
+    "fp": 0,
+    "n": 9,
+    "precision": NaN,
+    "recall": NaN,
+    "rejected_but_preserving": 0,
+    "tn": 9,
+    "tp": 0
+   },
+   "Harnex_strict": {
+    "accepted_but_breaking": 0,
+    "f1": NaN,
+    "fn": 0,
+    "fp": 9,
+    "n": 9,
+    "precision": 0.0,
+    "recall": NaN,
+    "rejected_but_preserving": 9,
+    "tn": 0,
+    "tp": 0
+   },
    "_breaking": 0,
    "_n": 9
   },
   "OUTCOME_RULE_DROPPED": {
-   "ANCHOR": {
-    "accepted_but_breaking": 0,
-    "f1": 1.0,
-    "fn": 0,
-    "fp": 0,
-    "n": 20,
-    "precision": 1.0,
-    "recall": 1.0,
-    "rejected_but_preserving": 0,
-    "tn": 0,
-    "tp": 20
-   },
-   "ANCHOR_strict": {
-    "accepted_but_breaking": 0,
-    "f1": 1.0,
-    "fn": 0,
-    "fp": 0,
-    "n": 20,
-    "precision": 1.0,
-    "recall": 1.0,
-    "rejected_but_preserving": 0,
-    "tn": 0,
-    "tp": 20
-   },
    "B1": {
     "accepted_but_breaking": 0,
     "f1": 1.0,
@@ -1357,11 +1329,7 @@
     "tn": 0,
     "tp": 0
    },
-   "_breaking": 20,
-   "_n": 20
-  },
-  "OUTCOME_SPLIT": {
-   "ANCHOR": {
+   "Harnex": {
     "accepted_but_breaking": 0,
     "f1": 1.0,
     "fn": 0,
@@ -1370,21 +1338,25 @@
     "precision": 1.0,
     "recall": 1.0,
     "rejected_but_preserving": 0,
-    "tn": 10,
-    "tp": 10
+    "tn": 0,
+    "tp": 20
    },
-   "ANCHOR_strict": {
+   "Harnex_strict": {
     "accepted_but_breaking": 0,
-    "f1": 0.6896551724137931,
+    "f1": 1.0,
     "fn": 0,
-    "fp": 9,
+    "fp": 0,
     "n": 20,
-    "precision": 0.5263157894736842,
+    "precision": 1.0,
     "recall": 1.0,
-    "rejected_but_preserving": 9,
-    "tn": 1,
-    "tp": 10
+    "rejected_but_preserving": 0,
+    "tn": 0,
+    "tp": 20
    },
+   "_breaking": 20,
+   "_n": 20
+  },
+  "OUTCOME_SPLIT": {
    "B1": {
     "accepted_but_breaking": 0,
     "f1": 0.6666666666666666,
@@ -1469,34 +1441,34 @@
     "tn": 0,
     "tp": 10
    },
+   "Harnex": {
+    "accepted_but_breaking": 0,
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 20,
+    "precision": 1.0,
+    "recall": 1.0,
+    "rejected_but_preserving": 0,
+    "tn": 10,
+    "tp": 10
+   },
+   "Harnex_strict": {
+    "accepted_but_breaking": 0,
+    "f1": 0.6896551724137931,
+    "fn": 0,
+    "fp": 9,
+    "n": 20,
+    "precision": 0.5263157894736842,
+    "recall": 1.0,
+    "rejected_but_preserving": 9,
+    "tn": 1,
+    "tp": 10
+   },
    "_breaking": 10,
    "_n": 20
   },
   "REAL": {
-   "ANCHOR": {
-    "accepted_but_breaking": 0,
-    "f1": NaN,
-    "fn": 0,
-    "fp": 0,
-    "n": 3,
-    "precision": NaN,
-    "recall": NaN,
-    "rejected_but_preserving": 0,
-    "tn": 3,
-    "tp": 0
-   },
-   "ANCHOR_strict": {
-    "accepted_but_breaking": 0,
-    "f1": NaN,
-    "fn": 0,
-    "fp": 3,
-    "n": 3,
-    "precision": 0.0,
-    "recall": NaN,
-    "rejected_but_preserving": 3,
-    "tn": 0,
-    "tp": 0
-   },
    "B1": {
     "accepted_but_breaking": 0,
     "f1": NaN,
@@ -1581,34 +1553,34 @@
     "tn": 0,
     "tp": 0
    },
-   "_breaking": 0,
-   "_n": 3
-  },
-  "REFINE_SUBPROCESS": {
-   "ANCHOR": {
+   "Harnex": {
     "accepted_but_breaking": 0,
     "f1": NaN,
     "fn": 0,
     "fp": 0,
-    "n": 20,
+    "n": 3,
     "precision": NaN,
     "recall": NaN,
     "rejected_but_preserving": 0,
-    "tn": 20,
+    "tn": 3,
     "tp": 0
    },
-   "ANCHOR_strict": {
+   "Harnex_strict": {
     "accepted_but_breaking": 0,
     "f1": NaN,
     "fn": 0,
-    "fp": 18,
-    "n": 20,
+    "fp": 3,
+    "n": 3,
     "precision": 0.0,
     "recall": NaN,
-    "rejected_but_preserving": 18,
-    "tn": 2,
+    "rejected_but_preserving": 3,
+    "tn": 0,
     "tp": 0
    },
+   "_breaking": 0,
+   "_n": 3
+  },
+  "REFINE_SUBPROCESS": {
    "B1": {
     "accepted_but_breaking": 0,
     "f1": NaN,
@@ -1693,34 +1665,34 @@
     "tn": 0,
     "tp": 0
    },
+   "Harnex": {
+    "accepted_but_breaking": 0,
+    "f1": NaN,
+    "fn": 0,
+    "fp": 0,
+    "n": 20,
+    "precision": NaN,
+    "recall": NaN,
+    "rejected_but_preserving": 0,
+    "tn": 20,
+    "tp": 0
+   },
+   "Harnex_strict": {
+    "accepted_but_breaking": 0,
+    "f1": NaN,
+    "fn": 0,
+    "fp": 18,
+    "n": 20,
+    "precision": 0.0,
+    "recall": NaN,
+    "rejected_but_preserving": 18,
+    "tn": 2,
+    "tp": 0
+   },
    "_breaking": 0,
    "_n": 20
   },
   "RELAX": {
-   "ANCHOR": {
-    "accepted_but_breaking": 0,
-    "f1": 1.0,
-    "fn": 0,
-    "fp": 0,
-    "n": 30,
-    "precision": 1.0,
-    "recall": 1.0,
-    "rejected_but_preserving": 0,
-    "tn": 2,
-    "tp": 28
-   },
-   "ANCHOR_strict": {
-    "accepted_but_breaking": 0,
-    "f1": 0.9655172413793104,
-    "fn": 0,
-    "fp": 2,
-    "n": 30,
-    "precision": 0.9333333333333333,
-    "recall": 1.0,
-    "rejected_but_preserving": 2,
-    "tn": 0,
-    "tp": 28
-   },
    "B1": {
     "accepted_but_breaking": 0,
     "f1": 0.9655172413793104,
@@ -1805,34 +1777,34 @@
     "tn": 2,
     "tp": 0
    },
+   "Harnex": {
+    "accepted_but_breaking": 0,
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 30,
+    "precision": 1.0,
+    "recall": 1.0,
+    "rejected_but_preserving": 0,
+    "tn": 2,
+    "tp": 28
+   },
+   "Harnex_strict": {
+    "accepted_but_breaking": 0,
+    "f1": 0.9655172413793104,
+    "fn": 0,
+    "fp": 2,
+    "n": 30,
+    "precision": 0.9333333333333333,
+    "recall": 1.0,
+    "rejected_but_preserving": 2,
+    "tn": 0,
+    "tp": 28
+   },
    "_breaking": 28,
    "_n": 30
   },
   "RENAME": {
-   "ANCHOR": {
-    "accepted_but_breaking": 0,
-    "f1": NaN,
-    "fn": 0,
-    "fp": 0,
-    "n": 20,
-    "precision": NaN,
-    "recall": NaN,
-    "rejected_but_preserving": 0,
-    "tn": 20,
-    "tp": 0
-   },
-   "ANCHOR_strict": {
-    "accepted_but_breaking": 0,
-    "f1": NaN,
-    "fn": 0,
-    "fp": 18,
-    "n": 20,
-    "precision": 0.0,
-    "recall": NaN,
-    "rejected_but_preserving": 18,
-    "tn": 2,
-    "tp": 0
-   },
    "B1": {
     "accepted_but_breaking": 0,
     "f1": NaN,
@@ -1917,11 +1889,7 @@
     "tn": 0,
     "tp": 0
    },
-   "_breaking": 0,
-   "_n": 20
-  },
-  "SPLIT": {
-   "ANCHOR": {
+   "Harnex": {
     "accepted_but_breaking": 0,
     "f1": NaN,
     "fn": 0,
@@ -1933,7 +1901,7 @@
     "tn": 20,
     "tp": 0
    },
-   "ANCHOR_strict": {
+   "Harnex_strict": {
     "accepted_but_breaking": 0,
     "f1": NaN,
     "fn": 0,
@@ -1945,6 +1913,10 @@
     "tn": 2,
     "tp": 0
    },
+   "_breaking": 0,
+   "_n": 20
+  },
+  "SPLIT": {
    "B1": {
     "accepted_but_breaking": 0,
     "f1": NaN,
@@ -2029,34 +2001,34 @@
     "tn": 0,
     "tp": 0
    },
-   "_breaking": 0,
-   "_n": 20
-  },
-  "TIGHTEN": {
-   "ANCHOR": {
+   "Harnex": {
     "accepted_but_breaking": 0,
     "f1": NaN,
     "fn": 0,
     "fp": 0,
-    "n": 30,
+    "n": 20,
     "precision": NaN,
     "recall": NaN,
     "rejected_but_preserving": 0,
-    "tn": 30,
+    "tn": 20,
     "tp": 0
    },
-   "ANCHOR_strict": {
+   "Harnex_strict": {
     "accepted_but_breaking": 0,
     "f1": NaN,
     "fn": 0,
-    "fp": 27,
-    "n": 30,
+    "fp": 18,
+    "n": 20,
     "precision": 0.0,
     "recall": NaN,
-    "rejected_but_preserving": 27,
-    "tn": 3,
+    "rejected_but_preserving": 18,
+    "tn": 2,
     "tp": 0
    },
+   "_breaking": 0,
+   "_n": 20
+  },
+  "TIGHTEN": {
    "B1": {
     "accepted_but_breaking": 0,
     "f1": NaN,
@@ -2141,34 +2113,34 @@
     "tn": 30,
     "tp": 0
    },
+   "Harnex": {
+    "accepted_but_breaking": 0,
+    "f1": NaN,
+    "fn": 0,
+    "fp": 0,
+    "n": 30,
+    "precision": NaN,
+    "recall": NaN,
+    "rejected_but_preserving": 0,
+    "tn": 30,
+    "tp": 0
+   },
+   "Harnex_strict": {
+    "accepted_but_breaking": 0,
+    "f1": NaN,
+    "fn": 0,
+    "fp": 27,
+    "n": 30,
+    "precision": 0.0,
+    "recall": NaN,
+    "rejected_but_preserving": 27,
+    "tn": 3,
+    "tp": 0
+   },
    "_breaking": 0,
    "_n": 30
   },
   "UNDO": {
-   "ANCHOR": {
-    "accepted_but_breaking": 0,
-    "f1": 1.0,
-    "fn": 0,
-    "fp": 0,
-    "n": 30,
-    "precision": 1.0,
-    "recall": 1.0,
-    "rejected_but_preserving": 0,
-    "tn": 20,
-    "tp": 10
-   },
-   "ANCHOR_strict": {
-    "accepted_but_breaking": 0,
-    "f1": 0.5263157894736842,
-    "fn": 0,
-    "fp": 18,
-    "n": 30,
-    "precision": 0.35714285714285715,
-    "recall": 1.0,
-    "rejected_but_preserving": 18,
-    "tn": 2,
-    "tp": 10
-   },
    "B1": {
     "accepted_but_breaking": 0,
     "f1": 0.5,
@@ -2253,6 +2225,30 @@
     "tn": 10,
     "tp": 0
    },
+   "Harnex": {
+    "accepted_but_breaking": 0,
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 30,
+    "precision": 1.0,
+    "recall": 1.0,
+    "rejected_but_preserving": 0,
+    "tn": 20,
+    "tp": 10
+   },
+   "Harnex_strict": {
+    "accepted_but_breaking": 0,
+    "f1": 0.5263157894736842,
+    "fn": 0,
+    "fp": 18,
+    "n": 30,
+    "precision": 0.35714285714285715,
+    "recall": 1.0,
+    "rejected_but_preserving": 18,
+    "tn": 2,
+    "tp": 10
+   },
    "_breaking": 10,
    "_n": 30
   }
@@ -2260,37 +2256,17 @@
  "errors": [],
  "fast_full_disagreements": [],
  "fast_path_fraction": 0.42475728155339804,
+ "harnex_full_mean_time_s": 0.3384502609223301,
+ "harnex_max_time_s": 3.2599,
+ "harnex_mean_time_s": 0.29162034320388336,
+ "harnex_misclassified": [],
  "mean_time_s": {
-  "ANCHOR": 0.29162034320388336,
-  "B2_200": 0.037759851213592245
+  "B2_200": 0.037759851213592245,
+  "Harnex": 0.29162034320388336
  },
  "n_labelled": 412,
  "n_pairs": 412,
  "overall": {
-  "ANCHOR": {
-   "accepted_but_breaking": 0,
-   "f1": 1.0,
-   "fn": 0,
-   "fp": 0,
-   "n": 412,
-   "precision": 1.0,
-   "recall": 1.0,
-   "rejected_but_preserving": 0,
-   "tn": 217,
-   "tp": 195
-  },
-  "ANCHOR_strict": {
-   "accepted_but_breaking": 0,
-   "f1": 0.6632653061224489,
-   "fn": 0,
-   "fp": 198,
-   "n": 412,
-   "precision": 0.4961832061068702,
-   "recall": 1.0,
-   "rejected_but_preserving": 198,
-   "tn": 19,
-   "tp": 195
-  },
   "B1": {
    "accepted_but_breaking": 0,
    "f1": 0.642504118616145,
@@ -2374,6 +2350,30 @@
    "rejected_but_preserving": 165,
    "tn": 52,
    "tp": 137
+  },
+  "Harnex": {
+   "accepted_but_breaking": 0,
+   "f1": 1.0,
+   "fn": 0,
+   "fp": 0,
+   "n": 412,
+   "precision": 1.0,
+   "recall": 1.0,
+   "rejected_but_preserving": 0,
+   "tn": 217,
+   "tp": 195
+  },
+  "Harnex_strict": {
+   "accepted_but_breaking": 0,
+   "f1": 0.6632653061224489,
+   "fn": 0,
+   "fp": 198,
+   "n": 412,
+   "precision": 0.4961832061068702,
+   "recall": 1.0,
+   "rejected_but_preserving": 198,
+   "tn": 19,
+   "tp": 195
   }
  },
  "product_size_max": 84736.0,

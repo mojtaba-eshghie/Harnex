@@ -1,7 +1,7 @@
 {
   "operator": "T_RENAME",
   "variant": "param",
-  "description": "rename tool publish_release -> publishRelease with parameter rename {'service': 'service_v2'} (timed anchor v1t; timing constants unchanged)",
+  "description": "rename tool publish_release -> publishRelease with parameter rename {'service': 'service_v2'} (timed reference v1t; timing constants unchanged)",
   "expected_class": "conformant",
   "oracle_class": "conformant",
   "engine_class": "conformant",
@@ -61,5 +61,5 @@
     "O2_found": null
   },
   "timed": true,
-  "anchor": "v1t"
+  "reference": "v1t"
 }
