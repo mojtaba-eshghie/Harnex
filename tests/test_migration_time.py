@@ -911,3 +911,59 @@ def test_property_migration_at_a_later_time_equals_the_old_monitor_at_that_time(
             agree += 1
             assert r.marking == later.marking and r.session.ticks == later.ticks and r.old_missed is None
     assert agree >= 40 and refused >= 5, (agree, refused)
+
+
+# ====================================================================== 8. time conventions of the two graphs
+def test_different_time_units_are_not_comparable():
+    """Both specifications are timed but count time in different units: there is no common time step, so the timed
+    histories cannot be compared and S2 refuses."""
+    old = deadline_triple(2, unit=1.0)
+    new = deadline_triple(2, name="G2", unit=60.0)
+    clk = Clock()
+    enf = old.enforcer(clk)
+    call(enf, clk, 0.0, "do_deploy")
+    s = enf.session("s")
+    r = mig(s, old, new, now=1.0)
+    assert r.code == INTERPRETATION_MISMATCH and "measure time differently" in r.reason
+    assert r.old_live_word == ["deploy", TICK] and r.interpretation_ok is None
+    assert mig(s, old, new, strategy=S3, now=1.0).code == MIGRATED
+
+
+def test_steps_time_counts_translated_call_events():
+    """With ``time_source: steps`` one time step follows every executed call event.  A split that adds a call event
+    makes more time pass under the new specification than the old monitor counted: interpretation mismatch."""
+    ev1, ev2 = ["a", "b"], ["a1", "a2", "b"]
+    old = Triple(graph(ev1, [resp("a", "b", 3)], time_source="steps"))
+    new = Triple(graph(ev2, [resp("a2", "b", 3)], "G2", time_source="steps"))
+    rho = Correspondence.from_json([{"type": "split", "from": "do_a", "to": ["do_a1", "do_a2"]}])
+    enf = old.enforcer(Clock())
+    enf.pre_tool_use("s", Call("do_a", {}))
+    s = enf.session("s")
+    assert live_word(s, old.graph, old.mapping, old.harness) == ["a", TICK]
+    r = mig(s, old, new, rho, {"a1": "tau", "a2": "a"})
+    assert r.code == INTERPRETATION_MISMATCH and r.timed_word == ["a1", TICK, "a2", TICK]
+    # from an untimed old graph there is no old time to compare with: the events decide
+    old_u = Triple(graph(ev1, [resp("a", "b")]))
+    enf = old_u.enforcer(Clock())
+    enf.pre_tool_use("s", Call("do_a", {}))
+    r = mig(enf.session("s"), old_u, new, rho, {"a1": "tau", "a2": "a"})
+    assert r.code == MIGRATED and r.session.ticks == 2 and r.old_timed_word is None
+
+
+def test_cli_migrate_takes_the_observation_time(release_dir, tmp_path, capsys):
+    """The example session records no time at all: with ``--now last`` no observation time exists; a given time
+    becomes the observation time (and, as nothing was recorded before, the origin); the default is the wall clock."""
+    from harnex.cli import main as cli_main
+    args = ["migrate", "--session", str(release_dir / "sessions" / "inflight.json"),
+            "--upgrade", str(release_dir / "upgrades" / "v1_to_v2.json")]
+    assert cli_main(args + ["--now", "last"]) == 0
+    last = json.loads(capsys.readouterr().out)
+    assert last["code"] == "migrated" and last["status"] == "migrated" and last["history_translated"] is True
+    assert "observed_at" not in last
+    assert cli_main(args + ["--now", "500.5", "-o", str(tmp_path / "m.json")]) == 0
+    out = json.loads(capsys.readouterr().out)
+    assert out["observed_at"] == 500.5 and out["time_origin"] == 500.5
+    saved = json.loads((tmp_path / "m.json").read_text(encoding="utf-8"))
+    assert saved["observed"] == 500.5 and saved["time_origin"] == 500.5
+    assert cli_main(args) == 0                                           # default: the wall clock
+    assert json.loads(capsys.readouterr().out)["observed_at"] > 1.0e9

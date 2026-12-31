@@ -873,6 +873,7 @@ class MigrationResult:
     history_translated: bool | None = None
     interpretation_ok: bool | None = None                     # (d) holds; None when u is not defined
     old_timed_word: list[str] | None = None                   # alpha_mu(w, t) in the convention of the comparison
+    old_live_word: list[str] | None = None                    # alpha_mu(w, t) in the convention of G (G timed)
     translated_prefix: list[str] | None = None                # only when history_translated is false
     untranslated: list[int] | None = None                     # translated calls without interpretation
     replay_input: list[str] | None = None
@@ -898,7 +899,7 @@ class MigrationResult:
 
 _TIMED_RESULT_KEYS = ("timed_word", "ticks", "missed", "time_warnings")
 _OPTIONAL_RESULT_KEYS = _TIMED_RESULT_KEYS + (
-    "history_translated", "interpretation_ok", "old_timed_word", "translated_prefix", "untranslated",
+    "history_translated", "interpretation_ok", "old_timed_word", "old_live_word", "translated_prefix", "untranslated",
     "replay_input", "possible_completion", "observed_at", "time_origin", "old_missed", "old_overdue", "detail")
 
 
@@ -924,8 +925,9 @@ def migrate(session: Session, old_graph: Graph, old_mapping: Mapping, old_harnes
     (c) ``denied``: mu' denies a translated call;
     (d) ``interpretation_mismatch``: eta(u_t) differs from alpha_mu(w, t).  Both words are built in the time
         convention of G' on the session's grid: with timestamps every time step is compared in position; with
-        ``steps`` the time steps are compared when G also uses ``steps``; when G' is untimed (or G' uses ``steps``
-        and G does not) the event words are compared exactly;
+        ``steps`` the time steps are compared when G also uses ``steps``; when G' is untimed, or G' uses ``steps``
+        and G is untimed, the event words are compared exactly.  Two timed graphs with different conventions
+        (time source or unit) have no common time step, and S2 refuses with this code;
     (e) ``non_replayable``: u_t is not a run of G' (an event is not enabled, or a deadline forbids a time step);
         ``recorded_miss``: a deadline of G that the old monitor has missed by time t and that is still in force
         belongs to an event that some event of G' stands for (eta) and that is still pending under G';
@@ -954,6 +956,10 @@ def migrate(session: Session, old_graph: Graph, old_mapping: Mapping, old_harnes
     if origin is None:
         origin = t_obs
     conv1, conv2 = time_convention(g1), time_convention(g2)
+    # the convention in which the two histories are compared (d): that of G'.  When G' counts steps and G does not
+    # observe time, only the events can be compared.  Two timed graphs with different conventions (source or unit)
+    # have no common time step: their timed histories are not comparable and S2 refuses.
+    conv_clash = conv1 is not None and conv2 is not None and conv1 != conv2
     cmp_conv = conv2 if (conv2 is None or conv2[0] == "timestamps" or conv1 == conv2) else None
     timed = g2.timed
 
@@ -963,8 +969,10 @@ def migrate(session: Session, old_graph: Graph, old_mapping: Mapping, old_harnes
     old_cmp, _ = timed_word(hist.items, cmp_conv, origin, t_obs)
     old_missed: list[str] = []
     old_overdue: list[str] = [e for e in session.overdue]
+    old_live: list[str] | None = None
     if conv1 is not None:
-        fr_now = g1.forced_replay(timed_word(hist.items, conv1, origin, t_obs)[0])
+        old_live = timed_word(hist.items, conv1, origin, t_obs)[0]
+        fr_now = g1.forced_replay(old_live)
         seen = len(g1.forced_replay(timed_word(hist.items, conv1, origin, obs0)[0]).missed)
         old_missed = [e for _, e in fr_now.missed[seen:]]
         old_overdue += [e for e in fr_now.overdue if e not in old_overdue]
@@ -999,7 +1007,7 @@ def migrate(session: Session, old_graph: Graph, old_mapping: Mapping, old_harnes
         eta_n, eta_err = None, str(ex)
     interp_ok: bool | None = None
     proj: list[str] | None = None
-    if translated_ok and eta_n is not None:
+    if translated_ok and eta_n is not None and not conv_clash:
         proj = project(uw if cmp_conv == conv2 else timed_word(u_items, cmp_conv, origin, t_obs)[0], eta_n)
         interp_ok = proj == old_cmp
 
@@ -1010,6 +1018,7 @@ def migrate(session: Session, old_graph: Graph, old_mapping: Mapping, old_harnes
         r.interpretation_ok = interp_ok
         r.replayable = replayable
         r.old_timed_word = list(old_cmp) if cmp_conv is not None else None
+        r.old_live_word = old_live
         if not translated_ok:
             first = bad[0] if bad else len(tr.actions)
             r.translated_prefix = [e for e, p in zip(ar.events, ar.positions) if p < first]
@@ -1108,6 +1117,9 @@ def migrate(session: Session, old_graph: Graph, old_mapping: Mapping, old_harnes
         if not interp_ok:
             if eta_n is None:
                 why = f"event correspondence not usable: {eta_err}"
+            elif conv_clash:
+                why = (f"the two specifications measure time differently (old: {conv1}, new: {conv2}), so the "
+                       f"timed histories cannot be compared")
             else:
                 why = (f"eta(u) = {proj} differs from alpha_mu(w) = {old_cmp}"
                        + (" (timed words at the migration time)" if cmp_conv is not None else ""))
