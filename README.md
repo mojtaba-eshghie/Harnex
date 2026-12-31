@@ -69,7 +69,7 @@ specification. Otherwise it refuses and names the reason with one of these codes
 
 | code | checked replay refuses because |
 |---|---|
-| `open_call` | a tool call was admitted and its result is not yet recorded, and the old or the new interpretation has post-call rules. A call is open from its admission until its post-call hook, or, when the interpretation has no post-call rules, until the next call of the same principal or a stop request. When neither interpretation has post-call rules the session is migrated and the open call is carried to the translated call |
+| `open_call` | a tool call was admitted and its result is not yet recorded, and the old or the new interpretation has post-call rules (`post_rules`, or rules with `phase: post` of the earlier format). A call is open from its admission until its post-call hook, or, when the interpretation has no post-call rules, until the next call of the same principal or a stop request. When neither interpretation has post-call rules the session is migrated and the open call is carried to the translated call |
 | `invalid_log` | the old interpretation does not admit the recorded history, the stored state is not the state that the recorded history produces, or the session was last migrated by reset, copy-by-name or unchecked replay, whose state the history does not explain |
 | `untranslatable` | a recorded call has no translation under the upgrade |
 | `interpretation_mismatch` | the new interpretation maps a translated call to another event than the upgrade declares |

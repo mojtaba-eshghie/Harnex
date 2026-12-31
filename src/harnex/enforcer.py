@@ -445,17 +445,21 @@ class Enforcer:
 
     def _answered(self, s: Session, principal: str | None) -> None:
         """Interpretation without post rules: a hook of ``principal`` (None: a stop request, every principal) shows
-        that the earlier calls of that principal have returned, so their open marks are removed.  The scan stops at
-        the latest log entry of the principal: the entries before it were closed when it was admitted."""
+        that the earlier calls of that principal have returned, so their open marks are removed.
+
+        Every open call of the principal is closed, wherever it lies in the log.  The scan does not stop at the
+        latest entry of the principal: a spawn entry carries the principal of the spawning agent, and an end or
+        stop entry has no principal and reads as ``main``, so such an entry can lie between the hook and the call
+        it answers (main calls ``Task``, the SubagentStart hook logs the spawn, main calls again).  Only the
+        principal's own calls are closed.  A call of main that started a sub-agent stays open while the sub-agent
+        makes its calls, and the calls of a sub-agent are closed by that sub-agent's next call or by a stop
+        request, never by a hook of another calling agent."""
         if self.mapping.post_rules:
             return
-        for k in range(len(s.log) - 1, -1, -1):
-            x = s.log[k]
-            if principal is None:
+        for x in s.log:
+            if x.get("open") and (principal is None
+                                  or (x.get("action") or {}).get("principal", "main") == principal):
                 x.pop("open", None)
-            elif (x.get("action") or {}).get("principal", "main") == principal:
-                x.pop("open", None)
-                break
 
     def _pre(self, s: Session, a: Action, tool_use_id: str | None = None) -> Decision:
         g = self.graph
@@ -955,7 +959,8 @@ def migrate(session: Session, old_graph: Graph, old_mapping: Mapping, old_harnes
     ``Correspondence._carry_times``), S2 refuses with the first code that applies:
 
     (a) ``open_call``: the log has an open call (admitted, not yet known to be answered) and the old or the new
-        interpretation has post-call rules, so that the result still to come would be read by one of them.  When
+        interpretation has post-call rules (``post_rules`` or legacy ``phase: post`` rules, see
+        :attr:`Mapping.reads_results`), so that the result still to come would be read by one of them.  When
         neither interpretation reads results the session is migrated, and the open mark (with its ``tool_use_id``)
         moves to the last translated call of the open call, so that a later migration still sees it;
         ``invalid_log``: mu does not admit a recorded call (the log is not a log of the old triple), or the
@@ -1034,7 +1039,8 @@ def migrate(session: Session, old_graph: Graph, old_mapping: Mapping, old_harnes
     u_items = [HistoryItem(e, tms[p][1] if o else tms[p][0], o, p) for e, p, o in zip(ar.events, ar.positions, outc)]
     bad = sorted(set(getattr(tr, "bad", []) or []) | set(ar.denied))
     open_k = session.open_call()
-    reads_results = bool(old_mapping.post_rules or new_mapping.post_rules)
+    # post-call rules in either format: a legacy "phase: post" rule records an event when the call returns too
+    reads_results = old_mapping.reads_results or new_mapping.reads_results
     translated_ok = tr.ok and ar.ok and not hist.legacy and not hist.denied
     u = list(ar.events)
     uw, twarn = timed_word(u_items, conv2, origin, t_obs)
@@ -1144,7 +1150,7 @@ def migrate(session: Session, old_graph: Graph, old_mapping: Mapping, old_harnes
         if open_k is not None and reads_results:
             return finish(base(OPEN_CALL, None,
                                f"the log has an open call (entry #{open_k}, not yet known to be answered) and "
-                               f"the {'old' if old_mapping.post_rules else 'new'} interpretation reads results: "
+                               f"the {'old' if old_mapping.reads_results else 'new'} interpretation reads results: "
                                f"migrate after its result (post-call hook), or after the next call or stop "
                                f"request of the session when the old interpretation has no post-call rules"))
         if hist.denied:

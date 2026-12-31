@@ -807,9 +807,11 @@ def structural_graph(gp: Graph, g: Graph) -> tuple[bool, str]:
     for k in ("executed", "pending", "included"):
         if set(m[k]) != {e for e in mp[k] if e in old}:
             return False, f"initial marking differs on old events ({k})"
-    for k in ("elapsed", "deadlines"):
-        mk = {e: v for e, v in (m.get(k) or {}).items() if v not in (None, 0)}
-        mpk = {e: v for e, v in (mp.get(k) or {}).items() if e in old and v not in (None, 0)}
+    # elapsed times: 0 and absent are the same (an event without a clock cap has no entry).  Deadlines are
+    # compared as they are: a deadline 0 (due before any time passes) is not the same as no deadline.
+    for k, absent in (("elapsed", (None, 0)), ("deadlines", (None,))):
+        mk = {e: v for e, v in (m.get(k) or {}).items() if v not in absent}
+        mpk = {e: v for e, v in (mp.get(k) or {}).items() if e in old and v not in absent}
         if mk != mpk:
             return False, f"initial marking differs on old events ({k})"
     fresh_pending = [e for e in mp["pending"] if e not in old]

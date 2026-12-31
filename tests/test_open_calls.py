@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from harnex.enforcer import INVALID_LOG, MIGRATED, OPEN_CALL, S0, S1, S2, S3, Session
 from harnex.dcr import Relation
-from harnex.harness import Call, Correspondence
+from harnex.harness import Call, Correspondence, harness_from_json
 
 from test_migration_time import ID, Clock, Triple, graph, mig
 
@@ -192,3 +192,138 @@ def test_checked_replay_refuses_a_marking_that_the_log_does_not_give():
     # a session without a time origin (earlier format, or built by hand) is not checked: the log decides
     hand = Session("h", g.m0, [dict(x) for x in s.log])
     assert hand.time_origin is None and mig(hand, old, new).code == MIGRATED
+
+
+# ------------------------------------------------------------------ sub-agents (audit 3, F3)
+SUB_TOOLS = TOOLS + ["Task"]
+SUB_RULES = RULES + [{"tool": "Task", "event": "tau"}]
+
+
+def _with_helper(tr: Triple) -> Triple:
+    """The same triple over a harness that also has the sub-agent ``helper``."""
+    tr.harness = harness_from_json({"tools": [{"name": t} for t in SUB_TOOLS] + [{"name": "look", "effect": "none"}],
+                                    "subagents": [{"name": "helper", "tools": ["run_tests"]}]})
+    return tr
+
+
+def plain_sub(name="G") -> Triple:
+    return _with_helper(Triple(graph(["test", "deploy"], [], name), tools=SUB_TOOLS, rules=SUB_RULES))
+
+
+def with_outcome_sub(name="G2") -> Triple:
+    g = graph(["test", "deploy", "failed"], [Relation("exclude", "failed", "deploy")], name)
+    return _with_helper(Triple(g, tools=SUB_TOOLS, rules=SUB_RULES, post_rules=FAILED))
+
+
+def open_entries(s: Session) -> list[int]:
+    return [k for k, x in enumerate(s.log) if x.get("open")]
+
+
+def test_spawn_entry_does_not_keep_the_spawning_call_open():
+    """Main starts a sub-agent through ``Task``.  The SubagentStart hook logs a spawn entry with the principal
+    main.  The next call of main shows that ``Task`` has returned, although the spawn entry lies in between."""
+    old, new = plain_sub(), with_outcome_sub()
+    enf = old.enforcer(Clock())
+    assert enf.pre_tool_use("s", Call("Task", {})).allow
+    assert enf.subagent_start("s", "helper", "main", agent_id="x1").allow
+    s = enf.session("s")
+    assert [x["action"]["kind"] for x in s.log] == ["call", "spawn"] and open_entries(s) == [0]
+    # the calls of the sub-agent do not close the call of main that started it: Task is still running
+    assert enf.pre_tool_use("s", Call("run_tests", {}, "helper#1")).allow
+    assert enf.pre_tool_use("s", Call("run_tests", {}, "helper#1")).allow
+    s = enf.session("s")
+    assert open_entries(s) == [0, 3]                    # Task of main, and the latest call of the sub-agent
+    assert mig(s, old, new).code == OPEN_CALL
+    enf.subagent_stop("s", "helper", "x1")
+    assert open_entries(enf.session("s")) == [0, 3]     # the end of a sub-agent is not a call: nothing is closed
+    # the next call of main closes Task across the spawn entry, and not the call of the sub-agent
+    assert enf.pre_tool_use("s", Call("run_tests", {})).allow
+    s = enf.session("s")
+    assert open_entries(s) == [3, len(s.log) - 1]
+    assert enf.pre_tool_use("s", Call("deploy", {})).allow
+    s = enf.session("s")
+    assert open_entries(s) == [3, len(s.log) - 1]
+    # the audit's probe P1: with the post-call hooks of the two last calls nothing is open, and S2 migrates
+    enf.post_call("s", Call("deploy", {}), {})
+    enf.post_call("s", Call("run_tests", {}, "helper#1"), {})
+    s = enf.session("s")
+    assert open_entries(s) == [] and not s.model_errors
+    assert mig(s, old, new).code == MIGRATED
+
+
+def test_a_stop_request_closes_the_calls_of_every_calling_agent():
+    old, new = plain_sub(), with_outcome_sub()
+    enf = old.enforcer(Clock())
+    enf.pre_tool_use("s", Call("Task", {}))
+    enf.subagent_start("s", "helper", "main", agent_id="x1")
+    enf.pre_tool_use("s", Call("run_tests", {}, "helper#1"))
+    assert open_entries(enf.session("s")) == [0, 2]
+    enf.stop("s")
+    s = enf.session("s")
+    assert open_entries(s) == [] and mig(s, old, new).code == MIGRATED
+
+
+def test_next_call_closes_every_open_call_of_its_calling_agent():
+    """Open marks that an earlier interpretation left behind (here written by hand) are all removed by the next
+    call of their calling agent, not only the latest one."""
+    old = plain_sub()
+    enf = old.enforcer(Clock())
+    enf.pre_tool_use("s", Call("run_tests", {}))
+    enf.pre_tool_use("s", Call("run_tests", {}, "helper#1"))
+    enf.pre_tool_use("s", Call("deploy", {}))
+    s = enf.session("s")
+    s.log[0]["open"] = True                                      # an earlier call of main, marked open again
+    enf.put_session(s)
+    enf.pre_tool_use("s", Call("run_tests", {}))
+    s = enf.session("s")
+    assert open_entries(s) == [1, 3]                             # the sub-agent's call and the call just admitted
+
+
+# ------------------------------------------------------------------ legacy post-phase rules (audit 3, F4a)
+LEGACY = RULES + [{"tool": "run_tests", "event": "failed", "phase": "post"}]
+
+
+def legacy(name="G") -> Triple:
+    g = graph(["test", "deploy", "failed"], [Relation("exclude", "failed", "deploy")], name)
+    return Triple(g, tools=TOOLS, rules=LEGACY)
+
+
+def current(name="G2") -> Triple:
+    g = graph(["test", "deploy", "failed"], [Relation("exclude", "failed", "deploy")], name)
+    return Triple(g, tools=TOOLS, rules=RULES)
+
+
+def test_legacy_post_phase_rules_count_as_rules_that_read_results():
+    assert legacy().mapping.reads_results and with_outcome().mapping.reads_results
+    assert not current().mapping.reads_results and not plain().mapping.reads_results
+
+
+def test_open_call_with_a_legacy_post_phase_rule_on_the_old_side_is_refused():
+    """The audit's probe P2.  The legacy rule records ``failed`` when ``run_tests`` returns, which excludes
+    ``deploy``.  A session migrated while the call is in flight would lose that event."""
+    old, new = legacy(), current()
+    enf = old.enforcer(Clock())
+    assert enf.pre_tool_use("s", Call("run_tests", {})).allow
+    s = enf.session("s")
+    r = mig(s, old, new)
+    assert r.code == OPEN_CALL and r.session is None and "old interpretation reads results" in r.reason
+    # what the refusal prevents: the old monitor denies deploy after the result
+    e1 = resume(old, s)
+    e1.post_call("s", Call("run_tests", {}), {"status": "fail"})
+    assert not e1.pre_tool_use("s", Call("deploy", {})).allow
+    for strategy in (S0, S1, S3):                                    # the reconstructions always migrate
+        assert mig(s, old, new, strategy=strategy).code == MIGRATED
+
+
+def test_open_call_with_a_legacy_post_phase_rule_on_the_new_side_is_refused():
+    """The audit's probe P2b.  The new monitor would execute ``failed`` for a call that the old monitor admitted."""
+    old, new = current("G"), legacy("G2")
+    enf = old.enforcer(Clock())
+    assert enf.pre_tool_use("s", Call("run_tests", {})).allow
+    s = enf.session("s")
+    r = mig(s, old, new)
+    assert r.code == OPEN_CALL and r.session is None and "new interpretation reads results" in r.reason
+    # once the call is known to have returned, the session is migrated
+    enf.post_call("s", Call("run_tests", {}), {"status": "fail"})
+    s = enf.session("s")
+    assert s.open_call() is None and mig(s, old, new).code == MIGRATED

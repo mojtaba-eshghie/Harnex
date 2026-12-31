@@ -420,6 +420,12 @@ class Mapping:
         """E_out: concrete targets of post-call rules."""
         return {r.event for r in self.post_rules if r.event != TAU and "{" not in r.event}
 
+    @property
+    def reads_results(self) -> bool:
+        """The interpretation records something when a call returns: it has post-call rules, in the current
+        format (``post_rules``) or as legacy ``phase: post`` rules among ``rules``."""
+        return bool(self.post_rules) or any(r.phase == "post" for r in self.rules)
+
     def is_outcome_event(self, e: str) -> bool:
         return e in self.outcome_events() or any("{" in r.event and _template_regex(r.event).fullmatch(e)
                                                  for r in self.post_rules)

@@ -636,3 +636,109 @@ def test_check_upgrade_uses_structural_shortcut_on_timed_extension():
     full = check_upgrade(old, new, up, use_structural=False) if "use_structural" in check_upgrade.__code__.co_varnames else None
     if full is not None:
         assert full.classification == CONFORMANT
+
+
+# ============================================================== structural shortcut and initial deadlines (audit 3, F1)
+def _dl0_pair():
+    """G: a is pending with deadline 0, so no time may pass before a.  G': the same graph, a pending without a
+    deadline.  A time step is the first letter of a run of G' and of no run of G."""
+    rels = [Relation("response", "b", "a", deadline=5)]
+    g = Graph(["a", "b"], rels, name="G")
+    g.initial = g.marking([], ["a"], ["a", "b"], deadlines={"a": 0})
+    gp = Graph(["a", "b"], rels, name="G2")
+    gp.initial = gp.marking([], ["a"], ["a", "b"])
+    return g, gp
+
+
+def test_initial_deadline_zero_is_not_the_same_as_no_deadline():
+    g, gp = _dl0_pair()
+    assert g.describe(g.m0)["deadlines"] == {"a": 0} and gp.describe(gp.m0)["deadlines"] == {}
+    assert graph_from_json(g.to_json()).m0 == g.m0 != gp.m0            # the JSON form keeps the deadline 0
+    assert not g.tick_enabled(g.m0) and gp.tick_enabled(gp.m0)
+    r = refines(gp, g, {})
+    assert not r.holds and r.counterexample == [TICK]
+    assert not language_inclusion_bounded(gp, g, {}, None).holds        # the independent oracle agrees
+    ok, why = structural_graph(gp, g)
+    assert not ok and "deadlines" in why
+    assert not structural_graph(g, gp)[0]                               # in the other direction as well
+    assert refines(g, gp, {}).holds                                     # (there the full check accepts)
+    up = Upgrade("u", Correspondence.from_json([]), {})
+    for full in (False, True):
+        rep = check_upgrade(bundle(g), bundle(gp), up, full=full)
+        assert rep.classification == RELAXATION and rep.fast_path is None
+        assert not any("INTERNAL" in w for w in rep.warnings)
+    # an elapsed time 0 is still the same as none, and equal deadlines 0 are still an extension
+    g2 = Graph(["a", "b"], [Relation("response", "b", "a", deadline=5)], name="G3")
+    g2.initial = g2.marking([], ["a"], ["a", "b"], deadlines={"a": 0})
+    assert structural_graph(g2, g) == (True, "G' is a structural extension of G")
+    h = TG(["a", "b"], ["a ->*2 b"], executed=["a"])
+    hp = TG(["a", "b", "x"], ["a ->*2 b", "a ->*3 x"], executed=["a"])
+    assert structural_graph(hp, h)[0] and refines(hp, h).holds
+
+
+def test_new_monitor_shows_the_run_that_the_shortcut_used_to_accept():
+    """The word behind the audit's reproduction: after one time unit the monitor of G' admits a without a miss."""
+    g, gp = _dl0_pair()
+    clk = FakeClock(0.0)
+    b = bundle(gp)
+    enf = Enforcer(gp, b.mapping, b.harness, clock=clk)
+    enf.pre_tool_use("s", Call("look", {}))
+    clk.t = 1.5
+    d = enf.pre_tool_use("s", Call("do_a", {}))
+    assert d.allow and not d.missed and not enf.session("s").violations
+    assert gp.replay([TICK, "a"]).ok and not g.replay([TICK, "a"]).ok
+
+
+def test_structural_shortcut_never_accepts_what_refinement_rejects_random():
+    """Random pairs with initial elapsed times and deadlines (0 included) on old events, changed in half of the
+    pairs.  Whenever the structural condition accepts, the joint exploration accepts."""
+    rng = random.Random(2027_12_31)
+    accepted = rejected_dl0 = 0
+    for _ in range(1500):
+        evs = ["a", "b", "c"]
+
+        def rr(src, dst):
+            t = rng.choice(["condition", "response", "include", "exclude", "milestone"])
+            x, y = rng.choice(src), rng.choice(dst)
+            if t == "condition":
+                return Relation(t, x, y, delay=rng.choice([0, 0, 1, 2]))
+            if t == "response":
+                return Relation(t, x, y, deadline=rng.choice([None, 0, 1, 2]))
+            return Relation(t, x, y)
+
+        rels = [rr(evs, evs) for _ in range(rng.randint(1, 5))]
+        src = rng.choice(["timestamps", "steps"])
+        g = Graph(evs, rels, name="G", time_source=src)
+        exe = [e for e in evs if rng.random() < 0.25]
+        pen = [e for e in evs if rng.random() < 0.3]
+        inc = [e for e in evs if rng.random() < 0.85]
+        el = {e: rng.choice([0, 1, 2]) for e in exe}
+        dl = {e: rng.choice([None, 0, 1, 2]) for e in pen}
+        g.initial = g.marking(exe, pen, inc, el, dl)
+        evs2 = evs + ["f", "h"]
+        rels2 = list(rels) + [rr(evs2, evs2) for _ in range(rng.randint(0, 4))]
+        rels2 = [r for r in rels2 if not (r.src in evs and r.dst in evs) or r in rels]
+        gp = Graph(evs2, rels2, name="G2", time_source=src)
+        el2, dl2 = dict(el), dict(dl)
+        if rng.random() < 0.5:
+            for e in list(dl2):
+                if rng.random() < 0.5:
+                    dl2[e] = rng.choice([None, 0, 1, 2])
+            for e in list(el2):
+                if rng.random() < 0.5:
+                    el2[e] = rng.choice([0, 1, 2])
+        inc2 = inc + [e for e in ("f", "h") if rng.random() < 0.8]
+        exe2 = exe + [e for e in ("f", "h") if rng.random() < 0.2]
+        gp.initial = gp.marking(exe2, pen, inc2, {**el2, **{e: rng.choice([0, 1]) for e in exe2 if e not in el2}},
+                                dl2)
+        ok, _ = structural_graph(gp, g)
+        d0, d1 = g.describe(g.m0).get("deadlines", {}), gp.describe(gp.m0).get("deadlines", {})
+        zero_vs_none = any((d0.get(e) == 0) != (d1.get(e) == 0) and None in (d0.get(e), d1.get(e)) for e in pen)
+        if not ok:
+            rejected_dl0 += zero_vs_none
+            continue
+        accepted += 1
+        assert not zero_vs_none
+        r = refines(gp, g, {})
+        assert r.holds, (g.to_json(), gp.to_json(), r.counterexample, r.reason)
+    assert accepted >= 500 and rejected_dl0 >= 10
