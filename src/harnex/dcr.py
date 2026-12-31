@@ -303,6 +303,39 @@ class Graph:
             m = nm
         return m, missed
 
+    def forced_replay(self, word: Sequence[str], start: Marking | None = None) -> "ForcedReplay":
+        """Run a word the way the run-time monitor does, without ever stopping: a time step that a deadline
+        forbids passes anyway and the included pending events with deadline 0 are *missed* (as :meth:`advance`);
+        an event that is not enabled has its effect applied anyway (the monitor does this for outcome events) and
+        is listed in ``forced``; an unknown event is skipped and listed.  ``missed`` lists (position, event) once
+        per miss: an event is reported again only after it stopped being overdue (the monitor's ``overdue``
+        list); ``overdue`` is that list at the end.  When ``missed`` and ``forced`` are empty the word is a run
+        and the marking equals that of :meth:`replay`."""
+        m = self.m0 if start is None else start
+        missed: list[tuple[int, str]] = []
+        forced: list[tuple[int, str]] = []
+        overdue: list[str] = []
+        for k, e in enumerate(word):
+            if e == TICK:
+                if not self.tick_enabled(m):
+                    for x in self.overdue(m):
+                        if x not in overdue:
+                            overdue.append(x)
+                            missed.append((k, x))
+                m = self.tick(m)
+                continue
+            i = self.index.get(e)
+            if i is None:
+                forced.append((k, e))
+                continue
+            if not self.enabled_idx(m, i):
+                forced.append((k, e))
+            m = self.execute_idx(m, i)
+            if overdue:
+                still = set(self.overdue(m))
+                overdue = [x for x in overdue if x in still]
+        return ForcedReplay(m, missed, overdue, forced)
+
     def step_enabled(self, m: Marking, i: int) -> bool:
         return self.tick_enabled(m) if i == self.n else self.enabled_idx(m, i)
 
@@ -517,6 +550,27 @@ class ReplayResult(NamedTuple):
     marking: Marking
     failed_at: int | None
     reason: str
+
+
+class ForcedReplay(NamedTuple):
+    marking: Marking
+    missed: list                 # (position in the word, event): deadlines missed at a time step
+    overdue: list                # events whose miss is still in force at the end
+    forced: list                 # (position, event): events that were not enabled (or unknown) when reached
+
+    @property
+    def ok(self) -> bool:
+        return not self.missed and not self.forced
+
+
+def slot_of(t: float, origin: float, unit: float) -> int:
+    """The time slot of the time point ``t`` on the grid with the given origin and unit: floor((t - origin)/unit).
+
+    This one function is the time convention of the tool.  The live monitor and every replay of a log call it with
+    the same origin and unit, so a time point always falls into the same slot on both sides.  The slot is computed
+    from the origin every time (cumulative floor); the fractional time since the last grid point is therefore
+    never rounded away or accumulated."""
+    return math.floor((t - origin) / unit)
 
 
 # ---------------------------------------------------------------------- loading

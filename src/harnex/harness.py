@@ -410,6 +410,7 @@ class Translation:
     actions: list[Action]
     segments: list[Segment]
     issues: list[str]
+    bad: list[int] = field(default_factory=list)   # translated actions that the new harness does not have
 
     @property
     def ok(self) -> bool:
@@ -495,6 +496,7 @@ class Correspondence:
         out: list[Action] = []
         segs: list[Segment] = []
         issues: list[str] = []
+        bad: list[int] = []
         i = 0
         while i < len(w):
             m = self._try_merge(w, i)
@@ -513,9 +515,11 @@ class Correspondence:
                 if isinstance(a, Call) and a.tool not in new_harness.tools \
                         and new_harness.unknown_tools != "tau":
                     issues.append(f"translated action #{k} uses tool {a.tool!r} not in new harness")
+                    bad.append(k)
                 if isinstance(a, (Spawn, StopAgent)) and agent_type_of(a.agent) not in new_harness.subagents:
                     issues.append(f"translated action #{k} refers to unknown sub-agent {a.agent!r}")
-        return Translation(out, segs, issues)
+                    bad.append(k)
+        return Translation(out, segs, issues, bad)
 
     def translate_results(self, w: list[Action], results: list | None,
                           new_harness: Harness | None = None) -> tuple[Translation, list]:
@@ -525,6 +529,55 @@ class Correspondence:
         ``result_carrier`` source (default: the last one); the other calls carry no result (None)."""
         tr = self.translate(w, new_harness)
         return tr, self._carry(tr, results if results is not None else [None] * len(w))
+
+    def translate_history(self, w: list[Action], results: list | None, times: list | None,
+                          new_harness: Harness | None = None) -> tuple[Translation, list, list]:
+        """rho over a recorded history: :meth:`translate_results` plus the time of every translated call.
+
+        ``times[k]`` is the pair (time of the decision that admitted old call k, time of its result or None).  The
+        result is (translation, results of the translated calls, times of the translated calls).  The times follow
+        :meth:`_carry_times`; they are the only place where the time of a translated call is defined."""
+        res = list(results) if results is not None else [None] * len(w)
+        tms = list(times) if times is not None else [(None, None)] * len(w)
+        tr = self.translate(w, new_harness)
+        return tr, self._carry(tr, res), self._carry_times(tr, tms)
+
+    def _carry_times(self, tr: Translation, times: list) -> list:
+        """Times of the translated calls, per segment of the translation.
+
+        * A single old call (time c, result time r) translated to b_1..b_n whose result is carried by b_j: the
+          calls b_1..b_j take c, the carried result takes r, and the calls after b_j take r (they follow the result
+          in the translated history).  Without a carried result every b_i takes c.
+        * A merge window translated to one call: the call takes the time of the LAST call of the window, and its
+          carried result takes the result time of the carrier source, but not earlier than the call."""
+        def later(a, b):
+            if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+                return max(a, b)
+            return b if b is not None else a
+
+        out: list = []
+        for sg in tr.segments:
+            n = len(sg.new)
+            if n == 0:
+                continue
+            rule = self.rules[sg.rule] if sg.rule is not None and sg.rule < len(self.rules) else None
+            if sg.end - sg.start > 1 or (rule is not None and rule.type == "merge"):
+                tc = times[sg.end - 1][0]
+                c = rule.carrier_index() if rule is not None and rule.type == "merge" else sg.end - 1 - sg.start
+                trs = times[sg.start + c][1] if c is not None and sg.start + c < sg.end else None
+                trs = later(tc, trs) if trs is not None else None
+                out += [(tc, trs if k == n - 1 else None) for k in range(n)]
+                continue
+            tc, trs = times[sg.start]
+            c = n - 1 if rule is None else rule.carrier_index()
+            for k in range(n):
+                if c is None or k < c:
+                    out.append((tc, None))
+                elif k == c:
+                    out.append((tc, trs))
+                else:
+                    out.append((later(tc, trs), None))
+        return out
 
     def _carry(self, tr: Translation, results: list) -> list:
         out: list = []
@@ -589,7 +642,7 @@ class ComposedCorrespondence(Correspondence):
             flat.extend(acts)
         if flat != cur:
             segs = [Segment(0, len(w), cur, None)]
-        return Translation(cur, segs, last.issues)
+        return Translation(cur, segs, last.issues, list(last.bad))
 
     def translate_results(self, w: list[Action], results: list | None,
                           new_harness: Harness | None = None) -> tuple[Translation, list]:
@@ -599,6 +652,22 @@ class ComposedCorrespondence(Correspondence):
             t, res = p.translate_results(cur, res)
             cur = t.actions
         return tr, res
+
+    def translate_history(self, w: list[Action], results: list | None, times: list | None,
+                          new_harness: Harness | None = None) -> tuple[Translation, list, list]:
+        tr = self.translate(w, new_harness)
+        cur = list(w)
+        res = list(results) if results is not None else [None] * len(w)
+        tms = list(times) if times is not None else [(None, None)] * len(w)
+        for p in self.parts:
+            t, res, tms = p.translate_history(cur, res, tms)
+            cur = t.actions
+        return tr, res, tms
+
+    def _agent(self, name: str) -> str:
+        for p in self.parts:
+            name = p._agent(name)
+        return name
 
     def to_json(self) -> list[dict]:
         return [{"type": "compose", "parts": [p.to_json() for p in self.parts]}]

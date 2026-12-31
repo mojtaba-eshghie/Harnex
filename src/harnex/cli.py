@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
 from pathlib import Path
 
 from .dcr import lint as dcr_lint, load_graph, to_dot
@@ -383,7 +384,10 @@ def cmd_migrate(a: argparse.Namespace) -> int:
     new = load_bundle(a.v2 or up.new_dir)
     with open(a.session, encoding="utf-8") as f:
         s = Session.from_json(json.load(f), old.graph)
-    r = migrate_bundle(s, old, new, up, a.strategy)
+    # observation time of the migration: the wall clock unless --now gives a time or "last" (the session's last hook)
+    when = getattr(a, "now", None)
+    now = None if when == "last" else (time.time() if when in (None, "", "wall") else float(when))
+    r = migrate_bundle(s, old, new, up, a.strategy, now)
     out = r.to_json(new.graph)
     if a.output and r.session is not None:
         Path(a.output).write_text(json.dumps(r.session.to_json(new.graph), indent=1), encoding="utf-8")
@@ -484,6 +488,10 @@ def build_parser() -> argparse.ArgumentParser:
     m.add_argument("--v1")
     m.add_argument("--v2")
     m.add_argument("-o", "--output")
+    m.add_argument("--now", default=None,
+                   help="observation time of the migration on the session's clock (seconds): a number, 'wall' "
+                        "(default: the current time) or 'last' (the time of the session's last hook). Time up to "
+                        "this point is replayed, so a deadline that expired while the session was suspended is seen")
     m.set_defaults(fn=cmd_migrate)
     v = sub.add_parser("viz", help="export Graphviz dot")
     v.add_argument("spec")
