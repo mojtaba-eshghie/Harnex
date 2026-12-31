@@ -424,6 +424,9 @@ def figures(S: dict) -> None:
     fig.tight_layout(); fig.savefig(OUT / "fig_rq3_position.pdf"); plt.close(fig)
 
 
+FAILED: list[str] = []
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=max(1, min(12, (os.cpu_count() or 2) - 2)))
@@ -454,6 +457,7 @@ def main() -> None:
             except Exception as e:
                 import traceback
                 C.log(f"migration task {j[0]} failed: {type(e).__name__}: {e} {traceback.format_exc(limit=2)}", "rq3")
+                FAILED.append(j[0])
                 continue
             (PARTS / j[0]).write_text(json.dumps(res), encoding="utf-8")
             print(f"  done {j[0]} ({time.time()-t0:.0f}s)", flush=True)
@@ -558,3 +562,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+    if FAILED:  # a task that raised must fail the run, so that a scheduler does not record it as finished
+        raise SystemExit(f"{len(FAILED)} task(s) failed: {FAILED[:5]}")

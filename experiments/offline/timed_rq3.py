@@ -80,6 +80,8 @@ def deadline_dropped(gp, rm, mm) -> tuple[int, int]:
     included-pending in both markings."""
     both = (rm.re & rm.inc) & (mm.re & mm.inc)
     inf = longer = 0
+    if len(rm.dl) < gp.n or len(mm.dl) < gp.n:  # G' has no deadlines (untimed marking): nothing can be dropped
+        return 0, 0
     for i in range(gp.n):
         if (both >> i) & 1:
             rd, md = rm.dl[i], mm.dl[i]
@@ -407,6 +409,9 @@ def write_outputs(rows: list[dict], wits: list[dict], n_jobs: int, n_done: int, 
     return S
 
 
+FAILED: list[str] = []
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=max(1, min(12, (os.cpu_count() or 2) - 2)))
@@ -441,6 +446,7 @@ def main() -> None:
             except Exception as e:
                 import traceback
                 T.log(f"timed migration task {j[0]} failed: {type(e).__name__}: {e} {traceback.format_exc(limit=3)}", "trq3")
+                FAILED.append(j[0])
                 continue
             (PARTS / j[0]).write_text(json.dumps(res), encoding="utf-8")
             print(f"  done {j[0]} ({time.time()-t0:.0f}s)", flush=True)
@@ -464,3 +470,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+    if FAILED:  # a task that raised must fail the run, so that a scheduler does not record it as finished
+        raise SystemExit(f"{len(FAILED)} task(s) failed: {FAILED[:5]}")

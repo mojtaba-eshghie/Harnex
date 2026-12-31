@@ -208,6 +208,7 @@ def run_tasks(jobs: list[tuple], workers: int) -> None:
                 res = f.result()
             except Exception as e:
                 C.log(f"replay task {j[0]} failed: {type(e).__name__}: {e}", "rq2a")
+                FAILED.append(j[0])
                 continue
             (PARTS / j[0]).write_text(json.dumps(res, default=str), encoding="utf-8")
             print(f"  done {j[0]}", flush=True)
@@ -309,6 +310,9 @@ def security(rows: list[dict]) -> list[dict]:
             "false_block_rate_nonempty": (sum(int(r["n_denied"]) > 0 for r in ben_ok_nonempty) / len(ben_ok_nonempty)) if ben_ok_nonempty else float("nan"),
         })
     return out
+
+
+FAILED: list[str] = []
 
 
 def main() -> None:
@@ -474,3 +478,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+    if FAILED:  # a task that raised must fail the run, so that a scheduler does not record it as finished
+        raise SystemExit(f"{len(FAILED)} task(s) failed: {FAILED[:5]}")
