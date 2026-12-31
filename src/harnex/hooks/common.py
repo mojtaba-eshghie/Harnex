@@ -427,7 +427,8 @@ def handle(payload: dict, env: TMapping[str, str], platform: str = CLAUDE) -> tu
             return {}, rec
         if ev == "PostToolUse":
             a = _call(enf, payload, rec)
-            d = enf.post_tool_use_as(sid, a, payload.get("agent_type"), payload.get("agent_id"))
+            d = enf.post_tool_use_as(sid, a, payload.get("agent_type"), payload.get("agent_id"),
+                                     payload.get("tool_use_id"))
             _missed(rec, d)
             rec.update(principal=_instance(enf, sid, payload), event=d.event, decision="record", reason=d.reason)
             return {}, rec

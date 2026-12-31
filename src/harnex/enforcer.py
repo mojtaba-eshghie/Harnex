@@ -134,7 +134,8 @@ class Session:
         return list(zip(self.actions(), self.results()))
 
     def open_call(self) -> int | None:
-        """Index of the open call (admitted under post rules, result not yet recorded), if any."""
+        """Index of the latest open call, if any.  A tool call is open from its admission until the monitor learns
+        that it has been answered (see :meth:`Enforcer._open`)."""
         for k in range(len(self.log) - 1, -1, -1):
             if self.log[k].get("open"):
                 return k
@@ -409,26 +410,52 @@ class Enforcer:
         return self._critical(sid, fn)
 
     def post_tool_use_as(self, sid: str, a: Call, agent_type: str | None = None,
-                         agent_id: str | None = None) -> Decision:
+                         agent_id: str | None = None, tool_use_id: str | None = None) -> Decision:
         if agent_type:
             a = Call(a.tool, a.args, self._resolve(sid, agent_type, agent_id))
-        return self.post_tool_use(sid, a)
+        return self.post_tool_use(sid, a, tool_use_id)
 
     def _resolve(self, sid: str, agent_type: str, agent_id: str | None) -> str:
         return self._critical(sid, lambda s: s.instance(agent_type, agent_id))
 
     def _open(self, s: Session, a: Action, entry: dict, tool_use_id: str | None, now: float) -> None:
-        """Outcomes: mark an admitted call as open; a call admitted while another one is open means that complete
-        mediation of results (R22/R24) does not hold (e.g. parallel calls): recorded as a model error."""
-        if not self.mapping.post_rules or not isinstance(a, Call):
+        """Mark an admitted tool call as open.  It stays open until the monitor learns that it has been answered:
+
+        * the post-call hook of the call arrives (:meth:`post_call`; with post rules the result is recorded, without
+          them only the mark is removed, because the interpretation does not read results);
+        * only for an interpretation WITHOUT post rules: a later pre-call hook of the same principal or a stop
+          request of the session arrives (:meth:`_answered`): an agent makes its next move only after its previous
+          call has returned.  Nothing is recorded for the result;
+        * :meth:`close_without_result` is called (replays of records without a result).
+
+        With post rules a call admitted while another one is open means that complete mediation of results
+        (R22/R24) does not hold (e.g. parallel calls): recorded as a model error, and the earlier call stays open.
+        Checked replay does not migrate a session with an open call when the old or the new interpretation reads
+        results (:func:`migrate`, check (a))."""
+        if not isinstance(a, Call):
             return
-        k = s.open_call()
-        if k is not None:
-            s.model_errors.append({"kind": "result_not_mediated", "open_call": s.log[k]["action"],
-                                   "action": action_to_json(a), "ts": now})
+        if self.mapping.post_rules:
+            k = s.open_call()
+            if k is not None:
+                s.model_errors.append({"kind": "result_not_mediated", "open_call": s.log[k]["action"],
+                                       "action": action_to_json(a), "ts": now})
         entry["open"] = True
         if tool_use_id:
             entry["tool_use_id"] = tool_use_id
+
+    def _answered(self, s: Session, principal: str | None) -> None:
+        """Interpretation without post rules: a hook of ``principal`` (None: a stop request, every principal) shows
+        that the earlier calls of that principal have returned, so their open marks are removed.  The scan stops at
+        the latest log entry of the principal: the entries before it were closed when it was admitted."""
+        if self.mapping.post_rules:
+            return
+        for k in range(len(s.log) - 1, -1, -1):
+            x = s.log[k]
+            if principal is None:
+                x.pop("open", None)
+            elif (x.get("action") or {}).get("principal", "main") == principal:
+                x.pop("open", None)
+                break
 
     def _pre(self, s: Session, a: Action, tool_use_id: str | None = None) -> Decision:
         g = self.graph
@@ -437,6 +464,8 @@ class Enforcer:
         missed = self._advance_clock(s, now)
         note = self._missed_note(missed)
         entry = {"action": action_to_json(a), "event": r.event, "ts": now}
+        if isinstance(a, Call):
+            self._answered(s, entry["action"].get("principal", "main"))
         if r.kind == "end" and self.mapping.post_rules and s.open_call() is not None:
             s.model_errors.append({"kind": "end_with_open_call", "open_call": s.log[s.open_call()]["action"],
                                    "ts": now})
@@ -520,11 +549,17 @@ class Enforcer:
             out.extend(t for t in ts if t not in out)
         return ", ".join(out) if out else "(none)"
 
-    def post_tool_use(self, sid: str, a: Action) -> Decision:
-        """Records uncontrollable events mapped by ``phase: post`` rules (never denies)."""
+    def post_tool_use(self, sid: str, a: Action, tool_use_id: str | None = None) -> Decision:
+        """Post-call hook of an interpretation without post rules: the call is marked answered (its open mark is
+        removed; no result is recorded) and uncontrollable events mapped by legacy ``phase: post`` rules are
+        recorded (never denies)."""
         def fn(s: Session) -> Decision:
             now = self._observe(s)
             missed = self._advance_clock(s, now)
+            if isinstance(a, Call):
+                k = self._match_entry(s, a, tool_use_id)
+                if k is not None:
+                    s.log[k].pop("open", None)
             r = self.mapping.mu(a, self.harness, phase="post")
             if r.kind != "event" or r.event is None:
                 return Decision(True, "post", missed=missed)
@@ -555,8 +590,8 @@ class Enforcer:
         return None
 
     def close_without_result(self, sid: str) -> None:
-        """Close the open call without a result (a replayed record of the old format that carries none): no
-        outcome step, no model error."""
+        """Close the open call without a result (a replayed record that carries none, or a call of an interpretation
+        without post rules that is known to have returned): no outcome step, no model error."""
         def fn(s: Session) -> None:
             k = s.open_call()
             if k is not None:
@@ -572,7 +607,7 @@ class Enforcer:
         never an agent violation.  Never denies.  Outcome events add no time step (``time_source: steps``).
         Without post rules this is the legacy :meth:`post_tool_use` (uncontrollable ``phase: post`` rules)."""
         if not self.mapping.post_rules:
-            return self.post_tool_use_as(sid, call, agent_type, agent_id)
+            return self.post_tool_use_as(sid, call, agent_type, agent_id, tool_use_id)
         res = as_result(result) or ToolResult(None)
 
         def fn(s: Session) -> Decision:
@@ -632,6 +667,7 @@ class Enforcer:
             if self.mapping.post_rules and s.open_call() is not None:
                 s.model_errors.append({"kind": "end_with_open_call", "open_call": s.log[s.open_call()]["action"],
                                        "ts": now})
+            self._answered(s, None)
             missed = self._advance_clock(s, now)
             note = self._missed_note(missed)
             pend = g.pending_included(s.marking)
@@ -918,8 +954,13 @@ def migrate(session: Session, old_graph: Graph, old_mapping: Mapping, old_harnes
     word of u relative to t (translated calls take their times from the old calls, see
     ``Correspondence._carry_times``), S2 refuses with the first code that applies:
 
-    (a) ``open_call``: the log has a call whose result is not recorded yet;
-        ``invalid_log``: mu does not admit a recorded call (the log is not a log of the old triple);
+    (a) ``open_call``: the log has an open call (admitted, not yet known to be answered) and the old or the new
+        interpretation has post-call rules, so that the result still to come would be read by one of them.  When
+        neither interpretation reads results the session is migrated, and the open mark (with its ``tool_use_id``)
+        moves to the last translated call of the open call, so that a later migration still sees it;
+        ``invalid_log``: mu does not admit a recorded call (the log is not a log of the old triple), or the
+        session was migrated by one of the baseline strategies, whose log is not the history of its marking, or
+        the stored marking is not the one the log gives (sessions that carry a time origin only);
     (b) ``untranslatable``: a translated call uses a tool or sub-agent that the new harness does not have, or the
         log has an entry of a legacy ``phase: post`` rule, which rho does not translate;
     (c) ``denied``: mu' denies a translated call;
@@ -993,6 +1034,7 @@ def migrate(session: Session, old_graph: Graph, old_mapping: Mapping, old_harnes
     u_items = [HistoryItem(e, tms[p][1] if o else tms[p][0], o, p) for e, p, o in zip(ar.events, ar.positions, outc)]
     bad = sorted(set(getattr(tr, "bad", []) or []) | set(ar.denied))
     open_k = session.open_call()
+    reads_results = bool(old_mapping.post_rules or new_mapping.post_rules)
     translated_ok = tr.ok and ar.ok and not hist.legacy and not hist.denied
     u = list(ar.events)
     uw, twarn = timed_word(u_items, conv2, origin, t_obs)
@@ -1099,13 +1141,26 @@ def migrate(session: Session, old_graph: Graph, old_mapping: Mapping, old_harnes
         if replay_missed:
             reason += f" (deadlines missed: {replay_missed})"
     else:
-        if open_k is not None:
+        if open_k is not None and reads_results:
             return finish(base(OPEN_CALL, None,
-                               f"log ends in an open call (entry #{open_k}, result not yet recorded): a "
-                               f"log with an open call does not group; migrate after its result"))
+                               f"the log has an open call (entry #{open_k}, not yet known to be answered) and "
+                               f"the {'old' if old_mapping.post_rules else 'new'} interpretation reads results: "
+                               f"migrate after its result (post-call hook), or after the next call or stop "
+                               f"request of the session when the old interpretation has no post-call rules"))
         if hist.denied:
             return finish(base(INVALID_LOG, None, f"log entries {hist.denied} are not admitted by the old "
                                                   f"interpretation mu: not a log of the old harness"))
+        prev = session.migrations[-1].get("strategy") if session.migrations else None
+        if prev in (S0, S1, S3):
+            return finish(base(INVALID_LOG, None,
+                               f"the session was migrated by the baseline strategy {prev}: its log is not the "
+                               f"history of its marking, so checked replay has nothing to check"))
+        if session.time_origin is not None and not hist.legacy:
+            stored = g1.forced_replay(timed_word(hist.items, conv1, origin, obs0)[0]).marking
+            if stored != session.marking:
+                return finish(base(INVALID_LOG, None,
+                                   "the stored marking is not the marking that the recorded log gives under the "
+                                   "old specification and interpretation: the session file and the log disagree"))
         if hist.legacy or not tr.ok:
             why = list(tr.issues)
             if hist.legacy:
@@ -1155,6 +1210,18 @@ def migrate(session: Session, old_graph: Graph, old_mapping: Mapping, old_harnes
                 x["result_seq"] = nseq
                 nseq += 1
             new_log.append(x)
+        # an open call of a session whose interpretations do not read results: the mark moves to the last
+        # translated call of that call, so that a later migration to an interpretation with post rules sees it
+        for j in (j for j in range(len(log)) if log[j].get("open")):
+            pos = keep.index(j) if j in keep else None
+            sg = next((s_ for s_ in tr.segments if pos is not None and s_.start <= pos < s_.end), None)
+            if sg is None or not sg.new:
+                continue
+            last = sum(len(s_.new) for s_ in tr.segments if s_.start < sg.start) + len(sg.new) - 1
+            if 0 <= last < len(new_log) and new_log[last].get("action", {}).get("kind") == "call":
+                new_log[last]["open"] = True
+                if log[j].get("tool_use_id"):
+                    new_log[last]["tool_use_id"] = log[j]["tool_use_id"]
     assert m2 is not None
     live = accepting_reachable(g2, m2)
     if strategy == S2 and not live:

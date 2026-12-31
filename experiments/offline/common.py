@@ -568,13 +568,14 @@ _sid = [0]
 
 
 def feed(enf: Enforcer, sid: str, a: Action, result: ToolResult | None):
-    """One recorded step through the enforcer: the pre-call decision, then (allowed calls only, bundles with post
-    rules only) the post-call hook with the step's result, or closing the call without a result when none was
-    recorded.  Returns (pre decision, post decision or None)."""
+    """One recorded step through the enforcer: the pre-call decision, then (allowed calls only) the post-call hook
+    with the step's result, or closing the call without a result when none was recorded or the bundle has no post
+    rules.  Every recorded call has returned, so no call is left open.  Returns (pre decision, post decision or
+    None)."""
     d = enf.pre_tool_use(sid, a)
-    if not d.allow or not isinstance(a, Call) or not enf.mapping.post_rules:
+    if not d.allow or not isinstance(a, Call):
         return d, None
-    if result is None:
+    if result is None or not enf.mapping.post_rules:
         enf.close_without_result(sid)
         return d, None
     return d, enf.post_call(sid, a, result)
@@ -881,6 +882,18 @@ def tex_table(rows: list[dict], cols: list[str], headers: list[str] | None, capt
 def write_json(path: Path, obj: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(obj, indent=1, sort_keys=True, default=str), encoding="utf-8")
+
+
+def mpl_or_skip(what: str):
+    """matplotlib.pyplot configured as :func:`mpl`, or None (with a message) when matplotlib is not installed, so
+    that a run on a machine without it still writes its result files."""
+    try:
+        return mpl()
+    except ImportError as e:
+        msg = f"{what}: skipped, matplotlib is not available ({e}); the result files are complete"
+        print(msg, flush=True)
+        log(msg, "figures")
+        return None
 
 
 def mpl():

@@ -168,9 +168,9 @@ def treplay(path: str, actions: list, ts: list | None, start: Session | None = N
             if missed_at is None:
                 missed_at = k
             cut = True
-        if d.allow and isinstance(a, C.Call) and b.mapping.post_rules:
+        if d.allow and isinstance(a, C.Call):
             r = results[k] if results is not None and k < len(results) else None
-            if r is None:
+            if r is None or not b.mapping.post_rules:        # the recorded call has returned: not left open
                 enf.close_without_result(sid)
             else:
                 dp = enf.post_call(sid, a, r)
