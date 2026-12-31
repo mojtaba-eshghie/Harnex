@@ -51,15 +51,15 @@ Security/utility (AgentDojo): injection blocked = fraction of attacked runs whos
 
 | strategy | violations admitted | obligations lost | spurious blocks | deadlock introduced | silent migration | non-migratable rate |
 |---|---|---|---|---|---|---|
-| S0 | 35475 (0.053) | 37732 | 518953 | 0 | 17218 | 0.000 |
-| S1 | 31536 (0.047) | 9102 | 10018 | 0 | 17218 | 0.000 |
-| S3 | 17559 (0.026) | 0 | 0 | 0 | 17218 | 0.000 |
+| S0 | 34570 (0.051) | 37732 | 518953 | 0 | 29796 | 0.000 |
+| S1 | 29660 (0.044) | 9102 | 10018 | 0 | 29796 | 0.000 |
+| S3 | 17108 (0.025) | 0 | 0 | 0 | 29796 | 0.000 |
 | S4 | 0 (0.000) | 0 | 0 | 0 | 0 | 1.000 |
-| S2 | 6546 (0.010) | 0 | 0 | 0 | 0 | 0.026 |
+| S2 | 6457 (0.010) | 0 | 0 | 0 | 0 | 0.044 |
 
 - S2 on conformant pairs: violations admitted 0, obligations lost 0, spurious blocks 0 over 355063 cuts (non-migratable 5967); headline (Theorem 4.2): S3 silently migrates 5967 cuts that S2 refuses.
-- violations admitted = continuations ADMITTED by the migrated enforcer (own continuation up to its first denial; random continuation of admitted steps) with u.x not in R(G') or eta(u.x) not in R(G), or, when the admitted continuation ends accepting (allowed end), not in L(G') / L(G).
-- S2 violations admitted by upgrade classification: conformant: 0 / 349096 migrated cuts, incomparable: 329 / 43461 migrated cuts, refused: 2822 / 185569 migrated cuts, relaxation: 3395 / 78898 migrated cuts (the guarantee is claimed for conformant pairs only).
+- violations admitted = continuations ADMITTED by the migrated enforcer (own continuation up to its first denial; random continuation of admitted steps) that are not a run of G' after the translated history u, or whose eta-projection is not a run of G after the session's real old history, or, when the admitted continuation ends accepting (allowed end), not in L(G') / L(G) (cut_eval.py).
+- S2 violations admitted by upgrade classification: conformant: 0 / 349096 migrated cuts, incomparable: 329 / 43461 migrated cuts, refused: 2733 / 172991 migrated cuts, relaxation: 3395 / 78898 migrated cuts (the guarantee is claimed for conformant pairs only).
 
 Real upgrades (S2 non-migratable rate vs S4 quarantine rate, per cut):
 
@@ -83,7 +83,7 @@ Details: results/rq1/rq1_summary.md, results/rq2a/rq2a_summary.md, results/rq3/r
 
 ## Re-Tabulations (Corpus Counts, Session Migration Populations, Exhaustive O1/O2, Certificates)
 
-Session migration (RQ2) is also reported in two populations. 'Silent migration' counts cuts migrated without a replayable history, and 'deadlock introduced' counts migrated markings with no reachable accepting marking.
+Session migration (RQ2) is also reported in two populations. 'Silent migration' counts cuts a strategy migrated although checked replay refuses them, 'no reference' counts migrated cuts without a reference marking (the history does not translate or does not replay), and 'deadlock introduced' counts migrated markings with no reachable accepting marking. Per history category: results/tables/rq3_categories.tex (migration_tables.py).
 
 ### Corpus counts -- results/tables/corpus_counts.tex
 
@@ -96,9 +96,9 @@ Session migration (RQ2) is also reported in two populations. 'Silent migration' 
 
 | strategy | migrated | violations_admitted | obligations_lost | spurious_blocks | no_reference | silent_migration | deadlock_introduced | refusal_rate |
 |---|---|---|---|---|---|---|---|---|
-| S0 reset | 355063 | 16638 | 24398 | 277997 | 5967 | 5967 | 0 | 0.000 (0/355063) |
-| S1 copy-by-name | 355063 | 12480 | 9034 | 5181 | 5967 | 5967 | 0 | 0.000 (0/355063) |
-| S3 unchecked replay | 355063 | 4247 | 0 | 0 | 5967 | 5967 | 0 | 0.000 (0/355063) |
+| S0 reset | 355063 | 16649 | 24398 | 277997 | 5967 | 5967 | 0 | 0.000 (0/355063) |
+| S1 copy-by-name | 355063 | 12434 | 9034 | 5181 | 5967 | 5967 | 0 | 0.000 (0/355063) |
+| S3 unchecked replay | 355063 | 4267 | 0 | 0 | 5967 | 5967 | 0 | 0.000 (0/355063) |
 | S4 refuse unless identical | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1.000 (355063/355063) |
 | S2 checked replay (ours) | 349096 | 0 | 0 | 0 | 0 | 0 | 0 | 0.017 (5967/355063) |
 
@@ -106,11 +106,11 @@ Session migration (RQ2) is also reported in two populations. 'Silent migration' 
 
 | strategy | migrated | violations_admitted | obligations_lost | spurious_blocks | no_reference | silent_migration | deadlock_introduced | refusal_rate |
 |---|---|---|---|---|---|---|---|---|
-| S0 reset | 319179 | 18837 | 13334 | 240956 | 11251 | 11251 | 0 | 0.000 (0/319179) |
-| S1 copy-by-name | 319179 | 19056 | 68 | 4837 | 11251 | 11251 | 0 | 0.000 (0/319179) |
-| S3 unchecked replay | 319179 | 13312 | 0 | 0 | 11251 | 11251 | 0 | 0.000 (0/319179) |
+| S0 reset | 319179 | 17921 | 13334 | 240956 | 11251 | 23829 | 0 | 0.000 (0/319179) |
+| S1 copy-by-name | 319179 | 17226 | 68 | 4837 | 11251 | 23829 | 0 | 0.000 (0/319179) |
+| S3 unchecked replay | 319179 | 12841 | 0 | 0 | 11251 | 23829 | 0 | 0.000 (0/319179) |
 | S4 refuse unless identical | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1.000 (319179/319179) |
-| S2 checked replay (ours) | 307928 | 6546 | 0 | 0 | 0 | 0 | 0 | 0.035 (11251/319179) |
+| S2 checked replay (ours) | 295350 | 6457 | 0 | 0 | 0 | 0 | 0 | 0.075 (23829/319179) |
 
 - real coding_agent/real:gh017_to_gh020: 300 sessions (generated), 1727 cuts; S2 refusal rate 0.000 (0/1727), violations admitted 0; S3 silent migrations 0, violations admitted 0
 - real tau2_airline/real:tau1_to_tau2: 300 sessions (corpus), 1857 cuts; S2 refusal rate 0.000 (0/1857), violations admitted 0; S3 silent migrations 0, violations admitted 0

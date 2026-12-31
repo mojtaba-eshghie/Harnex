@@ -1,3 +1,5 @@
+Note. This file was written from the exhaustive run before the migration-time repair (git tag `results-before-migration-time-fix`). The cuts it shows are still valid examples, but its counts of stored witnesses and its kind names (`pv_all_repl`, `pv_all_trivial`) belong to that run. The current counts are in `rq3_exhaustive_summary.md`, and the changes are explained in `../CHANGES-MIGRATION-TIME.md`.
+
 S2 witnesses on population A: 0
 
 

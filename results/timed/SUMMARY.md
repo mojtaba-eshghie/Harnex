@@ -84,27 +84,31 @@ Admissions per operator (pairs accepted / pairs):
 
 | strategy | migrated | violations_admitted | obligations_lost | spurious_blocks | silent_migration | deadlock_introduced | deadline_dropped | deadline_missed_in_history | missed_history_migrated | missed_history_quarantined | refusal_rate |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| S0 reset | 257643 | 35196 | 24055 | 186698 | 22327 | 0 | 0 | 15785 | 15785 | 0 | 0.000 (0/257643) |
-| S1 copy-by-name (no rescaling) | 257643 | 27244 | 3518 | 16842 | 22327 | 0 | 2469 | 15785 | 15785 | 0 | 0.000 (0/257643) |
-| S3 unchecked replay | 257643 | 22297 | 0 | 0 | 22327 | 0 | 0 | 15785 | 15785 | 0 | 0.000 (0/257643) |
+| S0 reset | 257643 | 35407 | 24055 | 186698 | 23123 | 0 | 0 | 15785 | 15785 | 0 | 0.000 (0/257643) |
+| S1 copy-by-name (no rescaling) | 257643 | 27244 | 3518 | 16842 | 23123 | 0 | 2469 | 15785 | 15785 | 0 | 0.000 (0/257643) |
+| S3 unchecked replay | 257643 | 22297 | 0 | 0 | 23123 | 0 | 0 | 15785 | 15785 | 0 | 0.000 (0/257643) |
 | S4 refuse unless identical | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 15785 | 0 | 15785 | 1.000 (257643/257643) |
-| S2 checked timed replay (ours) | 235316 | 0 | 0 | 0 | 0 | 0 | 0 | 15785 | 0 | 15785 | 0.087 (22327/257643) |
+| S2 checked timed replay (ours) | 234520 | 0 | 0 | 0 | 0 | 0 | 0 | 15785 | 0 | 15785 | 0.090 (23123/257643) |
 
 (B) rejected pairs (diagnostic): 44 pairs, 13200 pair-sessions, 103269 cuts
 
 | strategy | migrated | violations_admitted | obligations_lost | spurious_blocks | silent_migration | deadlock_introduced | deadline_dropped | deadline_missed_in_history | missed_history_migrated | missed_history_quarantined | refusal_rate |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| S0 reset | 103269 | 22344 | 16167 | 67592 | 13679 | 0 | 0 | 9291 | 9291 | 0 | 0.000 (0/103269) |
-| S1 copy-by-name (no rescaling) | 103269 | 27674 | 4812 | 0 | 13679 | 1968 | 0 | 9291 | 9291 | 0 | 0.000 (0/103269) |
-| S3 unchecked replay | 103269 | 24228 | 0 | 0 | 13679 | 3122 | 0 | 9291 | 9291 | 0 | 0.000 (0/103269) |
+| S0 reset | 103269 | 22205 | 16167 | 67592 | 13679 | 0 | 0 | 9291 | 9291 | 0 | 0.000 (0/103269) |
+| S1 copy-by-name (no rescaling) | 103269 | 19246 | 4812 | 0 | 13679 | 1968 | 0 | 9291 | 9291 | 0 | 0.000 (0/103269) |
+| S3 unchecked replay | 103269 | 15796 | 0 | 0 | 13679 | 3122 | 0 | 9291 | 9291 | 0 | 0.000 (0/103269) |
 | S4 refuse unless identical | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 9291 | 0 | 9291 | 1.000 (103269/103269) |
-| S2 checked timed replay (ours) | 89590 | 11310 | 0 | 0 | 0 | 0 | 0 | 9291 | 0 | 9291 | 0.132 (13679/103269) |
+| S2 checked timed replay (ours) | 89590 | 2895 | 0 | 0 | 0 | 0 | 0 | 9291 | 0 | 9291 | 0.132 (13679/103269) |
 
-- S2 on (A): violations admitted 0, obligations lost 0, deadlines dropped 0, refused 22327 of 257643 cuts (of which history misses a deadline: 15785); S2 violation witnesses on (A): 0
+- S2 on (A): violations admitted 0, obligations lost 0, deadlines dropped 0, refused 23123 of 257643 cuts (of which history misses a deadline: 15785); S2 violation witnesses on (A): 0
 - deadline_dropped on (A): S0 0, S1 2469, S3 0, S2 0 cuts; on (B): S0 0, S1 0, S3 0, S2 0
-- translated history misses a deadline of G': (A) 15785 cuts, (B) 9291 cuts; S2 quarantines all of them, S0/S1/S3 migrate them silently ((A) 15785/15785/15785, (B) 9291/9291/9291)
+- translated history misses a deadline of G': (A) 15785 cuts, (B) 9291 cuts; S2 refuses all of them, S0/S1/S3 migrate them silently ((A) 15785/15785/15785, (B) 9291/9291/9291)
 
-Continuations that reach an expired deadline (detected as deadline_missed by the enforcer; cuts, all pairs): S0 own 17270 / random 15138; S1 own 18264 / random 15964; S2 own 15498 / random 15150; S3 own 18967 / random 25753
+S2 refusals by history category (the outcome code of checked replay, experiments/offline/cut_eval.py; cuts): (A) interpretation_mismatch 796, non_replayable 22297, untranslatable 30; (B) no_completion 684, non_replayable 12989, untranslatable 6
+
+Violations admitted by the baselines, by history category (cuts; observed / of which on the old side): (A) S0 fine 13003/9048; (A) S0 interpretation_mismatch 107/107; (A) S0 non_replayable 22297/2214; (A) S1 fine 4947/0; (A) S1 non_replayable 22297/0; (A) S3 non_replayable 22297/767; (B) S0 fine 8819/5639; (B) S0 no_completion 396/396; (B) S0 non_replayable 12989/1673; (B) S0 untranslatable 1/1; (B) S1 fine 6245/1405; (B) S1 no_completion 12/0; (B) S1 non_replayable 12989/174; (B) S3 fine 2795/2183; (B) S3 no_completion 12/0; (B) S3 non_replayable 12989/151
+
+Continuations that reach an expired deadline (detected as deadline_missed by the enforcer; cuts, all pairs): S0 own 14765 / random 15138; S1 own 18264 / random 15964; S2 own 15498 / random 15142; S3 own 19282 / random 25753
 
 Where the timed metrics come from (operator, strategy: deadline_dropped / missed history migrated):
 

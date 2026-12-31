@@ -1,0 +1,8 @@
+{
+ "cpu_seconds_sum": 7056.180096387863,
+ "distinct_triples_sum": 53960,
+ "evaluations": 2667172,
+ "pairs": 412,
+ "timed_skipped": [],
+ "wall_seconds": null
+}

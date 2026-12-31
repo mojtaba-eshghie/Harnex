@@ -462,7 +462,9 @@
      "silent_migration": 5967,
      "spurious_blocks": 277997,
      "strategy": "S0 reset",
-     "violations_admitted": 16638
+     "viol_new_side": 16563,
+     "viol_old_side": 8892,
+     "violations_admitted": 16649
     },
     {
      "cuts": 355063,
@@ -475,7 +477,9 @@
      "silent_migration": 5967,
      "spurious_blocks": 5181,
      "strategy": "S1 copy-by-name",
-     "violations_admitted": 12480
+     "viol_new_side": 12434,
+     "viol_old_side": 21,
+     "violations_admitted": 12434
     },
     {
      "cuts": 355063,
@@ -488,7 +492,9 @@
      "silent_migration": 5967,
      "spurious_blocks": 0,
      "strategy": "S3 unchecked replay",
-     "violations_admitted": 4247
+     "viol_new_side": 4231,
+     "viol_old_side": 107,
+     "violations_admitted": 4267
     },
     {
      "cuts": 355063,
@@ -501,6 +507,8 @@
      "silent_migration": 0,
      "spurious_blocks": 0,
      "strategy": "S4 refuse unless identical",
+     "viol_new_side": 0,
+     "viol_old_side": 0,
      "violations_admitted": 0
     },
     {
@@ -514,6 +522,8 @@
      "silent_migration": 0,
      "spurious_blocks": 0,
      "strategy": "S2 checked replay (ours)",
+     "viol_new_side": 0,
+     "viol_old_side": 0,
      "violations_admitted": 0
     }
    ]
@@ -533,10 +543,12 @@
      "obligations_lost": 13334,
      "refusal_rate": "0.000 (0/319179)",
      "refused": 0,
-     "silent_migration": 11251,
+     "silent_migration": 23829,
      "spurious_blocks": 240956,
      "strategy": "S0 reset",
-     "violations_admitted": 18837
+     "viol_new_side": 13455,
+     "viol_old_side": 12450,
+     "violations_admitted": 17921
     },
     {
      "cuts": 319179,
@@ -546,10 +558,12 @@
      "obligations_lost": 68,
      "refusal_rate": "0.000 (0/319179)",
      "refused": 0,
-     "silent_migration": 11251,
+     "silent_migration": 23829,
      "spurious_blocks": 4837,
      "strategy": "S1 copy-by-name",
-     "violations_admitted": 19056
+     "viol_new_side": 11176,
+     "viol_old_side": 6278,
+     "violations_admitted": 17226
     },
     {
      "cuts": 319179,
@@ -559,10 +573,12 @@
      "obligations_lost": 0,
      "refusal_rate": "0.000 (0/319179)",
      "refused": 0,
-     "silent_migration": 11251,
+     "silent_migration": 23829,
      "spurious_blocks": 0,
      "strategy": "S3 unchecked replay",
-     "violations_admitted": 13312
+     "viol_new_side": 5731,
+     "viol_old_side": 7392,
+     "violations_admitted": 12841
     },
     {
      "cuts": 319179,
@@ -575,20 +591,24 @@
      "silent_migration": 0,
      "spurious_blocks": 0,
      "strategy": "S4 refuse unless identical",
+     "viol_new_side": 0,
+     "viol_old_side": 0,
      "violations_admitted": 0
     },
     {
      "cuts": 319179,
      "deadlock_introduced": 0,
-     "migrated": 307928,
+     "migrated": 295350,
      "no_reference": 0,
      "obligations_lost": 0,
-     "refusal_rate": "0.035 (11251/319179)",
-     "refused": 11251,
+     "refusal_rate": "0.075 (23829/319179)",
+     "refused": 23829,
      "silent_migration": 0,
      "spurious_blocks": 0,
      "strategy": "S2 checked replay (ours)",
-     "violations_admitted": 6546
+     "viol_new_side": 394,
+     "viol_old_side": 6297,
+     "violations_admitted": 6457
     }
    ]
   },
@@ -607,6 +627,8 @@
       "silent_migration": 0,
       "spurious_blocks": 595,
       "strategy": "S0 reset",
+      "viol_new_side": 181,
+      "viol_old_side": 181,
       "violations_admitted": 181
      },
      {
@@ -620,6 +642,8 @@
       "silent_migration": 0,
       "spurious_blocks": 0,
       "strategy": "S1 copy-by-name",
+      "viol_new_side": 0,
+      "viol_old_side": 0,
       "violations_admitted": 0
      },
      {
@@ -633,6 +657,8 @@
       "silent_migration": 0,
       "spurious_blocks": 0,
       "strategy": "S3 unchecked replay",
+      "viol_new_side": 0,
+      "viol_old_side": 0,
       "violations_admitted": 0
      },
      {
@@ -646,6 +672,8 @@
       "silent_migration": 0,
       "spurious_blocks": 0,
       "strategy": "S4 refuse unless identical",
+      "viol_new_side": 0,
+      "viol_old_side": 0,
       "violations_admitted": 0
      },
      {
@@ -659,6 +687,8 @@
       "silent_migration": 0,
       "spurious_blocks": 0,
       "strategy": "S2 checked replay (ours)",
+      "viol_new_side": 0,
+      "viol_old_side": 0,
       "violations_admitted": 0
      }
     ],
@@ -679,6 +709,8 @@
       "silent_migration": 0,
       "spurious_blocks": 1335,
       "strategy": "S0 reset",
+      "viol_new_side": 101,
+      "viol_old_side": 7,
       "violations_admitted": 101
      },
      {
@@ -692,6 +724,8 @@
       "silent_migration": 0,
       "spurious_blocks": 0,
       "strategy": "S1 copy-by-name",
+      "viol_new_side": 116,
+      "viol_old_side": 0,
       "violations_admitted": 116
      },
      {
@@ -705,6 +739,8 @@
       "silent_migration": 0,
       "spurious_blocks": 0,
       "strategy": "S3 unchecked replay",
+      "viol_new_side": 0,
+      "viol_old_side": 0,
       "violations_admitted": 0
      },
      {
@@ -718,6 +754,8 @@
       "silent_migration": 0,
       "spurious_blocks": 0,
       "strategy": "S4 refuse unless identical",
+      "viol_new_side": 0,
+      "viol_old_side": 0,
       "violations_admitted": 0
      },
      {
@@ -731,6 +769,8 @@
       "silent_migration": 0,
       "spurious_blocks": 0,
       "strategy": "S2 checked replay (ours)",
+      "viol_new_side": 0,
+      "viol_old_side": 0,
       "violations_admitted": 0
      }
     ],
@@ -751,6 +791,8 @@
       "silent_migration": 0,
       "spurious_blocks": 2068,
       "strategy": "S0 reset",
+      "viol_new_side": 21,
+      "viol_old_side": 0,
       "violations_admitted": 21
      },
      {
@@ -764,6 +806,8 @@
       "silent_migration": 0,
       "spurious_blocks": 0,
       "strategy": "S1 copy-by-name",
+      "viol_new_side": 22,
+      "viol_old_side": 0,
       "violations_admitted": 22
      },
      {
@@ -777,6 +821,8 @@
       "silent_migration": 0,
       "spurious_blocks": 0,
       "strategy": "S3 unchecked replay",
+      "viol_new_side": 0,
+      "viol_old_side": 0,
       "violations_admitted": 0
      },
      {
@@ -790,6 +836,8 @@
       "silent_migration": 0,
       "spurious_blocks": 0,
       "strategy": "S4 refuse unless identical",
+      "viol_new_side": 0,
+      "viol_old_side": 0,
       "violations_admitted": 0
      },
      {
@@ -803,6 +851,8 @@
       "silent_migration": 0,
       "spurious_blocks": 0,
       "strategy": "S2 checked replay (ours)",
+      "viol_new_side": 0,
+      "viol_old_side": 0,
       "violations_admitted": 0
      }
     ],

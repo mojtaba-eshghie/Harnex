@@ -1,0 +1,56 @@
+\begin{table*}[t]
+\centering
+\caption{Timed session migration by history category (columns as in Table~\ref{tab:rq3categories}; deadline dropped as in Table~\ref{tab:timed-rq3}).}
+\label{tab:timed-rq3categories}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Strategy / history category & Cuts & Migrated & Silent migr. & Obs.\ viol. & old side & new side & Deadl.\ dropped \\
+\midrule
+\multicolumn{8}{l}{\emph{(A) conformant upgrades}} \\
+S0 reset, closed and fine & 234520 & 234520 & 0 & 13003 & 9048 & 13003 & 0 \\
+S0 reset, untranslatable & 30 & 30 & 30 & 0 & 0 & 0 & 0 \\
+S0 reset, interpretation mismatch & 796 & 796 & 796 & 107 & 107 & 107 & 0 \\
+S0 reset, not replayable & 22297 & 22297 & 22297 & 22297 & 2214 & 22297 & 0 \\
+S1 copy-by-name, closed and fine & 234520 & 234520 & 0 & 4947 & 0 & 4947 & 2469 \\
+S1 copy-by-name, untranslatable & 30 & 30 & 30 & 0 & 0 & 0 & 0 \\
+S1 copy-by-name, interpretation mismatch & 796 & 796 & 796 & 0 & 0 & 0 & 0 \\
+S1 copy-by-name, not replayable & 22297 & 22297 & 22297 & 22297 & 0 & 22297 & 0 \\
+S3 unchecked replay, closed and fine & 234520 & 234520 & 0 & 0 & 0 & 0 & 0 \\
+S3 unchecked replay, untranslatable & 30 & 30 & 30 & 0 & 0 & 0 & 0 \\
+S3 unchecked replay, interpretation mismatch & 796 & 796 & 796 & 0 & 0 & 0 & 0 \\
+S3 unchecked replay, not replayable & 22297 & 22297 & 22297 & 22297 & 767 & 22297 & 0 \\
+S4 refuse unless identical, closed and fine & 234520 & 0 & 0 & 0 & 0 & 0 & 0 \\
+S4 refuse unless identical, untranslatable & 30 & 0 & 0 & 0 & 0 & 0 & 0 \\
+S4 refuse unless identical, interpretation mismatch & 796 & 0 & 0 & 0 & 0 & 0 & 0 \\
+S4 refuse unless identical, not replayable & 22297 & 0 & 0 & 0 & 0 & 0 & 0 \\
+S2 checked replay, closed and fine & 234520 & 234520 & 0 & 0 & 0 & 0 & 0 \\
+S2 checked replay, untranslatable & 30 & 0 & 0 & 0 & 0 & 0 & 0 \\
+S2 checked replay, interpretation mismatch & 796 & 0 & 0 & 0 & 0 & 0 & 0 \\
+S2 checked replay, not replayable & 22297 & 0 & 0 & 0 & 0 & 0 & 0 \\
+\midrule
+\multicolumn{8}{l}{\emph{(B) rejected upgrades (diagnostic)}} \\
+S0 reset, closed and fine & 89590 & 89590 & 0 & 8819 & 5639 & 7324 & 0 \\
+S0 reset, untranslatable & 6 & 6 & 6 & 1 & 1 & 0 & 0 \\
+S0 reset, not replayable & 12989 & 12989 & 12989 & 12989 & 1673 & 12989 & 0 \\
+S0 reset, no possible completion & 684 & 684 & 684 & 396 & 396 & 396 & 0 \\
+S1 copy-by-name, closed and fine & 89590 & 89590 & 0 & 6245 & 1405 & 5013 & 0 \\
+S1 copy-by-name, untranslatable & 6 & 6 & 6 & 0 & 0 & 0 & 0 \\
+S1 copy-by-name, not replayable & 12989 & 12989 & 12989 & 12989 & 174 & 12989 & 0 \\
+S1 copy-by-name, no possible completion & 684 & 684 & 684 & 12 & 0 & 12 & 0 \\
+S3 unchecked replay, closed and fine & 89590 & 89590 & 0 & 2795 & 2183 & 615 & 0 \\
+S3 unchecked replay, untranslatable & 6 & 6 & 6 & 0 & 0 & 0 & 0 \\
+S3 unchecked replay, not replayable & 12989 & 12989 & 12989 & 12989 & 151 & 12989 & 0 \\
+S3 unchecked replay, no possible completion & 684 & 684 & 684 & 12 & 0 & 12 & 0 \\
+S4 refuse unless identical, closed and fine & 89590 & 0 & 0 & 0 & 0 & 0 & 0 \\
+S4 refuse unless identical, untranslatable & 6 & 0 & 0 & 0 & 0 & 0 & 0 \\
+S4 refuse unless identical, not replayable & 12989 & 0 & 0 & 0 & 0 & 0 & 0 \\
+S4 refuse unless identical, no possible completion & 684 & 0 & 0 & 0 & 0 & 0 & 0 \\
+S2 checked replay, closed and fine & 89590 & 89590 & 0 & 2895 & 2279 & 618 & 0 \\
+S2 checked replay, untranslatable & 6 & 0 & 0 & 0 & 0 & 0 & 0 \\
+S2 checked replay, not replayable & 12989 & 0 & 0 & 0 & 0 & 0 & 0 \\
+S2 checked replay, no possible completion & 684 & 0 & 0 & 0 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table*}

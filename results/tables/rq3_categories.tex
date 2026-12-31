@@ -1,0 +1,56 @@
+\begin{table*}[t]
+\centering
+\caption{Session migration (RQ2) by history category. The history category of a cut is the outcome of checked replay on it, so the categories are mutually exclusive and the rows of a strategy add up to its cuts. Silent migration: the strategy continued although checked replay refuses the cut. Observed violation: the session's own continuation or the random 5-step continuation is a violation; old side: its projection is not allowed after the session's real history under the old specification; new side: it is not allowed after the translated history under the new specification (not judged when the history does not translate). Potential violation: some continuation the migrated monitor admits is a violation (exhaustive search; in the last column only events the new harness can produce).}
+\label{tab:rq3categories}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Strategy / history category & Cuts & Migrated & Silent migr. & Obs.\ viol. & old side & new side & Potential viol. & (harness) \\
+\midrule
+\multicolumn{9}{l}{\emph{(A) conformant upgrades}} \\
+S0 reset, closed and fine & 349096 & 349096 & 0 & 12332 & 8551 & 12332 & 61008 & 61008 \\
+S0 reset, untranslatable & 1736 & 1736 & 1736 & 86 & 86 & 0 & 510 & 510 \\
+S0 reset, not replayable & 4231 & 4231 & 4231 & 4231 & 255 & 4231 & 4231 & 4231 \\
+S1 copy-by-name, closed and fine & 349096 & 349096 & 0 & 8203 & 21 & 8203 & 9604 & 9604 \\
+S1 copy-by-name, untranslatable & 1736 & 1736 & 1736 & 0 & 0 & 0 & 0 & 0 \\
+S1 copy-by-name, not replayable & 4231 & 4231 & 4231 & 4231 & 0 & 4231 & 4231 & 4231 \\
+S3 unchecked replay, closed and fine & 349096 & 349096 & 0 & 0 & 0 & 0 & 0 & 0 \\
+S3 unchecked replay, untranslatable & 1736 & 1736 & 1736 & 36 & 36 & 0 & 117 & 117 \\
+S3 unchecked replay, not replayable & 4231 & 4231 & 4231 & 4231 & 71 & 4231 & 4231 & 4231 \\
+S4 refuse unless identical, closed and fine & 349096 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+S4 refuse unless identical, untranslatable & 1736 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+S4 refuse unless identical, not replayable & 4231 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+S2 checked replay, closed and fine & 349096 & 349096 & 0 & 0 & 0 & 0 & 0 & 0 \\
+S2 checked replay, untranslatable & 1736 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+S2 checked replay, not replayable & 4231 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+\midrule
+\multicolumn{9}{l}{\emph{(B) rejected upgrades (diagnostic)}} \\
+S0 reset, closed and fine & 295350 & 295350 & 0 & 11581 & 11314 & 7704 & 118703 & 118614 \\
+S0 reset, untranslatable & 1247 & 1247 & 1247 & 70 & 70 & 0 & 292 & 292 \\
+S0 reset, denied by $\mu'$ & 4678 & 4678 & 4678 & 226 & 226 & 0 & 1183 & 1183 \\
+S0 reset, interpretation mismatch & 17611 & 17611 & 17611 & 5751 & 772 & 5458 & 11746 & 9860 \\
+S0 reset, not replayable & 293 & 293 & 293 & 293 & 68 & 293 & 293 & 293 \\
+S1 copy-by-name, closed and fine & 295350 & 295350 & 0 & 6463 & 6278 & 413 & 85508 & 85508 \\
+S1 copy-by-name, untranslatable & 1247 & 1247 & 1247 & 0 & 0 & 0 & 6 & 6 \\
+S1 copy-by-name, denied by $\mu'$ & 4678 & 4678 & 4678 & 0 & 0 & 0 & 0 & 0 \\
+S1 copy-by-name, interpretation mismatch & 17611 & 17611 & 17611 & 10470 & 0 & 10470 & 11058 & 11058 \\
+S1 copy-by-name, not replayable & 293 & 293 & 293 & 293 & 0 & 293 & 293 & 293 \\
+S3 unchecked replay, closed and fine & 295350 & 295350 & 0 & 6561 & 6390 & 393 & 84626 & 84626 \\
+S3 unchecked replay, untranslatable & 1247 & 1247 & 1247 & 0 & 0 & 0 & 6 & 6 \\
+S3 unchecked replay, denied by $\mu'$ & 4678 & 4678 & 4678 & 65 & 65 & 0 & 115 & 94 \\
+S3 unchecked replay, interpretation mismatch & 17611 & 17611 & 17611 & 5922 & 891 & 5045 & 9091 & 8955 \\
+S3 unchecked replay, not replayable & 293 & 293 & 293 & 293 & 46 & 293 & 293 & 293 \\
+S4 refuse unless identical, closed and fine & 295350 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+S4 refuse unless identical, untranslatable & 1247 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+S4 refuse unless identical, denied by $\mu'$ & 4678 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+S4 refuse unless identical, interpretation mismatch & 17611 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+S4 refuse unless identical, not replayable & 293 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+S2 checked replay, closed and fine & 295350 & 295350 & 0 & 6457 & 6297 & 394 & 84626 & 84626 \\
+S2 checked replay, untranslatable & 1247 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+S2 checked replay, denied by $\mu'$ & 4678 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+S2 checked replay, interpretation mismatch & 17611 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+S2 checked replay, not replayable & 293 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table*}
