@@ -24,16 +24,30 @@ recompute, on the same cut, the rule of the earlier scripts (the legacy_* counte
                                     old side is judged
       recorded_miss                 (v)
       any other category            (vi), reported as unexplained (expected: none)
-  old value - earlier rule          a difference here means that the cut itself changed, not its judgement.  In the
-                                    timed experiment that is (ii): the time steps of the histories and of the
-                                    continuations are now counted on the session's grid, and translated calls take
-                                    their times from Correspondence.translate_history.  In the untimed experiment no
-                                    such difference is expected and one would be reported as (vi).
+  old value - earlier rule          a difference here means that the earlier run did not judge the same words.
+                                    In the untimed experiment no such difference is expected and one would be
+                                    reported as (vi).  In the timed experiment it is attributed upgrade by upgrade:
+      new specification untimed     (vii) the earlier timed script read its reference history from the timed word of
+                                    checked replay, which does not exist when G' has no time constraint, and judged
+                                    every continuation against the EMPTY history
+      S0 on a timestamps upgrade    (ii) the reset session keeps the time grid of the old session; before, its grid
+                                    started at the cut, so the time steps of its continuation were counted on
+                                    another grid than those of the reference history
+      anything else                 (vi)
+  new - earlier rule, timed upgrade whose new specification is untimed
+                                    (viii) the earlier rule projected u.v, which has no time steps, to the old
+                                    specification, which counts one time step per call; the old side is now the
+                                    real old history with its time steps, and eta(v) gets the time steps of G
+
+Which timed upgrades have an untimed new specification is read from results/migration_witnesses.json (written by
+migration_witnesses.py, which also recomputes the counts of (vii), (ii) for S0 and the kinds of interpretation
+mismatch, with witness cuts; section 7 prints that file) or, when that file is absent, from bench/.
 """
 from __future__ import annotations
 
 import argparse
 import csv
+import json
 from collections import defaultdict
 from pathlib import Path
 
@@ -45,7 +59,27 @@ NAME = {"S0": "S0 reset", "S1": "S1 copy-by-name", "S3": "S3 unchecked replay", 
         "S2": "S2 checked replay"}
 CAUSE = {"i": "(i) interpretation-mismatch refusals", "ii": "(ii) observation time and grid",
          "iii": "(iii) reference is the real old history", "iv": "(iv) untranslatable histories are a separate category",
-         "v": "(v) recorded-miss handling", "vi": "(vi) other"}
+         "v": "(v) recorded-miss handling", "vi": "(vi) other",
+         "vii": "(vii) earlier script judged against the empty history when the new specification is untimed",
+         "viii": "(viii) old side read with the time steps of the old specification (new specification untimed)"}
+CAUSE["ix"] = "(ix) unchecked replay no longer hands over a deadline as overdue once the event was executed"
+ORDER = ["i", "ii", "iii", "iv", "v", "vii", "viii", "ix", "vi"]
+# columns of the pair files that the blocks 2.1 to 2.4 print (section 2.5 covers every other column)
+COVERED = {"untimed": {"migrated", "non_migratable", "violations_admitted", "obligations_lost", "spurious_blocks",
+                       "silent_migration", "not_live", "replayable"},
+           "exhaustive": {"migrated", "obs", "pv_all", "pv_h", "pv_all_repl", "pv_h_repl", "silent", "sr_all", "sr_h"},
+           "timed": {"migrated", "non_migratable", "violations_admitted", "obligations_lost", "spurious_blocks",
+                     "silent_migration", "deadlock_introduced", "deadline_dropped", "deadline_missed_in_history",
+                     "missed_history_migrated"}}
+IDENT = {"pair", "domain", "operator", "classification", "engine_class", "strategy", "sessions", "session_source",
+         "time_source", "population", "real", "cuts"}
+# parts and variants of the numbers of 2.1 to 2.4: the two continuations counted separately, the run-condition
+# part of a violation, the counts at replayable or silent cuts, the validation counters of the exhaustive search
+PARTS = {"violations_admitted_own", "violations_admitted_rand", "unsafe_steps_admitted_own",
+         "unsafe_steps_admitted_rand", "obs_own", "obs_rand", "obs_repl", "pv_all_silent", "pv_h_silent",
+         "obs_not_pv_all", "obs_not_pv_all_forced", "obs_not_pv_all_forced_outcome", "obs_not_pv_h",
+         "obs_not_pv_h_forced", "obs_not_pv_h_unrealisable_event", "quarantined", "replayable_migrated"}
+PARTS_TEXT = "part or variant of a number of sections 2.1 to 2.3, same causes"
 COUNT_METRICS = {"migrated", "refused", "silent", "noref"}
 
 
@@ -133,8 +167,9 @@ EXH_METRICS = [
 
 
 def compare(title: str, old: list[dict], new: list[dict], cats: list[dict], groups: dict, metrics: list[Metric],
-            timed: bool, L: list[str], totals: dict) -> None:
-    """One block: every metric of every group and strategy, old against new, with the attribution."""
+            timed: bool, L: list[str], totals: dict, untimed_new: frozenset = frozenset()) -> None:
+    """One block: every metric of every group and strategy, old against new, with the attribution.
+    ``untimed_new``: the timed upgrades whose new specification has no time constraint."""
     L += [f"### {title}", ""]
     if not old or not new:
         L += ["Skipped: " + ("the old" if not old else "the new") + " result file of this block was not found.", ""]
@@ -154,17 +189,36 @@ def compare(title: str, old: list[dict], new: list[dict], cats: list[dict], grou
                 lv = None
                 if m.legacy is not None:
                     lv = sum(m.legacy(r) for r in n)
-                    if lv != ov:
-                        key = "ii" if timed else "vi"
-                        parts.append(f"{CAUSE[key]}: {lv - ov:+d} (the cuts themselves differ)")
-                        totals[key] += abs(lv - ov)
-                        unexplained += int(not timed)
+                    if lv != ov and not timed:
+                        parts.append(f"{CAUSE['vi']}: {lv - ov:+d} (the earlier rule on the new run does not give "
+                                     "the old value)")
+                        totals["vi"] += abs(lv - ov)
+                        unexplained += 1
+                    elif lv != ov:               # timed: upgrade by upgrade
+                        oldp = {r["pair"]: m.old(r) for r in o}
+                        d1 = defaultdict(int)
+                        for r in n:
+                            dv = m.legacy(r) - oldp.get(r["pair"], 0)
+                            if not dv:
+                                continue
+                            if r["pair"] in untimed_new:
+                                d1["vii", "the reference was the empty history"] += dv
+                            elif st == "S0" and r.get("time_source") == "timestamps":
+                                d1["ii", "the reset session keeps the time grid of the old session"] += dv
+                            else:
+                                d1["vi", "the earlier rule on the new run does not give the old value"] += dv
+                        for (key, txt), dv in sorted(d1.items()):
+                            parts.append(f"{CAUSE[key]}: {dv:+d} ({txt})")
+                            totals[key] += abs(dv)
+                            unexplained += int(key == "vi")
                     bycat = defaultdict(int)
                     for r in c:
-                        bycat[r["category"]] += m.new(r) - m.legacy(r)
-                    for cat, dv in sorted(bycat.items()):
+                        dv = m.new(r) - m.legacy(r)
                         if dv:
-                            key = cause_of(cat, st, m.kind)
+                            key = "viii" if r["pair"] in untimed_new else cause_of(r["category"], st, m.kind)
+                            bycat[key, r["category"]] += dv
+                    for (key, cat), dv in sorted(bycat.items(), key=lambda z: (z[0][1], z[0][0])):
+                        if dv:
                             parts.append(f"{CAUSE[key]}: {dv:+d} at {cat} cuts")
                             totals[key] += abs(dv)
                             unexplained += int(key == "vi")
@@ -183,6 +237,75 @@ def compare(title: str, old: list[dict], new: list[dict], cats: list[dict], grou
         L.append("")
 
 
+def other_counters(L: list[str], blocks: list[tuple], untimed_new: frozenset, totals: dict) -> None:
+    """Section 2.5: every numeric column of the pair files that sections 2.1 to 2.4 do not print."""
+    L += ["### 2.5 The Other Counters of the Result Files", "",
+          "Every numeric column that the pair files of both runs share and that sections 2.1 to 2.4 do not print "
+          "(columns of largest lengths are left out, their sum has no meaning). The cause is assigned upgrade by "
+          "upgrade. In the untimed files, a column that is a part or a variant of a number above (one of the two "
+          "continuations, the run-condition part of a violation, the count at replayable or at silent cuts, a "
+          "validation counter of the exhaustive search) changes for the causes given there. A counter of checked "
+          "replay, or the count of own continuations that a baseline blocks although checked replay admits them, "
+          "changes with cause (i) in the upgrades that have interpretation-mismatch cuts, because checked replay "
+          "migrates fewer cuts there. In the timed file, the upgrades with an untimed new specification change with "
+          "(vii) and (viii), S0 on an upgrade in timestamps mode with (ii), and the own continuations of S3 that "
+          "miss a deadline or are accepted with (ix), which section 7.5 recomputes.", ""]
+    rows, unexplained = [], 0
+    for name, old, new, cats, timed in blocks:
+        if not old or not new:
+            continue
+        cols = [c for c in old[0] if c in new[0] and c not in IDENT and c not in COVERED[name]
+                and not c.endswith("_maxlen")]
+        mism = {r["pair"] for r in cats if r["category"] == "interpretation_mismatch" and num(r, "cuts")}
+        oldp = {(r["pair"], r["strategy"]): r for r in old}
+        agg: dict = defaultdict(lambda: [0, 0, defaultdict(int)])
+        for r in new:
+            o = oldp.get((r["pair"], r["strategy"]))
+            if o is None:
+                continue
+            st = r["strategy"]
+            for c in cols:
+                try:
+                    ov, nv = num(o, c), num(r, c)
+                except ValueError:
+                    continue
+                a = agg[pop_of(r), st, c]
+                a[0] += ov
+                a[1] += nv
+                if ov == nv:
+                    continue
+                if timed and r["pair"] in untimed_new:
+                    key = "vii+viii"
+                elif timed and st == "S0" and r.get("time_source") == "timestamps":
+                    key = "ii"
+                elif timed and st == "S3" and r.get("time_source") == "timestamps" \
+                        and c in ("accepted_own", "deadline_missed_cont_own"):
+                    key = "ix"
+                elif r["pair"] in mism and (st == "S2" or c == "spurious_block_own"):
+                    key = "i"
+                elif not timed and c in PARTS:
+                    key = "parts"
+                else:
+                    key = "vi"
+                a[2][key] += nv - ov
+        for (pop, st, c), (ov, nv, by) in sorted(agg.items(), key=lambda z: (z[0][0], STRATS.index(z[0][1]), z[0][2])):
+            if ov == nv and not by:
+                continue
+            parts = []
+            for key, dv in sorted(by.items()):
+                if key == "parts":
+                    parts.append(f"{PARTS_TEXT}: {dv:+d}")
+                elif key == "vii+viii":
+                    parts.append(f"(vii) and (viii), new specification untimed: {dv:+d}")
+                else:
+                    parts.append(f"{CAUSE[key]}: {dv:+d}")
+                    totals[key] += abs(dv)
+                    unexplained += int(key == "vi")
+            rows.append([name, pop, NAME[st], f"`{c}`", ov, nv, f"{nv - ov:+d}", "; ".join(parts)])
+    L += [f"{len(rows)} sums changed" + (f", {unexplained} attributions fall under (vi)." if unexplained else "."), ""]
+    table(L, ["result file", "population", "strategy", "column", "old", "new", "change", "cause"], rows)
+
+
 def table(L: list[str], header: list[str], rows: list[list]) -> None:
     L += ["| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
     L += ["| " + " | ".join(str(x) for x in r) + " |" for r in rows]
@@ -199,13 +322,273 @@ def sumby(rows: list[dict], keys: list[str], by: list[str]) -> dict:
     return out
 
 
+def _j(x) -> str:
+    return "`" + json.dumps(x) + "`"
+
+
+def _sum_counts(rs: list[dict]) -> dict:
+    c: dict = defaultdict(int)
+    for r in rs:
+        for k, v in r["counts"].items():
+            c[k] += v or 0
+    return c
+
+
+def witness_sections(L: list[str], W: dict, c_t: list[dict], c_u: list[dict]) -> None:
+    """Section 7 from migration_witnesses.json."""
+    L += ["## 7. Mechanisms and Witness Cuts", "",
+          "This section is printed from `migration_witnesses.json`, which `experiments/offline/migration_witnesses.py` "
+          "writes by recomputing the cuts concerned (seeded, deterministic). It shows that each mechanism named in "
+          "section 2.4 reproduces the old number exactly, and it characterises the cuts that checked replay now "
+          "refuses for an interpretation mismatch.", ""]
+    # ---- 7.1 (vii) and (viii)
+    E = W.get("empty", [])
+    L += ["### 7.1 Timed Upgrades Whose New Specification Is Untimed: Causes (vii) and (viii)", "",
+          "Violations admitted, per upgrade and strategy. *Rule with the empty reference* is the earlier rule with "
+          "the empty word as the reference history, recomputed now. It must equal the old file. *Earlier rule* is the "
+          "earlier rule with the translated history as reference. It must equal the legacy counter of the new file.", ""]
+    rows, ok = [], True
+    for r in E:
+        for st in ("S0", "S1", "S3", "S2"):
+            c = r["counts"][st]
+            good = c["rule_empty_reference"] == c["old_file"] and c["earlier_rule"] == c["new_file_earlier_rule"] \
+                and c["new_rule"] == c["new_file"]
+            ok = ok and good
+            rows.append([r["pair"], NAME[st], c["migrated"], c["old_file"], c["rule_empty_reference"],
+                         c["new_file_earlier_rule"], c["earlier_rule"], c["new_file"], c["new_rule"],
+                         "yes" if good else "NO"])
+    table(L, ["upgrade", "strategy", "migrated cuts", "old file", "rule with the empty reference (recomputed)",
+              "new file, earlier rule", "earlier rule (recomputed)", "new file", "new rule (recomputed)",
+              "all three reproduced"], rows)
+    L += [f"All rows reproduced: {'yes' if ok else 'NO'}.", "",
+          "Which count is right. In these upgrades the old specification has one delay of one step "
+          "(a `->*1` condition) and the new specification drops it. The old monitor counts one time step after every "
+          "call, so in a live session the delay has always elapsed when the next call arrives, and the two "
+          "specifications admit the same sessions. The new counts are the right ones: checked replay, copy-by-name "
+          "and unchecked replay admit no violation there. The old counts came from judging a continuation of the "
+          "middle of a session as if it started a new session (vii). The counts of the earlier rule on the new run "
+          "come from reading the old specification without its time steps (viii). The static check still classifies "
+          "these upgrades as relaxations, because it compares the specifications and not the step-counting monitor.", ""]
+    L += ["Witness cuts (checked replay, S2):", ""]
+    for r in E:
+        picked = [next((x for x in r["witnesses"] if x["kind"] == kd), None) for kd in ("empty", "steps")]
+        for x in [x for x in picked if x is not None]:
+            which = "(vii)" if "empty" in x["kind"] else "(viii)"
+            L += [f"- {which} `{x['pair']}`, session {x['session']}, cut {x['cut']}, continuation: {x['continuation']}.",
+                  f"  - real old history: {_j(x['old_history'])}",
+                  f"  - translated history u: {_j(x['translated_history'])}",
+                  f"  - continuation v: {_j(x['continuation_word'])}",
+                  f"  - rule with the empty reference: violation {x['rule_empty_reference'][0]}"
+                  + (f" ({x['rule_empty_reference'][1]})" if x['rule_empty_reference'][1] else ""),
+                  f"  - earlier rule with u as reference: violation {x['earlier_rule']}",
+                  f"  - new rule: violation {x['new_rule'][0]}; old side of v with the time steps of the old "
+                  f"specification: {_j(x['old_side_word_now'])}"]
+        if r["witnesses"]:
+            break
+    L.append("")
+    # ---- 7.2 (ii)
+    G = W.get("grid", [])
+    L += ["### 7.2 S0 (Reset) on Upgrades in Timestamps Mode: Cause (ii)", "",
+          "The earlier S0 is recomputed with its time grid started at the cut and judged with the earlier rule. This "
+          "must equal the old file. With the grid of the old session the earlier rule must equal the legacy counter "
+          "of the new file.", ""]
+    good = [r for r in G if r["counts"]["S0_grid_at_cut_earlier_rule"] == r["counts"]["old_file"]
+            and r["counts"]["S0_session_grid_earlier_rule"] == r["counts"]["new_file_earlier_rule"]]
+    good2 = [r for r in G if all(r["counts"].get(a) == r["counts"].get(b) for a, b in (
+        ("S0_grid_at_cut_missed_own", "old_file_missed_own"), ("S0_grid_at_cut_accepted_own", "old_file_accepted_own"),
+        ("S0_session_grid_missed_own", "new_file_missed_own"),
+        ("S0_session_grid_accepted_own", "new_file_accepted_own")))]
+    t = _sum_counts(G)
+    L += [f"- upgrades in timestamps mode: {len(G)}; old number and legacy counter both reproduced: {len(good)}",
+          f"- cuts: {t['cuts']}; cuts where the word of the session's own continuation differs between the two "
+          f"grids: {t['own_continuation_word_differs']}",
+          f"- S0 violations admitted, summed: old file {t['old_file']}, grid at the cut (recomputed) "
+          f"{t['S0_grid_at_cut_earlier_rule']}, grid of the session (recomputed) {t['S0_session_grid_earlier_rule']}, "
+          f"new file earlier rule {t['new_file_earlier_rule']}, new file {t['new_file']}",
+          f"- the two other counters of S0 that change (section 2.5), reproduced on {len(good2)} of {len(G)} upgrades: "
+          f"own continuations with a reported deadline miss, old file {t['old_file_missed_own']}, grid at the cut "
+          f"{t['S0_grid_at_cut_missed_own']}, new file {t['new_file_missed_own']}, grid of the session "
+          f"{t['S0_session_grid_missed_own']}; own continuations accepted, old file {t['old_file_accepted_own']}, grid "
+          f"at the cut {t['S0_grid_at_cut_accepted_own']}, new file {t['new_file_accepted_own']}, grid of the session "
+          f"{t['S0_session_grid_accepted_own']}", ""]
+    rows = [[r["pair"], r["counts"]["cuts"], r["counts"]["old_file"], r["counts"]["S0_grid_at_cut_earlier_rule"],
+             r["counts"]["S0_session_grid_earlier_rule"], r["counts"]["new_file"]]
+            for r in G if r["counts"]["old_file"] != r["counts"]["new_file"]]
+    table(L, ["upgrade (S0 number changed)", "cuts", "old file", "grid at the cut (recomputed)",
+              "grid of the session (recomputed)", "new file"], rows)
+    L += ["Which count is right. The reference history of a cut carries the time steps of the old session, counted "
+          "from the session's time origin. A continuation whose time steps are counted from the cut can cross a slot "
+          "boundary of the session without a time step, or the reverse. The word that was judged then did not "
+          "describe the times at which the calls happened. The new counts use one grid for the history and the "
+          "continuation and are the right ones. Only S0 is concerned: the other strategies already kept the grid "
+          "of the old session.", "", "Witness cuts:", ""]
+    shown = 0
+    for r in G:
+        for x in r["witnesses"]:
+            if shown >= 3 or (shown and r["pair"].split("/")[0] == "coding_agent"):
+                continue
+            shown += 1
+            L += [f"- `{x['pair']}`, session {x['session']}, cut {x['cut']}: the cut is {x['seconds_into_slot_at_cut']} s "
+                  f"into a slot of {x['unit_s']:.0f} s; the next calls come "
+                  f"{_j([round(v - (x['cut_time'] - x['time_origin']), 3) for v in x['times_of_next_calls']])} s after "
+                  "the cut.",
+                  f"  - grid at the cut: own continuation {_j(x['own_continuation_grid_at_cut'])}, violation "
+                  f"{x['violation_grid_at_cut'][0]}" + (f" ({x['violation_grid_at_cut'][1]})"
+                                                       if x['violation_grid_at_cut'][1] else ""),
+                  f"  - grid of the session: own continuation {_j(x['own_continuation_session_grid'])}, violation "
+                  f"{x['violation_session_grid']}"]
+    L.append("")
+    # ---- 7.3 timed interpretation mismatch
+    M = W.get("mm_t", [])
+    L += ["### 7.3 Timed Upgrades: the Cuts Now Refused for an Interpretation Mismatch", ""]
+    rows = []
+    for r in M:
+        c = r["counts"]
+        ex = ", ".join(f"{k.split(': ')[1]}: {v}" for k, v in sorted(c.items()) if "extra time steps" in k)
+        rows.append([r["pair"], r["time_source"], "; ".join(r["rho"]), ", ".join(r["eta_hidden"]),
+                     c.get("newly refused | cuts", 0), c.get("refused before as well | cuts", 0),
+                     c.get("newly refused | word: time steps only", 0), ex,
+                     c.get("newly refused | state: same", 0), c.get("newly refused | state: other", 0)
+                     + c.get("newly refused | state: not_run", 0)])
+    t = _sum_counts(M)
+    rows.append(["**sum**", "", "", "", t["newly refused | cuts"], t["refused before as well | cuts"],
+                 t["newly refused | word: time steps only"], "", t["newly refused | state: same"],
+                 t["newly refused | state: other"] + t["newly refused | state: not_run"]])
+    table(L, ["upgrade", "time source", "rho", "events hidden by eta", "newly refused cuts", "refused before as well",
+              "eta(u_t) differs in time steps only", "extra time steps in eta(u_t): cuts",
+              "eta(u_t) reaches the real old state", "other"], rows)
+    L += ["Mechanism. These upgrades split one call into two, and the specifications count steps. The new monitor "
+          "counts one time step for each of the two calls, the old one counted one for the single call. The first of "
+          "the two events is hidden by eta, its time step is not. So eta(u_t) has one time step more than the real "
+          "old history for every split call in the history. Nothing else differs.", "",
+          "Were the earlier migrations unsound. A cut is counted under *reaches the real old state* when eta(u_t) is "
+          "a run of the old specification and ends in exactly the marking the old monitor holds, clocks and "
+          "deadlines included. From such a cut every continuation is judged alike against eta(u_t) and against the "
+          "real old history, so the earlier migration was sound there and the refusal is conservative. "
+          f"This holds for {t['newly refused | state: same']} of the {t['newly refused | cuts']} newly refused cuts.", "",
+          "Witness cut:", ""]
+    for r in M:
+        for x in r["witnesses"][:1]:
+            L += [f"- `{x['pair']}`, session {x['session']}, cut {x['cut']}, after the old call `{x['old_call_at_cut']}`: "
+                  f"real old history around the first difference {_j(x['alpha_mu(w,t)'])}, eta(u_t) {_j(x['eta(u_t)'])} "
+                  f"(lengths {x['lengths'][0]} and {x['lengths'][1]}); state: {x['state']}."]
+        if r["witnesses"]:
+            break
+    L.append("")
+    # ---- 7.4 untimed interpretation mismatch
+    U = W.get("mm_u", [])
+    L += ["### 7.4 Untimed Upgrades: the Cuts Now Refused for an Interpretation Mismatch", "",
+          "All of them belong to rejected upgrades (population B). By mutation operator:", ""]
+    ops = sorted({r["operator"] for r in U})
+    keys = ["newly refused | cuts", "newly refused | word: eta(u) lacks events of the real old history",
+            "newly refused | word: eta(u) has other events than the real old history",
+            "newly refused | state: same", "newly refused | state: other", "newly refused | state: not_run",
+            "newly refused | symptom: stop allowed although the real old state is not accepting",
+            "newly refused | symptom: enables an event the real old state forbids",
+            "newly refused | symptom: none of the three in one step", "refused before as well | cuts"]
+    rows = []
+    for op in ops + ["**sum**"]:
+        rs = [r for r in U if op == "**sum**" or r["operator"] == op]
+        t = _sum_counts(rs)
+        rows.append([op, len([r for r in rs if r["counts"].get(keys[0])])] + [t[k] for k in keys])
+    table(L, ["operator", "upgrades", "newly refused cuts", "eta(u) lacks events", "eta(u) has other events",
+              "eta(u) reaches the real old state", "eta(u) reaches another state of G", "eta(u) not a run of G",
+              "stop allowed although the real old state is not accepting",
+              "enables an event the real old state forbids", "no difference visible in one step",
+              "mismatch cuts refused before as well"], rows)
+    L += ["Reading. *Reaches the real old state*: the earlier migration was harmless at that cut. *Reaches another "
+          "state*: the state checked replay migrated to stood for a history that did not happen. The three symptom "
+          "columns look one step ahead from that state and can overlap. Witness cuts, one per operator:", ""]
+    for op in ops:
+        best = None
+        for r in U:
+            if r["operator"] != op:
+                continue
+            for x in r["witnesses"]:
+                if x["refusal"] != "newly refused":
+                    continue
+                score = (x["state"] == "other") + (x["accepting_after_u"] and not x["accepting_real_old_state"]) \
+                    + bool(x["enabled_after_u_but_forbidden_by_real_old_state"])
+                if best is None or score > best[0]:
+                    best = (score, r, x)
+        if best is None:
+            continue
+        _, r, x = best
+        L += [f"- {op}: `{x['pair']}` ({r.get('note') or r.get('upgrade')}), session {x['session']}, cut {x['cut']}, "
+              f"after the old call `{x['old_call_at_cut']}`.",
+              f"  - real old history around the first difference: {_j(x['alpha_mu(w,t)'])}; eta(u): {_j(x['eta(u_t)'])}",
+              f"  - pending in the real old state: {_j(x['pending_real_old_state'])}, accepting: "
+              f"{x['accepting_real_old_state']}; pending after u: {_j(x['pending_after_u'])}, accepting: "
+              f"{x['accepting_after_u']}; enabled after u but forbidden by the real old state: "
+              f"{_j(x['enabled_after_u_but_forbidden_by_real_old_state'])}"]
+    L.append("")
+
+
+def overdue_section(L: list[str], W: dict) -> None:
+    O = W.get("overdue", [])
+    L += ["### 7.5 Unchecked Replay (S3): the Overdue List Handed to the Migrated Session, Cause (ix)", "",
+          "Unchecked replay lets time pass over a missed deadline and hands the events whose deadline is missed to "
+          "the migrated session as already overdue, so that the monitor does not report the same miss again. The "
+          "earlier code handed over every event that had missed a deadline somewhere in the history and has "
+          "deadline 0 at the cut. That includes an event that was executed after the miss and is pending again "
+          "with a deadline that has just reached 0 and is not missed yet. The next time step of the continuation "
+          "then misses a new deadline, and the earlier session did not report it. The session now drops an event "
+          "from the list when it is executed. The markings and the violations are the same. Two counters change: "
+          "the own continuations in which the monitor reports a missed deadline, and the own continuations that "
+          "end accepted. The own continuation of S3 is recomputed with the earlier list, which must give the old "
+          "file.", ""]
+    if not O:
+        L += ["Not recomputed (no `overdue` entries in the witness file).", ""]
+        return
+    t = _sum_counts(O)
+    good = [r for r in O if r["counts"]["missed_earlier_list"] == r["counts"]["old_file_missed"]
+            and r["counts"]["accepted_earlier_list"] == r["counts"]["old_file_accepted"]
+            and r["counts"]["missed_now"] == r["counts"]["new_file_missed"]
+            and r["counts"]["accepted_now"] == r["counts"]["new_file_accepted"]]
+    L += [f"- upgrades in timestamps mode: {len(O)}; all four counts reproduced: {len(good)}",
+          f"- cuts: {t['cuts']}; cuts where the list differs: {t['overdue_list_differs']}",
+          f"- own continuations with a reported deadline miss: old file {t['old_file_missed']}, earlier list "
+          f"(recomputed) {t['missed_earlier_list']}, new file {t['new_file_missed']}, now (recomputed) {t['missed_now']}",
+          f"- own continuations accepted: old file {t['old_file_accepted']}, earlier list (recomputed) "
+          f"{t['accepted_earlier_list']}, new file {t['new_file_accepted']}, now (recomputed) {t['accepted_now']}", ""]
+    rows = [[r["pair"], r["counts"]["cuts"], r["counts"]["overdue_list_differs"], r["counts"]["old_file_missed"],
+             r["counts"]["new_file_missed"], r["counts"]["old_file_accepted"], r["counts"]["new_file_accepted"]]
+            for r in O if r["counts"]["old_file_missed"] != r["counts"]["new_file_missed"]
+            or r["counts"]["old_file_accepted"] != r["counts"]["new_file_accepted"]]
+    table(L, ["upgrade (a count changed)", "cuts", "cuts where the list differs", "miss reported, old", "miss reported, new",
+              "accepted, old", "accepted, new"], rows)
+    L += ["Which count is right. The new one: the miss in the continuation is the miss of a deadline that was set "
+          "after the earlier one was met. Witness cut:", ""]
+    for r in O:
+        for x in r["witnesses"][:1]:
+            L += [f"- `{x['pair']}`, session {x['session']}, cut {x['cut']}, event `{x['event']}`, translated history "
+                  f"of {x['history_length']} steps: " + "; ".join(x["history_trace"]) + ".",
+                  f"  - deadline of `{x['event']}` at the cut: {x['deadline_at_cut']}; list handed over before: "
+                  f"{_j(x['overdue_list_earlier'])}, now: {_j(x['overdue_list_now'])}",
+                  f"  - miss reported in the own continuation before: {_j(x['missed_reported_earlier'])}, now: "
+                  f"{_j(x['missed_reported_now'])}"]
+        if r["witnesses"]:
+            break
+    L.append("")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--before", default=str(ROOT.parent / "_backups" / "review-fixes" / "results-before" / "results"))
     ap.add_argument("--after", default=str(ROOT / "results"))
     ap.add_argument("--out", action="append", default=None)
+    ap.add_argument("--before-label", default=None, help="text printed for the old results instead of the path")
+    ap.add_argument("--after-label", default=None, help="text printed for the new results instead of the path")
+    ap.add_argument("--witnesses", default=None, help="migration_witnesses.json (default: the one of --after)")
     a = ap.parse_args()
     B, A = Path(a.before), Path(a.after)
+    wpath = Path(a.witnesses) if a.witnesses else A / "migration_witnesses.json"
+    W = json.loads(wpath.read_text(encoding="utf-8")) if wpath.exists() else {}
+    if W:
+        untimed_new = frozenset(W["timed_upgrades_with_untimed_new_specification"])
+    else:
+        import migration_witnesses
+        untimed_new = frozenset(migration_witnesses.untimed_new_spec_pairs())
     outs = [Path(x) for x in (a.out or [str(ROOT / "results" / "CHANGES-MIGRATION-TIME.md")])]
     o_obs, n_obs = read(B / "rq3" / "rq3_pairs.csv"), read(A / "rq3" / "rq3_pairs.csv")
     c_obs = read(A / "rq3" / "rq3_categories.csv")
@@ -222,11 +605,11 @@ def main() -> None:
     L = ["# Session Migration Results Before and After the Migration-Time Repair", "",
          "Generated by `experiments/offline/compare_migration.py` from the result files. No number in this file is "
          "typed by hand.", "",
-         f"- before: `{B.as_posix()}` (git tag `results-before-migration-time-fix`)",
-         f"- after: `{A.as_posix()}`", "",
+         f"- before: {a.before_label or '`' + B.as_posix() + '`'} (git tag `results-before-migration-time-fix`)",
+         f"- after: {a.after_label or '`' + A.as_posix() + '`'}", "",
          "The definitions of history category, violation and silent migration are in "
          "`experiments/offline/cut_eval.py`. The causes are:", ""]
-    L += [f"- {v}" for v in CAUSE.values()]
+    L += [f"- {CAUSE[k]}" for k in ORDER]
     L += ["",
           "How a cause is assigned. The new result files count every cut under its history category, which is the "
           "outcome of checked replay on the cut. They also hold, for the same cuts, the count that the rule of the "
@@ -234,9 +617,24 @@ def main() -> None:
           "cuts and the strategies' states are the same as before and only the judgement changed. The change is then "
           "split by the category in which it arises. A change at interpretation-mismatch cuts is cause (i) for S2 and "
           "for the counts of migrated, refused and silent cuts, and cause (iii) for the violations of a baseline. A "
-          "change at untranslatable or denied cuts is cause (iv). A change at recorded-miss cuts is cause (v). A "
-          "difference between the old value and the earlier rule on the new run means that the cuts themselves "
-          "differ. In the timed experiment this is cause (ii). Anything else is listed under (vi).", ""]
+          "change at untranslatable or denied cuts is cause (iv). A change at recorded-miss cuts is cause (v).", "",
+          "A difference between the old value and the earlier rule on the new run means that the earlier run did not "
+          "judge the same words. This happens only in the timed experiment and has two causes, which are assigned "
+          "upgrade by upgrade. Cause (vii) applies to the timed upgrades whose new specification has no time "
+          f"constraint ({len(untimed_new)} upgrades: {', '.join(sorted(untimed_new))}). The earlier timed script took "
+          "its reference history from the timed word of checked replay. That word does not exist when the new "
+          "specification is untimed, and the script then judged every continuation against the empty history, that "
+          "is, from the initial states of both specifications. Cause (ii) applies to S0 on the upgrades in "
+          "timestamps mode. The reset session used to start its time grid at the cut. It now keeps the time origin "
+          "of the old session, like every other strategy, so the time steps of its continuation are counted on the "
+          "grid of the reference history. On the upgrades of cause (vii) the remaining difference between the "
+          "earlier rule and the new rule is cause (viii). The earlier rule projected the translated history and the "
+          "continuation, which have no time steps when the new specification is untimed, to the old specification, "
+          "which counts one time step per call. A delay of the old specification then never elapsed. The old side "
+          "is now the session's real old history with its time steps, and the projected continuation gets the time "
+          "steps of the old specification. Section 7 recomputes the counts of (vii), (viii) and (ii) and gives "
+          "witness cuts. Cause (ix) concerns two counters of unchecked replay that "
+          "no table of sections 2.1 to 2.4 prints (sections 2.5 and 7.5). Anything else is listed under (vi).", ""]
 
     # ------------------------------------------------------------------ totals
     L += ["## 1. Cuts, Upgrades and Classifications", ""]
@@ -268,9 +666,11 @@ def main() -> None:
             False, L, totals)
     compare("2.3 Untimed, exhaustive check (table rq3_exhaustive and its summary)", o_exh, n_exh, c_exh,
             dict(pops, **real_groups), EXH_METRICS, False, L, totals)
-    compare("2.4 Timed (table timed_rq3)", o_t, n_t, c_t, pops, TIMED_METRICS, True, L, totals)
-    L += ["Size of the attributed changes, summed over the four blocks (absolute values, cuts):", ""]
-    L += [f"- {CAUSE[k]}: {totals[k]}" for k in CAUSE]
+    compare("2.4 Timed (table timed_rq3)", o_t, n_t, c_t, pops, TIMED_METRICS, True, L, totals, untimed_new)
+    other_counters(L, [("untimed", o_obs, n_obs, c_obs, False), ("exhaustive", o_exh, n_exh, c_exh, False),
+                       ("timed", o_t, n_t, c_t, True)], untimed_new, totals)
+    L += ["Size of the attributed changes, summed over the five blocks (absolute values, cuts):", ""]
+    L += [f"- {CAUSE[k]}: {totals[k]}" for k in ORDER]
     L.append("")
 
     # ------------------------------------------------------------------ S2 refusals by category
@@ -401,6 +801,12 @@ def main() -> None:
           f"- Reference without a possible completion (u_t a run of G', no accepting marking reachable), cuts: untimed "
           f"{s([r for r in n_obs if r['strategy'] == 'S2'], 'ref_no_completion')}, timed "
           f"{s([r for r in n_t if r['strategy'] == 'S2'], 'ref_no_completion')}.", ""]
+    if W:
+        witness_sections(L, W, c_t, c_u=c_obs)
+        overdue_section(L, W)
+    else:
+        L += ["## 7. Mechanisms and Witness Cuts", "", f"Not available: `{wpath.as_posix()}` was not found "
+              "(run experiments/offline/migration_witnesses.py).", ""]
     text = "\n".join(L) + "\n"
     for p in outs:
         p.parent.mkdir(parents=True, exist_ok=True)

@@ -1,6 +1,7 @@
 """Run the offline experiments (each resumable) and write results/SUMMARY.md + results/tables/*.tex (booktabs).
 
 Usage: py -3.11 run_all.py [--skip rq1,rq2a,...] [--fresh] [--only-report]
+       py -3.11 run_all.py --summary-from DIR   # OFFLINE-SUMMARY.md of a results tree from its metrics files
        py -3.11 run_all.py --timed [--skip trq1,trq3,trq4] [--fresh] [--only-report]   # timed experiments only
 """
 from __future__ import annotations
@@ -313,7 +314,23 @@ def main() -> None:
     ap.add_argument("--timed", action="store_true",
                     help="run ONLY the timed experiments (timed_rq1/3/4 + results/timed/SUMMARY.md); the untimed "
                          "pipeline and its outputs are not touched")
+    ap.add_argument("--summary-from", default=None, metavar="DIR",
+                    help="no experiment is run: refresh the session-migration part of DIR/tables_v2.json from "
+                         "DIR/rq3/rq3_pairs.csv and write DIR/OFFLINE-SUMMARY.md from the metrics files of DIR "
+                         "(used after installing new result files in the shipped results/)")
     a = ap.parse_args()
+    if a.summary_from:
+        res = Path(a.summary_from).resolve()
+        import tables_v2
+        T2 = json.loads((res / "tables_v2.json").read_text(encoding="utf-8"))
+        T2["rq3"] = tables_v2.rq3_tables(res, res / "tables")
+        C.write_json(res / "tables_v2.json", T2)
+        C.RESULTS = res                          # load() and summary_v2() read from here
+        R1, R2, R3, R4 = (load("rq1", "rq1_metrics.json"), load("rq2a", "rq2a_metrics.json"),
+                          load("rq3", "rq3_metrics.json"), load("rq4", "rq4_metrics.json"))
+        (res / "OFFLINE-SUMMARY.md").write_text(summary(R1, R2, R3, R4) + summary_v2(), encoding="utf-8")
+        print(f"written {res / 'OFFLINE-SUMMARY.md'} and the session-migration part of {res / 'tables_v2.json'}")
+        return
     skip = set(filter(None, a.skip.split(",")))
     here = Path(__file__).parent
     if a.timed:
