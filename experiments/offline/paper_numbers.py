@@ -27,6 +27,7 @@ OBS, OBSC = "rq3/rq3_pairs.csv", "rq3/rq3_categories.csv"
 EXH, EXHC = "rq3_exhaustive/rq3_exhaustive_pairs.csv", "rq3_exhaustive/rq3_exhaustive_categories.csv"
 EXHL = "rq3_exhaustive/rq3_exhaustive_lengths.csv"
 TIM, TIMC = "timed/rq3/timed_rq3_pairs.csv", "timed/rq3/timed_rq3_categories.csv"
+RQ1, TRQ1 = "rq1/rq1_pairs.csv", "timed/rq1/timed_rq1_pairs.csv"
 
 
 def read(p: Path) -> list[dict]:
@@ -54,7 +55,7 @@ def is_real(r: dict) -> bool:
 class Side:
     def __init__(self, d: Path):
         self.d = d
-        self.t = {k: read(d / k) for k in (OBS, OBSC, EXH, EXHC, EXHL, TIM, TIMC)}
+        self.t = {k: read(d / k) for k in (OBS, OBSC, EXH, EXHC, EXHL, TIM, TIMC, RQ1, TRQ1)}
 
     def rows(self, f: str, pop: str | None = None, st: str | None = None, cat: str | None = None, pair=None):
         return [r for r in self.t[f] if (pop is None or pop_of(r) == pop) and (st is None or r["strategy"] == st)
@@ -299,6 +300,26 @@ def main() -> None:
                      f"{st}, population {pop} |")
     L.append("")
 
+    # ------------------------------------------------------------------ verdict classes
+    section("10. Verdicts of the Upgrade Check per Class")
+    for f_, what in ((RQ1, "untimed"), (TRQ1, "timed")):
+        def cnt(side, pred):
+            return sum(1 for r in side.t[f_] if pred(r)) if side.t[f_] else None
+        row(f"{what}: upgrades", cnt(B, lambda r: True), cnt(A, lambda r: True), f"`{f_}`: rows")
+        for cl in ("conformant", "conformant_sampled", "relaxation", "incomparable", "refused"):
+            row(f"{what}: verdict {cl}", cnt(B, lambda r: r["harnex_class"] == cl),
+                cnt(A, lambda r: r["harnex_class"] == cl), f"`{f_}`: `harnex_class` = {cl}")
+        row(f"{what}: accepted (conformant or conformant_sampled)", cnt(B, lambda r: r["Harnex"] == "accept"),
+            cnt(A, lambda r: r["Harnex"] == "accept"), f"`{f_}`: `Harnex` = accept")
+        row(f"{what}: rejected", cnt(B, lambda r: r["Harnex"] == "reject"), cnt(A, lambda r: r["Harnex"] == "reject"),
+            f"`{f_}`: `Harnex` = reject")
+        old = {r["pair"]: r["harnex_class"] for r in B.t[f_]}
+        for r in A.t[f_]:
+            if r["pair"] in old and old[r["pair"]] != r["harnex_class"]:
+                L.append(f"| {what}: `{r['pair']}` | {old[r['pair']]} | {r['harnex_class']} | yes | `{f_}`: "
+                         f"`harnex_class`; reason: {r['harnex_reason'][:110]} |")
+    L.append("")
+
     # ------------------------------------------------------------------ sentences
     g = lambda f_, col, **kw: A.s(f_, col, **kw)
     v = {st: g(OBS, "violations_admitted", pop="A", st=st) for st in ("S0", "S1", "S3")}
@@ -307,7 +328,7 @@ def main() -> None:
     lens = [num(r, "length") for r in A.t[EXHL] if r["population"] == "A" and r["kind"] == "pv_all"]
     tA = lambda col, **kw: g(TIMC, col, pop="A", st="S2", **kw)
     t_ref, t_cuts = g(TIM, "non_migratable", pop="A", st="S2"), g(TIM, "cuts", pop="A", st="S2")
-    L += ["## 10. The Statements of the Paper With the New Numbers", "",
+    L += ["## 11. The Statements of the Paper With the New Numbers", "",
           "Each line restates one statement of the RQ2 text with the values of the new result files (sections 2 to 8 "
           "give the sources).", "",
           f"- Checked replay migrated {fmt(g(OBS, 'migrated', pop='A', st='S2'))} of {fmt(cutsA_n)} cuts "

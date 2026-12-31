@@ -316,7 +316,8 @@ def main() -> None:
                          "pipeline and its outputs are not touched")
     ap.add_argument("--summary-from", default=None, metavar="DIR",
                     help="no experiment is run: refresh the session-migration part of DIR/tables_v2.json from "
-                         "DIR/rq3/rq3_pairs.csv and write DIR/OFFLINE-SUMMARY.md from the metrics files of DIR "
+                         "DIR/rq3/rq3_pairs.csv, write the RQ1 and calibration tables of DIR/tables and "
+                         "DIR/OFFLINE-SUMMARY.md from the metrics files of DIR "
                          "(used after installing new result files in the shipped results/)")
     a = ap.parse_args()
     if a.summary_from:
@@ -328,6 +329,9 @@ def main() -> None:
         C.RESULTS = res                          # load() and summary_v2() read from here
         R1, R2, R3, R4 = (load("rq1", "rq1_metrics.json"), load("rq2a", "rq2a_metrics.json"),
                           load("rq3", "rq3_metrics.json"), load("rq4", "rq4_metrics.json"))
+        global TABLES
+        TABLES = res / "tables"
+        tables(R1, R2, {}, {})                   # rq1_main.tex, rq1_operators.tex, rq2a_calibration.tex
         (res / "OFFLINE-SUMMARY.md").write_text(summary(R1, R2, R3, R4) + summary_v2(), encoding="utf-8")
         print(f"written {res / 'OFFLINE-SUMMARY.md'} and the session-migration part of {res / 'tables_v2.json'}")
         return

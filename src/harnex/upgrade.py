@@ -860,7 +860,7 @@ def check_structural(old: Bundle, new: Bundle, up: Upgrade) -> tuple[bool, str]:
             return False, f"rho rule #{k} is a {r.type} of a mapped action (only rename / exit-split allowed)"
         *pre, last = [t.tool for t in r.dst]
         for t in pre:
-            bad = [e for e in targets(t) if e is None or e in ("<default>", DENY) or e in old_ev]
+            bad = sorted((e for e in targets(t) if e is None or e in ("<default>", DENY) or e in old_ev), key=str)
             if bad:
                 return False, f"rho rule #{k}: non-exit target {t!r} maps to {bad} (must map to fresh events)"
         bad = [e for e in targets(last) if e not in old_ev and e != DENY]   # forbidden target kept like an old event
