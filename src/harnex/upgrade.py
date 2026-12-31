@@ -1,11 +1,13 @@
 """Upgrades Delta = (H', rho, mu', G') and the obligations O1-O4.
 
 Classification:
-  * refused(reason)  -- O1 (coverage) or O2 (mapping consistency) fails, or O3 holds but O4 fails
-                        while liveness is required;
-  * conformant       -- O1, O2, O3 (and O4 if required) hold;
-  * relaxation       -- O1, O2 hold, O3 fails but G <= G' (new spec strictly more permissive);
-  * incomparable     -- O1, O2 hold, neither G' <= G nor G <= G'.
+  * refused(reason)  -- the two timed specifications measure time differently, or O1 (coverage) or O2 (mapping
+                        consistency) fails, or O4 fails while liveness is required, or the outcome lint fails
+                        while it is required.  These are decided in this order and before O3 is consulted;
+  * conformant       -- O1, O2, O3 hold (and O4 and the outcome lint, each unless waived);
+  * relaxation       -- O1, O2 hold (and O4 and the lint, unless waived), O3 fails but G <= G' (new spec
+                        strictly more permissive);
+  * incomparable     -- O1, O2 hold (and O4 and the lint, unless waived), neither G' <= G nor G <= G'.
 """
 from __future__ import annotations
 
@@ -726,18 +728,19 @@ def check_upgrade(old: Bundle, new: Bundle, up: Upgrade, reach_limit: int | None
         cls = REFUSED
     elif not o2.ok:
         cls, reason = REFUSED, f"O2 mapping consistency: {o2.violations[0]['violation']}"
+    # O4 and the outcome lint are properties of (G', mu') alone.  They are decided before the refinement branch, so
+    # that a relaxation or incomparable verdict implies that O1, O2, O4 and the lint hold (each unless waived).
+    elif up.require_liveness and not o4.ok:
+        cls, reason = REFUSED, "O4 liveness: " + ("deadlock" if o4.deadlocks else "livelock") + " reachable in G'"
+    elif lint_fail:
+        v = outcomes["violations"][0]
+        cls, reason = REFUSED, (f"outcome lint: outcome event {v['outcome_event']!r} of {v['tools']} not always "
+                                f"enabled after {v['pre_event'] or 'an internal call'!r} in G'"
+                                + (f" (witness {v['witness']})" if "witness" in v else f" ({v['reason']})"))
     elif o3.holds:
-        if up.require_liveness and not o4.ok:
-            cls, reason = REFUSED, "O4 liveness: " + ("deadlock" if o4.deadlocks else "livelock") + " reachable in G'"
-        elif lint_fail:
-            v = outcomes["violations"][0]
-            cls, reason = REFUSED, (f"outcome lint: outcome event {v['outcome_event']!r} of {v['tools']} not always "
-                                    f"enabled after {v['pre_event'] or 'an internal call'!r} in G'"
-                                    + (f" (witness {v['witness']})" if "witness" in v else f" ({v['reason']})"))
-        else:
-            cls, reason = CONFORMANT, ""
-            if not (o1.exhaustive and o2.exhaustive):
-                cls, reason = CONFORMANT_SAMPLED, "O1-O4 hold, but O1/O2 sampled argument domains (not exhaustive)"
+        cls, reason = CONFORMANT, ""
+        if not (o1.exhaustive and o2.exhaustive):
+            cls, reason = CONFORMANT_SAMPLED, "O1-O4 hold, but O1/O2 sampled argument domains (not exhaustive)"
     elif relax is not None and relax.holds:
         cls, reason = RELAXATION, "G' is strictly more permissive (requires explicit approval)"
     else:
