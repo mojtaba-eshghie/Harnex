@@ -10,6 +10,7 @@ import csv
 import json
 import random
 from collections import Counter, defaultdict
+from pathlib import Path
 
 import common as C
 from harnex.upgrade import check_upgrade
@@ -77,25 +78,27 @@ def rq3_rows(rows: list[dict]) -> list[dict]:
     for st in ("S0", "S1", "S3", "S4", "S2"):
         rs = [r for r in rows if r["strategy"] == st]
         g = lambda k: sum(int(r[k]) for r in rs)
-        cuts, mig, rep = g("cuts"), g("migrated"), g("replayable")
-        # replayable is counted over all cuts; migrated-with-reference = migrated cuts whose u replays
-        if st in ("S0", "S1", "S3"):
-            noref = mig - rep           # these strategies migrate every cut
-        elif st == "S2":
-            noref = 0                   # S2 migrates only replayable histories
-        else:
-            noref = 0
+        cuts, mig = g("cuts"), g("migrated")
+        # migrated cuts without a reference marking delta(M0', u): the history does not translate
+        # (new_side_unjudged) or u is not a run of G' (viol_history counts exactly the migrated cuts of that kind,
+        # see cut_eval.judge).  Silent migration is its own counter: the strategy continued although checked
+        # replay refuses the cut, for whatever reason.
+        noref = g("new_side_unjudged") + g("viol_history")
         out.append({"strategy": STRAT_NAME[st], "cuts": cuts, "migrated": mig,
                     "violations_admitted": g("violations_admitted"), "obligations_lost": g("obligations_lost"),
                     "spurious_blocks": g("spurious_blocks"), "no_reference": noref,
-                    "silent_migration": noref, "deadlock_introduced": g("not_live"),
+                    "silent_migration": g("silent_migration"), "deadlock_introduced": g("not_live"),
+                    "viol_old_side": g("viol_old_side"), "viol_new_side": g("viol_new_side"),
                     "refused": g("non_migratable"),
                     "refusal_rate": f"{g('non_migratable') / cuts:.3f} ({g('non_migratable')}/{cuts})" if cuts else "-"})
     return out
 
 
-def rq3_tables() -> dict:
-    rows = C.read_csv(OUT / "rq3" / "rq3_pairs.csv")
+def rq3_tables(src: Path | None = None, tdir: Path | None = None) -> dict:
+    """rq3_strategies.tex and rq3_real.tex from <src>/rq3/rq3_pairs.csv alone (default: the fresh results)."""
+    src = OUT if src is None else src
+    tdir = TAB if tdir is None else tdir
+    rows = C.read_csv(src / "rq3" / "rq3_pairs.csv")
     res = {}
     lines_all = []
     cols = ["strategy", "migrated", "violations_admitted", "obligations_lost", "spurious_blocks", "no_reference",
@@ -120,10 +123,12 @@ def rq3_tables() -> dict:
     L = ["\\begin{table*}[t]", "\\centering",
          "\\caption{Migration of in-flight sessions (RQ2) in two populations. Unit: cuts (prefix positions $k=1..|w|$ of "
          "sampled v1-accepted sessions, $\\leq$300 per domain, per upgrade pair). Violations admitted: cuts with at least "
-         "one admitted continuation (own suffix up to its first denial, or the random 5-step continuation) whose trace "
-         "is outside $R(G')$/$L(G')$ or whose $\\eta$-projection is outside $R(G)$/$L(G)$. Obligations lost and spurious "
-         "blocks: cuts, relative to $\\delta(M_0',u)$; undefined when $u$ does not replay (column No reference). Silent "
-         "migration: cuts migrated although the history does not replay. Deadlock introduced: migrated marking with no "
+         "one admitted continuation (own suffix up to its first denial, or the random 5-step continuation) that is "
+         "outside $R(G')$/$L(G')$ after the translated history $u$, or whose $\\eta$-projection is outside $R(G)$/$L(G)$ "
+         "after the session's real history under the old interpretation. Obligations lost and spurious "
+         "blocks: cuts, relative to $\\delta(M_0',u)$; undefined when the history does not translate or $u$ does not "
+         "replay (column No reference). Silent "
+         "migration: cuts migrated although checked replay refuses them. Deadlock introduced: migrated marking with no "
          f"reachable accepting marking. (A): {res['A']['info']['pairs']} pairs, {res['A']['info']['pair_sessions']} "
          f"pair-sessions, {res['A']['info']['cuts']} cuts; (B): {res['B']['info']['pairs']} pairs, "
          f"{res['B']['info']['pair_sessions']} pair-sessions, {res['B']['info']['cuts']} cuts.}}",
@@ -137,7 +142,7 @@ def rq3_tables() -> dict:
         else:
             L.append(" & ".join(C.tex_escape(C.fmt(r.get(c), 0)) for c in cols) + " \\\\")
     L += ["\\bottomrule", "\\end{tabular}", "\\end{table*}"]
-    (TAB / "rq3_strategies.tex").write_text("\n".join(L) + "\n", encoding="utf-8")
+    (tdir / "rq3_strategies.tex").write_text("\n".join(L) + "\n", encoding="utf-8")
     # real upgrades
     real = sorted({r["pair"] for r in rows if "/real:" in r["pair"]})
     rr = []
@@ -165,7 +170,7 @@ def rq3_tables() -> dict:
         else:
             L.append(" & ".join(C.tex_escape(C.fmt(r.get(c), 0)) for c in cols) + " \\\\")
     L += ["\\bottomrule", "\\end{tabular}", "\\end{table*}"]
-    (TAB / "rq3_real.tex").write_text("\n".join(L) + "\n", encoding="utf-8")
+    (tdir / "rq3_real.tex").write_text("\n".join(L) + "\n", encoding="utf-8")
     return res
 
 

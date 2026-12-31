@@ -204,8 +204,9 @@ def summary(R1: dict, R2: dict, R3: dict, R4: dict) -> str:
                   f"(non-migratable {s2c['non_migratable']}); headline (Theorem 4.2): S3 silently migrates "
                   f"{cc.get('S3|conformant', {}).get('silent_migration', 'n/a')} cuts that S2 refuses.",
                   "- violations admitted = continuations ADMITTED by the migrated enforcer (own continuation up to its "
-                  "first denial; random continuation of admitted steps) with u.x not in R(G') or eta(u.x) not in R(G), "
-                  "or, when the admitted continuation ends accepting (allowed end), not in L(G') / L(G).",
+                  "first denial; random continuation of admitted steps) that are not a run of G' after the translated "
+                  "history u, or whose eta-projection is not a run of G after the session's real old history, or, when "
+                  "the admitted continuation ends accepting (allowed end), not in L(G') / L(G) (cut_eval.py).",
                   "- S2 violations admitted by upgrade classification: " + ", ".join(
                       f"{k.split('|')[1]}: {v['violations_admitted']} / {v['migrated']} migrated cuts"
                       for k, v in sorted(cc.items()) if k.startswith("S2|")) +
@@ -263,8 +264,10 @@ def summary_v2() -> str:
     T = json.loads(p.read_text(encoding="utf-8"))
     co, ex, ce, r3 = T["corpus"], T["exhaustive"], T["certs"], T["rq3"]
     L = ["", "## Re-Tabulations (Corpus Counts, Session Migration Populations, Exhaustive O1/O2, Certificates)", "",
-         "Session migration (RQ2) is also reported in two populations. 'Silent migration' counts cuts migrated without a replayable "
-         "history, and 'deadlock introduced' counts migrated markings with no reachable accepting marking.", "",
+         "Session migration (RQ2) is also reported in two populations. 'Silent migration' counts cuts a strategy migrated "
+         "although checked replay refuses them, 'no reference' counts migrated cuts without a reference marking (the "
+         "history does not translate or does not replay), and 'deadlock introduced' counts migrated markings with no "
+         "reachable accepting marking. Per history category: results/tables/rq3_categories.tex (migration_tables.py).", "",
          "### Corpus counts -- results/tables/corpus_counts.tex", "",
          f"- collected {co['total']['collected']} sessions in {len(co['rows'])} corpus files; eligible (mapped to a "
          f"benchmark domain with a catalog) {co['total']['eligible']}; replayed through the v1 monitor {co['total']['analysed_rq2a']}; "
@@ -340,6 +343,9 @@ def main() -> None:
     tables(R1, R2, R3, R4)
     import tables_v2
     tables_v2.main()           # re-tabulation (overwrites rq3_strategies.tex with the two-population form)
+    if (C.RESULTS / "rq3" / "rq3_categories.csv").exists():     # migration tables by history category + summary json
+        r = subprocess.run([sys.executable, str(here / "migration_tables.py"), "--results", str(C.RESULTS)], cwd=str(here))
+        C.log(f"run_all: migration_tables.py exit={r.returncode}", "run_all")
     (C.RESULTS / "SUMMARY.md").write_text(summary(R1, R2, R3, R4) + summary_v2(), encoding="utf-8")
     # collect figures; mirror tables+figures to <root>/results/ (the paper uses ../results/{tables,figures}/)
     import shutil

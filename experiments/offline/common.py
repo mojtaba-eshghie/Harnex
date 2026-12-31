@@ -12,7 +12,9 @@ import datetime as _dt
 import functools
 import hashlib
 import json
+import os
 import random
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable, Iterator
@@ -27,12 +29,14 @@ from harnex.upgrade import Bundle, Upgrade, load_bundle, load_upgrade
 ROOT = Path(__file__).resolve().parents[2]
 OFF = ROOT / "experiments" / "offline"
 RESULTS = OFF / "results"
-CACHE = OFF / "cache"
+# The cache and the log can be moved with two environment variables (set by use_out for sharded runs, and inherited
+# by the worker processes).  The cache only saves time: everything in it is rebuilt when it is missing.
+CACHE = Path(os.environ["HARNEX_OFFLINE_CACHE"]) if os.environ.get("HARNEX_OFFLINE_CACHE") else OFF / "cache"
 CORPUS = ROOT / "experiments" / "corpus"
 TEXT = CORPUS / "text"                 # side files: <stem>.turns.jsonl[.gz] (conversation text), <stem>.results.jsonl[.gz] (results only)
 BENCH = ROOT / "bench"
 FIXTURES = OFF / "fixtures"
-LOGFILE = OFF / "LOG.md"
+LOGFILE = Path(os.environ["HARNEX_OFFLINE_LOG"]) if os.environ.get("HARNEX_OFFLINE_LOG") else OFF / "LOG.md"
 SEED = 20271027
 
 # Okabe-Ito colour-blind-safe palette
@@ -49,6 +53,46 @@ def log(msg: str, tag: str = "offline") -> None:
         if new:
             f.write("# experiments/offline LOG (append-only, newest at bottom)\n")
         f.write(line + "\n")
+
+
+# ------------------------------------------------------------------ sharded runs (one shard = one batch job)
+def add_shard_args(ap) -> None:
+    """--out / --shard / --of / --merge, the same for every experiment script.
+
+    ``--shard i --of n`` (0 <= i < n) runs the upgrades number i, i+n, i+2n, ... of the script's fixed list and
+    writes one part file per upgrade under <out>/parts; nothing else is written.  The result of an upgrade does
+    not depend on n (the seeds are functions of the upgrade and the session).  ``--merge`` runs nothing: it
+    checks that every part file is present and writes the result files of the experiment under <out>."""
+    ap.add_argument("--out", default=None, help="output directory (default: the script's usual place)")
+    ap.add_argument("--shard", type=int, default=None, help="index of this shard, from 0")
+    ap.add_argument("--of", type=int, default=1, help="number of shards")
+    ap.add_argument("--merge", action="store_true", help="combine the part files of all shards; run nothing")
+
+
+def use_out(a) -> Path | None:
+    """Apply --out: with it, the cache and the log of this process and its workers live under <out> as well
+    (one cache folder per shard, so concurrent shards never write the same file)."""
+    global CACHE, LOGFILE
+    if a.shard is not None and not (0 <= a.shard < a.of):
+        sys.exit(f"--shard must satisfy 0 <= shard < of (got {a.shard} of {a.of})")
+    if not a.out:
+        return None
+    out = Path(a.out).resolve()
+    tag = "merge" if a.shard is None else f"shard{a.shard:03d}of{a.of:03d}"
+    CACHE = out / "cache" / tag
+    LOGFILE = out / "logs" / f"{tag}.md"
+    os.environ["HARNEX_OFFLINE_CACHE"], os.environ["HARNEX_OFFLINE_LOG"] = str(CACHE), str(LOGFILE)
+    return out
+
+
+def take_shard(jobs: list, a) -> list:
+    return jobs if a.shard is None else jobs[a.shard::a.of]
+
+
+def require_parts(parts: Path, names: list[str]) -> None:
+    missing = [n for n in names if not (parts / n).exists()]
+    if missing:
+        sys.exit(f"merge: {len(missing)} of {len(names)} part files are missing under {parts}, e.g. {missing[:5]}")
 
 
 def stable_seed(*parts: Any) -> int:

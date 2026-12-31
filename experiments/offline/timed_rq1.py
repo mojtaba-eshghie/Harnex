@@ -246,15 +246,31 @@ def write_outputs(rows: list[dict], S: dict) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0)
+    C.add_shard_args(ap)
     a = ap.parse_args()
+    global OUT
+    out = C.use_out(a)
+    if out is not None:
+        OUT = out
+        T.TABLES = out / "tables"
     OUT.mkdir(parents=True, exist_ok=True)
+    parts = OUT / "parts"
     pairs = C.discover_pairs(timed=True)
     if a.limit:
         pairs = pairs[:a.limit]
-    T.log(f"timed RQ1 start: {len(pairs)} timed pairs", "trq1")
+    name = lambda p: p.pid.replace("/", "_") + ".json"
+    sharded = a.shard is not None or a.merge
+    if a.merge:
+        C.require_parts(parts, [name(p) for p in pairs])
+    if sharded:
+        parts.mkdir(parents=True, exist_ok=True)
+    todo = [] if a.merge else C.take_shard(pairs, a)
+    T.log(f"timed RQ1 start: {len(todo)} of {len(pairs)} timed pairs", "trq1")
     rows, cache = [], {}
     t0 = time.time()
-    for k, p in enumerate(pairs):
+    for k, p in enumerate(todo):
+        if sharded and (parts / name(p)).exists():
+            continue
         try:
             row = run_pair(p, cache)
         except Exception as e:
@@ -263,8 +279,15 @@ def main() -> None:
             T.log(f"timed RQ1 error on {p.pid}: {traceback.format_exc(limit=3)}", "trq1")
         row["hash"] = U.pair_hash(p)
         rows.append(row)
+        if sharded:                                   # one part file per upgrade, values as the CSV stores them
+            (parts / name(p)).write_text(json.dumps({k2: C._fmt(row.get(k2)) for k2 in FIELDS}), encoding="utf-8")
         if k % 25 == 0:
-            print(f"  {k+1}/{len(pairs)} {p.pid} {time.time()-t0:.0f}s", flush=True)
+            print(f"  {k+1}/{len(todo)} {p.pid} {time.time()-t0:.0f}s", flush=True)
+    if a.shard is not None:
+        T.log(f"timed RQ1 shard {a.shard} of {a.of} done: {len(todo)} upgrades, {time.time()-t0:.0f}s", "trq1")
+        return
+    if a.merge:
+        rows = [json.loads((parts / name(p)).read_text(encoding="utf-8")) for p in pairs]
     import csv
     with open(OUT / "timed_rq1_pairs.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=FIELDS, extrasaction="ignore")

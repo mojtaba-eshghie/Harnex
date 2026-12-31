@@ -1,37 +1,44 @@
 """Timed session migration -- resumption of in-flight sessions across TIMED upgrades (bench/pairs/<d>/T_*), strategies S0-S4.
 
-Same protocol and metric definitions as rq3_migration.py, with time:
+Same protocol, judgement and counters as rq3_migration.py (history category, the two reference histories and the
+definition of a violation: cut_eval.py), with time:
   sessions   v1t-accepted sessions (at most 300 per domain, seeded): corpus sessions in steps mode (no
              timestamps), generated runs of release / coding_agent with synthetic timestamps (timed_common). Every
              cut k = 1..|w| is migrated with S0 reset, S1 copy-by-name (copies elapsed times and deadlines by event
-             name WITHOUT rescaling: the naive baseline), S2 checked replay with ticks from the log timestamps (or
-             one tick per executed event in steps mode), S3 unchecked replay (time passes with advance, missed
-             deadlines reported, never refused), S4 refuse-unless-identical. The migration happens at the time of
-             the cut (S0's fresh session starts its clock there; the engine would use the wall clock).
-  reference  u = the timed word S2 replays (translated history with ticks); delta(M0', u) when u is a run of G'.
-  own / rand continuations: the session's own remaining steps (translated by rho, keeping their timestamps) through
-             the migrated enforcer under a fake clock; a seeded random 5-choice continuation over the events the
-             migrated marking enables, plus the time step (timestamps: a free choice when enabled; steps: one tick
-             after every event). The abstract continuation is a timed word (events and the ticks actually applied).
-  violations_admitted: as untimed (u.v not in R(G')/L(G') or eta(u.v) not in R(G)/L(G)), on timed words. A
-             continuation that reaches an expired deadline (time cannot be refused) is cut at the miss and counted
-             in deadline_missed_cont_* (the enforcer reports it as a deadline_missed violation).
+             name WITHOUT rescaling: the naive baseline), S2 checked replay, S3 unchecked replay (time passes with
+             advance, missed deadlines reported, never refused), S4 refuse-unless-identical.
+  observation time of a cut: the clock value of the hook that recorded the result of step k, that is the
+             timestamp of step k (generated runs; the result of a step arrives at the step's own timestamp) or the
+             constant 0 (corpus sessions in steps mode, where time is counted in events and the clock is not
+             read).  Every strategy is run with now = that value, and the migrated session keeps the time origin
+             and the grid of the old session, so no time passes between the last hook and the migration and the
+             continuation's time steps are counted on the same grid by every strategy.
+  references the old side is alpha_mu(w, t) in the convention of G (the old monitor's timed word); the new side
+             is u_t, the translated history with its time steps, when the whole history translates.
+  own / rand continuations: the session's own remaining steps (translated by rho, with the times
+             Correspondence.translate_history gives them) through the migrated enforcer under a fake clock; a
+             seeded random 5-choice continuation over the events the migrated marking enables, plus the time step
+             (timestamps: a free choice when enabled; steps: one tick after every event). The abstract
+             continuation is a timed word (events and the ticks actually applied).
+  violations_admitted: cut_eval.judge on timed words. A continuation that reaches an expired deadline (time
+             cannot be refused) is cut at the miss and counted in deadline_missed_cont_* (the enforcer reports it
+             as a deadline_missed violation).
   obligations_lost / spurious_blocks / silent_migration / non_migratable (refused) / deadlock_introduced (not_live):
-             as before (timed markings; obligations compared on bits).
+             as in rq3_migration.py (timed markings; obligations compared on bits).
   deadline_dropped (timed): migrated cut whose marking has an included pending event with no deadline although the
-             reference delta(M0', u) gives it a finite one, or a longer deadline than the reference (only defined when
-             u replays; events pending in both markings).
-  deadline_missed_in_history (timed): the translated timed history misses a deadline under G' (u is not a run of
-             G' and fails at a tick). S2 quarantines these cuts (missed_history_quarantined); S0/S1/S3 migrate
-             them silently (missed_history_migrated).
+             reference delta(M0', u_t) gives it a finite one, or a longer deadline than the reference (only defined
+             when u_t is a run; events pending in both markings).
+  deadline_missed_in_history (timed): the history translates and u_t is not a run of G' because a time step is
+             forbidden by a deadline. S2 refuses these cuts (missed_history_quarantined); S0/S1/S3 migrate them
+             silently (missed_history_migrated).
 Outcomes: sessions carry their results (timed_common); the v1t session is built with the post-call hook (cut k =
-             after step k and its result), migrate() replays the outcome events (a non-enabled one fails S2:
-             non_migratable_outcome), the own continuation is replayed with its translated results, the random one
-             samples a result per call; model_errors_own as in rq3_migration.py.
+             after step k and its result), migrate() replays the outcome events, the own continuation is replayed
+             with its translated results, the random one samples a result per call.
 Populations: (A) pairs satisfying O1-O4 (engine conformant / conformant_sampled), (B) rejected pairs.
 
-Output: results/timed/rq3/{timed_rq3_pairs.csv, timed_rq3_summary.md, timed_rq3_metrics.json, parts/},
-results/tables/timed_rq3.tex.  Usage: py -3.11 experiments/offline/timed_rq3.py [--workers N] [--fresh]
+Output: results/timed/rq3/{timed_rq3_pairs.csv (upgrade x strategy), timed_rq3_categories.csv (upgrade x strategy
+x history category), timed_rq3_summary.md, timed_rq3_metrics.json, parts/}, results/tables/timed_rq3.tex.
+Usage: py -3.11 experiments/offline/timed_rq3.py [--workers N] [--fresh]
 """
 from __future__ import annotations
 
@@ -45,6 +52,7 @@ from collections import Counter
 from concurrent.futures import ProcessPoolExecutor, as_completed
 
 import common as C
+import cut_eval as CE
 import rq3_migration as R3
 import timed_common as T
 from harnex.dcr import TICK
@@ -58,13 +66,10 @@ STRATS = R3.STRATS
 ENGINE_STRATS = R3.ENGINE_STRATS
 CAP = T.CAP
 RAND_LEN = R3.RAND_LEN
-METRICS = ["cuts", "migrated", "violations_admitted_own", "violations_admitted_rand", "violations_admitted",
-           "unsafe_steps_admitted_own", "unsafe_steps_admitted_rand", "obligations_lost", "obligations_lost_events",
-           "spurious_blocks", "spurious_blocks_events", "spurious_block_own", "deadlock_introduced", "not_live",
-           "non_migratable", "refused_liveness", "silent_migration", "replayable", "accepted_own", "accepted_rand",
-           "deadline_dropped", "deadline_dropped_events", "deadline_dropped_inf", "deadline_dropped_longer",
-           "deadline_missed_in_history", "missed_history_migrated", "missed_history_quarantined",
-           "deadline_missed_cont_own", "deadline_missed_cont_rand", "non_migratable_outcome", "model_errors_own"]
+METRICS = R3.METRICS + ["deadline_dropped", "deadline_dropped_events", "deadline_dropped_inf", "deadline_dropped_longer",
+                        "deadline_missed_in_history", "missed_history_migrated", "missed_history_quarantined",
+                        "deadline_missed_cont_own", "deadline_missed_cont_rand"]
+CATS = CE.CATS
 POP = {"A": ("conformant",), "B": ("refused", "relaxation", "incomparable")}
 STRAT_NAME = {"S0": "S0 reset", "S1": "S1 copy-by-name (no rescaling)", "S2": "S2 checked timed replay (ours)",
               "S3": "S3 unchecked replay", "S4": "S4 refuse unless identical"}
@@ -142,64 +147,62 @@ def task(pid: str, domain: str, old_dir: str, new_dir: str, upath: str) -> dict:
     enf1 = Enforcer(g, p_old.mapping, p_old.harness, clock=clk)
     cat2 = C.catalog(new_dir)
     steps_mode = gp.time_source == "steps"
-    agg = {s: Counter() for s in STRATS}
+    agg = {s: {} for s in STRATS}                       # strategy -> history category -> counters
     witnesses: list[dict] = []
     for si, (w, ts, wres) in enumerate(sessions):
         sid = f"m{si}"
         enf1.put_session(Session(sid, g.m0, spec=g.name))
         for k in range(1, len(w) + 1):
-            now = ts[k - 1] if ts else 0.0
+            now = ts[k - 1] if ts else 0.0                       # observation time of the cut (see the module text)
             clk.t = now
             d, dp = C.feed(enf1, sid, w[k - 1], wres[k - 1])     # the cut follows step k and its result
             assert d.allow and not d.missed and not (dp is not None and dp.missed), "session must be accepted by v1t"
-            s = enf1.session(sid)
-            snap = Session(s.session_id, s.marking, [dict(x) for x in s.log], spec=g.name, last_time=s.last_time,
-                           overdue=list(s.overdue), violations=list(s.violations), model_errors=list(s.model_errors))
+            snap = enf1.session(sid).copy()
             v1_live = C.accepting_reachable(g, snap.marking)
             tr_own, own_ts, own_res = T.translate_tsr(up.rho, w[k:], ts[k:] if ts else None, wres[k:], None)
             own = tr_own.actions
             res = {st: migrate(snap, g, p_old.mapping, p_old.harness, gp, p_new.mapping, p_new.harness, up.rho,
-                               up.eta, st) for st in ENGINE_STRATS}
-            if res["S0"].session is not None:
-                res["S0"].session.last_time = now if ts else None      # migration at the cut time (fake clock)
-            res["S4"] = R3.s4(res["S2"], identical, snap.marking)
-            u_t = list(res["S2"].timed_word or [])
-            rp = gp.replay(u_t)
-            replayable = bool(res["S2"].replayable)
-            missed_hist = (not rp.ok) and rp.failed_at is not None and rp.failed_at < len(u_t) \
-                and u_t[rp.failed_at] == TICK
-            ref_m = rp.marking if replayable else None
-            s2_ok = res["S2"].status == "migrated"
+                               up.eta, st, now=now) for st in ENGINE_STRATS}
+            res["S4"] = R3.s4(res["S2"], identical, snap)
+            ref = CE.cut_ref(g, gp, res["S2"], res["S3"])
+            assert ref.mg == snap.marking, "the old monitor's marking is not the forced replay of its timed history"
+            legacy = CE.legacy_flags(g, gp, eta, ref)
+            ref_live = C.accepting_reachable(gp, ref.mref) if ref.u_run else None
+            missed_hist = False
+            if ref.translated and not ref.u_run:
+                rp = gp.replay(ref.u)
+                missed_hist = rp.failed_at is not None and rp.failed_at < len(ref.u) and ref.u[rp.failed_at] == TICK
+            lref = CE.legacy_ref(g, gp, eta, ref, ref_live)
             s2_own_ok = None
-            if s2_ok:
+            if ref.cat == CE.FINE:
                 ro2 = T.treplay(new_dir, own, own_ts, start=res["S2"].session, start_time=now, results=own_res)
                 s2_own_ok = not ro2.denied
+            elif lref.s2_migrates:
+                # the earlier S2 migrated this cut to delta(M0', u_t): its continuations, judged by the earlier rule
+                c = agg["S2"].setdefault(ref.cat, Counter())
+                c["legacy_migrated"] += 1
+                ls = res["S3"].session.copy()             # the session's clock at t, with the reference marking
+                ls.marking, ls.overdue = ref.mref, []
+                lo = T.treplay(new_dir, own, own_ts, start=ls, start_time=now, results=own_res)
+                if lo.denied:
+                    lv = T.treplay(new_dir, own[:lo.denied[0]], own_ts[:lo.denied[0]] if own_ts else None,
+                                   start=ls, start_time=now, results=own_res[:lo.denied[0]]).word
+                    lc = False
+                else:
+                    lv, lc = lo.word, lo.accepting and not lo.missed
+                lvr, _, lacc, _ = rand_cont_t(gp, cat2, ref.mref, random.Random(C.stable_seed("trq3r", pid, si, k, "S2")),
+                                              steps_mode, new_dir)
+                c["legacy_violations_admitted"] += int(CE.legacy_violation(g, gp, eta, lref, lv, lc)
+                                                       or CE.legacy_violation(g, gp, eta, lref, lvr, lacc))
             for st, r in res.items():
-                c = agg[st]
-                c["cuts"] += 1
-                c["replayable"] += int(replayable)
+                c = agg[st].setdefault(ref.cat, Counter())
                 c["deadline_missed_in_history"] += int(missed_hist)
-                if r.status != "migrated":
-                    c["non_migratable"] += 1
-                    c["refused_liveness"] += int(r.status == "refused_liveness")
-                    c["non_migratable_outcome"] += int("(outcome event)" in (r.reason or ""))
+                if not R3.count_cut(c, r, ref, st, v1_live, legacy, ref_live):
                     c["missed_history_quarantined"] += int(missed_hist)
                     continue
-                c["migrated"] += 1
                 c["missed_history_migrated"] += int(missed_hist)
-                if st not in ("S2", "S4") and not s2_ok:
-                    c["silent_migration"] += 1
-                if r.obligations_lost:
-                    c["obligations_lost"] += 1
-                    c["obligations_lost_events"] += len(r.obligations_lost)
-                if r.spurious_blocks:
-                    c["spurious_blocks"] += 1
-                    c["spurious_blocks_events"] += len(r.spurious_blocks)
-                if not r.live:
-                    c["not_live"] += 1
-                    c["deadlock_introduced"] += int(v1_live)
-                if ref_m is not None:
-                    inf, longer = deadline_dropped(gp, ref_m, r.marking)
+                if ref.mref is not None:
+                    inf, longer = deadline_dropped(gp, ref.mref, r.marking)
                     if inf or longer:
                         c["deadline_dropped"] += 1
                         c["deadline_dropped_events"] += inf + longer
@@ -218,31 +221,28 @@ def task(pid: str, domain: str, old_dir: str, new_dir: str, upath: str) -> dict:
                                      start=start, start_time=now, results=own_res[:ro.denied[0]])
                     v_own, complete_own = rpre.word, False
                 c["deadline_missed_cont_own"] += int(bool(ro.missed))
-                viol, why = R3.check_viol(gp, g, eta, u_t, v_own, complete_own)
-                c["violations_admitted_own"] += int(viol)
-                c["unsafe_steps_admitted_own"] += int(viol and "R(" in why)
+                d_own = CE.judge(ref, g, gp, p_old.mapping, eta, v_own, complete_own)
                 rng = random.Random(C.stable_seed("trq3r", pid, si, k, st))
                 vr, _, acc_r, missed_r = rand_cont_t(gp, cat2, r.marking, rng, steps_mode, new_dir)
                 c["accepted_rand"] += int(acc_r)
                 c["deadline_missed_cont_rand"] += int(missed_r)
-                viol_r, why_r = R3.check_viol(gp, g, eta, u_t, vr, acc_r)
-                c["violations_admitted_rand"] += int(viol_r)
-                c["unsafe_steps_admitted_rand"] += int(viol_r and "R(" in why_r)
-                c["violations_admitted"] += int(viol or viol_r)
-                if (viol or viol_r) and st == "S2" and cls == "conformant" and len(witnesses) < 20:
-                    witnesses.append({"pair": pid, "session_index": si, "cut": k, "u": u_t,
-                                      "continuation": v_own if viol else vr, "kind": "own" if viol else "random",
-                                      "fails": why if viol else why_r})
+                d_rand = CE.judge(ref, g, gp, p_old.mapping, eta, vr, acc_r)
+                c["legacy_violations_admitted"] += int(CE.legacy_violation(g, gp, eta, lref, v_own, complete_own)
+                                                       or CE.legacy_violation(g, gp, eta, lref, vr, acc_r))
+                if R3.count_violation(c, d_own, d_rand) and st == "S2" and cls == "conformant" \
+                        and len(witnesses) < 20:
+                    dv = d_own if d_own.viol else d_rand
+                    witnesses.append({"pair": pid, "session_index": si, "cut": k, "category": ref.cat, "u": ref.u,
+                                      "alpha_old": ref.old_word,
+                                      "continuation": v_own if d_own.viol else vr,
+                                      "kind": "own" if d_own.viol else "random", "fails": dv.why})
         enf1._sessions.pop(sid, None)
         enf1._locks.pop(sid, None)
-    rows = []
-    for st in STRATS:
-        r = {"pair": pid, "domain": domain, "operator": pid.split("/")[1].rsplit("_", 1)[0], "classification": cls,
-             "engine_class": engine_cls, "strategy": st, "sessions": len(sessions), "session_source": src,
-             "time_source": gp.time_source}
-        r.update({m: agg[st][m] for m in METRICS})
-        rows.append(r)
-    return {"rows": rows, "witnesses": witnesses}
+    base = {"pair": pid, "domain": domain, "operator": pid.split("/")[1].rsplit("_", 1)[0], "classification": cls,
+            "engine_class": engine_cls, "sessions": len(sessions), "session_source": src,
+            "time_source": gp.time_source}
+    rows, cat_rows = R3.rows_of(agg, base, METRICS, STRATS)
+    return {"rows": rows, "cat_rows": cat_rows, "witnesses": witnesses}
 
 
 def pair_tasks() -> list[tuple]:
@@ -283,8 +283,21 @@ def table_rows(rows: list[dict]) -> list[dict]:
     return out
 
 
-def write_outputs(rows: list[dict], wits: list[dict], n_jobs: int, n_done: int) -> dict:
+def render(out=None, tables=None) -> dict:
+    """Summary, metrics and LaTeX table again from timed_rq3_pairs.csv and timed_rq3_categories.csv alone (the
+    S2 witnesses and the pair counts are taken from the metrics file of the run)."""
+    out = OUT if out is None else out
+    old = json.loads((out / "timed_rq3_metrics.json").read_text(encoding="utf-8"))
+    rows = C.read_csv(out / "timed_rq3_pairs.csv")
+    cat_rows = C.read_csv(out / "timed_rq3_categories.csv")
+    return write_outputs(rows, old.get("s2_violation_witnesses_conformant", []), old["pairs"], old["pairs_done"],
+                         cat_rows, out, tables)
+
+
+def write_outputs(rows: list[dict], wits: list[dict], n_jobs: int, n_done: int, cat_rows: list[dict] = (),
+                  OUT=OUT, tables=None) -> dict:
     import csv
+    tables = T.TABLES if tables is None else tables
     fields = ["pair", "domain", "operator", "classification", "engine_class", "strategy", "sessions", "session_source",
               "time_source"] + METRICS
     with open(OUT / "timed_rq3_pairs.csv", "w", newline="", encoding="utf-8") as fh:
@@ -292,8 +305,21 @@ def write_outputs(rows: list[dict], wits: list[dict], n_jobs: int, n_done: int) 
         w.writeheader()
         for r in rows:
             w.writerow({k: r.get(k) for k in fields})
+    cfields = fields[:6] + ["category"] + fields[6:]
+    with open(OUT / "timed_rq3_categories.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=cfields)
+        w.writeheader()
+        for r in cat_rows:
+            w.writerow({k: r.get(k) for k in cfields})
     S: dict = {"pairs": n_jobs, "pairs_done": n_done, "by_strategy": {}, "population": {}, "by_operator": {},
-               "by_domain": {}, "s2_violation_witnesses_conformant": wits}
+               "by_domain": {}, "s2_violation_witnesses_conformant": wits, "population_by_category": {}}
+    for pop, classes in POP.items():
+        for st in STRATS:
+            for cat in CATS:
+                rs = [r for r in cat_rows if r["classification"] in classes and r["strategy"] == st
+                      and r["category"] == cat]
+                if rs:
+                    S["population_by_category"][f"{pop}|{st}|{cat}"] = {m: sum(int(r[m]) for r in rs) for m in METRICS}
     for st in STRATS:
         S["by_strategy"][st] = tot([r for r in rows if r["strategy"] == st])
     for pop, classes in POP.items():
@@ -340,6 +366,15 @@ def write_outputs(rows: list[dict], wits: list[dict], n_jobs: int, n_done: int) 
         tab.append(dict(d, domain=dom, strategy=st))
     L.append(C.md_table(tab, ["domain", "strategy", "cuts", "violations_admitted", "obligations_lost", "deadline_dropped",
                               "deadline_missed_in_history", "non_migratable", "silent_migration"]))
+    L += ["", "## By history category", "",
+          "History category = outcome code of checked replay on the cut (cut_eval.py); mutually exclusive.", ""]
+    tab = []
+    for key, d in S["population_by_category"].items():
+        pop, st, cat = key.split("|")
+        tab.append(dict(d, population=pop, strategy=st, category=cat))
+    L.append(C.md_table(tab, ["population", "strategy", "category", "cuts", "migrated", "non_migratable",
+                              "silent_migration", "violations_admitted", "viol_old_side", "viol_new_side",
+                              "viol_history", "obligations_lost", "spurious_blocks", "deadline_dropped", "not_live"]))
     L += ["", "## S2 violation witnesses on population (A)", ""]
     L += [f"- `{json.dumps(x)}`" for x in wits] or ["- none"]
     (OUT / "timed_rq3_summary.md").write_text("\n".join(L) + "\n", encoding="utf-8")
@@ -352,7 +387,8 @@ def write_outputs(rows: list[dict], wits: list[dict], n_jobs: int, n_done: int) 
     Ltx = ["\\begin{table*}[t]", "\\centering",
            "\\caption{Timed session migration: resumption across timed upgrades (unit: cuts). Deadline dropped: migrated marking with a "
            "pending event whose deadline is missing or longer than in $\\delta(M_0',u)$. Missed in history: the "
-           "translated timed history misses a deadline of $G'$ (S2 quarantines; S0/S1/S3 migrate silently). S1 copies "
+           "translated timed history misses a deadline of $G'$ (S2 refuses; S0/S1/S3 migrate silently). Silent: "
+           "cuts a strategy continues although checked replay refuses them. S1 copies "
            f"constants without rescaling. (A): {S['population']['A']['pairs']} pairs, {S['population']['A']['cuts']} cuts; "
            f"(B): {S['population']['B']['pairs']} pairs, {S['population']['B']['cuts']} cuts.}}",
            "\\label{tab:timed-rq3}", "\\small", "\\setlength{\\tabcolsep}{3pt}",
@@ -366,8 +402,8 @@ def write_outputs(rows: list[dict], wits: list[dict], n_jobs: int, n_done: int) 
         if pop == "A":
             Ltx.append("\\midrule")
     Ltx += ["\\bottomrule", "\\end{tabular}", "\\end{table*}"]
-    T.TABLES.mkdir(parents=True, exist_ok=True)
-    (T.TABLES / "timed_rq3.tex").write_text("\n".join(Ltx) + "\n", encoding="utf-8")
+    tables.mkdir(parents=True, exist_ok=True)
+    (tables / "timed_rq3.tex").write_text("\n".join(Ltx) + "\n", encoding="utf-8")
     return S
 
 
@@ -375,14 +411,26 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=max(1, min(12, (os.cpu_count() or 2) - 2)))
     ap.add_argument("--fresh", action="store_true")
+    ap.add_argument("--render-only", action="store_true", help="summary and table again from the CSV files")
+    C.add_shard_args(ap)
     a = ap.parse_args()
+    global OUT, PARTS
+    out = C.use_out(a)
+    tables = None
+    if out is not None:
+        OUT, PARTS, tables = out, out / "parts", out / "tables"
+    if a.render_only:
+        render(OUT, tables)
+        return
     PARTS.mkdir(parents=True, exist_ok=True)
-    if a.fresh:
+    if a.fresh and not a.merge:
         for f in PARTS.iterdir():
             f.unlink()
     t0 = time.time()
     jobs = pair_tasks()
-    todo = [j for j in jobs if not (PARTS / j[0]).exists()]
+    if a.merge:
+        C.require_parts(PARTS, [j[0] for j in jobs])
+    todo = [j for j in C.take_shard(jobs, a) if not (PARTS / j[0]).exists()]
     T.log(f"timed migration start: {len(jobs)} pairs, {len(todo)} to run", "trq3")
     with ProcessPoolExecutor(max_workers=a.workers) as ex:
         futs = {ex.submit(task, *j[1]): j for j in todo}
@@ -396,15 +444,19 @@ def main() -> None:
                 continue
             (PARTS / j[0]).write_text(json.dumps(res), encoding="utf-8")
             print(f"  done {j[0]} ({time.time()-t0:.0f}s)", flush=True)
-    rows, wits, done = [], [], 0
+    if a.shard is not None:
+        T.log(f"timed migration shard {a.shard} of {a.of} done: {len(todo)} upgrades, {time.time()-t0:.0f}s", "trq3")
+        return
+    rows, cat_rows, wits, done = [], [], [], 0
     for j in jobs:
         f = PARTS / j[0]
         if f.exists():
             d = json.loads(f.read_text(encoding="utf-8"))
             rows += d["rows"]
+            cat_rows += d.get("cat_rows", [])
             wits += d.get("witnesses", [])
             done += 1
-    S = write_outputs(rows, wits, len(jobs), done)
+    S = write_outputs(rows, wits, len(jobs), done, cat_rows, OUT, tables)
     s2 = S["population"]["A"]["rows"][-1]
     T.log(f"timed migration done: {done}/{len(jobs)} pairs; (A) S2 violations_admitted={s2['violations_admitted']} "
           f"refusals={s2['non_migratable']}; S2 witnesses (A)={len(wits)}; {time.time()-t0:.0f}s", "trq3")

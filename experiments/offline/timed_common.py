@@ -20,7 +20,13 @@ Outcomes: every session carries its results (corpus: common.corpus_results, full
 generated runs: common.sample_result per call). treplay passes each allowed call's result through
 Enforcer.post_call at the call's time; outcome events add no time step (R22), so in steps mode the word is
 e TICK o (the enforcer ticks after the call event, the result arrives after that) -- the same word
-harnex.enforcer.timed_history builds for the migration replay.
+harnex.enforcer.timed_word builds for the live monitor and for the migration replay.
+
+Time convention (harnex.enforcer, one rule for the live monitor and the replay of a log): the origin of a session
+is the clock value of its first hook, the time steps applied up to a hook at clock value t are
+harnex.dcr.slot_of(t, origin, unit), and the observation time never goes back.  treplay reconstructs its model word
+with the same slot_of; it does not have a time rule of its own.  Translated calls take their times from
+Correspondence.translate_history (the only place where the time of a translated call is defined).
 
 Replays are deterministic: the enforcer's clock is a fake clock set to the action's timestamp before every hook
 (steps mode ignores it). Seeds are location independent (common._seed_path / stable_seed on repo-relative names).
@@ -35,7 +41,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import common as C
-from harnex.dcr import TICK, Graph, Marking
+from harnex.dcr import TICK, Graph, Marking, slot_of
 from harnex.enforcer import Enforcer, Session
 
 P_TICK = 0.3
@@ -107,9 +113,12 @@ _sid = [0]
 def treplay(path: str, actions: list, ts: list | None, start: Session | None = None,
             start_time: float | None = None, results: list | None = None) -> TReplay:
     """Replay a timed action sequence through the enforcer of bundle `path` (denied steps are skipped).
-    The model word (`word`) is reconstructed alongside: for timestamps, floor((now - last_time)/unit) units per
-    gap (ticks while enabled; the first blocked tick is a missed deadline, after which the word is cut); for
-    steps, one tick after every executed call event. Consistency with the enforcer's marking is asserted.
+    ``start`` is a session to continue from (a migrated session): it is copied with all its time fields (origin,
+    observation time, time steps applied), so the continuation runs on the session's own grid.
+    The model word (`word`) is reconstructed alongside: for timestamps, slot_of(now, origin, unit) minus the time
+    steps already applied (ticks while enabled; the first blocked tick is a missed deadline, after which the word
+    is cut); for steps, one tick after every executed call event. Consistency with the enforcer's marking is
+    asserted.
     With ``results`` (aligned with ``actions``) the result of every allowed call passes Enforcer.post_call at the
     call's time (outcome events add no time step, R22): the word gets the outcome event after the call event (and
     after its tick in steps mode, which is where the enforcer applies it).  A non-enabled outcome event is applied
@@ -121,10 +130,10 @@ def treplay(path: str, actions: list, ts: list | None, start: Session | None = N
     _sid[0] += 1
     sid = f"t{_sid[0]}"
     if start is not None:
-        s0 = Session(sid, start.marking, list(start.log), spec=enf.spec_id, last_time=start.last_time,
-                     overdue=list(start.overdue), violations=list(start.violations))
-        if start_time is not None and s0.last_time is None:
-            s0.last_time = start_time
+        s0 = start.copy()
+        s0.session_id, s0.spec, s0.model_errors = sid, enf.spec_id, []
+        if start_time is not None and s0.time_origin is None and s0.last_time is None:
+            s0.time_origin = s0.observed = s0.last_time = start_time
         enf.put_session(s0)
     denied, reasons, evs, word, missed = [], [], [], [], []
     missed_at = None
@@ -133,10 +142,10 @@ def treplay(path: str, actions: list, ts: list | None, start: Session | None = N
         now = ts[k] if ts else 0.0
         clk.t = now
         s = enf.session(sid)
-        m_before, lt = s.marking, s.last_time
+        m_before, org, obs, done = s.marking, s.time_origin, s.observed, s.ticks
         d = enf.pre_tool_use(sid, a)
-        if not cut and g.timed and g.time_source != "steps" and lt is not None:
-            n = math.floor((now - lt) / g.time_unit)
+        if not cut and g.timed and g.time_source != "steps" and org is not None:
+            n = slot_of(now if obs is None else max(now, obs), org, g.time_unit) - done
             if n > 0:
                 _, applied, blocked = _ticks_applied(g, m_before, n)
                 word += [TICK] * applied
@@ -288,24 +297,18 @@ def timed_sessions(domain: str, path: Path, n: int, purpose: str) -> tuple[list[
 
 
 def translate_ts(rho, actions: list, ts: list | None, harness):
-    """rho(w) with timestamps: a translated action inherits the timestamp of the last source action of its
-    segment (as harnex.enforcer.timed_history)."""
-    tr = rho.translate(actions, harness)
-    if ts is None:
-        return tr, None
-    out = []
-    for sg in tr.segments:
-        src = max(sg.start, sg.end - 1)
-        out += [ts[src] if src < len(ts) else ts[-1]] * len(sg.new)
-    return tr, out
+    """rho(w) with timestamps: the time of every translated call as Correspondence.translate_history defines it
+    (the result of a call is taken to arrive at the call's own time, as treplay delivers it)."""
+    tr, _, ts2 = translate_tsr(rho, actions, ts, None, harness)
+    return tr, ts2
 
 
 def translate_tsr(rho, actions: list, ts: list | None, results: list | None, harness):
     """translate_ts with results: (translation, timestamps or None, translated results) -- the result rides on
-    the carrier call of its segment (rho.translate_results)."""
-    tr, ts2 = translate_ts(rho, actions, ts, harness)
-    _, res2 = rho.translate_results(actions, results, harness)
-    return tr, ts2, res2
+    the carrier call of its segment; times and results both come from rho.translate_history."""
+    times = None if ts is None else [(t, t) for t in ts]
+    tr, res2, tms = rho.translate_history(list(actions), results, times, harness)
+    return tr, (None if ts is None else [c for c, _ in tms]), res2
 
 
 def is_timed_pair_dir(d: Path) -> bool:

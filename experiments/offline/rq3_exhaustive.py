@@ -2,35 +2,47 @@
 ANY continuation admitted by the migrated monitor is a violation (potential violation), and whether ANY
 continuation admitted by the reference monitor is denied by the migrated one (potential spurious restriction).
 
-Same upgrades, sessions, seeds, cuts, strategy implementations, translated history u and eta projection as
-rq3_migration.py (whose functions are imported and whose cut loop is reproduced step by step, so that the shipped
-random-continuation metric is recomputed per cut as well).  Untimed upgrades only.
+Same upgrades, sessions, seeds, cuts, observation times, strategy implementations and judgement as
+rq3_migration.py (whose functions are imported and whose cut loop is reproduced step by step, so that the
+observed-violation metric is recomputed per cut as well).  Untimed upgrades only.  The history category of a cut,
+its two reference histories and the definition of a violation are those of cut_eval.py.
 
 Definitions (as implemented):
-  G (old graph), G' (new graph), eta: E' -> E + {tau} (normalize_eta), u = the translated history exactly as
-  rq3_migration.task computes it (r.abstract_new, else alpha_mu'(rho(w[:k]))), M_S = the strategy's marking in G'.
-  M_ref = delta_G'(M0', u) and M_G = delta_G(M0, eta(u)) when these replays succeed.
+  G (old graph), G' (new graph), eta: E' -> E + {tau} (normalize_eta), M_S = the strategy's marking in G'.
+  M_G = the marking of G after the session's real old history alpha_mu(w) (the old monitor's state at the cut).
+  u = alpha_mu'(rho(w)), defined when the whole history translates; M_ref = delta_G'(M0', u) when u is a run of G'.
   A continuation v = e1..en (events of G') is ADMITTED by the migrated monitor iff e_i is enabled in
   delta_G'(M_S, e1..e_{i-1}) for every i (graph-level adversary, variant ALL); variant HARNESS additionally
   requires every e_i to be an event that some mapping rule (pre or post) of the new bundle whose tool pattern
   matches a tool of the new harness can produce, or an `external` event (= E' minus harnex.mapping.
   unrealizable_events(mu', H', G')).  A STOP after v is allowed iff delta_G'(M_S, v) is accepting.
-  POTENTIAL VIOLATION: there is an admitted v such that (prefix case) u.v not in R(G') or eta(u.v) not in R(G), or
-  (complete case, only when a stop after v is allowed) u.v not in L(G') or eta(u.v) not in L(G)
-  -- exactly the conditions of rq3_migration.check_viol.  If u itself is not a run of G' (or eta(u) not a run of
-  G) every v, including the empty one, satisfies the prefix condition, as in the shipped metric: these cuts are
-  potential violations of length 0 and are reported separately ("trivial").
-  POTENTIAL SPURIOUS RESTRICTION (only for cuts whose history is replayable, i.e. migrate()'s `replayable` flag:
-  rho translation ok, all translated actions mapped under mu', and u in R(G')): there is a v admitted from both
-  M_S and M_ref (same variant) such that either some event is enabled in delta(M_ref, v) but not in delta(M_S, v),
-  or delta(M_ref, v) is accepting and delta(M_S, v) is not (stop denied).
+  POTENTIAL VIOLATION: there is an admitted v that is a violation in the sense of cut_eval.judge:
+    old side  eta(v) is not a run of G from M_G, or a stop is allowed after v and the marking of G is not accepting;
+    new side  (history translates) u is not a run of G' -- then every v, the empty one included, violates: these
+              cuts are potential violations of length 0, reported separately (history_not_run) -- or v is not a
+              run of G' from M_ref, or a stop is allowed after v and the marking reached from M_ref is not accepting.
+  At a cut whose history does not translate (categories untranslatable, denied) only the old side is explored
+  (new_side_unjudged).
+  POTENTIAL SPURIOUS RESTRICTION (only for cuts whose history is replayable: it translates and u in R(G')): there
+  is a v admitted from both M_S and M_ref (same variant) such that either some event is enabled in delta(M_ref, v)
+  but not in delta(M_S, v), or delta(M_ref, v) is accepting and delta(M_S, v) is not (stop denied).
   Witness length: number of events in the continuation including the offending event (violation: the last,
-  admitted event that breaks R(G')/R(G); spurious: the denied event); a complete-case violation / denied stop
+  admitted event that breaks a run condition; spurious: the denied event); a complete-case violation / denied stop
   after v has length |v|.  Shortest witnesses come from breadth-first search over the synchronous product
-  (M_S, M_ref, M_G) (violations) and (M_S, M_ref) (spurious), with DCR semantics from harnex.dcr
-  (enabled_mask, execute_idx, accepting), memoised per upgrade on the start triple / pair.
+  (M_S, M_ref, M_G) (violations; (M_S, M_S, M_G) when the new side is not judged) and (M_S, M_ref) (spurious), with
+  DCR semantics from harnex.dcr (enabled_mask, execute_idx, accepting), memoised per upgrade on the start triple /
+  pair.
 
-Usage: py -3.11 rq3_exhaustive.py --out DIR [--workers N] [--only PID-substring] [--report-only]
+Counters are kept per upgrade, strategy and history category (rq3_exhaustive_categories.csv);
+rq3_exhaustive_pairs.csv holds the sums over the categories.  legacy_* counters recompute the flags of the
+earlier version of this script (cut_eval.legacy_flags) so that its counts can be located in the categories.
+
+Result files (in --out): rq3_exhaustive_pairs.csv, rq3_exhaustive_categories.csv, rq3_exhaustive_lengths.csv
+(upgrade x strategy x kind x shortest-witness length -> cuts), rq3_exhaustive_run.json (run statistics),
+witnesses.json.  The summary (json, md) and the LaTeX table are rendered from these files alone (render()).
+
+Usage: py -3.11 rq3_exhaustive.py --out DIR [--workers N] [--only PID-substring] [--report-only] [--render-only]
+  --report-only  collect the part files again and render; --render-only  render from the CSV files alone
 """
 from __future__ import annotations
 
@@ -53,10 +65,11 @@ for _p in (str(HERE), str(_ROOT / "src")):
     sys.path.insert(0, _p)
 
 import common as C  # noqa: E402
+import cut_eval as CE  # noqa: E402
 import rq3_migration as R3  # noqa: E402
 from harnex.enforcer import Enforcer, Session, migrate  # noqa: E402
 from harnex.mapping import unrealizable_events  # noqa: E402
-from harnex.refine import normalize_eta, project  # noqa: E402
+from harnex.refine import normalize_eta  # noqa: E402
 from harnex.upgrade import check_upgrade, load_upgrade  # noqa: E402
 
 STRATS = R3.STRATS                    # S0 S1 S2 S3 S4
@@ -111,7 +124,7 @@ class Explorer:
         if _acc(ms) and not _acc(mr):
             r = (True, 0, [], "u.v not in L(G')")
         elif _acc(ms) and not _acc(mg):
-            r = (True, 0, [], "eta(u.v) not in L(G)")
+            r = (True, 0, [], "alpha(w).eta(v) not in L(G)")
         else:
             self.bfs_v += 1
             gp, g, eta_idx, amask, neg = self.gp, self.g, self.eta_idx, self.amask, self.neg_v
@@ -135,7 +148,7 @@ class Explorer:
                     j = eta_idx[i]
                     if j >= 0:
                         if not g.enabled_idx(c, j):
-                            r = (True, d + 1, self._path(parent, node) + [i], "eta(u.v) not in R(G)")
+                            r = (True, d + 1, self._path(parent, node) + [i], "alpha(w).eta(v) not in R(G)")
                             break
                         nc = g.execute_idx(c, j)
                     else:
@@ -146,7 +159,7 @@ class Explorer:
                     parent[nk] = (node, i)
                     if _acc(nk[0]) and (not _acc(nk[1]) or not _acc(nk[2])):
                         r = (True, d + 1, self._path(parent, nk),
-                             "u.v not in L(G')" if not _acc(nk[1]) else "eta(u.v) not in L(G)")
+                             "u.v not in L(G')" if not _acc(nk[1]) else "alpha(w).eta(v) not in L(G)")
                         break
                     if len(parent) >= NODE_LIMIT:
                         r = (None, None, None, "node limit")
@@ -211,15 +224,19 @@ class Explorer:
 
 
 # ------------------------------------------------------------------ per pair
-CNT = ["cuts", "migrated", "quarantined", "replayable_migrated", "silent", "silent_trivial", "silent_analysed",
-       "eta_u_not_run_replayable",
-       "obs_own", "obs_rand", "obs",
-       "pv_all", "pv_all_repl", "pv_all_silent", "pv_h", "pv_h_repl", "pv_h_silent",
+CNT = ["cuts", "migrated", "quarantined", "replayable_migrated", "silent", "new_side_unjudged", "history_not_run",
+       "old_history_not_run",
+       "legacy_silent", "legacy_silent_trivial", "legacy_silent_analysed",
+       "legacy_migrated", "legacy_obs", "legacy_pv_all", "legacy_pv_h", "legacy_pv_all_repl", "legacy_pv_h_repl",
+       "obs_own", "obs_rand", "obs", "obs_old_side", "obs_new_side",
+       "pv_all", "pv_all_repl", "pv_all_notrepl", "pv_all_silent", "pv_all_legacy_silent", "pv_all_old_side",
+       "pv_h", "pv_h_repl", "pv_h_notrepl", "pv_h_silent",
        "sr_all", "sr_h", "sb_depth0", "sb_depth0_not_sr",
        "obs_not_pv_all", "obs_not_pv_all_forced", "obs_not_pv_all_forced_outcome", "obs_not_pv_all_bug",
-       "obs_not_pv_h", "obs_not_pv_h_forced", "obs_not_pv_h_bug",
-       "obs_repl", "inconclusive"]
+       "obs_not_pv_h", "obs_not_pv_h_forced", "obs_not_pv_h_unrealisable_event", "obs_not_pv_h_bug",
+       "obs_repl", "obs_silent", "inconclusive"]
 LENKINDS = ["pv_all_repl", "pv_h_repl", "pv_all", "sr_all", "sr_h"]
+CATS = CE.CATS
 
 
 def _describe(gp, m) -> dict:
@@ -230,27 +247,27 @@ def _describe(gp, m) -> dict:
             "enabled": gp.names(gp.enabled_mask(m))}
 
 
-def _explain_violation(gp, g, eta, u, ms, wit_names, cond) -> dict:
-    """Why the witness violates: replay u.v on G' and eta(u.v) on G and report where/why it fails."""
-    out = {}
-    r1 = gp.replay(u + wit_names)
-    out["u.v_in_R(G')"] = r1.ok
-    if not r1.ok:
-        k = r1.failed_at
-        e = (u + wit_names)[k]
-        mref_before = gp.replay((u + wit_names)[:k]).marking
-        out["G'_fails_at_event"] = e
-        out["G'_blocking_in_reference"] = gp.blocking(mref_before, e)
-    else:
-        out["reference_end_pending"] = gp.pending_included(r1.marking)
-    pw = project(u + wit_names, eta)
-    r2 = g.replay(pw)
-    out["eta(u.v)"] = pw
-    out["eta(u.v)_in_R(G)"] = r2.ok
+def _explain_violation(gp, g, old_mapping, eta, ref: CE.CutRef, ms, wit_names) -> dict:
+    """Why the witness violates: replay v on G' from the reference marking and eta(v) on G from the old monitor's
+    marking, and report where and why each fails."""
+    out: dict = {"history_translated": ref.translated, "u_in_R(G')": ref.u_run}
+    if ref.u_run:
+        r1 = gp.replay(wit_names, start=ref.mref)
+        out["u.v_in_R(G')"] = r1.ok
+        if not r1.ok:
+            e = wit_names[r1.failed_at]
+            out["G'_fails_at_event"] = e
+            out["G'_blocking_in_reference"] = gp.blocking(gp.replay(wit_names[:r1.failed_at], start=ref.mref).marking, e)
+        else:
+            out["reference_end_pending"] = gp.pending_included(r1.marking)
+    pw = CE.old_side_word(g, gp, old_mapping, eta, wit_names)
+    r2 = g.replay(pw, start=ref.mg)
+    out["eta(v)"] = pw
+    out["alpha(w).eta(v)_in_R(G)"] = r2.ok
     if not r2.ok:
         e = pw[r2.failed_at]
         out["G_fails_at_event"] = e
-        out["G_blocking"] = g.blocking(g.replay(pw[:r2.failed_at]).marking, e)
+        out["G_blocking"] = g.blocking(g.replay(pw[:r2.failed_at], start=ref.mg).marking, e)
     else:
         out["G_end_pending"] = g.pending_included(r2.marking)
     mse = gp.replay(wit_names, start=ms)
@@ -270,7 +287,7 @@ def task(pid: str, domain: str, old_dir: str, new_dir: str, upath: str) -> dict:
     base = {"pair": pid, "domain": domain, "classification": cls, "engine_class": engine_cls,
             "population": "A" if cls == "conformant" else "B", "real": "/real:" in pid}
     if g.timed or gp.timed:
-        return {"meta": dict(base, timed=True), "rows": [], "witnesses": [], "lens": {}}
+        return {"meta": dict(base, timed=True), "rows": [], "cat_rows": [], "witnesses": [], "lens": {}}
     eta_idx = [(-1 if eta[e] is None else g.index[eta[e]]) for e in gp.events]
     unreal = set(unrealizable_events(p_new.mapping, p_new.harness, gp))
     hmask = gp.mask([e for e in gp.events if e not in unreal])
@@ -279,94 +296,122 @@ def task(pid: str, domain: str, old_dir: str, new_dir: str, upath: str) -> dict:
     sessions, src = R3.sessions_for(domain, Path(old_dir))
     identical = C.bundle_hash(Path(old_dir)) == C.bundle_hash(Path(new_dir)) and not up.rho.rules \
         and not up.rho.agent_renames
-    enf1 = Enforcer(g, p_old.mapping, p_old.harness)
+    clk = R3.LogicalClock()
+    enf1 = Enforcer(g, p_old.mapping, p_old.harness, clock=clk)
     enf2 = Enforcer(gp, p_new.mapping, p_new.harness)
     cat2 = C.catalog(new_dir)
-    agg = {s: Counter() for s in STRATS}
+    agg = {s: {} for s in STRATS}                       # strategy -> history category -> counters
     lens = {s: {k: Counter() for k in LENKINDS} for s in STRATS}
     wits: list[dict] = []
     nwit = Counter()
     evals = 0
     trip_seen: set = set()
-    uref_cache: dict = {}
     for si, (w, wres) in enumerate(sessions):
         sid = f"m{si}"
         enf1.put_session(Session(sid, g.m0, spec=g.name))
         for k in range(1, len(w) + 1):
+            clk.t = float(k)
             d, _ = C.feed(enf1, sid, w[k - 1], wres[k - 1])
             assert d.allow, "session must be accepted by v1"
-            s = enf1.session(sid)
-            snap = Session(s.session_id, s.marking, [dict(x) for x in s.log], spec=g.name,
-                           model_errors=list(s.model_errors))
+            snap = enf1.session(sid).copy()
+            now = clk.t
             tr_own, own_res = up.rho.translate_results(w[k:], wres[k:], None)
             own = tr_own.actions
             res = {st: migrate(snap, g, p_old.mapping, p_old.harness, gp, p_new.mapping, p_new.harness, up.rho,
-                               up.eta, st) for st in R3.ENGINE_STRATS}
-            res["S4"] = R3.s4(res["S2"], identical, snap.marking)
+                               up.eta, st, now=now) for st in R3.ENGINE_STRATS}
+            res["S4"] = R3.s4(res["S2"], identical, snap)
+            ref = CE.cut_ref(g, gp, res["S2"], res["S3"])
+            legacy_silent, legacy_trivial = CE.legacy_flags(g, gp, eta, ref)
+            repl = ref.u_run
+            u, mref, mg = ref.u, ref.mref, ref.mg
+            trivial = ref.translated and not ref.u_run          # every continuation violates on the new side
+            ref_live = C.accepting_reachable(gp, ref.mref) if ref.u_run else None
+            lref = CE.legacy_ref(g, gp, eta, ref, ref_live)
+
+            def legacy_pv(c, ms, lobs: bool) -> None:
+                """The potential violation of the earlier version of this script on the same cut."""
+                c["legacy_migrated"] += 1
+                c["legacy_obs"] += int(lobs)
+                if lref.trivial:
+                    la = lh = True
+                else:
+                    la = bool(ex_all.violation(ms, lref.mref, lref.mg)[0])
+                    lh = bool(ex_h.violation(ms, lref.mref, lref.mg)[0])
+                c["legacy_pv_all"] += int(la)
+                c["legacy_pv_h"] += int(lh)
+                if repl:
+                    c["legacy_pv_all_repl"] += int(la)
+                    c["legacy_pv_h_repl"] += int(lh)
+
+            if ref.cat != CE.FINE and lref.s2_migrates:
+                # the earlier S2 migrated this cut to delta(M0', u)
+                lo = R3.run_cont(enf2, ref.mref, own, own_res)
+                if lo.denied:
+                    lv, lc = R3.run_cont(enf2, ref.mref, own[:lo.denied[0]], own_res[:lo.denied[0]]).allowed_events, False
+                else:
+                    lv, lc = lo.allowed_events, lo.accepting
+                lr = R3.rand_cont(enf2, cat2, ref.mref, random.Random(C.stable_seed("rq3r", pid, si, k, "S2")), new_dir)
+                legacy_pv(agg["S2"].setdefault(ref.cat, Counter()), ref.mref,
+                          CE.legacy_violation(g, gp, eta, lref, lv, lc)
+                          or CE.legacy_violation(g, gp, eta, lref, lr.allowed_events, lr.accepting))
             for st, r in res.items():
-                c = agg[st]
+                c = agg[st].setdefault(ref.cat, Counter())
                 c["cuts"] += 1
+                c["old_history_not_run"] += int(not ref.old_strict)
                 if r.status != "migrated":
                     c["quarantined"] += 1
                     continue
                 c["migrated"] += 1
-                if r.abstract_new:
-                    u = list(r.abstract_new)
-                else:
-                    tr_h, res_h = up.rho.translate_results(snap.actions(), snap.results(), None)
-                    u = p_new.mapping.alpha(tr_h.actions, p_new.harness, res_h).events
-                # ---- observed (shipped metric, reproduced step by step)
+                silent = st != "S2" and ref.cat != CE.FINE
+                c["silent"] += int(silent)
+                c["new_side_unjudged"] += int(not ref.translated)
+                c["history_not_run"] += int(trivial)
+                if legacy_silent:
+                    c["legacy_silent"] += 1
+                    c["legacy_silent_trivial" if legacy_trivial else "legacy_silent_analysed"] += 1
+                # ---- observed (the metric of rq3_migration.py, reproduced step by step)
                 ro = R3.run_cont(enf2, r.marking, own, own_res)
                 if not ro.denied:
                     v_own, complete_own = ro.allowed_events, ro.accepting
                 else:
                     rp = R3.run_cont(enf2, r.marking, own[:ro.denied[0]], own_res[:ro.denied[0]])
                     v_own, complete_own = rp.allowed_events, False
-                viol, _ = R3.check_viol(gp, g, eta, u, v_own, complete_own)
+                d_own = CE.judge(ref, g, gp, p_old.mapping, eta, v_own, complete_own)
                 rng = random.Random(C.stable_seed("rq3r", pid, si, k, st))
                 rr = R3.rand_cont(enf2, cat2, r.marking, rng, new_dir)
-                viol_r, _ = R3.check_viol(gp, g, eta, u, rr.allowed_events, rr.accepting)
+                d_rand = CE.judge(ref, g, gp, p_old.mapping, eta, rr.allowed_events, rr.accepting)
+                viol, viol_r = d_own.viol, d_rand.viol
+                legacy_pv(c, r.marking, CE.legacy_violation(g, gp, eta, lref, v_own, complete_own)
+                          or CE.legacy_violation(g, gp, eta, lref, rr.allowed_events, rr.accepting))
                 c["obs_own"] += int(viol)
                 c["obs_rand"] += int(viol_r)
                 obs = viol or viol_r
                 c["obs"] += int(obs)
+                c["obs_old_side"] += int(d_own.old or d_rand.old)
+                c["obs_new_side"] += int(d_own.new or d_rand.new)
+                c["obs_silent"] += int(obs and silent)
                 # ---- exhaustive
-                repl = bool(r.replayable)
-                tu = tuple(u)
-                ur = uref_cache.get(tu)
-                if ur is None:
-                    r1 = gp.replay(u)
-                    if r1.ok:
-                        r2 = g.replay(project(u, eta))
-                        ur = (True, r1.marking, r2.ok, r2.marking if r2.ok else None)
-                    else:
-                        ur = (False, None, False, None)
-                    uref_cache[tu] = ur
-                u_run, mref, etau_run, mg = ur
                 if repl:
                     c["replayable_migrated"] += 1
                     c["obs_repl"] += int(obs)
-                else:
-                    c["silent"] += 1
-                trivial = not u_run or not etau_run
-                if repl and not etau_run:
-                    c["eta_u_not_run_replayable"] += 1
-                if not repl:
-                    c["silent_trivial" if trivial else "silent_analysed"] += 1
                 evals += 1
                 ms = r.marking
                 if trivial:
-                    cond = "u not in R(G')" if not u_run else "eta(u) not in R(G)"
-                    rv_all = rv_h = (True, 0, [], cond)
+                    rv_all = rv_h = (True, 0, [], "u not in R(G')")
                 else:
-                    trip_seen.add((ms, mref, mg))
-                    rv_all = ex_all.violation(ms, mref, mg)
-                    rv_h = ex_h.violation(ms, mref, mg)
+                    mr = mref if ref.translated else ms          # history not translated: old side only
+                    trip_seen.add((ms, mr, mg))
+                    rv_all = ex_all.violation(ms, mr, mg)
+                    rv_h = ex_h.violation(ms, mr, mg)
                 if rv_all[0] is None or rv_h[0] is None:
                     c["inconclusive"] += 1
                 pv_all, pv_h = bool(rv_all[0]), bool(rv_h[0])
                 c["pv_all"] += int(pv_all)
                 c["pv_h"] += int(pv_h)
+                c["pv_all_silent"] += int(pv_all and silent)
+                c["pv_h_silent"] += int(pv_h and silent)
+                c["pv_all_legacy_silent"] += int(pv_all and legacy_silent)
+                c["pv_all_old_side"] += int(pv_all and "(G)" in rv_all[3])
                 if pv_all:
                     lens[st]["pv_all"][rv_all[1]] += 1
                 if repl:
@@ -377,8 +422,8 @@ def task(pid: str, domain: str, old_dir: str, new_dir: str, upath: str) -> dict:
                     if pv_h:
                         lens[st]["pv_h_repl"][rv_h[1]] += 1
                 else:
-                    c["pv_all_silent"] += int(pv_all)
-                    c["pv_h_silent"] += int(pv_h)
+                    c["pv_all_notrepl"] += int(pv_all)
+                    c["pv_h_notrepl"] += int(pv_h)
                 # ---- observed subset of potential?
                 if obs:
                     vobs = v_own if viol else rr.allowed_events
@@ -400,7 +445,8 @@ def task(pid: str, domain: str, old_dir: str, new_dir: str, upath: str) -> dict:
                             c["obs_not_pv_h_bug"] += 1
                     if not pv_all and len([x for x in wits if x["kind"] == "obs_not_pv"]) < 30:
                         wits.append({"kind": "obs_not_pv", "pair": pid, "strategy": st, "session_index": si,
-                                     "cut": k, "u": u, "observed_continuation": vobs,
+                                     "cut": k, "category": ref.cat, "u": u, "alpha_old": ref.old_word,
+                                     "observed_continuation": vobs,
                                      "from": "own" if viol else "random", "strict_admissible": strict,
                                      "strategy_marking": _describe(gp, ms)})
                 # ---- spurious restriction (replayable histories only)
@@ -421,9 +467,9 @@ def task(pid: str, domain: str, old_dir: str, new_dir: str, upath: str) -> dict:
                         if not (rs_all[0] and rs_all[1] <= 1):   # a length-0 denied stop is shorter
                             c["sb_depth0_not_sr"] += 1
                 # ---- witnesses
-                for kind, rv, ok in (("pv_all_repl", rv_all, repl and pv_all and not trivial),
-                                     ("pv_all_trivial", rv_all, pv_all and trivial),
-                                     ("pv_all_silent_analysed", rv_all, (not repl) and pv_all and not trivial),
+                for kind, rv, ok in (("pv_all_repl", rv_all, repl and pv_all),
+                                     ("pv_all_history_not_run", rv_all, pv_all and trivial),
+                                     ("pv_all_untranslated", rv_all, (not ref.translated) and pv_all),
                                      ("sr_all", rs_all, repl and bool(rs_all[0]))):
                     if not ok:
                         continue
@@ -434,15 +480,16 @@ def task(pid: str, domain: str, old_dir: str, new_dir: str, upath: str) -> dict:
                     names = [gp.events[i] for i in rv[2]]
                     wd = {"kind": kind, "pair": pid, "domain": domain, "population": base["population"],
                           "strategy": st, "session_index": si, "cut": k, "session_len": len(w),
+                          "category": ref.cat,
                           "old_history_tools": [getattr(a, "tool", str(a)) for a in w[:k]],
-                          "alpha_old": r.abstract_old, "u": u, "eta(u)": project(u, eta) if u_run else None,
+                          "alpha_old": ref.old_word, "u": u if ref.translated else None,
                           "witness": names, "length": rv[1], "condition": rv[3],
                           "strategy_marking": _describe(gp, ms),
                           "reference_marking": _describe(gp, mref) if mref is not None else None,
-                          "migrate_reason": r.reason, "skipped": r.skipped,
+                          "migrate_reason": r.reason, "s2_reason": res["S2"].reason, "skipped": r.skipped,
                           "observed_violation_at_cut": obs, "S2_on_A": s2a}
                     if kind.startswith("pv"):
-                        wd["explain"] = _explain_violation(gp, g, eta, u, ms, names, rv[3]) if u_run else {}
+                        wd["explain"] = _explain_violation(gp, g, p_old.mapping, eta, ref, ms, names)
                     else:
                         msv = gp.replay(names[:-1] if rv[3] == "event denied" else names, start=ms)
                         mrv = gp.replay(names[:-1] if rv[3] == "event denied" else names, start=mref)
@@ -453,21 +500,17 @@ def task(pid: str, domain: str, old_dir: str, new_dir: str, upath: str) -> dict:
                     wits.append(wd)
         enf1._sessions.pop(sid, None)
         enf1._locks.pop(sid, None)
-    rows = []
-    for st in STRATS:
-        row = dict(base, strategy=st, sessions=len(sessions), session_source=src, timed=False)
-        row.update({m: agg[st][m] for m in CNT})
-        row["obs_not_pv_h_unrealisable_event"] = agg[st]["obs_not_pv_h_unrealisable_event"]
+    rows, cat_rows = R3.rows_of(agg, dict(base, sessions=len(sessions), session_source=src, timed=False), CNT, STRATS)
+    for row in rows:
         for kind in LENKINDS:
-            L = lens[st][kind]
+            L = lens[row["strategy"]][kind]
             row[f"{kind}_maxlen"] = max(L) if L else ""
-        rows.append(row)
     meta = dict(base, timed=False, events_new=gp.n, events_old=g.n, unrealisable=sorted(unreal),
                 evaluations=evals, distinct_triples=len(trip_seen),
                 bfs_v_all=ex_all.bfs_v, bfs_s_all=ex_all.bfs_s, nodes_v_all=ex_all.nodes_v,
                 nodes_s_all=ex_all.nodes_s, bfs_v_h=ex_h.bfs_v, nodes_v_h=ex_h.nodes_v,
                 inconclusive_bfs=ex_all.inconclusive + ex_h.inconclusive, seconds=time.time() - t0)
-    return {"meta": meta, "rows": rows, "witnesses": wits,
+    return {"meta": meta, "rows": rows, "cat_rows": cat_rows, "witnesses": wits,
             "lens": {st: {k: {str(n): v for n, v in lens[st][k].items()} for k in LENKINDS} for st in STRATS}}
 
 
@@ -480,98 +523,160 @@ def _bucket_line(L: Counter) -> dict:
     return d
 
 
+FIELDS = ["pair", "domain", "population", "classification", "engine_class", "real", "strategy", "sessions",
+          "session_source"]
+
+
 def report(out: Path, wall: float | None) -> None:
+    """Collect the part files into the result files, then render the summary and the table from them."""
     parts = sorted((out / "parts").glob("*.json"))
-    rows, metas, wits, lens_all = [], [], [], []
+    rows, cat_rows, metas, wits, len_rows = [], [], [], [], []
     for f in parts:
         d = json.loads(f.read_text(encoding="utf-8"))
         rows += d["rows"]
+        cat_rows += d.get("cat_rows", [])
         metas.append(d["meta"])
         wits += d["witnesses"]
-        lens_all.append((d["meta"], d["lens"]))
-    fields = ["pair", "domain", "population", "classification", "engine_class", "real", "strategy", "sessions",
-              "session_source"] + CNT + ["obs_not_pv_h_unrealisable_event"] + [f"{k}_maxlen" for k in LENKINDS]
+        for st, kinds in d["lens"].items():
+            for kind, hist in kinds.items():
+                for n, v in sorted(hist.items(), key=lambda z: int(z[0])):
+                    len_rows.append({"pair": d["meta"]["pair"], "population": d["meta"]["population"],
+                                     "real": d["meta"]["real"], "strategy": st, "kind": kind, "length": int(n),
+                                     "cuts": v})
+    fields = FIELDS + CNT + [f"{k}_maxlen" for k in LENKINDS]
     with open(out / "rq3_exhaustive_pairs.csv", "w", newline="", encoding="utf-8") as fh:
         wr = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore")
         wr.writeheader()
         for r in rows:
             wr.writerow(r)
+    cfields = FIELDS[:7] + ["category"] + FIELDS[7:] + CNT
+    with open(out / "rq3_exhaustive_categories.csv", "w", newline="", encoding="utf-8") as fh:
+        wr = csv.DictWriter(fh, fieldnames=cfields, extrasaction="ignore")
+        wr.writeheader()
+        for r in cat_rows:
+            wr.writerow(r)
+    with open(out / "rq3_exhaustive_lengths.csv", "w", newline="", encoding="utf-8") as fh:
+        wr = csv.DictWriter(fh, fieldnames=["pair", "population", "real", "strategy", "kind", "length", "cuts"])
+        wr.writeheader()
+        for r in len_rows:
+            wr.writerow(r)
     (out / "witnesses.json").write_text(json.dumps(wits, indent=1), encoding="utf-8")
-    groups = {"A (preserving)": lambda m: m["population"] == "A" and not m.get("timed"),
-              "B (breaking)": lambda m: m["population"] == "B" and not m.get("timed")}
-    for m in metas:
-        if m.get("real"):
-            groups[f"real {m['pair']} ({m['population']})"] = (lambda p: (lambda x: x["pair"] == p))(m["pair"])
+    C.write_json(out / "rq3_exhaustive_run.json", {
+        "pairs": len(metas), "timed_skipped": [m["pair"] for m in metas if m.get("timed")], "wall_seconds": wall,
+        "cpu_seconds_sum": sum(m.get("seconds", 0) for m in metas),
+        "evaluations": sum(m.get("evaluations", 0) for m in metas),
+        "distinct_triples_sum": sum(m.get("distinct_triples", 0) for m in metas)})
+    render(out)
+
+
+def render(out: Path) -> None:
+    """Summary (json, md) and LaTeX table from the CSV files and rq3_exhaustive_run.json alone."""
+    rows = C.read_csv(out / "rq3_exhaustive_pairs.csv")
+    cat_rows = C.read_csv(out / "rq3_exhaustive_categories.csv")
+    len_rows = C.read_csv(out / "rq3_exhaustive_lengths.csv")
+    run = json.loads((out / "rq3_exhaustive_run.json").read_text(encoding="utf-8"))
+    for r in rows + cat_rows + len_rows:
+        r["real"] = str(r["real"]) == "True"
+    pair_meta = {r["pair"]: r for r in rows}
+    groups = {"A (preserving)": lambda m: m["population"] == "A",
+              "B (breaking)": lambda m: m["population"] == "B"}
+    for p, m in pair_meta.items():
+        if m["real"]:
+            groups[f"real {p} ({m['population']})"] = (lambda q: (lambda x: x["pair"] == q))(p)
     summ = {}
     for gname, pred in groups.items():
-        sel = {m["pair"] for m in metas if pred(m)}
+        sel = {p for p, m in pair_meta.items() if pred(m)}
         summ[gname] = {"pairs": len(sel), "by_strategy": {}}
         for st in STRATS:
             c = Counter()
             for r in rows:
                 if r["pair"] in sel and r["strategy"] == st:
-                    for k in CNT + ["obs_not_pv_h_unrealisable_event"]:
+                    for k in CNT:
                         c[k] += int(r.get(k) or 0)
+            bycat = {}
+            for r in cat_rows:
+                if r["pair"] in sel and r["strategy"] == st:
+                    cc = bycat.setdefault(r["category"], Counter())
+                    for k in CNT:
+                        cc[k] += int(r.get(k) or 0)
             L = {k: Counter() for k in LENKINDS}
-            for m, ld in lens_all:
-                if m["pair"] in sel:
-                    for k in LENKINDS:
-                        for n, v in ld.get(st, {}).get(k, {}).items():
-                            L[k][int(n)] += v
-            summ[gname]["by_strategy"][st] = {"counts": dict(c), "lengths": {k: _bucket_line(L[k]) for k in LENKINDS}}
-    timed = [m["pair"] for m in metas if m.get("timed")]
-    tot_eval = sum(m.get("evaluations", 0) for m in metas)
-    tot_trip = sum(m.get("distinct_triples", 0) for m in metas)
-    secs = sum(m.get("seconds", 0) for m in metas)
+            for r in len_rows:
+                if r["pair"] in sel and r["strategy"] == st:
+                    L[r["kind"]][int(r["length"])] += int(r["cuts"])
+            summ[gname]["by_strategy"][st] = {"counts": dict(c), "lengths": {k: _bucket_line(L[k]) for k in LENKINDS},
+                                              "by_category": {k: dict(v) for k, v in bycat.items()}}
+    timed = run.get("timed_skipped", [])
+    tot_eval, tot_trip, secs, wall = run["evaluations"], run["distinct_triples_sum"], run["cpu_seconds_sum"], \
+        run.get("wall_seconds")
+    n_pairs = run["pairs"]
     C.write_json(out / "rq3_exhaustive_summary.json", {"groups": summ, "timed_skipped": timed, "wall_seconds": wall,
                                                        "cpu_seconds_sum": secs, "evaluations": tot_eval,
-                                                       "distinct_triples_sum": tot_trip, "pairs": len(metas)})
+                                                       "distinct_triples_sum": tot_trip, "pairs": n_pairs})
     names = {"S0": "S0 reset", "S1": "S1 copy-by-name", "S2": "S2 checked replay", "S3": "S3 unchecked replay",
              "S4": "S4 refuse unless identical"}
     L = ["# Session Migration (RQ2), Exhaustive Check: Potential Violations and Potential Spurious Restrictions", "",
-         f"Pairs analysed: {len(metas) - len(timed)} untimed (timed skipped: {len(timed)}). "
+         f"Pairs analysed: {n_pairs - len(timed)} untimed (timed skipped: {len(timed)}). "
          f"Cut x strategy evaluations (migrated): {tot_eval}; distinct (M_S, M_ref, M_G) start triples summed over "
          f"upgrades: {tot_trip}. Sum of per-upgrade CPU seconds: {secs:.0f}"
          + (f"; wall clock {wall:.0f} s." if wall else "."), "",
-         "Columns. cuts: cut points x this strategy. migrated / quarantined: strategy status. obs: cuts the shipped "
-         "random-continuation metric counts as a violation (own suffix or random 5-step continuation), recomputed "
-         "here per cut. pv(ALL): potential violation, graph-level adversary (any event of G'). pv(ALL) repl: the "
-         "same restricted to cuts whose history replays (migrate()'s replayable flag). pv(H): potential violation "
-         "when continuations use only events the new harness can produce. silent: migrated cuts whose history does "
-         "not replay; silent trivial: u itself is not a run of G' (or eta(u) not a run of G), so every continuation "
-         "including the empty one is a violation by the shipped definition. sr(ALL)/sr(H): potential spurious "
-         "restriction (replayable histories only). Lengths: number of cuts whose shortest witness has at most N "
-         "events beyond the cut.", ""]
+         "Columns. cuts: cut points x this strategy. migrated / quarantined: strategy status. obs: cuts at which "
+         "the own suffix or the random 5-step continuation is a violation (the metric of rq3_migration.py, "
+         "recomputed here per cut). pv(ALL): potential violation, graph-level adversary (any event of G'). "
+         "pv(ALL) repl: the same restricted to cuts whose history replays (it translates and u is a run of G'). "
+         "pv(H): potential violation when continuations use only events the new harness can produce. silent: "
+         "migrated cuts that checked replay refuses (history category other than fine). hist not run: migrated "
+         "cuts whose translated history u is not a run of G', so every continuation including the empty one is a "
+         "violation on the new side. unjudged: migrated cuts whose history does not translate (no u; only the old "
+         "side is explored). sr(ALL)/sr(H): potential spurious restriction (replayable histories only). Lengths: "
+         "number of cuts whose shortest witness has at most N events beyond the cut. Violations are judged as "
+         "cut_eval.py defines: old side against the session's real old history, new side against u.", ""]
     for gname, gs in summ.items():
         L += [f"## {gname}: {gs['pairs']} upgrades", "",
               "| strategy | cuts | migrated | quarantined | obs | pv(ALL) | pv(ALL) repl | pv(H) | pv(H) repl | silent "
-              "| silent trivial | sr(ALL) | sr(H) | obs not pv(ALL) | inconclusive |",
-              "|---|" + "---|" * 14]
+              "| hist not run | unjudged | sr(ALL) | sr(H) | obs not pv(ALL) | inconclusive |",
+              "|---|" + "---|" * 15]
         for st in STRATS:
             c = gs["by_strategy"][st]["counts"]
             L.append(f"| {names[st]} | {c.get('cuts',0)} | {c.get('migrated',0)} | {c.get('quarantined',0)} | "
                      f"{c.get('obs',0)} | {c.get('pv_all',0)} | {c.get('pv_all_repl',0)} | {c.get('pv_h',0)} | "
-                     f"{c.get('pv_h_repl',0)} | {c.get('silent',0)} | {c.get('silent_trivial',0)} | "
+                     f"{c.get('pv_h_repl',0)} | {c.get('silent',0)} | {c.get('history_not_run',0)} | "
+                     f"{c.get('new_side_unjudged',0)} | "
                      f"{c.get('sr_all',0)} | {c.get('sr_h',0)} | {c.get('obs_not_pv_all',0)} | "
                      f"{c.get('inconclusive',0)} |")
-        L += ["", "Breakdown and validation columns: obs repl = observed violations at replayable cuts; silent analysed "
-                  "= silent cuts whose u (as the metric computes it, without actions denied under mu') is a run of G' "
-                  "(and eta(u) of G), so the exploration is non-trivial; pv silent = potential violations among silent "
-                  "cuts; eta(u) not run = replayable cuts whose eta(u) is not a run of G (length-0 potential "
-                  "violations); obs not pv: forced = the observed continuation contains a step that is not enabled "
+        L += ["", "Breakdown and validation columns: obs repl = observed violations at replayable cuts; obs silent / pv "
+                  "silent = observed / potential violations among silent cuts; pv old side = potential violations whose "
+                  "shortest witness fails on the old side; legacy silent = migrated cuts the earlier version of this "
+                  "script called silent (history does not replay), split into trivial and analysed by its rule "
+                  "(cut_eval.legacy_flags); old hist not run = cuts whose real old history is not a run of G (must be "
+                  "0); obs not pv: forced = the observed continuation contains a step that is not enabled "
                   "in the strategy marking (outside the admitted-continuation definition), of which outcome = that "
                   "step is an outcome event of mu' (applied by the enforcer without a check), bug = strictly "
                   "admissible but not found (must be 0); sb0 = cuts with migrate()'s depth-0 spurious_blocks, sb0 "
                   "not sr = of those, cuts without a potential spurious restriction of length <= 1 (must be 0).", "",
-              "| strategy | obs repl | silent analysed | pv silent | eta(u) not run | obs not pv(ALL) | forced | "
-              "outcome | bug | obs not pv(H) bug | sb0 | sb0 not sr |", "|---|" + "---|" * 11]
+              "| strategy | obs repl | obs silent | pv silent | pv old side | legacy silent | legacy trivial | "
+              "legacy analysed | old hist not run | obs not pv(ALL) | forced | outcome | bug | obs not pv(H) bug | "
+              "sb0 | sb0 not sr |", "|---|" + "---|" * 15]
         for st in STRATS:
             c = gs["by_strategy"][st]["counts"]
-            L.append(f"| {st} | {c.get('obs_repl',0)} | {c.get('silent_analysed',0)} | {c.get('pv_all_silent',0)} | "
-                     f"{c.get('eta_u_not_run_replayable',0)} | {c.get('obs_not_pv_all',0)} | "
+            L.append(f"| {st} | {c.get('obs_repl',0)} | {c.get('obs_silent',0)} | {c.get('pv_all_silent',0)} | "
+                     f"{c.get('pv_all_old_side',0)} | {c.get('legacy_silent',0)} | {c.get('legacy_silent_trivial',0)} | "
+                     f"{c.get('legacy_silent_analysed',0)} | {c.get('old_history_not_run',0)} | "
+                     f"{c.get('obs_not_pv_all',0)} | "
                      f"{c.get('obs_not_pv_all_forced',0)} | {c.get('obs_not_pv_all_forced_outcome',0)} | "
                      f"{c.get('obs_not_pv_all_bug',0)} | {c.get('obs_not_pv_h_bug',0)} | {c.get('sb_depth0',0)} | "
                      f"{c.get('sb_depth0_not_sr',0)} |")
+        L += ["", "By history category (outcome code of checked replay on the cut; mutually exclusive):", "",
+              "| strategy | category | cuts | migrated | quarantined | silent | obs | pv(ALL) | pv(H) | pv old side | "
+              "sr(ALL) | legacy silent | legacy trivial | legacy analysed |", "|---|" + "---|" * 13]
+        for st in STRATS:
+            for cat in CATS:
+                c = gs["by_strategy"][st]["by_category"].get(cat)
+                if not c:
+                    continue
+                L.append(f"| {st} | {cat} | {c.get('cuts',0)} | {c.get('migrated',0)} | {c.get('quarantined',0)} | "
+                         f"{c.get('silent',0)} | {c.get('obs',0)} | {c.get('pv_all',0)} | {c.get('pv_h',0)} | "
+                         f"{c.get('pv_all_old_side',0)} | {c.get('sr_all',0)} | {c.get('legacy_silent',0)} | "
+                         f"{c.get('legacy_silent_trivial',0)} | {c.get('legacy_silent_analysed',0)} |")
         L += ["", "Shortest-witness lengths (cumulative counts of cuts with a witness of at most N events beyond the "
                   "cut; n = cuts with a witness):", "",
               "| strategy | kind | n | <=0 | <=1 | <=2 | <=3 | <=5 | <=10 | max |", "|---|" + "---|" * 9]
@@ -588,8 +693,9 @@ def report(out: Path, wall: float | None) -> None:
     T = ["\\begin{table*}[t]", "\\centering",
          "\\caption{Session migration (RQ2), exhaustive check of every migrated cut. Obs.: cuts at which the random-continuation "
          "experiment observed a violation. Potential: cuts from which some continuation that the migrated monitor "
-         "admits (any event of $G'$; in parentheses, only events the new harness can produce) is outside "
-         "$R(G')$/$L(G')$ or projects outside $R(G)$/$L(G)$. Replayable: the same, restricted to cuts whose history "
+         "admits (any event of $G'$; in parentheses, only events the new harness can produce) is a violation "
+         "(after the translated history it is outside $R(G')$/$L(G')$, or after the session's real history its "
+         "projection is outside $R(G)$/$L(G)$). Replayable: the same, restricted to cuts whose history "
          "replays on $G'$. Spur.\\ restr.: replayable cuts from which some continuation or stop that the "
          "reference marking $\\delta(M_0',u)$ allows is denied. $\\leq 3$: potential violations on replayable "
          "cuts with a shortest witness of at most 3 events; max: longest shortest witness.}",
@@ -618,12 +724,25 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 2))
     ap.add_argument("--only", default=None, help="substring of the pair id")
     ap.add_argument("--report-only", action="store_true")
+    ap.add_argument("--render-only", action="store_true")
     ap.add_argument("--fresh", action="store_true")
+    ap.add_argument("--shard", type=int, default=None, help="index of this shard, from 0 (see common.add_shard_args)")
+    ap.add_argument("--of", type=int, default=1, help="number of shards")
+    ap.add_argument("--merge", action="store_true", help="combine the part files of all shards; run nothing")
     a = ap.parse_args()
     out = Path(a.out)
     (out / "parts").mkdir(parents=True, exist_ok=True)
+    if a.shard is not None or a.merge:
+        C.use_out(a)
+    if a.merge:
+        C.require_parts(out / "parts", [j[0] for j in R3.pair_tasks()])
+        a.report_only = True
+    if a.render_only:
+        render(out)
+        return
     if a.report_only:
-        report(out, None)
+        wf = out / "wall_seconds.txt"
+        report(out, float(wf.read_text()) if wf.exists() else None)
         return
     if a.fresh:
         for f in (out / "parts").iterdir():
@@ -631,6 +750,7 @@ def main() -> None:
     jobs = R3.pair_tasks()
     if a.only:
         jobs = [j for j in jobs if a.only in j[1][0]]
+    jobs = C.take_shard(jobs, a)
     todo = [j for j in jobs if not (out / "parts" / j[0]).exists()]
     t0 = time.time()
     print(f"rq3_exhaustive: {len(jobs)} pairs, {len(todo)} to run, {a.workers} workers", flush=True)
@@ -649,6 +769,9 @@ def main() -> None:
             m = res["meta"]
             print(f"  [{n}/{len(todo)}] {j[1][0]} {m.get('seconds', 0):.0f}s ({time.time()-t0:.0f}s total)", flush=True)
     wall = time.time() - t0
+    if a.shard is not None:
+        print(f"rq3_exhaustive: shard {a.shard} of {a.of} done, {len(todo)} upgrades, {wall:.0f}s", flush=True)
+        return
     (out / "wall_seconds.txt").write_text(f"{wall:.1f}\n", encoding="utf-8")
     report(out, wall)
 

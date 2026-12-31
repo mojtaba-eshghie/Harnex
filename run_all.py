@@ -55,7 +55,7 @@ REL = "bench/examples/release"
 
 # step -> (what it does, approximate wall-clock time on the paper's machine)
 STEPS = {
-    "tests": ("the 327 unit and property tests (pytest)", "40 s"),
+    "tests": ("the 371 unit and property tests (pytest)", "40 s"),
     "example": ("worked release example: enforce, check, refuse, migrate, certify + gate, lint, chain", "2 s"),
     "rq1-subset": ("RQ1 on the first 20 upgrade pairs (fresh output in experiments/offline/results/rq1/)", "10 s"),
     "offline": ("all offline experiments (RQ1 with its preservation check, the supplementary comparison with the "

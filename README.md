@@ -15,7 +15,7 @@ Harnex needs Python 3.11 and has no runtime dependencies. The commands below run
 | step | command | expected outcome |
 |---|---|---|
 | install | `py -3.11 -m pip install -e ".[test,experiments]"` | the `harnex` command is installed |
-| run the tests | `py -3.11 -m pytest -q` | `327 passed` (about 30 s) |
+| run the tests | `py -3.11 -m pytest -q` | `371 passed` (about 30 s) |
 | check a conformant upgrade | `harnex check --upgrade bench/examples/release/upgrades/v1_to_v2.json --format text` | `classification: CONFORMANT`, exit code 0 |
 | check a broken upgrade | `harnex check --upgrade bench/examples/release/upgrades/v1_to_v2_drift.json --format text` | `classification: REFUSED  (O1 coverage: uncovered effectful tools ['release'])`, exit code 2 |
 | migrate a session | `harnex migrate --session bench/examples/release/sessions/inflight.json --upgrade bench/examples/release/upgrades/v1_to_v2.json --strategy S2` | `"status": "migrated"` |

@@ -121,10 +121,21 @@ def main() -> None:
                   f"{B['S0']['deadline_dropped']}, S1 {B['S1']['deadline_dropped']}, S3 {B['S3']['deadline_dropped']}, "
                   f"S2 {B['S2']['deadline_dropped']}",
                   f"- translated history misses a deadline of G': (A) {A['S2']['deadline_missed_in_history']} cuts, (B) "
-                  f"{B['S2']['deadline_missed_in_history']} cuts; S2 quarantines all of them, S0/S1/S3 migrate them "
+                  f"{B['S2']['deadline_missed_in_history']} cuts; S2 refuses all of them, S0/S1/S3 migrate them "
                   f"silently ((A) {A['S0']['missed_history_migrated']}/{A['S1']['missed_history_migrated']}/"
                   f"{A['S3']['missed_history_migrated']}, (B) {B['S0']['missed_history_migrated']}/"
                   f"{B['S1']['missed_history_migrated']}/{B['S3']['missed_history_migrated']})", ""]
+        bc = R3.get("population_by_category", {})
+        if bc:
+            L += ["S2 refusals by history category (the outcome code of checked replay, experiments/offline/cut_eval.py; "
+                  "cuts): " + "; ".join(
+                      f"({pop}) " + (", ".join(f"{k.split('|')[2]} {v['cuts']}" for k, v in bc.items()
+                                               if k.startswith(f"{pop}|S2|") and not k.endswith("|fine")) or "none")
+                      for pop in ("A", "B")), "",
+                  "Violations admitted by the baselines, by history category (cuts; observed / of which on the old "
+                  "side): " + "; ".join(
+                      f"({k.split('|')[0]}) {k.split('|')[1]} {k.split('|')[2]} {v['violations_admitted']}/{v['viol_old_side']}"
+                      for k, v in bc.items() if k.split("|")[1] in ("S0", "S1", "S3") and v["violations_admitted"]), ""]
         cont = R3["by_strategy"]
         L += ["Continuations that reach an expired deadline (detected as deadline_missed by the enforcer; cuts, all pairs): "
               + "; ".join(f"{st} own {cont[st]['deadline_missed_cont_own']} / random {cont[st]['deadline_missed_cont_rand']}"
@@ -225,7 +236,7 @@ def index_section(R1, R3, R4, n_pairs, labs) -> None:
         L.append(f"- Session migration (upgrades satisfying O1-O4, {R3['population']['A']['cuts']:,} cuts): S2 violations admitted "
                  f"{A['S2']['violations_admitted']}, deadlines dropped {A['S2']['deadline_dropped']:,}; S1 deadlines dropped "
                  f"{A['S1']['deadline_dropped']:,}; histories missing a deadline {A['S2']['deadline_missed_in_history']:,} "
-                 f"(S2 quarantines all, S0/S1/S3 migrate them silently).")
+                 f"(S2 refuses all, S0/S1/S3 migrate them silently).")
     if R4:
         L.append(f"- Overhead: timed check p50 {f(R4['check_ms_timed']['p50'], 2)} ms vs untimed {f(R4['check_ms_untimed']['p50'], 2)} ms; "
                  f"structural shortcut on {R4['decided_by_shortcut']}/{R4['timed_pairs']} timed pairs.")
