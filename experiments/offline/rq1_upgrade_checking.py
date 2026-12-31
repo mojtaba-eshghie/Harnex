@@ -355,6 +355,7 @@ def main() -> None:
             row = {"pair": p.pid, "domain": p.domain, "operator": p.operator, "truth": p.truth or "",
                    "error": f"{type(e).__name__}: {e}"[:300]}
             C.log(f"RQ1 error on {p.pid}: {traceback.format_exc(limit=3)}", "rq1")
+            FAILED.append(p.pid)
         row["hash"] = h
         sink.write(row)
         if k % 25 == 0:
@@ -373,5 +374,10 @@ def main() -> None:
           f"fast-path fraction={C.fmt(S['fast_path_fraction'])}, {time.time()-t0:.0f}s", "rq1")
 
 
+FAILED: list[str] = []      # upgrades whose check raised: their rows carry the error and the run exits non-zero
+
+
 if __name__ == "__main__":
     main()
+    if FAILED:  # a task that raised must fail the run, so that a scheduler does not record it as finished
+        raise SystemExit(f"{len(FAILED)} task(s) failed: {FAILED[:5]}")

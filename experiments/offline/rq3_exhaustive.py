@@ -764,6 +764,7 @@ def main() -> None:
             except Exception as e:
                 import traceback
                 print(f"  FAILED {j[0]}: {type(e).__name__}: {e}\n{traceback.format_exc()}", flush=True)
+                FAILED.append(j[0])
                 continue
             (out / "parts" / j[0]).write_text(json.dumps(res), encoding="utf-8")
             m = res["meta"]
@@ -776,5 +777,10 @@ def main() -> None:
     report(out, wall)
 
 
+FAILED: list[str] = []
+
+
 if __name__ == "__main__":
     main()
+    if FAILED:  # a task that raised must fail the run, so that a scheduler does not record it as finished
+        raise SystemExit(f"{len(FAILED)} task(s) failed: {FAILED[:5]}")
