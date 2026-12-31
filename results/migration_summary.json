@@ -1308,7 +1308,7 @@
    }
   },
   "run": {
-   "cpu_seconds_sum": 7056.180096387863,
+   "cpu_seconds_sum": 6868.8727850914,
    "distinct_triples_sum": 53960,
    "evaluations": 2667172,
    "pairs": 412,
@@ -1338,7 +1338,9 @@
     "viol_history": 22297,
     "viol_new_side": 35407,
     "viol_old_side": 11369,
-    "violations_admitted": 35407
+    "violations_admitted": 35407,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S1": {
     "cuts": 257643,
@@ -1360,7 +1362,9 @@
     "viol_history": 22297,
     "viol_new_side": 27244,
     "viol_old_side": 0,
-    "violations_admitted": 27244
+    "violations_admitted": 27244,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S2": {
     "cuts": 257643,
@@ -1382,7 +1386,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S3": {
     "cuts": 257643,
@@ -1404,7 +1410,9 @@
     "viol_history": 22297,
     "viol_new_side": 22297,
     "viol_old_side": 767,
-    "violations_admitted": 22297
+    "violations_admitted": 22297,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S4": {
     "cuts": 257643,
@@ -1426,7 +1434,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "B|S0": {
     "cuts": 103269,
@@ -1448,7 +1458,9 @@
     "viol_history": 12989,
     "viol_new_side": 20709,
     "viol_old_side": 7709,
-    "violations_admitted": 22205
+    "violations_admitted": 22205,
+    "violations_spec_error": 942,
+    "violations_spec_error_only": 436
    },
    "B|S1": {
     "cuts": 103269,
@@ -1470,7 +1482,9 @@
     "viol_history": 12989,
     "viol_new_side": 18014,
     "viol_old_side": 1579,
-    "violations_admitted": 19246
+    "violations_admitted": 19246,
+    "violations_spec_error": 846,
+    "violations_spec_error_only": 559
    },
    "B|S2": {
     "cuts": 103269,
@@ -1492,7 +1506,9 @@
     "viol_history": 0,
     "viol_new_side": 618,
     "viol_old_side": 2279,
-    "violations_admitted": 2895
+    "violations_admitted": 2895,
+    "violations_spec_error": 618,
+    "violations_spec_error_only": 618
    },
    "B|S3": {
     "cuts": 103269,
@@ -1514,7 +1530,9 @@
     "viol_history": 12989,
     "viol_new_side": 13616,
     "viol_old_side": 2334,
-    "violations_admitted": 15796
+    "violations_admitted": 15796,
+    "violations_spec_error": 780,
+    "violations_spec_error_only": 635
    },
    "B|S4": {
     "cuts": 103269,
@@ -1536,7 +1554,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    }
   },
   "by_population_strategy_category": {
@@ -1560,7 +1580,9 @@
     "viol_history": 0,
     "viol_new_side": 13003,
     "viol_old_side": 9048,
-    "violations_admitted": 13003
+    "violations_admitted": 13003,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S0|interpretation_mismatch": {
     "cuts": 796,
@@ -1582,7 +1604,9 @@
     "viol_history": 0,
     "viol_new_side": 107,
     "viol_old_side": 107,
-    "violations_admitted": 107
+    "violations_admitted": 107,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S0|non_replayable": {
     "cuts": 22297,
@@ -1604,7 +1628,9 @@
     "viol_history": 22297,
     "viol_new_side": 22297,
     "viol_old_side": 2214,
-    "violations_admitted": 22297
+    "violations_admitted": 22297,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S0|untranslatable": {
     "cuts": 30,
@@ -1626,7 +1652,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S1|fine": {
     "cuts": 234520,
@@ -1648,7 +1676,9 @@
     "viol_history": 0,
     "viol_new_side": 4947,
     "viol_old_side": 0,
-    "violations_admitted": 4947
+    "violations_admitted": 4947,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S1|interpretation_mismatch": {
     "cuts": 796,
@@ -1670,7 +1700,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S1|non_replayable": {
     "cuts": 22297,
@@ -1692,7 +1724,9 @@
     "viol_history": 22297,
     "viol_new_side": 22297,
     "viol_old_side": 0,
-    "violations_admitted": 22297
+    "violations_admitted": 22297,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S1|untranslatable": {
     "cuts": 30,
@@ -1714,7 +1748,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S2|fine": {
     "cuts": 234520,
@@ -1736,7 +1772,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S2|interpretation_mismatch": {
     "cuts": 796,
@@ -1758,7 +1796,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S2|non_replayable": {
     "cuts": 22297,
@@ -1780,7 +1820,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S2|untranslatable": {
     "cuts": 30,
@@ -1802,7 +1844,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S3|fine": {
     "cuts": 234520,
@@ -1824,7 +1868,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S3|interpretation_mismatch": {
     "cuts": 796,
@@ -1846,7 +1892,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S3|non_replayable": {
     "cuts": 22297,
@@ -1868,7 +1916,9 @@
     "viol_history": 22297,
     "viol_new_side": 22297,
     "viol_old_side": 767,
-    "violations_admitted": 22297
+    "violations_admitted": 22297,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S3|untranslatable": {
     "cuts": 30,
@@ -1890,7 +1940,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S4|fine": {
     "cuts": 234520,
@@ -1912,7 +1964,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S4|interpretation_mismatch": {
     "cuts": 796,
@@ -1934,7 +1988,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S4|non_replayable": {
     "cuts": 22297,
@@ -1956,7 +2012,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S4|untranslatable": {
     "cuts": 30,
@@ -1978,7 +2036,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "B|S0|fine": {
     "cuts": 89590,
@@ -2000,7 +2060,9 @@
     "viol_history": 0,
     "viol_new_side": 7324,
     "viol_old_side": 5639,
-    "violations_admitted": 8819
+    "violations_admitted": 8819,
+    "violations_spec_error": 546,
+    "violations_spec_error_only": 436
    },
    "B|S0|no_completion": {
     "cuts": 684,
@@ -2022,7 +2084,9 @@
     "viol_history": 0,
     "viol_new_side": 396,
     "viol_old_side": 396,
-    "violations_admitted": 396
+    "violations_admitted": 396,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "B|S0|non_replayable": {
     "cuts": 12989,
@@ -2044,7 +2108,9 @@
     "viol_history": 12989,
     "viol_new_side": 12989,
     "viol_old_side": 1673,
-    "violations_admitted": 12989
+    "violations_admitted": 12989,
+    "violations_spec_error": 396,
+    "violations_spec_error_only": 0
    },
    "B|S0|untranslatable": {
     "cuts": 6,
@@ -2066,7 +2132,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 1,
-    "violations_admitted": 1
+    "violations_admitted": 1,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "B|S1|fine": {
     "cuts": 89590,
@@ -2088,7 +2156,9 @@
     "viol_history": 0,
     "viol_new_side": 5013,
     "viol_old_side": 1405,
-    "violations_admitted": 6245
+    "violations_admitted": 6245,
+    "violations_spec_error": 633,
+    "violations_spec_error_only": 540
    },
    "B|S1|no_completion": {
     "cuts": 684,
@@ -2110,7 +2180,9 @@
     "viol_history": 0,
     "viol_new_side": 12,
     "viol_old_side": 0,
-    "violations_admitted": 12
+    "violations_admitted": 12,
+    "violations_spec_error": 12,
+    "violations_spec_error_only": 12
    },
    "B|S1|non_replayable": {
     "cuts": 12989,
@@ -2132,7 +2204,9 @@
     "viol_history": 12989,
     "viol_new_side": 12989,
     "viol_old_side": 174,
-    "violations_admitted": 12989
+    "violations_admitted": 12989,
+    "violations_spec_error": 201,
+    "violations_spec_error_only": 7
    },
    "B|S1|untranslatable": {
     "cuts": 6,
@@ -2154,7 +2228,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "B|S2|fine": {
     "cuts": 89590,
@@ -2176,7 +2252,9 @@
     "viol_history": 0,
     "viol_new_side": 618,
     "viol_old_side": 2279,
-    "violations_admitted": 2895
+    "violations_admitted": 2895,
+    "violations_spec_error": 618,
+    "violations_spec_error_only": 618
    },
    "B|S2|no_completion": {
     "cuts": 684,
@@ -2198,7 +2276,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "B|S2|non_replayable": {
     "cuts": 12989,
@@ -2220,7 +2300,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "B|S2|untranslatable": {
     "cuts": 6,
@@ -2242,7 +2324,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "B|S3|fine": {
     "cuts": 89590,
@@ -2264,7 +2348,9 @@
     "viol_history": 0,
     "viol_new_side": 615,
     "viol_old_side": 2183,
-    "violations_admitted": 2795
+    "violations_admitted": 2795,
+    "violations_spec_error": 615,
+    "violations_spec_error_only": 615
    },
    "B|S3|no_completion": {
     "cuts": 684,
@@ -2286,7 +2372,9 @@
     "viol_history": 0,
     "viol_new_side": 12,
     "viol_old_side": 0,
-    "violations_admitted": 12
+    "violations_admitted": 12,
+    "violations_spec_error": 12,
+    "violations_spec_error_only": 12
    },
    "B|S3|non_replayable": {
     "cuts": 12989,
@@ -2308,7 +2396,9 @@
     "viol_history": 12989,
     "viol_new_side": 12989,
     "viol_old_side": 151,
-    "violations_admitted": 12989
+    "violations_admitted": 12989,
+    "violations_spec_error": 153,
+    "violations_spec_error_only": 8
    },
    "B|S3|untranslatable": {
     "cuts": 6,
@@ -2330,7 +2420,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "B|S4|fine": {
     "cuts": 89590,
@@ -2352,7 +2444,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "B|S4|no_completion": {
     "cuts": 684,
@@ -2374,7 +2468,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "B|S4|non_replayable": {
     "cuts": 12989,
@@ -2396,7 +2492,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "B|S4|untranslatable": {
     "cuts": 6,
@@ -2418,7 +2516,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    }
   },
   "pairs": {
@@ -2444,7 +2544,9 @@
     "viol_history": 4231,
     "viol_new_side": 16563,
     "viol_old_side": 8892,
-    "violations_admitted": 16649
+    "violations_admitted": 16649,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S1": {
     "cuts": 355063,
@@ -2462,7 +2564,9 @@
     "viol_history": 4231,
     "viol_new_side": 12434,
     "viol_old_side": 21,
-    "violations_admitted": 12434
+    "violations_admitted": 12434,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S2": {
     "cuts": 355063,
@@ -2480,7 +2584,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S3": {
     "cuts": 355063,
@@ -2498,7 +2604,9 @@
     "viol_history": 4231,
     "viol_new_side": 4231,
     "viol_old_side": 107,
-    "violations_admitted": 4267
+    "violations_admitted": 4267,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S4": {
     "cuts": 355063,
@@ -2516,7 +2624,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "B|S0": {
     "cuts": 319179,
@@ -2534,7 +2644,9 @@
     "viol_history": 5326,
     "viol_new_side": 13455,
     "viol_old_side": 12450,
-    "violations_admitted": 17921
+    "violations_admitted": 17921,
+    "violations_spec_error": 550,
+    "violations_spec_error_only": 530
    },
    "B|S1": {
     "cuts": 319179,
@@ -2552,7 +2664,9 @@
     "viol_history": 5326,
     "viol_new_side": 11176,
     "viol_old_side": 6278,
-    "violations_admitted": 17226
+    "violations_admitted": 17226,
+    "violations_spec_error": 404,
+    "violations_spec_error_only": 404
    },
    "B|S2": {
     "cuts": 319179,
@@ -2570,7 +2684,9 @@
     "viol_history": 0,
     "viol_new_side": 394,
     "viol_old_side": 6297,
-    "violations_admitted": 6457
+    "violations_admitted": 6457,
+    "violations_spec_error": 394,
+    "violations_spec_error_only": 394
    },
    "B|S3": {
     "cuts": 319179,
@@ -2588,7 +2704,9 @@
     "viol_history": 5326,
     "viol_new_side": 5731,
     "viol_old_side": 7392,
-    "violations_admitted": 12841
+    "violations_admitted": 12841,
+    "violations_spec_error": 430,
+    "violations_spec_error_only": 406
    },
    "B|S4": {
     "cuts": 319179,
@@ -2606,7 +2724,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    }
   },
   "by_population_strategy_category": {
@@ -2626,7 +2746,9 @@
     "viol_history": 0,
     "viol_new_side": 12332,
     "viol_old_side": 8551,
-    "violations_admitted": 12332
+    "violations_admitted": 12332,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S0|non_replayable": {
     "cuts": 4231,
@@ -2644,7 +2766,9 @@
     "viol_history": 4231,
     "viol_new_side": 4231,
     "viol_old_side": 255,
-    "violations_admitted": 4231
+    "violations_admitted": 4231,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S0|untranslatable": {
     "cuts": 1736,
@@ -2662,7 +2786,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 86,
-    "violations_admitted": 86
+    "violations_admitted": 86,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S1|fine": {
     "cuts": 349096,
@@ -2680,7 +2806,9 @@
     "viol_history": 0,
     "viol_new_side": 8203,
     "viol_old_side": 21,
-    "violations_admitted": 8203
+    "violations_admitted": 8203,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S1|non_replayable": {
     "cuts": 4231,
@@ -2698,7 +2826,9 @@
     "viol_history": 4231,
     "viol_new_side": 4231,
     "viol_old_side": 0,
-    "violations_admitted": 4231
+    "violations_admitted": 4231,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S1|untranslatable": {
     "cuts": 1736,
@@ -2716,7 +2846,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S2|fine": {
     "cuts": 349096,
@@ -2734,7 +2866,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S2|non_replayable": {
     "cuts": 4231,
@@ -2752,7 +2886,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S2|untranslatable": {
     "cuts": 1736,
@@ -2770,7 +2906,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S3|fine": {
     "cuts": 349096,
@@ -2788,7 +2926,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S3|non_replayable": {
     "cuts": 4231,
@@ -2806,7 +2946,9 @@
     "viol_history": 4231,
     "viol_new_side": 4231,
     "viol_old_side": 71,
-    "violations_admitted": 4231
+    "violations_admitted": 4231,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S3|untranslatable": {
     "cuts": 1736,
@@ -2824,7 +2966,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 36,
-    "violations_admitted": 36
+    "violations_admitted": 36,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S4|fine": {
     "cuts": 349096,
@@ -2842,7 +2986,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S4|non_replayable": {
     "cuts": 4231,
@@ -2860,7 +3006,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "A|S4|untranslatable": {
     "cuts": 1736,
@@ -2878,7 +3026,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "B|S0|denied": {
     "cuts": 4678,
@@ -2896,7 +3046,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 226,
-    "violations_admitted": 226
+    "violations_admitted": 226,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "B|S0|fine": {
     "cuts": 295350,
@@ -2914,7 +3066,9 @@
     "viol_history": 0,
     "viol_new_side": 7704,
     "viol_old_side": 11314,
-    "violations_admitted": 11581
+    "violations_admitted": 11581,
+    "violations_spec_error": 517,
+    "violations_spec_error_only": 517
    },
    "B|S0|interpretation_mismatch": {
     "cuts": 17611,
@@ -2932,7 +3086,9 @@
     "viol_history": 5033,
     "viol_new_side": 5458,
     "viol_old_side": 772,
-    "violations_admitted": 5751
+    "violations_admitted": 5751,
+    "violations_spec_error": 33,
+    "violations_spec_error_only": 13
    },
    "B|S0|non_replayable": {
     "cuts": 293,
@@ -2950,7 +3106,9 @@
     "viol_history": 293,
     "viol_new_side": 293,
     "viol_old_side": 68,
-    "violations_admitted": 293
+    "violations_admitted": 293,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "B|S0|untranslatable": {
     "cuts": 1247,
@@ -2968,7 +3126,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 70,
-    "violations_admitted": 70
+    "violations_admitted": 70,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "B|S1|denied": {
     "cuts": 4678,
@@ -2986,7 +3146,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "B|S1|fine": {
     "cuts": 295350,
@@ -3004,7 +3166,9 @@
     "viol_history": 0,
     "viol_new_side": 413,
     "viol_old_side": 6278,
-    "violations_admitted": 6463
+    "violations_admitted": 6463,
+    "violations_spec_error": 404,
+    "violations_spec_error_only": 404
    },
    "B|S1|interpretation_mismatch": {
     "cuts": 17611,
@@ -3022,7 +3186,9 @@
     "viol_history": 5033,
     "viol_new_side": 10470,
     "viol_old_side": 0,
-    "violations_admitted": 10470
+    "violations_admitted": 10470,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "B|S1|non_replayable": {
     "cuts": 293,
@@ -3040,7 +3206,9 @@
     "viol_history": 293,
     "viol_new_side": 293,
     "viol_old_side": 0,
-    "violations_admitted": 293
+    "violations_admitted": 293,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "B|S1|untranslatable": {
     "cuts": 1247,
@@ -3058,7 +3226,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "B|S2|denied": {
     "cuts": 4678,
@@ -3076,7 +3246,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "B|S2|fine": {
     "cuts": 295350,
@@ -3094,7 +3266,9 @@
     "viol_history": 0,
     "viol_new_side": 394,
     "viol_old_side": 6297,
-    "violations_admitted": 6457
+    "violations_admitted": 6457,
+    "violations_spec_error": 394,
+    "violations_spec_error_only": 394
    },
    "B|S2|interpretation_mismatch": {
     "cuts": 17611,
@@ -3112,7 +3286,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "B|S2|non_replayable": {
     "cuts": 293,
@@ -3130,7 +3306,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "B|S2|untranslatable": {
     "cuts": 1247,
@@ -3148,7 +3326,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "B|S3|denied": {
     "cuts": 4678,
@@ -3166,7 +3346,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 65,
-    "violations_admitted": 65
+    "violations_admitted": 65,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "B|S3|fine": {
     "cuts": 295350,
@@ -3184,7 +3366,9 @@
     "viol_history": 0,
     "viol_new_side": 393,
     "viol_old_side": 6390,
-    "violations_admitted": 6561
+    "violations_admitted": 6561,
+    "violations_spec_error": 393,
+    "violations_spec_error_only": 393
    },
    "B|S3|interpretation_mismatch": {
     "cuts": 17611,
@@ -3202,7 +3386,9 @@
     "viol_history": 5033,
     "viol_new_side": 5045,
     "viol_old_side": 891,
-    "violations_admitted": 5922
+    "violations_admitted": 5922,
+    "violations_spec_error": 37,
+    "violations_spec_error_only": 13
    },
    "B|S3|non_replayable": {
     "cuts": 293,
@@ -3220,7 +3406,9 @@
     "viol_history": 293,
     "viol_new_side": 293,
     "viol_old_side": 46,
-    "violations_admitted": 293
+    "violations_admitted": 293,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "B|S3|untranslatable": {
     "cuts": 1247,
@@ -3238,7 +3426,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "B|S4|denied": {
     "cuts": 4678,
@@ -3256,7 +3446,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "B|S4|fine": {
     "cuts": 295350,
@@ -3274,7 +3466,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "B|S4|interpretation_mismatch": {
     "cuts": 17611,
@@ -3292,7 +3486,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "B|S4|non_replayable": {
     "cuts": 293,
@@ -3310,7 +3506,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "B|S4|untranslatable": {
     "cuts": 1247,
@@ -3328,7 +3526,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    }
   },
   "populations": {
@@ -3360,7 +3560,9 @@
     "viol_history": 0,
     "viol_new_side": 181,
     "viol_old_side": 181,
-    "violations_admitted": 181
+    "violations_admitted": 181,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "coding_agent/real:gh017_to_gh020|S1": {
     "cuts": 1727,
@@ -3378,7 +3580,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "coding_agent/real:gh017_to_gh020|S2": {
     "cuts": 1727,
@@ -3396,7 +3600,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "coding_agent/real:gh017_to_gh020|S3": {
     "cuts": 1727,
@@ -3414,7 +3620,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "coding_agent/real:gh017_to_gh020|S4": {
     "cuts": 1727,
@@ -3432,7 +3640,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "tau2_airline/real:tau1_to_tau2|S0": {
     "cuts": 1857,
@@ -3450,7 +3660,9 @@
     "viol_history": 0,
     "viol_new_side": 101,
     "viol_old_side": 7,
-    "violations_admitted": 101
+    "violations_admitted": 101,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "tau2_airline/real:tau1_to_tau2|S1": {
     "cuts": 1857,
@@ -3468,7 +3680,9 @@
     "viol_history": 0,
     "viol_new_side": 116,
     "viol_old_side": 0,
-    "violations_admitted": 116
+    "violations_admitted": 116,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "tau2_airline/real:tau1_to_tau2|S2": {
     "cuts": 1857,
@@ -3486,7 +3700,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "tau2_airline/real:tau1_to_tau2|S3": {
     "cuts": 1857,
@@ -3504,7 +3720,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "tau2_airline/real:tau1_to_tau2|S4": {
     "cuts": 1857,
@@ -3522,7 +3740,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "tau2_retail/real:tau1_to_tau2|S0": {
     "cuts": 2184,
@@ -3540,7 +3760,9 @@
     "viol_history": 0,
     "viol_new_side": 21,
     "viol_old_side": 0,
-    "violations_admitted": 21
+    "violations_admitted": 21,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "tau2_retail/real:tau1_to_tau2|S1": {
     "cuts": 2184,
@@ -3558,7 +3780,9 @@
     "viol_history": 0,
     "viol_new_side": 22,
     "viol_old_side": 0,
-    "violations_admitted": 22
+    "violations_admitted": 22,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "tau2_retail/real:tau1_to_tau2|S2": {
     "cuts": 2184,
@@ -3576,7 +3800,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "tau2_retail/real:tau1_to_tau2|S3": {
     "cuts": 2184,
@@ -3594,7 +3820,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "tau2_retail/real:tau1_to_tau2|S4": {
     "cuts": 2184,
@@ -3612,7 +3840,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    }
   },
   "real_by_pair_strategy_category": {
@@ -3632,7 +3862,9 @@
     "viol_history": 0,
     "viol_new_side": 181,
     "viol_old_side": 181,
-    "violations_admitted": 181
+    "violations_admitted": 181,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "coding_agent/real:gh017_to_gh020|S1|fine": {
     "cuts": 1727,
@@ -3650,7 +3882,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "coding_agent/real:gh017_to_gh020|S2|fine": {
     "cuts": 1727,
@@ -3668,7 +3902,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "coding_agent/real:gh017_to_gh020|S3|fine": {
     "cuts": 1727,
@@ -3686,7 +3922,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "coding_agent/real:gh017_to_gh020|S4|fine": {
     "cuts": 1727,
@@ -3704,7 +3942,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "tau2_airline/real:tau1_to_tau2|S0|fine": {
     "cuts": 1857,
@@ -3722,7 +3962,9 @@
     "viol_history": 0,
     "viol_new_side": 101,
     "viol_old_side": 7,
-    "violations_admitted": 101
+    "violations_admitted": 101,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "tau2_airline/real:tau1_to_tau2|S1|fine": {
     "cuts": 1857,
@@ -3740,7 +3982,9 @@
     "viol_history": 0,
     "viol_new_side": 116,
     "viol_old_side": 0,
-    "violations_admitted": 116
+    "violations_admitted": 116,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "tau2_airline/real:tau1_to_tau2|S2|fine": {
     "cuts": 1857,
@@ -3758,7 +4002,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "tau2_airline/real:tau1_to_tau2|S3|fine": {
     "cuts": 1857,
@@ -3776,7 +4022,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "tau2_airline/real:tau1_to_tau2|S4|fine": {
     "cuts": 1857,
@@ -3794,7 +4042,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "tau2_retail/real:tau1_to_tau2|S0|fine": {
     "cuts": 2184,
@@ -3812,7 +4062,9 @@
     "viol_history": 0,
     "viol_new_side": 21,
     "viol_old_side": 0,
-    "violations_admitted": 21
+    "violations_admitted": 21,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "tau2_retail/real:tau1_to_tau2|S1|fine": {
     "cuts": 2184,
@@ -3830,7 +4082,9 @@
     "viol_history": 0,
     "viol_new_side": 22,
     "viol_old_side": 0,
-    "violations_admitted": 22
+    "violations_admitted": 22,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "tau2_retail/real:tau1_to_tau2|S2|fine": {
     "cuts": 2184,
@@ -3848,7 +4102,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "tau2_retail/real:tau1_to_tau2|S3|fine": {
     "cuts": 2184,
@@ -3866,7 +4122,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    },
    "tau2_retail/real:tau1_to_tau2|S4|fine": {
     "cuts": 2184,
@@ -3884,7 +4142,9 @@
     "viol_history": 0,
     "viol_new_side": 0,
     "viol_old_side": 0,
-    "violations_admitted": 0
+    "violations_admitted": 0,
+    "violations_spec_error": 0,
+    "violations_spec_error_only": 0
    }
   }
  }

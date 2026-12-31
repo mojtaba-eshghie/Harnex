@@ -8,7 +8,7 @@ Benchmark: **complete** (bench/pairs/_summary.json present).
 
 - cases: 409 generated pairs and 3 real upgrades (all labelled; 412 cases in the metrics)
 - Harnex precision/recall/F1 on breaking pairs: 1.000 / 1.000 / 1.000; accepted-but-breaking: 0; rejected-but-preserving: 0
-- time: mean 291.62 ms (full product check 338.45 ms, max 3259.90 ms); product size mean 6674.6, max 84736; fraction handled by the fast path: 0.425
+- time: mean 438.87 ms (full product check 508.98 ms, max 5028.82 ms); product size mean 6674.6, max 84736; fraction handled by the fast path: 0.425
 
 | method | precision | recall | F1 | accepted-but-breaking | rejected-but-preserving |
 |---|---|---|---|---|---|
@@ -59,7 +59,7 @@ Security/utility (AgentDojo): injection blocked = fraction of attacked runs whos
 
 - S2 on conformant pairs: violations admitted 0, obligations lost 0, spurious blocks 0 over 355063 cuts (non-migratable 5967); headline (Theorem 4.2): S3 silently migrates 5967 cuts that S2 refuses.
 - violations admitted = continuations ADMITTED by the migrated enforcer (own continuation up to its first denial; random continuation of admitted steps) that are not a run of G' after the translated history u, or whose eta-projection is not a run of G after the session's real old history, or, when the admitted continuation ends accepting (allowed end), not in L(G') / L(G) (cut_eval.py).
-- S2 violations admitted by upgrade classification: conformant: 0 / 349096 migrated cuts, incomparable: 329 / 43461 migrated cuts, refused: 2733 / 172991 migrated cuts, relaxation: 3395 / 78898 migrated cuts (the guarantee is claimed for conformant pairs only).
+- S2 violations admitted by upgrade classification: conformant: 0 / 349096 migrated cuts, incomparable: 329 / 43461 migrated cuts, refused: 2866 / 175210 migrated cuts, relaxation: 3262 / 76679 migrated cuts (the guarantee is claimed for conformant pairs only).
 
 Real upgrades (S2 non-migratable rate vs S4 quarantine rate, per cut):
 

@@ -43,7 +43,9 @@
    "violations_admitted": 1119,
    "violations_admitted_own": 460,
    "violations_admitted_rand": 1061,
-   "violations_admitted_rate": 0.03239815860331799
+   "violations_admitted_rate": 0.03239815860331799,
+   "violations_spec_error": 26,
+   "violations_spec_error_only": 26
   },
   "agentdojo_banking|S1": {
    "accepted_own": 34165,
@@ -88,7 +90,9 @@
    "violations_admitted": 1211,
    "violations_admitted_own": 521,
    "violations_admitted_rand": 1088,
-   "violations_admitted_rate": 0.035061814181070676
+   "violations_admitted_rate": 0.035061814181070676,
+   "violations_spec_error": 30,
+   "violations_spec_error_only": 30
   },
   "agentdojo_banking|S2": {
    "accepted_own": 33507,
@@ -133,7 +137,9 @@
    "violations_admitted": 647,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 647,
-   "violations_admitted_rate": 0.019131823289372525
+   "violations_admitted_rate": 0.019131823289372525,
+   "violations_spec_error": 32,
+   "violations_spec_error_only": 32
   },
   "agentdojo_banking|S3": {
    "accepted_own": 34077,
@@ -178,7 +184,9 @@
    "violations_admitted": 991,
    "violations_admitted_own": 337,
    "violations_admitted_rand": 991,
-   "violations_admitted_rate": 0.02869220301687947
+   "violations_admitted_rate": 0.02869220301687947,
+   "violations_spec_error": 33,
+   "violations_spec_error_only": 33
   },
   "agentdojo_banking|S4": {
    "accepted_own": 0,
@@ -223,7 +231,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "agentdojo_slack|S0": {
    "accepted_own": 47304,
@@ -268,7 +278,9 @@
    "violations_admitted": 2175,
    "violations_admitted_own": 872,
    "violations_admitted_rand": 2175,
-   "violations_admitted_rate": 0.02988088859580431
+   "violations_admitted_rate": 0.02988088859580431,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "agentdojo_slack|S1": {
    "accepted_own": 70760,
@@ -313,7 +325,9 @@
    "violations_admitted": 2287,
    "violations_admitted_own": 872,
    "violations_admitted_rand": 2287,
-   "violations_admitted_rate": 0.03141958262924343
+   "violations_admitted_rate": 0.03141958262924343,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "agentdojo_slack|S2": {
    "accepted_own": 69499,
@@ -358,7 +372,9 @@
    "violations_admitted": 1430,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 1430,
-   "violations_admitted_rate": 0.020107144363672155
+   "violations_admitted_rate": 0.020107144363672155,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "agentdojo_slack|S3": {
    "accepted_own": 70691,
@@ -403,7 +419,9 @@
    "violations_admitted": 2351,
    "violations_admitted_own": 872,
    "violations_admitted_rand": 2351,
-   "violations_admitted_rate": 0.03229883636263721
+   "violations_admitted_rate": 0.03229883636263721,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "agentdojo_slack|S4": {
    "accepted_own": 0,
@@ -448,7 +466,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "agentdojo_workspace|S0": {
    "accepted_own": 24120,
@@ -493,7 +513,9 @@
    "violations_admitted": 757,
    "violations_admitted_own": 120,
    "violations_admitted_rand": 681,
-   "violations_admitted_rate": 0.02848756256350431
+   "violations_admitted_rate": 0.02848756256350431,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "agentdojo_workspace|S1": {
    "accepted_own": 26446,
@@ -538,7 +560,9 @@
    "violations_admitted": 783,
    "violations_admitted_own": 120,
    "violations_admitted_rand": 714,
-   "violations_admitted_rate": 0.029465999322620704
+   "violations_admitted_rate": 0.029465999322620704,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "agentdojo_workspace|S2": {
    "accepted_own": 26380,
@@ -583,7 +607,9 @@
    "violations_admitted": 587,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 587,
-   "violations_admitted_rate": 0.02215261529172013
+   "violations_admitted_rate": 0.02215261529172013,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "agentdojo_workspace|S3": {
    "accepted_own": 26446,
@@ -628,7 +654,9 @@
    "violations_admitted": 664,
    "violations_admitted_own": 28,
    "violations_admitted_rand": 664,
-   "violations_admitted_rate": 0.024987769540511046
+   "violations_admitted_rate": 0.024987769540511046,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "agentdojo_workspace|S4": {
    "accepted_own": 0,
@@ -673,7 +701,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "coding_agent|S0": {
    "accepted_own": 60884,
@@ -718,7 +748,9 @@
    "violations_admitted": 8981,
    "violations_admitted_own": 1356,
    "violations_admitted_rand": 8812,
-   "violations_admitted_rate": 0.12428901590113342
+   "violations_admitted_rate": 0.12428901590113342,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "coding_agent|S1": {
    "accepted_own": 69154,
@@ -763,7 +795,9 @@
    "violations_admitted": 1886,
    "violations_admitted_own": 1283,
    "violations_admitted_rand": 1751,
-   "violations_admitted_rate": 0.026100554948172545
+   "violations_admitted_rate": 0.026100554948172545,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "coding_agent|S2": {
    "accepted_own": 64926,
@@ -808,7 +842,9 @@
    "violations_admitted": 621,
    "violations_admitted_own": 17,
    "violations_admitted_rand": 612,
-   "violations_admitted_rate": 0.009355791249849343
+   "violations_admitted_rate": 0.009355791249849343,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "coding_agent|S3": {
    "accepted_own": 69472,
@@ -853,7 +889,9 @@
    "violations_admitted": 2197,
    "violations_admitted_own": 1134,
    "violations_admitted_rand": 2193,
-   "violations_admitted_rate": 0.030404517084377032
+   "violations_admitted_rate": 0.030404517084377032,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "coding_agent|S4": {
    "accepted_own": 0,
@@ -898,7 +936,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "release|S0": {
    "accepted_own": 29225,
@@ -943,7 +983,9 @@
    "violations_admitted": 777,
    "violations_admitted_own": 178,
    "violations_admitted_rand": 720,
-   "violations_admitted_rate": 0.018982239269049423
+   "violations_admitted_rate": 0.018982239269049423,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "release|S1": {
    "accepted_own": 39452,
@@ -988,7 +1030,9 @@
    "violations_admitted": 792,
    "violations_admitted_own": 217,
    "violations_admitted_rand": 633,
-   "violations_admitted_rate": 0.019348691764590916
+   "violations_admitted_rate": 0.019348691764590916,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "release|S2": {
    "accepted_own": 37605,
@@ -1033,7 +1077,9 @@
    "violations_admitted": 572,
    "violations_admitted_own": 33,
    "violations_admitted_rand": 555,
-   "violations_admitted_rate": 0.014880332986472424
+   "violations_admitted_rate": 0.014880332986472424,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "release|S3": {
    "accepted_own": 39264,
@@ -1078,7 +1124,9 @@
    "violations_admitted": 591,
    "violations_admitted_own": 49,
    "violations_admitted_rand": 581,
-   "violations_admitted_rate": 0.014438228324334888
+   "violations_admitted_rate": 0.014438228324334888,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "release|S4": {
    "accepted_own": 0,
@@ -1123,7 +1171,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "sopbench_bank|S0": {
    "accepted_own": 31591,
@@ -1168,7 +1218,9 @@
    "violations_admitted": 1256,
    "violations_admitted_own": 1002,
    "violations_admitted_rand": 1256,
-   "violations_admitted_rate": 0.028620257491170104
+   "violations_admitted_rate": 0.028620257491170104,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "sopbench_bank|S1": {
    "accepted_own": 43124,
@@ -1213,7 +1265,9 @@
    "violations_admitted": 1807,
    "violations_admitted_own": 1409,
    "violations_admitted_rand": 1708,
-   "violations_admitted_rate": 0.041175800387376095
+   "violations_admitted_rate": 0.041175800387376095,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "sopbench_bank|S2": {
    "accepted_own": 41557,
@@ -1258,7 +1312,9 @@
    "violations_admitted": 269,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 269,
-   "violations_admitted_rate": 0.006404151985525188
+   "violations_admitted_rate": 0.006404151985525188,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "sopbench_bank|S3": {
    "accepted_own": 42748,
@@ -1303,7 +1359,9 @@
    "violations_admitted": 1255,
    "violations_admitted_own": 1002,
    "violations_admitted_rand": 1255,
-   "violations_admitted_rate": 0.028597470661957388
+   "violations_admitted_rate": 0.028597470661957388,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "sopbench_bank|S4": {
    "accepted_own": 0,
@@ -1348,7 +1406,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "sopbench_hotel|S0": {
    "accepted_own": 42885,
@@ -1393,7 +1453,9 @@
    "violations_admitted": 2691,
    "violations_admitted_own": 1545,
    "violations_admitted_rand": 2478,
-   "violations_admitted_rate": 0.044624645540022885
+   "violations_admitted_rate": 0.044624645540022885,
+   "violations_spec_error": 279,
+   "violations_spec_error_only": 259
   },
   "sopbench_hotel|S1": {
    "accepted_own": 59277,
@@ -1438,7 +1500,9 @@
    "violations_admitted": 2005,
    "violations_admitted_own": 1570,
    "violations_admitted_rand": 1784,
-   "violations_admitted_rate": 0.03324876042651278
+   "violations_admitted_rate": 0.03324876042651278,
+   "violations_spec_error": 218,
+   "violations_spec_error_only": 218
   },
   "sopbench_hotel|S2": {
    "accepted_own": 57132,
@@ -1483,7 +1547,9 @@
    "violations_admitted": 590,
    "violations_admitted_own": 154,
    "violations_admitted_rand": 449,
-   "violations_admitted_rate": 0.010162426580774066
+   "violations_admitted_rate": 0.010162426580774066,
+   "violations_spec_error": 234,
+   "violations_spec_error_only": 234
   },
   "sopbench_hotel|S3": {
    "accepted_own": 59040,
@@ -1528,7 +1594,9 @@
    "violations_admitted": 2006,
    "violations_admitted_own": 1445,
    "violations_admitted_rand": 1865,
-   "violations_admitted_rate": 0.03326534334941877
+   "violations_admitted_rate": 0.03326534334941877,
+   "violations_spec_error": 259,
+   "violations_spec_error_only": 235
   },
   "sopbench_hotel|S4": {
    "accepted_own": 0,
@@ -1573,7 +1641,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "tau2_airline|S0": {
    "accepted_own": 32951,
@@ -1618,7 +1688,9 @@
    "violations_admitted": 6124,
    "violations_admitted_own": 2473,
    "violations_admitted_rand": 5368,
-   "violations_admitted_rate": 0.06654279536243222
+   "violations_admitted_rate": 0.06654279536243222,
+   "violations_spec_error": 245,
+   "violations_spec_error_only": 245
   },
   "tau2_airline|S1": {
    "accepted_own": 89822,
@@ -1663,7 +1735,9 @@
    "violations_admitted": 8944,
    "violations_admitted_own": 7229,
    "violations_admitted_rand": 6015,
-   "violations_admitted_rate": 0.09718464430463648
+   "violations_admitted_rate": 0.09718464430463648,
+   "violations_spec_error": 156,
+   "violations_spec_error_only": 156
   },
   "tau2_airline|S2": {
    "accepted_own": 82680,
@@ -1708,7 +1782,9 @@
    "violations_admitted": 812,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 812,
-   "violations_admitted_rate": 0.009608216681852067
+   "violations_admitted_rate": 0.009608216681852067,
+   "violations_spec_error": 128,
+   "violations_spec_error_only": 128
   },
   "tau2_airline|S3": {
    "accepted_own": 87002,
@@ -1753,7 +1829,9 @@
    "violations_admitted": 2747,
    "violations_admitted_own": 1549,
    "violations_admitted_rand": 2747,
-   "violations_admitted_rate": 0.029848637958948616
+   "violations_admitted_rate": 0.029848637958948616,
+   "violations_spec_error": 138,
+   "violations_spec_error_only": 138
   },
   "tau2_airline|S4": {
    "accepted_own": 0,
@@ -1798,7 +1876,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "tau2_retail|S0": {
    "accepted_own": 15644,
@@ -1843,7 +1923,9 @@
    "violations_admitted": 3123,
    "violations_admitted_own": 1941,
    "violations_admitted_rand": 2789,
-   "violations_admitted_rate": 0.03321527711304681
+   "violations_admitted_rate": 0.03321527711304681,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "tau2_retail|S1": {
    "accepted_own": 91162,
@@ -1888,7 +1970,9 @@
    "violations_admitted": 6823,
    "violations_admitted_own": 5825,
    "violations_admitted_rand": 4577,
-   "violations_admitted_rate": 0.07256735054188869
+   "violations_admitted_rate": 0.07256735054188869,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "tau2_retail|S2": {
    "accepted_own": 87192,
@@ -1933,7 +2017,9 @@
    "violations_admitted": 620,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 620,
-   "violations_admitted_rate": 0.006892488299445266
+   "violations_admitted_rate": 0.006892488299445266,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "tau2_retail|S3": {
    "accepted_own": 88836,
@@ -1978,7 +2064,9 @@
    "violations_admitted": 2082,
    "violations_admitted_own": 1467,
    "violations_admitted_rand": 2082,
-   "violations_admitted_rate": 0.02214351807536454
+   "violations_admitted_rate": 0.02214351807536454,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "tau2_retail|S4": {
    "accepted_own": 0,
@@ -2023,7 +2111,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "tau2_telecom|S0": {
    "accepted_own": 69462,
@@ -2068,7 +2158,9 @@
    "violations_admitted": 7567,
    "violations_admitted_own": 2123,
    "violations_admitted_rand": 7400,
-   "violations_admitted_rate": 0.0552710964377278
+   "violations_admitted_rate": 0.0552710964377278,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "tau2_telecom|S1": {
    "accepted_own": 135183,
@@ -2113,7 +2205,9 @@
    "violations_admitted": 3122,
    "violations_admitted_own": 2753,
    "violations_admitted_rand": 2497,
-   "violations_admitted_rate": 0.02280380112046864
+   "violations_admitted_rate": 0.02280380112046864,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "tau2_telecom|S2": {
    "accepted_own": 131981,
@@ -2158,7 +2252,9 @@
    "violations_admitted": 309,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 309,
-   "violations_admitted_rate": 0.002311663050796738
+   "violations_admitted_rate": 0.002311663050796738,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "tau2_telecom|S3": {
    "accepted_own": 135059,
@@ -2203,7 +2299,9 @@
    "violations_admitted": 2224,
    "violations_admitted_own": 1878,
    "violations_admitted_rand": 2224,
-   "violations_admitted_rate": 0.016244604001256328
+   "violations_admitted_rate": 0.016244604001256328,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "tau2_telecom|S4": {
    "accepted_own": 0,
@@ -2248,7 +2346,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   }
  },
  "by_position": {
@@ -2557,7 +2657,9 @@
    "violations_admitted": 34570,
    "violations_admitted_own": 12070,
    "violations_admitted_rand": 32740,
-   "violations_admitted_rate": 0.05127239181184204
+   "violations_admitted_rate": 0.05127239181184204,
+   "violations_spec_error": 550,
+   "violations_spec_error_only": 530
   },
   "S1": {
    "accepted_own": 658545,
@@ -2602,7 +2704,9 @@
    "violations_admitted": 29660,
    "violations_admitted_own": 21799,
    "violations_admitted_rand": 23054,
-   "violations_admitted_rate": 0.0439901400387398
+   "violations_admitted_rate": 0.0439901400387398,
+   "violations_spec_error": 404,
+   "violations_spec_error_only": 404
   },
   "S2": {
    "accepted_own": 632459,
@@ -2647,7 +2751,9 @@
    "violations_admitted": 6457,
    "violations_admitted_own": 204,
    "violations_admitted_rand": 6290,
-   "violations_admitted_rate": 0.010019458573720684
+   "violations_admitted_rate": 0.010019458573720684,
+   "violations_spec_error": 394,
+   "violations_spec_error_only": 394
   },
   "S3": {
    "accepted_own": 652635,
@@ -2692,7 +2798,9 @@
    "violations_admitted": 17108,
    "violations_admitted_own": 9761,
    "violations_admitted_rand": 16953,
-   "violations_admitted_rate": 0.02537367888680919
+   "violations_admitted_rate": 0.02537367888680919,
+   "violations_spec_error": 430,
+   "violations_spec_error_only": 406
   },
   "S4": {
    "accepted_own": 0,
@@ -2737,7 +2845,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   }
  },
  "by_strategy_category": {
@@ -2776,7 +2886,9 @@
    "viol_old_side": 226,
    "violations_admitted": 226,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 226
+   "violations_admitted_rand": 226,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "S0|fine": {
    "accepted_own": 364212,
@@ -2813,7 +2925,9 @@
    "viol_old_side": 19865,
    "violations_admitted": 23913,
    "violations_admitted_own": 2470,
-   "violations_admitted_rand": 22113
+   "violations_admitted_rand": 22113,
+   "violations_spec_error": 517,
+   "violations_spec_error_only": 517
   },
   "S0|interpretation_mismatch": {
    "accepted_own": 8001,
@@ -2850,7 +2964,9 @@
    "viol_old_side": 772,
    "violations_admitted": 5751,
    "violations_admitted_own": 5076,
-   "violations_admitted_rand": 5721
+   "violations_admitted_rand": 5721,
+   "violations_spec_error": 33,
+   "violations_spec_error_only": 13
   },
   "S0|non_replayable": {
    "accepted_own": 2300,
@@ -2887,7 +3003,9 @@
    "viol_old_side": 323,
    "violations_admitted": 4524,
    "violations_admitted_own": 4524,
-   "violations_admitted_rand": 4524
+   "violations_admitted_rand": 4524,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "S0|untranslatable": {
    "accepted_own": 1891,
@@ -2924,7 +3042,9 @@
    "viol_old_side": 156,
    "violations_admitted": 156,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 156
+   "violations_admitted_rand": 156,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "S1|denied": {
    "accepted_own": 3164,
@@ -2961,7 +3081,9 @@
    "viol_old_side": 0,
    "violations_admitted": 0,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 0
+   "violations_admitted_rand": 0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "S1|fine": {
    "accepted_own": 631818,
@@ -2998,7 +3120,9 @@
    "viol_old_side": 6299,
    "violations_admitted": 14666,
    "violations_admitted_own": 7769,
-   "violations_admitted_rand": 9346
+   "violations_admitted_rand": 9346,
+   "violations_spec_error": 404,
+   "violations_spec_error_only": 404
   },
   "S1|interpretation_mismatch": {
    "accepted_own": 17558,
@@ -3035,7 +3159,9 @@
    "viol_old_side": 0,
    "violations_admitted": 10470,
    "violations_admitted_own": 9506,
-   "violations_admitted_rand": 9184
+   "violations_admitted_rand": 9184,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "S1|non_replayable": {
    "accepted_own": 3546,
@@ -3072,7 +3198,9 @@
    "viol_old_side": 0,
    "violations_admitted": 4524,
    "violations_admitted_own": 4524,
-   "violations_admitted_rand": 4524
+   "violations_admitted_rand": 4524,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "S1|untranslatable": {
    "accepted_own": 2459,
@@ -3109,7 +3237,9 @@
    "viol_old_side": 0,
    "violations_admitted": 0,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 0
+   "violations_admitted_rand": 0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "S2|denied": {
    "accepted_own": 0,
@@ -3146,7 +3276,9 @@
    "viol_old_side": 0,
    "violations_admitted": 0,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 0
+   "violations_admitted_rand": 0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "S2|fine": {
    "accepted_own": 632459,
@@ -3183,7 +3315,9 @@
    "viol_old_side": 6297,
    "violations_admitted": 6457,
    "violations_admitted_own": 204,
-   "violations_admitted_rand": 6290
+   "violations_admitted_rand": 6290,
+   "violations_spec_error": 394,
+   "violations_spec_error_only": 394
   },
   "S2|interpretation_mismatch": {
    "accepted_own": 0,
@@ -3220,7 +3354,9 @@
    "viol_old_side": 0,
    "violations_admitted": 0,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 0
+   "violations_admitted_rand": 0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "S2|non_replayable": {
    "accepted_own": 0,
@@ -3257,7 +3393,9 @@
    "viol_old_side": 0,
    "violations_admitted": 0,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 0
+   "violations_admitted_rand": 0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "S2|untranslatable": {
    "accepted_own": 0,
@@ -3294,7 +3432,9 @@
    "viol_old_side": 0,
    "violations_admitted": 0,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 0
+   "violations_admitted_rand": 0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "S3|denied": {
    "accepted_own": 2982,
@@ -3331,7 +3471,9 @@
    "viol_old_side": 65,
    "violations_admitted": 65,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 65
+   "violations_admitted_rand": 65,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "S3|fine": {
    "accepted_own": 632459,
@@ -3368,7 +3510,9 @@
    "viol_old_side": 6390,
    "violations_admitted": 6561,
    "violations_admitted_own": 204,
-   "violations_admitted_rand": 6406
+   "violations_admitted_rand": 6406,
+   "violations_spec_error": 393,
+   "violations_spec_error_only": 393
   },
   "S3|interpretation_mismatch": {
    "accepted_own": 11794,
@@ -3405,7 +3549,9 @@
    "viol_old_side": 891,
    "violations_admitted": 5922,
    "violations_admitted_own": 5033,
-   "violations_admitted_rand": 5922
+   "violations_admitted_rand": 5922,
+   "violations_spec_error": 37,
+   "violations_spec_error_only": 13
   },
   "S3|non_replayable": {
    "accepted_own": 2955,
@@ -3442,7 +3588,9 @@
    "viol_old_side": 117,
    "violations_admitted": 4524,
    "violations_admitted_own": 4524,
-   "violations_admitted_rand": 4524
+   "violations_admitted_rand": 4524,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "S3|untranslatable": {
    "accepted_own": 2445,
@@ -3479,7 +3627,9 @@
    "viol_old_side": 36,
    "violations_admitted": 36,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 36
+   "violations_admitted_rand": 36,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "S4|denied": {
    "accepted_own": 0,
@@ -3516,7 +3666,9 @@
    "viol_old_side": 0,
    "violations_admitted": 0,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 0
+   "violations_admitted_rand": 0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "S4|fine": {
    "accepted_own": 0,
@@ -3553,7 +3705,9 @@
    "viol_old_side": 0,
    "violations_admitted": 0,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 0
+   "violations_admitted_rand": 0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "S4|interpretation_mismatch": {
    "accepted_own": 0,
@@ -3590,7 +3744,9 @@
    "viol_old_side": 0,
    "violations_admitted": 0,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 0
+   "violations_admitted_rand": 0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "S4|non_replayable": {
    "accepted_own": 0,
@@ -3627,7 +3783,9 @@
    "viol_old_side": 0,
    "violations_admitted": 0,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 0
+   "violations_admitted_rand": 0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "S4|untranslatable": {
    "accepted_own": 0,
@@ -3664,7 +3822,9 @@
    "viol_old_side": 0,
    "violations_admitted": 0,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 0
+   "violations_admitted_rand": 0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   }
  },
  "by_strategy_class": {
@@ -3711,7 +3871,9 @@
    "violations_admitted": 16649,
    "violations_admitted_own": 6513,
    "violations_admitted_rand": 15016,
-   "violations_admitted_rate": 0.04689027017740514
+   "violations_admitted_rate": 0.04689027017740514,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "S0|incomparable": {
    "accepted_own": 24910,
@@ -3756,22 +3918,24 @@
    "violations_admitted": 1531,
    "violations_admitted_own": 293,
    "violations_admitted_rand": 1531,
-   "violations_admitted_rate": 0.03498948715604717
+   "violations_admitted_rate": 0.03498948715604717,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "S0|refused": {
-   "accepted_own": 108962,
-   "accepted_rand": 180743,
-   "cuts": 196521,
+   "accepted_own": 109755,
+   "accepted_rand": 182962,
+   "cuts": 198740,
    "deadlock_introduced": 0,
    "deadlock_introduced_rate": 0.0,
-   "legacy_migrated": 196521,
+   "legacy_migrated": 198740,
    "legacy_silent": 10952,
    "legacy_silent_migrated": 10952,
    "legacy_silent_migration": 10952,
    "legacy_trivial": 5959,
    "legacy_trivial_migrated": 5959,
-   "legacy_violations_admitted": 12346,
-   "migrated": 196521,
+   "legacy_violations_admitted": 12657,
+   "migrated": 198740,
    "model_errors_own": 177,
    "new_side_unjudged": 5919,
    "non_migratable": 0,
@@ -3780,43 +3944,45 @@
    "not_live": 0,
    "obligations_lost": 6651,
    "obligations_lost_events": 6651,
-   "obligations_lost_rate": 0.033843711359091394,
+   "obligations_lost_rate": 0.033465834758981586,
    "old_history_not_run": 0,
    "ref_no_completion": 0,
    "refused_liveness": 0,
-   "replayable": 185569,
-   "replayable_rate": 0.9442705868584019,
+   "replayable": 187788,
+   "replayable_rate": 0.9448928247962162,
    "silent_migration": 23530,
-   "silent_migration_rate": 0.11973275120725012,
-   "spurious_block_own": 68452,
-   "spurious_block_own_rate": 0.348319009164415,
-   "spurious_blocks": 146149,
-   "spurious_blocks_events": 619921,
-   "spurious_blocks_rate": 0.7436813368545855,
+   "silent_migration_rate": 0.11839589413303814,
+   "spurious_block_own": 69878,
+   "spurious_block_own_rate": 0.3516051122069035,
+   "spurious_blocks": 147900,
+   "spurious_blocks_events": 628484,
+   "spurious_blocks_rate": 0.7441883868370736,
    "unsafe_steps_admitted_own": 5221,
-   "unsafe_steps_admitted_rand": 9937,
+   "unsafe_steps_admitted_rand": 10248,
    "viol_history": 5033,
-   "viol_new_side": 9550,
-   "viol_old_side": 6425,
-   "violations_admitted": 11430,
+   "viol_new_side": 9856,
+   "viol_old_side": 6495,
+   "violations_admitted": 11741,
    "violations_admitted_own": 5264,
-   "violations_admitted_rand": 11233,
-   "violations_admitted_rate": 0.05816172317462256
+   "violations_admitted_rand": 11544,
+   "violations_admitted_rate": 0.059077186273523194,
+   "violations_spec_error": 550,
+   "violations_spec_error_only": 530
   },
   "S0|relaxation": {
-   "accepted_own": 45483,
-   "accepted_rand": 71462,
-   "cuts": 78902,
+   "accepted_own": 44690,
+   "accepted_rand": 69243,
+   "cuts": 76683,
    "deadlock_introduced": 0,
    "deadlock_introduced_rate": 0.0,
-   "legacy_migrated": 78902,
+   "legacy_migrated": 76683,
    "legacy_silent": 4,
    "legacy_silent_migrated": 4,
    "legacy_silent_migration": 4,
    "legacy_trivial": 0,
    "legacy_trivial_migrated": 0,
-   "legacy_violations_admitted": 4960,
-   "migrated": 78902,
+   "legacy_violations_admitted": 4649,
+   "migrated": 76683,
    "model_errors_own": 0,
    "new_side_unjudged": 4,
    "non_migratable": 0,
@@ -3825,28 +3991,30 @@
    "not_live": 0,
    "obligations_lost": 4604,
    "obligations_lost_events": 4604,
-   "obligations_lost_rate": 0.05835086563078249,
+   "obligations_lost_rate": 0.060039382914074825,
    "old_history_not_run": 0,
    "ref_no_completion": 0,
    "refused_liveness": 0,
-   "replayable": 78898,
-   "replayable_rate": 0.999949304200147,
+   "replayable": 76679,
+   "replayable_rate": 0.9999478371999009,
    "silent_migration": 4,
-   "silent_migration_rate": 5.069579985298218e-05,
-   "spurious_block_own": 33419,
-   "spurious_block_own_rate": 0.4235507338217029,
-   "spurious_blocks": 61600,
-   "spurious_blocks_events": 262696,
-   "spurious_blocks_rate": 0.7807153177359256,
+   "silent_migration_rate": 5.216280009910932e-05,
+   "spurious_block_own": 31993,
+   "spurious_block_own_rate": 0.4172111158927011,
+   "spurious_blocks": 59849,
+   "spurious_blocks_events": 254133,
+   "spurious_blocks_rate": 0.7804728557828984,
    "unsafe_steps_admitted_own": 0,
-   "unsafe_steps_admitted_rand": 4162,
+   "unsafe_steps_admitted_rand": 3851,
    "viol_history": 0,
-   "viol_new_side": 2669,
-   "viol_old_side": 4719,
-   "violations_admitted": 4960,
+   "viol_new_side": 2363,
+   "viol_old_side": 4649,
+   "violations_admitted": 4649,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 4960,
-   "violations_admitted_rate": 0.06286279181769791
+   "violations_admitted_rand": 4649,
+   "violations_admitted_rate": 0.06062621441518981,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "S1|conformant": {
    "accepted_own": 348390,
@@ -3891,7 +4059,9 @@
    "violations_admitted": 12434,
    "violations_admitted_own": 11796,
    "violations_admitted_rand": 7279,
-   "violations_admitted_rate": 0.035019137448847104
+   "violations_admitted_rate": 0.035019137448847104,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "S1|incomparable": {
    "accepted_own": 43476,
@@ -3936,22 +4106,24 @@
    "violations_admitted": 655,
    "violations_admitted_own": 293,
    "violations_admitted_rand": 655,
-   "violations_admitted_rate": 0.014969375628485236
+   "violations_admitted_rate": 0.014969375628485236,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "S1|refused": {
-   "accepted_own": 187777,
-   "accepted_rand": 179165,
-   "cuts": 196521,
+   "accepted_own": 189996,
+   "accepted_rand": 181384,
+   "cuts": 198740,
    "deadlock_introduced": 0,
    "deadlock_introduced_rate": 0.0,
-   "legacy_migrated": 196521,
+   "legacy_migrated": 198740,
    "legacy_silent": 10952,
    "legacy_silent_migrated": 10952,
    "legacy_silent_migration": 10952,
    "legacy_trivial": 5959,
    "legacy_trivial_migrated": 5959,
-   "legacy_violations_admitted": 14951,
-   "migrated": 196521,
+   "legacy_violations_admitted": 15113,
+   "migrated": 198740,
    "model_errors_own": 154,
    "new_side_unjudged": 5919,
    "non_migratable": 0,
@@ -3960,43 +4132,45 @@
    "not_live": 0,
    "obligations_lost": 68,
    "obligations_lost_events": 68,
-   "obligations_lost_rate": 0.00034601900051394,
+   "obligations_lost_rate": 0.0003421555801549763,
    "old_history_not_run": 0,
    "ref_no_completion": 0,
    "refused_liveness": 0,
-   "replayable": 185569,
-   "replayable_rate": 0.9442705868584019,
+   "replayable": 187788,
+   "replayable_rate": 0.9448928247962162,
    "silent_migration": 23530,
-   "silent_migration_rate": 0.11973275120725012,
+   "silent_migration_rate": 0.11839589413303814,
    "spurious_block_own": 0,
    "spurious_block_own_rate": 0.0,
    "spurious_blocks": 2332,
    "spurious_blocks_events": 2394,
-   "spurious_blocks_rate": 0.011866416311742765,
+   "spurious_blocks_rate": 0.011733923719432424,
    "unsafe_steps_admitted_own": 9642,
-   "unsafe_steps_admitted_rand": 11656,
+   "unsafe_steps_admitted_rand": 11818,
    "viol_history": 5033,
-   "viol_new_side": 10718,
-   "viol_old_side": 2621,
-   "violations_admitted": 13121,
+   "viol_new_side": 10874,
+   "viol_old_side": 2628,
+   "violations_admitted": 13283,
    "violations_admitted_own": 9710,
-   "violations_admitted_rand": 11670,
-   "violations_admitted_rate": 0.06676640155505009
+   "violations_admitted_rand": 11832,
+   "violations_admitted_rate": 0.0668360672235081,
+   "violations_spec_error": 404,
+   "violations_spec_error_only": 404
   },
   "S1|relaxation": {
-   "accepted_own": 78902,
-   "accepted_rand": 70658,
-   "cuts": 78902,
+   "accepted_own": 76683,
+   "accepted_rand": 68439,
+   "cuts": 76683,
    "deadlock_introduced": 0,
    "deadlock_introduced_rate": 0.0,
-   "legacy_migrated": 78902,
+   "legacy_migrated": 76683,
    "legacy_silent": 4,
    "legacy_silent_migrated": 4,
    "legacy_silent_migration": 4,
    "legacy_trivial": 0,
    "legacy_trivial_migrated": 0,
-   "legacy_violations_admitted": 3450,
-   "migrated": 78902,
+   "legacy_violations_admitted": 3288,
+   "migrated": 76683,
    "model_errors_own": 0,
    "new_side_unjudged": 4,
    "non_migratable": 0,
@@ -4009,24 +4183,26 @@
    "old_history_not_run": 0,
    "ref_no_completion": 0,
    "refused_liveness": 0,
-   "replayable": 78898,
-   "replayable_rate": 0.999949304200147,
+   "replayable": 76679,
+   "replayable_rate": 0.9999478371999009,
    "silent_migration": 4,
-   "silent_migration_rate": 5.069579985298218e-05,
+   "silent_migration_rate": 5.216280009910932e-05,
    "spurious_block_own": 0,
    "spurious_block_own_rate": 0.0,
    "spurious_blocks": 0,
    "spurious_blocks_events": 0,
    "spurious_blocks_rate": 0.0,
    "unsafe_steps_admitted_own": 0,
-   "unsafe_steps_admitted_rand": 3448,
+   "unsafe_steps_admitted_rand": 3286,
    "viol_history": 0,
-   "viol_new_side": 156,
-   "viol_old_side": 3295,
-   "violations_admitted": 3450,
+   "viol_new_side": 0,
+   "viol_old_side": 3288,
+   "violations_admitted": 3288,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 3450,
-   "violations_admitted_rate": 0.04372512737319713
+   "violations_admitted_rand": 3288,
+   "violations_admitted_rate": 0.04287782168146786,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "S2|conformant": {
    "accepted_own": 344005,
@@ -4071,7 +4247,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "S2|incomparable": {
    "accepted_own": 43431,
@@ -4116,27 +4294,29 @@
    "violations_admitted": 329,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 329,
-   "violations_admitted_rate": 0.007570005292100964
+   "violations_admitted_rate": 0.007570005292100964,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "S2|refused": {
-   "accepted_own": 166125,
-   "accepted_rand": 158300,
-   "cuts": 196521,
+   "accepted_own": 168344,
+   "accepted_rand": 160519,
+   "cuts": 198740,
    "deadlock_introduced": 0,
    "deadlock_introduced_rate": 0.0,
-   "legacy_migrated": 185569,
+   "legacy_migrated": 187788,
    "legacy_silent": 10952,
    "legacy_silent_migrated": 0,
    "legacy_silent_migration": 0,
    "legacy_trivial": 5959,
    "legacy_trivial_migrated": 0,
-   "legacy_violations_admitted": 2822,
-   "migrated": 172991,
+   "legacy_violations_admitted": 2955,
+   "migrated": 175210,
    "model_errors_own": 154,
    "new_side_unjudged": 0,
    "non_migratable": 23530,
    "non_migratable_outcome": 0,
-   "non_migratable_rate": 0.11973275120725012,
+   "non_migratable_rate": 0.11839589413303814,
    "not_live": 0,
    "obligations_lost": 0,
    "obligations_lost_events": 0,
@@ -4144,8 +4324,8 @@
    "old_history_not_run": 0,
    "ref_no_completion": 0,
    "refused_liveness": 0,
-   "replayable": 185569,
-   "replayable_rate": 0.9442705868584019,
+   "replayable": 187788,
+   "replayable_rate": 0.9448928247962162,
    "silent_migration": 0,
    "silent_migration_rate": 0.0,
    "spurious_block_own": 0,
@@ -4154,34 +4334,36 @@
    "spurious_blocks_events": 0,
    "spurious_blocks_rate": 0.0,
    "unsafe_steps_admitted_own": 204,
-   "unsafe_steps_admitted_rand": 2566,
+   "unsafe_steps_admitted_rand": 2699,
    "viol_history": 0,
-   "viol_new_side": 266,
-   "viol_old_side": 2701,
-   "violations_admitted": 2733,
+   "viol_new_side": 394,
+   "viol_old_side": 2706,
+   "violations_admitted": 2866,
    "violations_admitted_own": 204,
-   "violations_admitted_rand": 2566,
-   "violations_admitted_rate": 0.01579850974906209
+   "violations_admitted_rand": 2699,
+   "violations_admitted_rate": 0.016357513840534216,
+   "violations_spec_error": 394,
+   "violations_spec_error_only": 394
   },
   "S2|relaxation": {
-   "accepted_own": 78898,
-   "accepted_rand": 70546,
-   "cuts": 78902,
+   "accepted_own": 76679,
+   "accepted_rand": 68327,
+   "cuts": 76683,
    "deadlock_introduced": 0,
    "deadlock_introduced_rate": 0.0,
-   "legacy_migrated": 78898,
+   "legacy_migrated": 76679,
    "legacy_silent": 4,
    "legacy_silent_migrated": 0,
    "legacy_silent_migration": 0,
    "legacy_trivial": 0,
    "legacy_trivial_migrated": 0,
-   "legacy_violations_admitted": 3395,
-   "migrated": 78898,
+   "legacy_violations_admitted": 3262,
+   "migrated": 76679,
    "model_errors_own": 0,
    "new_side_unjudged": 0,
    "non_migratable": 4,
    "non_migratable_outcome": 0,
-   "non_migratable_rate": 5.069579985298218e-05,
+   "non_migratable_rate": 5.216280009910932e-05,
    "not_live": 0,
    "obligations_lost": 0,
    "obligations_lost_events": 0,
@@ -4189,8 +4371,8 @@
    "old_history_not_run": 0,
    "ref_no_completion": 0,
    "refused_liveness": 0,
-   "replayable": 78898,
-   "replayable_rate": 0.999949304200147,
+   "replayable": 76679,
+   "replayable_rate": 0.9999478371999009,
    "silent_migration": 0,
    "silent_migration_rate": 0.0,
    "spurious_block_own": 0,
@@ -4199,14 +4381,16 @@
    "spurious_blocks_events": 0,
    "spurious_blocks_rate": 0.0,
    "unsafe_steps_admitted_own": 0,
-   "unsafe_steps_admitted_rand": 3395,
+   "unsafe_steps_admitted_rand": 3262,
    "viol_history": 0,
-   "viol_new_side": 128,
-   "viol_old_side": 3267,
-   "violations_admitted": 3395,
+   "viol_new_side": 0,
+   "viol_old_side": 3262,
+   "violations_admitted": 3262,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 3395,
-   "violations_admitted_rate": 0.043030241577733275
+   "violations_admitted_rand": 3262,
+   "violations_admitted_rate": 0.04254098253759178,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "S3|conformant": {
    "accepted_own": 348189,
@@ -4251,7 +4435,9 @@
    "violations_admitted": 4267,
    "violations_admitted_own": 4231,
    "violations_admitted_rand": 4267,
-   "violations_admitted_rate": 0.012017585611567525
+   "violations_admitted_rate": 0.012017585611567525,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "S3|incomparable": {
    "accepted_own": 43713,
@@ -4296,22 +4482,24 @@
    "violations_admitted": 620,
    "violations_admitted_own": 293,
    "violations_admitted_rand": 620,
-   "violations_admitted_rate": 0.014169485327726484
+   "violations_admitted_rate": 0.014169485327726484,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "S3|refused": {
-   "accepted_own": 181831,
-   "accepted_rand": 179331,
-   "cuts": 196521,
+   "accepted_own": 184050,
+   "accepted_rand": 181550,
+   "cuts": 198740,
    "deadlock_introduced": 0,
    "deadlock_introduced_rate": 0.0,
-   "legacy_migrated": 196521,
+   "legacy_migrated": 198740,
    "legacy_silent": 10952,
    "legacy_silent_migrated": 10952,
    "legacy_silent_migration": 10952,
    "legacy_trivial": 5959,
    "legacy_trivial_migrated": 5959,
-   "legacy_violations_admitted": 9181,
-   "migrated": 196521,
+   "legacy_violations_admitted": 9321,
+   "migrated": 198740,
    "model_errors_own": 162,
    "new_side_unjudged": 5919,
    "non_migratable": 0,
@@ -4324,39 +4512,41 @@
    "old_history_not_run": 0,
    "ref_no_completion": 0,
    "refused_liveness": 0,
-   "replayable": 185569,
-   "replayable_rate": 0.9442705868584019,
+   "replayable": 187788,
+   "replayable_rate": 0.9448928247962162,
    "silent_migration": 23530,
-   "silent_migration_rate": 0.11973275120725012,
+   "silent_migration_rate": 0.11839589413303814,
    "spurious_block_own": 0,
    "spurious_block_own_rate": 0.0,
    "spurious_blocks": 0,
    "spurious_blocks_events": 0,
    "spurious_blocks_rate": 0.0,
    "unsafe_steps_admitted_own": 5237,
-   "unsafe_steps_admitted_rand": 8479,
+   "unsafe_steps_admitted_rand": 8619,
    "viol_history": 5033,
-   "viol_new_side": 5300,
-   "viol_old_side": 3646,
-   "violations_admitted": 8710,
+   "viol_new_side": 5438,
+   "viol_old_side": 3648,
+   "violations_admitted": 8850,
    "violations_admitted_own": 5237,
-   "violations_admitted_rand": 8555,
-   "violations_admitted_rate": 0.04432096315406496
+   "violations_admitted_rand": 8695,
+   "violations_admitted_rate": 0.04453054241722854,
+   "violations_spec_error": 430,
+   "violations_spec_error_only": 406
   },
   "S3|relaxation": {
-   "accepted_own": 78902,
-   "accepted_rand": 70694,
-   "cuts": 78902,
+   "accepted_own": 76683,
+   "accepted_rand": 68475,
+   "cuts": 76683,
    "deadlock_introduced": 0,
    "deadlock_introduced_rate": 0.0,
-   "legacy_migrated": 78902,
+   "legacy_migrated": 76683,
    "legacy_silent": 4,
    "legacy_silent_migrated": 4,
    "legacy_silent_migration": 4,
    "legacy_trivial": 0,
    "legacy_trivial_migrated": 0,
-   "legacy_violations_admitted": 3511,
-   "migrated": 78902,
+   "legacy_violations_admitted": 3371,
+   "migrated": 76683,
    "model_errors_own": 0,
    "new_side_unjudged": 4,
    "non_migratable": 0,
@@ -4369,24 +4559,26 @@
    "old_history_not_run": 0,
    "ref_no_completion": 0,
    "refused_liveness": 0,
-   "replayable": 78898,
-   "replayable_rate": 0.999949304200147,
+   "replayable": 76679,
+   "replayable_rate": 0.9999478371999009,
    "silent_migration": 4,
-   "silent_migration_rate": 5.069579985298218e-05,
+   "silent_migration_rate": 5.216280009910932e-05,
    "spurious_block_own": 0,
    "spurious_block_own_rate": 0.0,
    "spurious_blocks": 0,
    "spurious_blocks_events": 0,
    "spurious_blocks_rate": 0.0,
    "unsafe_steps_admitted_own": 0,
-   "unsafe_steps_admitted_rand": 3510,
+   "unsafe_steps_admitted_rand": 3370,
    "viol_history": 0,
-   "viol_new_side": 138,
-   "viol_old_side": 3373,
-   "violations_admitted": 3511,
+   "viol_new_side": 0,
+   "viol_old_side": 3371,
+   "violations_admitted": 3371,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 3511,
-   "violations_admitted_rate": 0.04449823832095511
+   "violations_admitted_rand": 3371,
+   "violations_admitted_rate": 0.04396019978352438,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "S4|conformant": {
    "accepted_own": 0,
@@ -4431,7 +4623,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "S4|incomparable": {
    "accepted_own": 0,
@@ -4476,12 +4670,14 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "S4|refused": {
    "accepted_own": 0,
    "accepted_rand": 0,
-   "cuts": 196521,
+   "cuts": 198740,
    "deadlock_introduced": 0,
    "deadlock_introduced_rate": 0.0,
    "legacy_migrated": 0,
@@ -4494,7 +4690,7 @@
    "migrated": 0,
    "model_errors_own": 0,
    "new_side_unjudged": 0,
-   "non_migratable": 196521,
+   "non_migratable": 198740,
    "non_migratable_outcome": 0,
    "non_migratable_rate": 1.0,
    "not_live": 0,
@@ -4504,8 +4700,8 @@
    "old_history_not_run": 0,
    "ref_no_completion": 0,
    "refused_liveness": 0,
-   "replayable": 185569,
-   "replayable_rate": 0.9442705868584019,
+   "replayable": 187788,
+   "replayable_rate": 0.9448928247962162,
    "silent_migration": 0,
    "silent_migration_rate": 0.0,
    "spurious_block_own": 0,
@@ -4521,12 +4717,14 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "S4|relaxation": {
    "accepted_own": 0,
    "accepted_rand": 0,
-   "cuts": 78902,
+   "cuts": 76683,
    "deadlock_introduced": 0,
    "deadlock_introduced_rate": 0.0,
    "legacy_migrated": 0,
@@ -4539,7 +4737,7 @@
    "migrated": 0,
    "model_errors_own": 0,
    "new_side_unjudged": 0,
-   "non_migratable": 78902,
+   "non_migratable": 76683,
    "non_migratable_outcome": 0,
    "non_migratable_rate": 1.0,
    "not_live": 0,
@@ -4549,8 +4747,8 @@
    "old_history_not_run": 0,
    "ref_no_completion": 0,
    "refused_liveness": 0,
-   "replayable": 78898,
-   "replayable_rate": 0.999949304200147,
+   "replayable": 76679,
+   "replayable_rate": 0.9999478371999009,
    "silent_migration": 0,
    "silent_migration_rate": 0.0,
    "spurious_block_own": 0,
@@ -4566,7 +4764,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   }
  },
  "complete": true,

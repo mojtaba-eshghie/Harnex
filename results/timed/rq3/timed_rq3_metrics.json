@@ -48,7 +48,9 @@
    "violations_admitted": 1676,
    "violations_admitted_own": 1422,
    "violations_admitted_rand": 1633,
-   "violations_admitted_rate": 0.11481024797917523
+   "violations_admitted_rate": 0.11481024797917523,
+   "violations_spec_error": 28,
+   "violations_spec_error_only": 28
   },
   "agentdojo_banking|S1": {
    "accepted_own": 13681,
@@ -98,7 +100,9 @@
    "violations_admitted": 1750,
    "violations_admitted_own": 1544,
    "violations_admitted_rand": 1707,
-   "violations_admitted_rate": 0.11987943553911495
+   "violations_admitted_rate": 0.11987943553911495,
+   "violations_spec_error": 33,
+   "violations_spec_error_only": 32
   },
   "agentdojo_banking|S2": {
    "accepted_own": 12399,
@@ -148,7 +152,9 @@
    "violations_admitted": 194,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 194,
-   "violations_admitted_rate": 0.014568939621507961
+   "violations_admitted_rate": 0.014568939621507961,
+   "violations_spec_error": 39,
+   "violations_spec_error_only": 39
   },
   "agentdojo_banking|S3": {
    "accepted_own": 13007,
@@ -198,7 +204,9 @@
    "violations_admitted": 1487,
    "violations_admitted_own": 1282,
    "violations_admitted_rand": 1487,
-   "violations_admitted_rate": 0.10186326894095081
+   "violations_admitted_rate": 0.10186326894095081,
+   "violations_spec_error": 42,
+   "violations_spec_error_only": 42
   },
   "agentdojo_banking|S4": {
    "accepted_own": 0,
@@ -248,7 +256,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "agentdojo_slack|S0": {
    "accepted_own": 22242,
@@ -298,7 +308,9 @@
    "violations_admitted": 1775,
    "violations_admitted_own": 953,
    "violations_admitted_rand": 1692,
-   "violations_admitted_rate": 0.05158534104449417
+   "violations_admitted_rate": 0.05158534104449417,
+   "violations_spec_error": 80,
+   "violations_spec_error_only": 79
   },
   "agentdojo_slack|S1": {
    "accepted_own": 33218,
@@ -348,7 +360,9 @@
    "violations_admitted": 1549,
    "violations_admitted_own": 1168,
    "violations_admitted_rand": 1299,
-   "violations_admitted_rate": 0.045017291987561395
+   "violations_admitted_rate": 0.045017291987561395,
+   "violations_spec_error": 408,
+   "violations_spec_error_only": 369
   },
   "agentdojo_slack|S2": {
    "accepted_own": 32365,
@@ -398,7 +412,9 @@
    "violations_admitted": 683,
    "violations_admitted_own": 247,
    "violations_admitted_rand": 463,
-   "violations_admitted_rate": 0.02043380703066567
+   "violations_admitted_rate": 0.02043380703066567,
+   "violations_spec_error": 346,
+   "violations_spec_error_only": 346
   },
   "agentdojo_slack|S3": {
    "accepted_own": 32804,
@@ -448,7 +464,9 @@
    "violations_admitted": 1464,
    "violations_admitted_own": 1048,
    "violations_admitted_rand": 1237,
-   "violations_admitted_rate": 0.042547008050219416
+   "violations_admitted_rate": 0.042547008050219416,
+   "violations_spec_error": 388,
+   "violations_spec_error_only": 360
   },
   "agentdojo_slack|S4": {
    "accepted_own": 0,
@@ -498,7 +516,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "agentdojo_workspace|S0": {
    "accepted_own": 10473,
@@ -548,7 +568,9 @@
    "violations_admitted": 440,
    "violations_admitted_own": 374,
    "violations_admitted_rand": 433,
-   "violations_admitted_rate": 0.03698100521095982
+   "violations_admitted_rate": 0.03698100521095982,
+   "violations_spec_error": 54,
+   "violations_spec_error_only": 50
   },
   "agentdojo_workspace|S1": {
    "accepted_own": 11656,
@@ -598,7 +620,9 @@
    "violations_admitted": 510,
    "violations_admitted_own": 382,
    "violations_admitted_rand": 501,
-   "violations_admitted_rate": 0.04286434694906707
+   "violations_admitted_rate": 0.04286434694906707,
+   "violations_spec_error": 65,
+   "violations_spec_error_only": 58
   },
   "agentdojo_workspace|S2": {
    "accepted_own": 11427,
@@ -648,7 +672,9 @@
    "violations_admitted": 143,
    "violations_admitted_own": 8,
    "violations_admitted_rand": 136,
-   "violations_admitted_rate": 0.012395977808599168
+   "violations_admitted_rate": 0.012395977808599168,
+   "violations_spec_error": 50,
+   "violations_spec_error_only": 50
   },
   "agentdojo_workspace|S3": {
    "accepted_own": 11514,
@@ -698,7 +724,9 @@
    "violations_admitted": 466,
    "violations_admitted_own": 353,
    "violations_admitted_rand": 459,
-   "violations_admitted_rate": 0.03916624642797109
+   "violations_admitted_rate": 0.03916624642797109,
+   "violations_spec_error": 56,
+   "violations_spec_error_only": 51
   },
   "agentdojo_workspace|S4": {
    "accepted_own": 0,
@@ -748,7 +776,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "coding_agent|S0": {
    "accepted_own": 52804,
@@ -798,7 +828,9 @@
    "violations_admitted": 29992,
    "violations_admitted_own": 19156,
    "violations_admitted_rand": 28495,
-   "violations_admitted_rate": 0.303071948261924
+   "violations_admitted_rate": 0.303071948261924,
+   "violations_spec_error": 172,
+   "violations_spec_error_only": 58
   },
   "coding_agent|S1": {
    "accepted_own": 82086,
@@ -848,7 +880,9 @@
    "violations_admitted": 19902,
    "violations_admitted_own": 19653,
    "violations_admitted_rand": 17717,
-   "violations_admitted_rate": 0.20111156022635407
+   "violations_admitted_rate": 0.20111156022635407,
+   "violations_spec_error": 133,
+   "violations_spec_error_only": 52
   },
   "coding_agent|S2": {
    "accepted_own": 71898,
@@ -898,7 +932,9 @@
    "violations_admitted": 890,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 890,
-   "violations_admitted_rate": 0.010905125408942203
+   "violations_admitted_rate": 0.010905125408942203,
+   "violations_spec_error": 92,
+   "violations_spec_error_only": 92
   },
   "coding_agent|S3": {
    "accepted_own": 78502,
@@ -948,7 +984,9 @@
    "violations_admitted": 17516,
    "violations_admitted_own": 16680,
    "violations_admitted_rand": 17516,
-   "violations_admitted_rate": 0.17700080840743734
+   "violations_admitted_rate": 0.17700080840743734,
+   "violations_spec_error": 159,
+   "violations_spec_error_only": 81
   },
   "coding_agent|S4": {
    "accepted_own": 0,
@@ -998,7 +1036,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "release|S0": {
    "accepted_own": 30800,
@@ -1048,7 +1088,9 @@
    "violations_admitted": 6930,
    "violations_admitted_own": 5556,
    "violations_admitted_rand": 6690,
-   "violations_admitted_rate": 0.0896275219865494
+   "violations_admitted_rate": 0.0896275219865494,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "release|S1": {
    "accepted_own": 69534,
@@ -1098,7 +1140,9 @@
    "violations_admitted": 7068,
    "violations_admitted_own": 6290,
    "violations_admitted_rand": 6291,
-   "violations_admitted_rate": 0.09141231246766685
+   "violations_admitted_rate": 0.09141231246766685,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "release|S2": {
    "accepted_own": 66276,
@@ -1148,7 +1192,9 @@
    "violations_admitted": 728,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 728,
-   "violations_admitted_rate": 0.010057610212342678
+   "violations_admitted_rate": 0.010057610212342678,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "release|S3": {
    "accepted_own": 68506,
@@ -1198,7 +1244,9 @@
    "violations_admitted": 5662,
    "violations_admitted_own": 4937,
    "violations_admitted_rand": 5662,
-   "violations_admitted_rate": 0.07322814278323848
+   "violations_admitted_rate": 0.07322814278323848,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "release|S4": {
    "accepted_own": 0,
@@ -1248,7 +1296,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "sopbench_bank|S0": {
    "accepted_own": 9162,
@@ -1298,7 +1348,9 @@
    "violations_admitted": 701,
    "violations_admitted_own": 491,
    "violations_admitted_rand": 584,
-   "violations_admitted_rate": 0.05715916503587736
+   "violations_admitted_rate": 0.05715916503587736,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "sopbench_bank|S1": {
    "accepted_own": 12019,
@@ -1348,7 +1400,9 @@
    "violations_admitted": 821,
    "violations_admitted_own": 790,
    "violations_admitted_rand": 656,
-   "violations_admitted_rate": 0.06694390084801044
+   "violations_admitted_rate": 0.06694390084801044,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "sopbench_bank|S2": {
    "accepted_own": 11190,
@@ -1398,7 +1452,9 @@
    "violations_admitted": 44,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 44,
-   "violations_admitted_rate": 0.0036514522821576765
+   "violations_admitted_rate": 0.0036514522821576765,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "sopbench_bank|S3": {
    "accepted_own": 11269,
@@ -1448,7 +1504,9 @@
    "violations_admitted": 188,
    "violations_admitted_own": 157,
    "violations_admitted_rand": 188,
-   "violations_admitted_rate": 0.01532941943900848
+   "violations_admitted_rate": 0.01532941943900848,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "sopbench_bank|S4": {
    "accepted_own": 0,
@@ -1498,7 +1556,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "sopbench_hotel|S0": {
    "accepted_own": 11785,
@@ -1548,7 +1608,9 @@
    "violations_admitted": 2169,
    "violations_admitted_own": 1924,
    "violations_admitted_rand": 1998,
-   "violations_admitted_rate": 0.12525987525987525
+   "violations_admitted_rate": 0.12525987525987525,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "sopbench_hotel|S1": {
    "accepted_own": 16287,
@@ -1598,7 +1660,9 @@
    "violations_admitted": 2058,
    "violations_admitted_own": 2055,
    "violations_admitted_rand": 1893,
-   "violations_admitted_rate": 0.11884961884961885
+   "violations_admitted_rate": 0.11884961884961885,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "sopbench_hotel|S2": {
    "accepted_own": 14500,
@@ -1648,7 +1712,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "sopbench_hotel|S3": {
    "accepted_own": 14608,
@@ -1698,7 +1764,9 @@
    "violations_admitted": 1370,
    "violations_admitted_own": 1370,
    "violations_admitted_rand": 1370,
-   "violations_admitted_rate": 0.07911757911757912
+   "violations_admitted_rate": 0.07911757911757912,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "sopbench_hotel|S4": {
    "accepted_own": 0,
@@ -1748,7 +1816,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "tau2_airline|S0": {
    "accepted_own": 8696,
@@ -1798,7 +1868,9 @@
    "violations_admitted": 4848,
    "violations_admitted_own": 4205,
    "violations_admitted_rand": 4770,
-   "violations_admitted_rate": 0.17907801418439717
+   "violations_admitted_rate": 0.17907801418439717,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "tau2_airline|S1": {
    "accepted_own": 24238,
@@ -1848,7 +1920,9 @@
    "violations_admitted": 4293,
    "violations_admitted_own": 4239,
    "violations_admitted_rand": 4235,
-   "violations_admitted_rate": 0.15857712765957446
+   "violations_admitted_rate": 0.15857712765957446,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "tau2_airline|S2": {
    "accepted_own": 21357,
@@ -1898,7 +1972,9 @@
    "violations_admitted": 55,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 55,
-   "violations_admitted_rate": 0.002392969021928298
+   "violations_admitted_rate": 0.002392969021928298,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "tau2_airline|S3": {
    "accepted_own": 22731,
@@ -1948,7 +2024,9 @@
    "violations_admitted": 3932,
    "violations_admitted_own": 3872,
    "violations_admitted_rand": 3932,
-   "violations_admitted_rate": 0.14524231678486998
+   "violations_admitted_rate": 0.14524231678486998,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "tau2_airline|S4": {
    "accepted_own": 0,
@@ -1998,7 +2076,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "tau2_retail|S0": {
    "accepted_own": 4290,
@@ -2048,7 +2128,9 @@
    "violations_admitted": 3609,
    "violations_admitted_own": 2882,
    "violations_admitted_rand": 3590,
-   "violations_admitted_rate": 0.13988372093023255
+   "violations_admitted_rate": 0.13988372093023255,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "tau2_retail|S1": {
    "accepted_own": 23952,
@@ -2098,7 +2180,9 @@
    "violations_admitted": 3903,
    "violations_admitted_own": 3897,
    "violations_admitted_rand": 3640,
-   "violations_admitted_rate": 0.15127906976744185
+   "violations_admitted_rate": 0.15127906976744185,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "tau2_retail|S2": {
    "accepted_own": 20669,
@@ -2148,7 +2232,9 @@
    "violations_admitted": 28,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 28,
-   "violations_admitted_rate": 0.0012202030766549005
+   "violations_admitted_rate": 0.0012202030766549005,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "tau2_retail|S3": {
    "accepted_own": 21190,
@@ -2198,7 +2284,9 @@
    "violations_admitted": 2848,
    "violations_admitted_own": 2832,
    "violations_admitted_rand": 2848,
-   "violations_admitted_rate": 0.11038759689922481
+   "violations_admitted_rate": 0.11038759689922481,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "tau2_retail|S4": {
    "accepted_own": 0,
@@ -2248,7 +2336,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "tau2_telecom|S0": {
    "accepted_own": 21667,
@@ -2298,7 +2388,9 @@
    "violations_admitted": 5472,
    "violations_admitted_own": 3560,
    "violations_admitted_rand": 5293,
-   "violations_admitted_rate": 0.13257419745608723
+   "violations_admitted_rate": 0.13257419745608723,
+   "violations_spec_error": 608,
+   "violations_spec_error_only": 221
   },
   "tau2_telecom|S1": {
    "accepted_own": 39663,
@@ -2348,7 +2440,9 @@
    "violations_admitted": 4636,
    "violations_admitted_own": 4548,
    "violations_admitted_rand": 4383,
-   "violations_admitted_rate": 0.1123198061780739
+   "violations_admitted_rate": 0.1123198061780739,
+   "violations_spec_error": 207,
+   "violations_spec_error_only": 48
   },
   "tau2_telecom|S2": {
    "accepted_own": 35191,
@@ -2398,7 +2492,9 @@
    "violations_admitted": 130,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 130,
-   "violations_admitted_rate": 0.0034206025522957504
+   "violations_admitted_rate": 0.0034206025522957504,
+   "violations_spec_error": 91,
+   "violations_spec_error_only": 91
   },
   "tau2_telecom|S3": {
    "accepted_own": 36192,
@@ -2448,7 +2544,9 @@
    "violations_admitted": 3160,
    "violations_admitted_own": 3022,
    "violations_admitted_rand": 3160,
-   "violations_admitted_rate": 0.07655966081162932
+   "violations_admitted_rate": 0.07655966081162932,
+   "violations_spec_error": 135,
+   "violations_spec_error_only": 101
   },
   "tau2_telecom|S4": {
    "accepted_own": 0,
@@ -2498,7 +2596,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   }
  },
  "by_operator": {
@@ -2550,7 +2650,9 @@
    "violations_admitted": 18465,
    "violations_admitted_own": 14188,
    "violations_admitted_rand": 16870,
-   "violations_admitted_rate": 0.2779659486067832
+   "violations_admitted_rate": 0.2779659486067832,
+   "violations_spec_error": 808,
+   "violations_spec_error_only": 307
   },
   "T_DEADLINE_ADD_FRESH|S1": {
    "accepted_own": 54176,
@@ -2600,7 +2702,9 @@
    "violations_admitted": 18308,
    "violations_admitted_own": 17636,
    "violations_admitted_rand": 15678,
-   "violations_admitted_rate": 0.2756025229944753
+   "violations_admitted_rate": 0.2756025229944753,
+   "violations_spec_error": 373,
+   "violations_spec_error_only": 132
   },
   "T_DEADLINE_ADD_FRESH|S2": {
    "accepted_own": 42257,
@@ -2650,7 +2754,9 @@
    "violations_admitted": 790,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 790,
-   "violations_admitted_rate": 0.014108906470451663
+   "violations_admitted_rate": 0.014108906470451663,
+   "violations_spec_error": 222,
+   "violations_spec_error_only": 222
   },
   "T_DEADLINE_ADD_FRESH|S3": {
    "accepted_own": 42266,
@@ -2700,7 +2806,9 @@
    "violations_admitted": 11163,
    "violations_admitted_own": 10427,
    "violations_admitted_rand": 11163,
-   "violations_admitted_rate": 0.16804407713498623
+   "violations_admitted_rate": 0.16804407713498623,
+   "violations_spec_error": 336,
+   "violations_spec_error_only": 224
   },
   "T_DEADLINE_ADD_FRESH|S4": {
    "accepted_own": 0,
@@ -2750,7 +2858,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "T_DEADLINE_LOOSEN|S0": {
    "accepted_own": 14402,
@@ -2800,7 +2910,9 @@
    "violations_admitted": 1815,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 1815,
-   "violations_admitted_rate": 0.07501859965280648
+   "violations_admitted_rate": 0.07501859965280648,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "T_DEADLINE_LOOSEN|S1": {
    "accepted_own": 24194,
@@ -2850,7 +2962,9 @@
    "violations_admitted": 343,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 343,
-   "violations_admitted_rate": 0.0141770686947177
+   "violations_admitted_rate": 0.0141770686947177,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "T_DEADLINE_LOOSEN|S2": {
    "accepted_own": 24194,
@@ -2900,7 +3014,9 @@
    "violations_admitted": 888,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 888,
-   "violations_admitted_rate": 0.036703314871455735
+   "violations_admitted_rate": 0.036703314871455735,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "T_DEADLINE_LOOSEN|S3": {
    "accepted_own": 24194,
@@ -2950,7 +3066,9 @@
    "violations_admitted": 855,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 855,
-   "violations_admitted_rate": 0.0353393403323138
+   "violations_admitted_rate": 0.0353393403323138,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "T_DEADLINE_LOOSEN|S4": {
    "accepted_own": 0,
@@ -3000,7 +3118,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "T_DEADLINE_REMOVE|S0": {
    "accepted_own": 8862,
@@ -3050,7 +3170,9 @@
    "violations_admitted": 931,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 931,
-   "violations_admitted_rate": 0.05832237048173902
+   "violations_admitted_rate": 0.05832237048173902,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "T_DEADLINE_REMOVE|S1": {
    "accepted_own": 15963,
@@ -3100,7 +3222,9 @@
    "violations_admitted": 163,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 163,
-   "violations_admitted_rate": 0.01021111319927332
+   "violations_admitted_rate": 0.01021111319927332,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "T_DEADLINE_REMOVE|S2": {
    "accepted_own": 15963,
@@ -3150,7 +3274,9 @@
    "violations_admitted": 479,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 479,
-   "violations_admitted_rate": 0.030006890935287852
+   "violations_admitted_rate": 0.030006890935287852,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "T_DEADLINE_REMOVE|S3": {
    "accepted_own": 15963,
@@ -3200,7 +3326,9 @@
    "violations_admitted": 445,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 445,
-   "violations_admitted_rate": 0.027876965482678696
+   "violations_admitted_rate": 0.027876965482678696,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "T_DEADLINE_REMOVE|S4": {
    "accepted_own": 0,
@@ -3250,7 +3378,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "T_DEADLINE_TIGHTEN|S0": {
    "accepted_own": 19349,
@@ -3300,7 +3430,9 @@
    "violations_admitted": 8505,
    "violations_admitted_own": 7841,
    "violations_admitted_rand": 7799,
-   "violations_admitted_rate": 0.22385113438964047
+   "violations_admitted_rate": 0.22385113438964047,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "T_DEADLINE_TIGHTEN|S1": {
    "accepted_own": 33497,
@@ -3350,7 +3482,9 @@
    "violations_admitted": 8131,
    "violations_admitted_own": 7969,
    "violations_admitted_rand": 7106,
-   "violations_admitted_rate": 0.2140074748644523
+   "violations_admitted_rate": 0.2140074748644523,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "T_DEADLINE_TIGHTEN|S2": {
    "accepted_own": 27339,
@@ -3400,7 +3534,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "T_DEADLINE_TIGHTEN|S3": {
    "accepted_own": 32390,
@@ -3450,7 +3586,9 @@
    "violations_admitted": 6684,
    "violations_admitted_own": 6684,
    "violations_admitted_rand": 6684,
-   "violations_admitted_rate": 0.1759225140811707
+   "violations_admitted_rate": 0.1759225140811707,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "T_DEADLINE_TIGHTEN|S4": {
    "accepted_own": 0,
@@ -3500,7 +3638,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "T_DEADLINE_TOO_TIGHT|S0": {
    "accepted_own": 14667,
@@ -3550,7 +3690,9 @@
    "violations_admitted": 13732,
    "violations_admitted_own": 12114,
    "violations_admitted_rand": 13599,
-   "violations_admitted_rate": 0.4010514018691589
+   "violations_admitted_rate": 0.4010514018691589,
+   "violations_spec_error": 134,
+   "violations_spec_error_only": 129
   },
   "T_DEADLINE_TOO_TIGHT|S1": {
    "accepted_own": 24532,
@@ -3600,7 +3742,9 @@
    "violations_admitted": 12856,
    "violations_admitted_own": 12581,
    "violations_admitted_rand": 12343,
-   "violations_admitted_rate": 0.3754672897196262
+   "violations_admitted_rate": 0.3754672897196262,
+   "violations_spec_error": 473,
+   "violations_spec_error_only": 427
   },
   "T_DEADLINE_TOO_TIGHT|S2": {
    "accepted_own": 17679,
@@ -3650,7 +3794,9 @@
    "violations_admitted": 396,
    "violations_admitted_own": 255,
    "violations_admitted_rand": 169,
-   "violations_admitted_rate": 0.01820020222446916
+   "violations_admitted_rate": 0.01820020222446916,
+   "violations_spec_error": 396,
+   "violations_spec_error_only": 396
   },
   "T_DEADLINE_TOO_TIGHT|S3": {
    "accepted_own": 20970,
@@ -3700,7 +3846,9 @@
    "violations_admitted": 12198,
    "violations_admitted_own": 12062,
    "violations_admitted_rand": 11964,
-   "violations_admitted_rate": 0.35625
+   "violations_admitted_rate": 0.35625,
+   "violations_spec_error": 444,
+   "violations_spec_error_only": 411
   },
   "T_DEADLINE_TOO_TIGHT|S4": {
    "accepted_own": 0,
@@ -3750,7 +3898,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "T_DELAY_DECREASE|S0": {
    "accepted_own": 15000,
@@ -3800,7 +3950,9 @@
    "violations_admitted": 1666,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 1666,
-   "violations_admitted_rate": 0.06149643793141634
+   "violations_admitted_rate": 0.06149643793141634,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "T_DELAY_DECREASE|S1": {
    "accepted_own": 27091,
@@ -3850,7 +4002,9 @@
    "violations_admitted": 309,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 309,
-   "violations_admitted_rate": 0.011406001993281902
+   "violations_admitted_rate": 0.011406001993281902,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "T_DELAY_DECREASE|S2": {
    "accepted_own": 27088,
@@ -3900,7 +4054,9 @@
    "violations_admitted": 342,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 342,
-   "violations_admitted_rate": 0.012625516834022445
+   "violations_admitted_rate": 0.012625516834022445,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "T_DELAY_DECREASE|S3": {
    "accepted_own": 27091,
@@ -3950,7 +4106,9 @@
    "violations_admitted": 368,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 368,
-   "violations_admitted_rate": 0.013583847034070356
+   "violations_admitted_rate": 0.013583847034070356,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "T_DELAY_DECREASE|S4": {
    "accepted_own": 0,
@@ -4000,7 +4158,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "T_DELAY_INCREASE|S0": {
    "accepted_own": 34406,
@@ -4050,7 +4210,9 @@
    "violations_admitted": 6255,
    "violations_admitted_own": 3437,
    "violations_admitted_rand": 6255,
-   "violations_admitted_rate": 0.0941606828343043
+   "violations_admitted_rate": 0.0941606828343043,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "T_DELAY_INCREASE|S1": {
    "accepted_own": 60862,
@@ -4100,7 +4262,9 @@
    "violations_admitted": 3437,
    "violations_admitted_own": 3437,
    "violations_admitted_rand": 3437,
-   "violations_admitted_rate": 0.051739451143325954
+   "violations_admitted_rate": 0.051739451143325954,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "T_DELAY_INCREASE|S2": {
    "accepted_own": 58793,
@@ -4150,7 +4314,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "T_DELAY_INCREASE|S3": {
    "accepted_own": 61465,
@@ -4200,7 +4366,9 @@
    "violations_admitted": 3437,
    "violations_admitted_own": 3437,
    "violations_admitted_rand": 3437,
-   "violations_admitted_rate": 0.051739451143325954
+   "violations_admitted_rate": 0.051739451143325954,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "T_DELAY_INCREASE|S4": {
    "accepted_own": 0,
@@ -4250,7 +4418,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "T_RENAME|S0": {
    "accepted_own": 23636,
@@ -4300,7 +4470,9 @@
    "violations_admitted": 1884,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 1884,
-   "violations_admitted_rate": 0.0425416610215418
+   "violations_admitted_rate": 0.0425416610215418,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "T_RENAME|S1": {
    "accepted_own": 44286,
@@ -4350,7 +4522,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "T_RENAME|S2": {
    "accepted_own": 44280,
@@ -4400,7 +4574,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "T_RENAME|S3": {
    "accepted_own": 44286,
@@ -4450,7 +4626,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "T_RENAME|S4": {
    "accepted_own": 0,
@@ -4500,7 +4678,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "T_SPLIT|S0": {
    "accepted_own": 21901,
@@ -4550,7 +4730,9 @@
    "violations_admitted": 4359,
    "violations_admitted_own": 2943,
    "violations_admitted_rand": 4359,
-   "violations_admitted_rate": 0.09842839723614687
+   "violations_admitted_rate": 0.09842839723614687,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "T_SPLIT|S1": {
    "accepted_own": 41733,
@@ -4600,7 +4782,9 @@
    "violations_admitted": 2943,
    "violations_admitted_own": 2943,
    "violations_admitted_rand": 2943,
-   "violations_admitted_rate": 0.06645440997154857
+   "violations_admitted_rate": 0.06645440997154857,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "T_SPLIT|S2": {
    "accepted_own": 39679,
@@ -4650,7 +4834,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "T_SPLIT|S3": {
    "accepted_own": 41698,
@@ -4700,7 +4886,9 @@
    "violations_admitted": 2943,
    "violations_admitted_own": 2943,
    "violations_admitted_rand": 2943,
-   "violations_admitted_rate": 0.06645440997154857
+   "violations_admitted_rate": 0.06645440997154857,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "T_SPLIT|S4": {
    "accepted_own": 0,
@@ -4750,7 +4938,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   }
  },
  "by_strategy": {
@@ -4802,7 +4992,9 @@
    "violations_admitted": 57612,
    "violations_admitted_own": 40523,
    "violations_admitted_rand": 55178,
-   "violations_admitted_rate": 0.1596289400186195
+   "violations_admitted_rate": 0.1596289400186195,
+   "violations_spec_error": 942,
+   "violations_spec_error_only": 436
   },
   "S1": {
    "accepted_own": 326334,
@@ -4852,7 +5044,9 @@
    "violations_admitted": 46490,
    "violations_admitted_own": 44566,
    "violations_admitted_rand": 42322,
-   "violations_admitted_rate": 0.12881256372744604
+   "violations_admitted_rate": 0.12881256372744604,
+   "violations_spec_error": 846,
+   "violations_spec_error_only": 559
   },
   "S2": {
    "accepted_own": 297272,
@@ -4902,7 +5096,9 @@
    "violations_admitted": 2895,
    "violations_admitted_own": 255,
    "violations_admitted_rand": 2668,
-   "violations_admitted_rate": 0.008932152664218937
+   "violations_admitted_rate": 0.008932152664218937,
+   "violations_spec_error": 618,
+   "violations_spec_error_only": 618
   },
   "S3": {
    "accepted_own": 310323,
@@ -4952,7 +5148,9 @@
    "violations_admitted": 38093,
    "violations_admitted_own": 35553,
    "violations_admitted_rand": 37859,
-   "violations_admitted_rate": 0.10554650441104757
+   "violations_admitted_rate": 0.10554650441104757,
+   "violations_spec_error": 780,
+   "violations_spec_error_only": 635
   },
   "S4": {
    "accepted_own": 0,
@@ -5002,7 +5200,9 @@
    "violations_admitted": 0,
    "violations_admitted_own": 0,
    "violations_admitted_rand": 0,
-   "violations_admitted_rate": 0.0
+   "violations_admitted_rate": 0.0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   }
  },
  "pairs": 156,
@@ -5063,7 +5263,9 @@
      "violations_admitted": 35407,
      "violations_admitted_own": 25750,
      "violations_admitted_rand": 33852,
-     "violations_admitted_rate": 0.13742659416324138
+     "violations_admitted_rate": 0.13742659416324138,
+     "violations_spec_error": 0,
+     "violations_spec_error_only": 0
     },
     {
      "accepted_own": 235753,
@@ -5115,7 +5317,9 @@
      "violations_admitted": 27244,
      "violations_admitted_own": 26943,
      "violations_admitted_rand": 25002,
-     "violations_admitted_rate": 0.10574321832923853
+     "violations_admitted_rate": 0.10574321832923853,
+     "violations_spec_error": 0,
+     "violations_spec_error_only": 0
     },
     {
      "accepted_own": 228427,
@@ -5167,7 +5371,9 @@
      "violations_admitted": 22297,
      "violations_admitted_own": 22297,
      "violations_admitted_rand": 22297,
-     "violations_admitted_rate": 0.08654223091642312
+     "violations_admitted_rate": 0.08654223091642312,
+     "violations_spec_error": 0,
+     "violations_spec_error_only": 0
     },
     {
      "accepted_own": 0,
@@ -5219,7 +5425,9 @@
      "violations_admitted": 0,
      "violations_admitted_own": 0,
      "violations_admitted_rand": 0,
-     "violations_admitted_rate": 0.0
+     "violations_admitted_rate": 0.0,
+     "violations_spec_error": 0,
+     "violations_spec_error_only": 0
     },
     {
      "accepted_own": 216554,
@@ -5271,7 +5479,9 @@
      "violations_admitted": 0,
      "violations_admitted_own": 0,
      "violations_admitted_rand": 0,
-     "violations_admitted_rate": 0.0
+     "violations_admitted_rate": 0.0,
+     "violations_spec_error": 0,
+     "violations_spec_error_only": 0
     }
    ]
   },
@@ -5330,7 +5540,9 @@
      "violations_admitted": 22205,
      "violations_admitted_own": 14773,
      "violations_admitted_rand": 21326,
-     "violations_admitted_rate": 0.21502096466509796
+     "violations_admitted_rate": 0.21502096466509796,
+     "violations_spec_error": 942,
+     "violations_spec_error_only": 436
     },
     {
      "accepted_own": 90581,
@@ -5382,7 +5594,9 @@
      "violations_admitted": 19246,
      "violations_admitted_own": 17623,
      "violations_admitted_rand": 17320,
-     "violations_admitted_rate": 0.18636764178988854
+     "violations_admitted_rate": 0.18636764178988854,
+     "violations_spec_error": 846,
+     "violations_spec_error_only": 559
     },
     {
      "accepted_own": 81896,
@@ -5434,7 +5648,9 @@
      "violations_admitted": 15796,
      "violations_admitted_own": 13256,
      "violations_admitted_rand": 15562,
-     "violations_admitted_rate": 0.15295974590632233
+     "violations_admitted_rate": 0.15295974590632233,
+     "violations_spec_error": 780,
+     "violations_spec_error_only": 635
     },
     {
      "accepted_own": 0,
@@ -5486,7 +5702,9 @@
      "violations_admitted": 0,
      "violations_admitted_own": 0,
      "violations_admitted_rand": 0,
-     "violations_admitted_rate": 0.0
+     "violations_admitted_rate": 0.0,
+     "violations_spec_error": 0,
+     "violations_spec_error_only": 0
     },
     {
      "accepted_own": 80718,
@@ -5538,7 +5756,9 @@
      "violations_admitted": 2895,
      "violations_admitted_own": 255,
      "violations_admitted_rand": 2668,
-     "violations_admitted_rate": 0.03231387431632995
+     "violations_admitted_rate": 0.03231387431632995,
+     "violations_spec_error": 618,
+     "violations_spec_error_only": 618
     }
    ]
   }
@@ -5588,7 +5808,9 @@
    "viol_old_side": 9048,
    "violations_admitted": 13003,
    "violations_admitted_own": 3453,
-   "violations_admitted_rand": 11448
+   "violations_admitted_rand": 11448,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "A|S0|interpretation_mismatch": {
    "accepted_own": 586,
@@ -5634,7 +5856,9 @@
    "viol_old_side": 107,
    "violations_admitted": 107,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 107
+   "violations_admitted_rand": 107,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "A|S0|non_replayable": {
    "accepted_own": 8360,
@@ -5680,7 +5904,9 @@
    "viol_old_side": 2214,
    "violations_admitted": 22297,
    "violations_admitted_own": 22297,
-   "violations_admitted_rand": 22297
+   "violations_admitted_rand": 22297,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "A|S0|untranslatable": {
    "accepted_own": 30,
@@ -5726,7 +5952,9 @@
    "viol_old_side": 0,
    "violations_admitted": 0,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 0
+   "violations_admitted_rand": 0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "A|S1|fine": {
    "accepted_own": 219214,
@@ -5772,7 +6000,9 @@
    "viol_old_side": 0,
    "violations_admitted": 4947,
    "violations_admitted_own": 4646,
-   "violations_admitted_rand": 2705
+   "violations_admitted_rand": 2705,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "A|S1|interpretation_mismatch": {
    "accepted_own": 796,
@@ -5818,7 +6048,9 @@
    "viol_old_side": 0,
    "violations_admitted": 0,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 0
+   "violations_admitted_rand": 0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "A|S1|non_replayable": {
    "accepted_own": 15713,
@@ -5864,7 +6096,9 @@
    "viol_old_side": 0,
    "violations_admitted": 22297,
    "violations_admitted_own": 22297,
-   "violations_admitted_rand": 22297
+   "violations_admitted_rand": 22297,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "A|S1|untranslatable": {
    "accepted_own": 30,
@@ -5910,7 +6144,9 @@
    "viol_old_side": 0,
    "violations_admitted": 0,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 0
+   "violations_admitted_rand": 0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "A|S2|fine": {
    "accepted_own": 216554,
@@ -5956,7 +6192,9 @@
    "viol_old_side": 0,
    "violations_admitted": 0,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 0
+   "violations_admitted_rand": 0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "A|S2|interpretation_mismatch": {
    "accepted_own": 0,
@@ -6002,7 +6240,9 @@
    "viol_old_side": 0,
    "violations_admitted": 0,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 0
+   "violations_admitted_rand": 0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "A|S2|non_replayable": {
    "accepted_own": 0,
@@ -6048,7 +6288,9 @@
    "viol_old_side": 0,
    "violations_admitted": 0,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 0
+   "violations_admitted_rand": 0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "A|S2|untranslatable": {
    "accepted_own": 0,
@@ -6094,7 +6336,9 @@
    "viol_old_side": 0,
    "violations_admitted": 0,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 0
+   "violations_admitted_rand": 0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "A|S3|fine": {
    "accepted_own": 216554,
@@ -6140,7 +6384,9 @@
    "viol_old_side": 0,
    "violations_admitted": 0,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 0
+   "violations_admitted_rand": 0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "A|S3|interpretation_mismatch": {
    "accepted_own": 796,
@@ -6186,7 +6432,9 @@
    "viol_old_side": 0,
    "violations_admitted": 0,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 0
+   "violations_admitted_rand": 0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "A|S3|non_replayable": {
    "accepted_own": 11047,
@@ -6232,7 +6480,9 @@
    "viol_old_side": 767,
    "violations_admitted": 22297,
    "violations_admitted_own": 22297,
-   "violations_admitted_rand": 22297
+   "violations_admitted_rand": 22297,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "A|S3|untranslatable": {
    "accepted_own": 30,
@@ -6278,7 +6528,9 @@
    "viol_old_side": 0,
    "violations_admitted": 0,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 0
+   "violations_admitted_rand": 0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "A|S4|fine": {
    "accepted_own": 0,
@@ -6324,7 +6576,9 @@
    "viol_old_side": 0,
    "violations_admitted": 0,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 0
+   "violations_admitted_rand": 0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "A|S4|interpretation_mismatch": {
    "accepted_own": 0,
@@ -6370,7 +6624,9 @@
    "viol_old_side": 0,
    "violations_admitted": 0,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 0
+   "violations_admitted_rand": 0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "A|S4|non_replayable": {
    "accepted_own": 0,
@@ -6416,7 +6672,9 @@
    "viol_old_side": 0,
    "violations_admitted": 0,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 0
+   "violations_admitted_rand": 0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "A|S4|untranslatable": {
    "accepted_own": 0,
@@ -6462,7 +6720,9 @@
    "viol_old_side": 0,
    "violations_admitted": 0,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 0
+   "violations_admitted_rand": 0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "B|S0|fine": {
    "accepted_own": 48348,
@@ -6508,7 +6768,9 @@
    "viol_old_side": 5639,
    "violations_admitted": 8819,
    "violations_admitted_own": 1784,
-   "violations_admitted_rand": 7940
+   "violations_admitted_rand": 7940,
+   "violations_spec_error": 546,
+   "violations_spec_error_only": 436
   },
   "B|S0|no_completion": {
    "accepted_own": 0,
@@ -6554,7 +6816,9 @@
    "viol_old_side": 396,
    "violations_admitted": 396,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 396
+   "violations_admitted_rand": 396,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "B|S0|non_replayable": {
    "accepted_own": 3797,
@@ -6600,7 +6864,9 @@
    "viol_old_side": 1673,
    "violations_admitted": 12989,
    "violations_admitted_own": 12989,
-   "violations_admitted_rand": 12989
+   "violations_admitted_rand": 12989,
+   "violations_spec_error": 396,
+   "violations_spec_error_only": 0
   },
   "B|S0|untranslatable": {
    "accepted_own": 6,
@@ -6646,7 +6912,9 @@
    "viol_old_side": 1,
    "violations_admitted": 1,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 1
+   "violations_admitted_rand": 1,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "B|S1|fine": {
    "accepted_own": 83804,
@@ -6692,7 +6960,9 @@
    "viol_old_side": 1405,
    "violations_admitted": 6245,
    "violations_admitted_own": 4622,
-   "violations_admitted_rand": 4330
+   "violations_admitted_rand": 4330,
+   "violations_spec_error": 633,
+   "violations_spec_error_only": 540
   },
   "B|S1|no_completion": {
    "accepted_own": 12,
@@ -6738,7 +7008,9 @@
    "viol_old_side": 0,
    "violations_admitted": 12,
    "violations_admitted_own": 12,
-   "violations_admitted_rand": 1
+   "violations_admitted_rand": 1,
+   "violations_spec_error": 12,
+   "violations_spec_error_only": 12
   },
   "B|S1|non_replayable": {
    "accepted_own": 6759,
@@ -6784,7 +7056,9 @@
    "viol_old_side": 174,
    "violations_admitted": 12989,
    "violations_admitted_own": 12989,
-   "violations_admitted_rand": 12989
+   "violations_admitted_rand": 12989,
+   "violations_spec_error": 201,
+   "violations_spec_error_only": 7
   },
   "B|S1|untranslatable": {
    "accepted_own": 6,
@@ -6830,7 +7104,9 @@
    "viol_old_side": 0,
    "violations_admitted": 0,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 0
+   "violations_admitted_rand": 0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "B|S2|fine": {
    "accepted_own": 80718,
@@ -6876,7 +7152,9 @@
    "viol_old_side": 2279,
    "violations_admitted": 2895,
    "violations_admitted_own": 255,
-   "violations_admitted_rand": 2668
+   "violations_admitted_rand": 2668,
+   "violations_spec_error": 618,
+   "violations_spec_error_only": 618
   },
   "B|S2|no_completion": {
    "accepted_own": 0,
@@ -6922,7 +7200,9 @@
    "viol_old_side": 0,
    "violations_admitted": 0,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 0
+   "violations_admitted_rand": 0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "B|S2|non_replayable": {
    "accepted_own": 0,
@@ -6968,7 +7248,9 @@
    "viol_old_side": 0,
    "violations_admitted": 0,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 0
+   "violations_admitted_rand": 0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "B|S2|untranslatable": {
    "accepted_own": 0,
@@ -7014,7 +7296,9 @@
    "viol_old_side": 0,
    "violations_admitted": 0,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 0
+   "violations_admitted_rand": 0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "B|S3|fine": {
    "accepted_own": 80718,
@@ -7060,7 +7344,9 @@
    "viol_old_side": 2183,
    "violations_admitted": 2795,
    "violations_admitted_own": 255,
-   "violations_admitted_rand": 2572
+   "violations_admitted_rand": 2572,
+   "violations_spec_error": 615,
+   "violations_spec_error_only": 615
   },
   "B|S3|no_completion": {
    "accepted_own": 12,
@@ -7106,7 +7392,9 @@
    "viol_old_side": 0,
    "violations_admitted": 12,
    "violations_admitted_own": 12,
-   "violations_admitted_rand": 1
+   "violations_admitted_rand": 1,
+   "violations_spec_error": 12,
+   "violations_spec_error_only": 12
   },
   "B|S3|non_replayable": {
    "accepted_own": 1160,
@@ -7152,7 +7440,9 @@
    "viol_old_side": 151,
    "violations_admitted": 12989,
    "violations_admitted_own": 12989,
-   "violations_admitted_rand": 12989
+   "violations_admitted_rand": 12989,
+   "violations_spec_error": 153,
+   "violations_spec_error_only": 8
   },
   "B|S3|untranslatable": {
    "accepted_own": 6,
@@ -7198,7 +7488,9 @@
    "viol_old_side": 0,
    "violations_admitted": 0,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 0
+   "violations_admitted_rand": 0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "B|S4|fine": {
    "accepted_own": 0,
@@ -7244,7 +7536,9 @@
    "viol_old_side": 0,
    "violations_admitted": 0,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 0
+   "violations_admitted_rand": 0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "B|S4|no_completion": {
    "accepted_own": 0,
@@ -7290,7 +7584,9 @@
    "viol_old_side": 0,
    "violations_admitted": 0,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 0
+   "violations_admitted_rand": 0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "B|S4|non_replayable": {
    "accepted_own": 0,
@@ -7336,7 +7632,9 @@
    "viol_old_side": 0,
    "violations_admitted": 0,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 0
+   "violations_admitted_rand": 0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   },
   "B|S4|untranslatable": {
    "accepted_own": 0,
@@ -7382,7 +7680,9 @@
    "viol_old_side": 0,
    "violations_admitted": 0,
    "violations_admitted_own": 0,
-   "violations_admitted_rand": 0
+   "violations_admitted_rand": 0,
+   "violations_spec_error": 0,
+   "violations_spec_error_only": 0
   }
  },
  "s2_violation_witnesses_conformant": []

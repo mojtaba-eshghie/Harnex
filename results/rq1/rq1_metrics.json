@@ -2256,13 +2256,13 @@
  "errors": [],
  "fast_full_disagreements": [],
  "fast_path_fraction": 0.42475728155339804,
- "harnex_full_mean_time_s": 0.3384502609223301,
- "harnex_max_time_s": 3.2599,
- "harnex_mean_time_s": 0.29162034320388336,
+ "harnex_full_mean_time_s": 0.5089820521844659,
+ "harnex_max_time_s": 5.02882,
+ "harnex_mean_time_s": 0.4388711216019415,
  "harnex_misclassified": [],
  "mean_time_s": {
-  "B2_200": 0.037759851213592245,
-  "Harnex": 0.29162034320388336
+  "B2_200": 0.051990665048543654,
+  "Harnex": 0.4388711216019415
  },
  "n_labelled": 412,
  "n_pairs": 412,

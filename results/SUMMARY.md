@@ -35,6 +35,28 @@ of the full paper (the comparison with existing tools).
 | `external/adjudication/` | the LLM-judge adjudication of sampled E1 disagreements (per tool and application `*.jsonl`, `summary.csv`, `SUMMARY.md`, `HANDCHECK.md`) |
 | `external/e2_delta_common.csv`, `tables/rq5_e1.tex`, `rq5_e1_adjudicated.tex`, `rq5_e2.tex`, `rq5_e2_delta.tex`, `rq5_e3.tex`, `rq5_e3_rows.tex` | the upgrade-effect table and the LaTeX tables of the comparison (Table 5 part a is `rq5_e3`, part b is `rq5_e2_delta`) |
 
+## Which Run the Files Come From
+
+The files in `rq1/`, `rq2a/`, `rq3/`, `rq3_exhaustive/`, `timed/rq1/` and `timed/rq3/`, and the tables, figures and
+summaries derived from them, come from one run of the final code on a Linux cluster with Python 3.11.9 (batch
+20261231-mt2, commit fd8165e3). All decisions and counts are deterministic. The checker times and the B3 columns of
+`rq1/rq1_pairs.csv` and `timed/rq1/timed_rq1_pairs.csv` depend on the machine and are those of the cluster nodes.
+The rerun reproduced every value of `rq2a/` (61,187 sessions, 34,973 outcome events, 1,175,668 replays through 159
+conformant upgrades with 0 violations), so only the provenance field `result_sources` of `rq2a_metrics.json` changed.
+`rq4/` and `timed/rq4/` were not rerun and keep the times measured on the machine named in the README. The untimed
+checker times in `rq4/` were read from the RQ1 file of the earlier run on that machine, which is under the git tag
+`results-before-migration-time-fix`.
+
+The session migration files have two columns that the earlier files did not have. `violations_spec_error` counts
+the cuts with an admitted violation that have a violating continuation with a specification error, and
+`violations_spec_error_only` counts those whose violating continuations all have one. Both are 0 for every strategy
+on the upgrades that satisfy O1 to O4. With the verdict order described in the README, two upgrades changed their
+class and none changed between accepted and rejected: `tau2_airline/INVASIVE_ADD_2` (relaxation before) and
+`tau2_telecom/T_DEADLINE_ADD_FRESH_2` (incomparable before) are `refused`, because an outcome event can be disabled
+while its call is admitted. The classes of the 412 untimed upgrades are 19 conformant, 198 conformant on sampled
+values, 122 refused, 46 relaxation and 27 incomparable. The classes of the 156 timed upgrades are 14 conformant, 98
+conformant on sampled values, 11 refused, 27 relaxation and 6 incomparable.
+
 ## Not Shipped
 
 The stream transcripts of the live sessions, the generated MCP server scripts, process logs, and the intermediate

@@ -55,7 +55,7 @@ Expectation mismatches (kept with the oracle label):
 | B2 replay N=10 | 0.333 | 0.318 | 0.326 | 30 | 28 |
 | B2 replay N=50 | 0.294 | 0.341 | 0.316 | 29 | 36 |
 | B2 replay N=200 | 0.273 | 0.341 | 0.303 | 29 | 40 |
-| B3 random walks x1 | 1.000 | 0.750 | 0.857 | 11 | 0 |
+| B3 random walks x1 | 1.000 | 0.773 | 0.872 | 10 | 0 |
 | B3 random walks x10 | 1.000 | 0.773 | 0.872 | 10 | 0 |
 | B4 name-keyed | 0.129 | 0.205 | 0.158 | 35 | 61 |
 
@@ -65,7 +65,7 @@ Admissions per operator (pairs accepted / pairs):
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | T_DEADLINE_ADD_FRESH | 30 | 9 | 21/30 | 2/30 | 0/30 | 12/30 | 11/30 | 11/30 | 23/30 | 23/30 | 0/30 |
 | T_DEADLINE_LOOSEN | 10 | 10 | 0/10 | 0/10 | 0/10 | 10/10 | 10/10 | 10/10 | 0/10 | 0/10 | 10/10 |
-| T_DEADLINE_REMOVE | 6 | 6 | 0/6 | 0/6 | 0/6 | 6/6 | 6/6 | 6/6 | 1/6 | 0/6 | 6/6 |
+| T_DEADLINE_REMOVE | 6 | 6 | 0/6 | 0/6 | 0/6 | 6/6 | 6/6 | 6/6 | 0/6 | 0/6 | 6/6 |
 | T_DEADLINE_TIGHTEN | 14 | 0 | 14/14 | 3/14 | 0/14 | 11/14 | 11/14 | 9/14 | 14/14 | 14/14 | 14/14 |
 | T_DEADLINE_TOO_TIGHT | 15 | 8 | 7/15 | 2/15 | 0/15 | 5/15 | 3/15 | 2/15 | 15/15 | 15/15 | 15/15 |
 | T_DELAY_DECREASE | 11 | 11 | 0/11 | 0/11 | 0/11 | 11/11 | 11/11 | 11/11 | 0/11 | 0/11 | 11/11 |
@@ -73,7 +73,7 @@ Admissions per operator (pairs accepted / pairs):
 | T_RENAME | 20 | 0 | 20/20 | 2/20 | 0/20 | 20/20 | 20/20 | 20/20 | 20/20 | 20/20 | 0/20 |
 | T_SPLIT | 20 | 0 | 20/20 | 2/20 | 0/20 | 19/20 | 18/20 | 18/20 | 20/20 | 20/20 | 0/20 |
 
-- Harnex check time: mean 1380.00 ms (default = full: 1816.43 ms), max 20315.50 ms; product size mean 22077.8, max 324544; structural fast path on 0.385 of the pairs
+- Harnex check time: mean 2111.56 ms (default = full: 2698.23 ms), max 24315.10 ms; product size mean 22077.8, max 324544; structural fast path on 0.385 of the pairs
 - Harnex misclassifications: 0; B2 replays failing only by a missed deadline: 2224; pairs whose B2(200) rejection is a missed deadline: 25
 - B2 sources: agentdojo_banking:corpus:200, agentdojo_slack:corpus:200, agentdojo_workspace:corpus:200, coding_agent:generated:200, release:generated:200, sopbench_bank:corpus:200, sopbench_hotel:corpus:200, tau2_airline:corpus:200, tau2_retail:corpus:200, tau2_telecom:corpus:200
 - B3 budgets are the measured Harnex wall-clock time (x1, x10), as in the untimed RQ1, so B3 walk counts (and in principle its verdicts) depend on machine speed; every other RQ1 number is deterministic.

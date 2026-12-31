@@ -1,6 +1,6 @@
 \begin{table}[t]
 \centering
-\caption{Timed RQ1: admission of 156 timed upgrade pairs (reference specifications with deadlines and delays; positive class: breaking). Harnex mean time 1380.0\,ms; structural shortcut on 38\% of the pairs, the rest by exploration. B2 replays v1t-accepted sessions with time.}
+\caption{Timed RQ1: admission of 156 timed upgrade pairs (reference specifications with deadlines and delays; positive class: breaking). Harnex mean time 2111.6\,ms; structural shortcut on 38\% of the pairs, the rest by exploration. B2 replays v1t-accepted sessions with time.}
 \label{tab:timed-rq1}
 \small
 \setlength{\tabcolsep}{3pt}
@@ -14,7 +14,7 @@ B1 syntactic & 0.28 & 1.00 & 0.44 & 0 & 112 \\
 B2 regr. N=10 & 0.33 & 0.32 & 0.33 & 30 & 28 \\
 B2 regr. N=50 & 0.29 & 0.34 & 0.32 & 29 & 36 \\
 B2 regr. N=200 & 0.27 & 0.34 & 0.30 & 29 & 40 \\
-B3 fuzz x1 & 1.00 & 0.75 & 0.86 & 11 & 0 \\
+B3 fuzz x1 & 1.00 & 0.77 & 0.87 & 10 & 0 \\
 B3 fuzz x10 & 1.00 & 0.77 & 0.87 & 10 & 0 \\
 B4 Progent & 0.13 & 0.20 & 0.16 & 35 & 61 \\
 \bottomrule
@@ -33,7 +33,7 @@ Operator & n & brk. & Harnex & Harnex (G3 strict: sampled = reject) & B1 syntact
 \midrule
 T\_DEADLINE\_ADD\_FRESH & 30 & 9 & 21/30 & 2/30 & 0/30 & 12/30 & 11/30 & 11/30 & 23/30 & 23/30 & 0/30 \\
 T\_DEADLINE\_LOOSEN & 10 & 10 & 0/10 & 0/10 & 0/10 & 10/10 & 10/10 & 10/10 & 0/10 & 0/10 & 10/10 \\
-T\_DEADLINE\_REMOVE & 6 & 6 & 0/6 & 0/6 & 0/6 & 6/6 & 6/6 & 6/6 & 1/6 & 0/6 & 6/6 \\
+T\_DEADLINE\_REMOVE & 6 & 6 & 0/6 & 0/6 & 0/6 & 6/6 & 6/6 & 6/6 & 0/6 & 0/6 & 6/6 \\
 T\_DEADLINE\_TIGHTEN & 14 & 0 & 14/14 & 3/14 & 0/14 & 11/14 & 11/14 & 9/14 & 14/14 & 14/14 & 14/14 \\
 T\_DEADLINE\_TOO\_TIGHT & 15 & 8 & 7/15 & 2/15 & 0/15 & 5/15 & 3/15 & 2/15 & 15/15 & 15/15 & 15/15 \\
 T\_DELAY\_DECREASE & 11 & 11 & 0/11 & 0/11 & 0/11 & 11/11 & 11/11 & 11/11 & 0/11 & 0/11 & 11/11 \\

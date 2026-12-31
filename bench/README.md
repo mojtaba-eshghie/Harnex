@@ -168,6 +168,13 @@ Notes for users of the benchmark:
   195 conformant_sampled, 121 refused, 47 relaxation, 27 incomparable. Only release has exact conformant verdicts
   (19 of its 21). Every other application's v1 model has argument rules over infinite domains (regex / free-string
   guards), so O1/O2 are sampled there. Seed 20261027.
+  These classes are the ones recorded in the `truth.json` files when the benchmark was generated. The upgrade check
+  now decides liveness and the outcome lint before refinement, so it reports `tau2_airline/INVASIVE_ADD_2` as
+  `refused` where `truth.json` records `relaxation`, and the timed `tau2_telecom/T_DEADLINE_ADD_FRESH_2` as `refused`
+  where `truth.json` records `incomparable`. Both stay `breaking`, and no label changes. The classes that the
+  check reports today are in `results/rq1/rq1_pairs.csv` and `results/timed/rq1/timed_rq1_pairs.csv` (generated
+  untimed upgrades: 122 refused and 46 relaxation, timed upgrades: 11 refused and 6 incomparable). The `truth.json`
+  files were left as generated, because the experiments record a hash of them.
 - **0 engine/oracle disagreements** (`DISAGREEMENTS.md`). Every O3, O3', O4 verdict, reach size,
   shortest-counterexample length and outcome-lint verdict agrees, every engine O1/O2 witness (52 O1, 90 O2) is
   confirmed by the reference abstraction, and the reference found no O1/O2 violation on the pairs the engine

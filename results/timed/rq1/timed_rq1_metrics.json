@@ -43,7 +43,7 @@
    "B2_10": 6,
    "B2_200": 6,
    "B2_50": 6,
-   "B3_x1": 1,
+   "B3_x1": 0,
    "B3_x10": 0,
    "B4": 6,
    "Harnex": 0,
@@ -487,16 +487,16 @@
     "tp": 0
    },
    "B3_x1": {
-    "accepted_but_breaking": 1,
-    "f1": 0.9090909090909091,
-    "fn": 1,
+    "accepted_but_breaking": 0,
+    "f1": 1.0,
+    "fn": 0,
     "fp": 0,
     "n": 6,
     "precision": 1.0,
-    "recall": 0.8333333333333334,
+    "recall": 1.0,
     "rejected_but_preserving": 0,
     "tn": 0,
-    "tp": 5
+    "tp": 6
    },
    "B3_x10": {
     "accepted_but_breaking": 0,
@@ -1225,13 +1225,13 @@
  "errors": [],
  "fast_full_disagreements": [],
  "fast_path_fraction": 0.38461538461538464,
- "harnex_full_mean_time_s": 1.816428570512821,
- "harnex_max_time_s": 20.3155,
- "harnex_mean_time_s": 1.3800025801282056,
+ "harnex_full_mean_time_s": 2.6982339096153853,
+ "harnex_max_time_s": 24.3151,
+ "harnex_mean_time_s": 2.111556125,
  "harnex_misclassified": [],
  "mean_time_s": {
-  "B2_200": 0.07096088076923077,
-  "Harnex": 1.3800025801282056
+  "B2_200": 0.09867052500000002,
+  "Harnex": 2.111556125
  },
  "n_labelled": 156,
  "n_pairs": 156,
@@ -1285,16 +1285,16 @@
    "tp": 15
   },
   "B3_x1": {
-   "accepted_but_breaking": 11,
-   "f1": 0.8571428571428571,
-   "fn": 11,
+   "accepted_but_breaking": 10,
+   "f1": 0.8717948717948718,
+   "fn": 10,
    "fp": 0,
    "n": 156,
    "precision": 1.0,
-   "recall": 0.75,
+   "recall": 0.7727272727272727,
    "rejected_but_preserving": 0,
    "tn": 112,
-   "tp": 33
+   "tp": 34
   },
   "B3_x10": {
    "accepted_but_breaking": 10,

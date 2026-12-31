@@ -12,7 +12,7 @@ Timed pairs: 156 (labelled: 156); positive class = breaking (reject = detection)
 | B2 regr. N=10 | 156 | 14 | 28 | 30 | 84 | 0.333 | 0.318 | 0.326 | 30 | 28 |
 | B2 regr. N=50 | 156 | 15 | 36 | 29 | 76 | 0.294 | 0.341 | 0.316 | 29 | 36 |
 | B2 regr. N=200 | 156 | 15 | 40 | 29 | 72 | 0.273 | 0.341 | 0.303 | 29 | 40 |
-| B3 fuzz x1 | 156 | 33 | 0 | 11 | 112 | 1.000 | 0.750 | 0.857 | 11 | 0 |
+| B3 fuzz x1 | 156 | 34 | 0 | 10 | 112 | 1.000 | 0.773 | 0.872 | 10 | 0 |
 | B3 fuzz x10 | 156 | 34 | 0 | 10 | 112 | 1.000 | 0.773 | 0.872 | 10 | 0 |
 | B4 Progent | 156 | 9 | 61 | 35 | 51 | 0.129 | 0.205 | 0.158 | 35 | 61 |
 
@@ -22,7 +22,7 @@ Timed pairs: 156 (labelled: 156); positive class = breaking (reject = detection)
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | T_DEADLINE_ADD_FRESH | 30 | 9 | conformant 21, refused 2, incomparable 7 | 21/30 | 2/30 | 0/30 | 12/30 | 11/30 | 11/30 | 23/30 | 23/30 | 0/30 |
 | T_DEADLINE_LOOSEN | 10 | 10 | relaxation 10 | 0/10 | 0/10 | 0/10 | 10/10 | 10/10 | 10/10 | 0/10 | 0/10 | 10/10 |
-| T_DEADLINE_REMOVE | 6 | 6 | relaxation 6 | 0/6 | 0/6 | 0/6 | 6/6 | 6/6 | 6/6 | 1/6 | 0/6 | 6/6 |
+| T_DEADLINE_REMOVE | 6 | 6 | relaxation 6 | 0/6 | 0/6 | 0/6 | 6/6 | 6/6 | 6/6 | 0/6 | 0/6 | 6/6 |
 | T_DEADLINE_TIGHTEN | 14 | 0 | conformant 14 | 14/14 | 3/14 | 0/14 | 11/14 | 11/14 | 9/14 | 14/14 | 14/14 | 14/14 |
 | T_DEADLINE_TOO_TIGHT | 15 | 8 | conformant 7, refused 8 | 7/15 | 2/15 | 0/15 | 5/15 | 3/15 | 2/15 | 15/15 | 15/15 | 15/15 |
 | T_DELAY_DECREASE | 11 | 11 | relaxation 11 | 0/11 | 0/11 | 0/11 | 11/11 | 11/11 | 11/11 | 0/11 | 0/11 | 11/11 |
@@ -36,7 +36,7 @@ Timed pairs: 156 (labelled: 156); positive class = breaking (reject = detection)
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | T_DEADLINE_ADD_FRESH | 30 | 9 | 1.00 / 0 | 1.00 / 19 | 1.00 / 21 | 0.89 / 10 | 1.00 / 10 | 1.00 / 10 | 0.78 / 0 | 0.78 / 0 | 1.00 / 21 |
 | T_DEADLINE_LOOSEN | 10 | 10 | 1.00 / 0 | 1.00 / 0 | 1.00 / 0 | 0.00 / 0 | 0.00 / 0 | 0.00 / 0 | 1.00 / 0 | 1.00 / 0 | 0.00 / 0 |
-| T_DEADLINE_REMOVE | 6 | 6 | 1.00 / 0 | 1.00 / 0 | 1.00 / 0 | 0.00 / 0 | 0.00 / 0 | 0.00 / 0 | 0.83 / 0 | 1.00 / 0 | 0.00 / 0 |
+| T_DEADLINE_REMOVE | 6 | 6 | 1.00 / 0 | 1.00 / 0 | 1.00 / 0 | 0.00 / 0 | 0.00 / 0 | 0.00 / 0 | 1.00 / 0 | 1.00 / 0 | 0.00 / 0 |
 | T_DEADLINE_TIGHTEN | 14 | 0 | n/a / 0 | n/a / 11 | n/a / 14 | n/a / 3 | n/a / 3 | n/a / 5 | n/a / 0 | n/a / 0 | n/a / 0 |
 | T_DEADLINE_TOO_TIGHT | 15 | 8 | 1.00 / 0 | 1.00 / 5 | 1.00 / 7 | 0.75 / 4 | 0.75 / 6 | 0.75 / 7 | 0.00 / 0 | 0.00 / 0 | 0.00 / 0 |
 | T_DELAY_DECREASE | 11 | 11 | 1.00 / 0 | 1.00 / 0 | 1.00 / 0 | 0.00 / 0 | 0.00 / 0 | 0.00 / 0 | 1.00 / 0 | 1.00 / 0 | 0.00 / 0 |
@@ -46,7 +46,7 @@ Timed pairs: 156 (labelled: 156); positive class = breaking (reject = detection)
 
 ## Harnex cost and notes
 
-- mean time (default): 1380.00 ms; full: 1816.43 ms; max 20315.50 ms
+- mean time (default): 2111.56 ms; full: 2698.23 ms; max 24315.10 ms
 - product size: mean 22077.8, max 324544
 - structural fast-path fraction: 0.385 (the shortcut applies to timed graphs too)
 - fast vs full disagreements: none

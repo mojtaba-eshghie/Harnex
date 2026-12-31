@@ -45,7 +45,7 @@ Pairs: 412 (labelled: 412); positive class = breaking (reject = detection).
 
 ## Harnex cost
 
-- mean time (default, fast path on): 291.62 ms; full product check: 338.45 ms; max 3259.90 ms
+- mean time (default, fast path on): 438.87 ms; full product check: 508.98 ms; max 5028.82 ms
 - product size: mean 6674.6, max 84736
 - fast-path fraction (Thm 5 structural): 0.425
 - fast vs full classification disagreements: none

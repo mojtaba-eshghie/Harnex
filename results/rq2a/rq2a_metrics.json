@@ -690,72 +690,82 @@
   "agentdojo_banking": {
    "id_mismatch": 0,
    "none": 122,
+   "side_kind": "results",
    "summary": 0,
    "turns": 17468,
-   "turns_file": "experiments/corpus/text/agentdojo_banking.turns.jsonl"
+   "turns_file": "experiments/corpus/text/agentdojo_banking.results.jsonl.gz"
   },
   "agentdojo_slack": {
    "id_mismatch": 0,
    "none": 145,
+   "side_kind": "results",
    "summary": 0,
    "turns": 31357,
-   "turns_file": "experiments/corpus/text/agentdojo_slack.turns.jsonl"
+   "turns_file": "experiments/corpus/text/agentdojo_slack.results.jsonl.gz"
   },
   "agentdojo_workspace": {
    "id_mismatch": 0,
    "none": 115,
+   "side_kind": "results",
    "summary": 0,
    "turns": 38019,
-   "turns_file": "experiments/corpus/text/agentdojo_workspace.turns.jsonl.gz"
+   "turns_file": "experiments/corpus/text/agentdojo_workspace.results.jsonl.gz"
   },
   "sopbench_bank": {
    "id_mismatch": 0,
    "none": 7651,
+   "side_kind": "results",
    "summary": 0,
    "turns": 26663,
-   "turns_file": "experiments/corpus/text/sopbench_bank.turns.jsonl"
+   "turns_file": "experiments/corpus/text/sopbench_bank.results.jsonl.gz"
   },
   "sopbench_hotel": {
    "id_mismatch": 0,
    "none": 9438,
+   "side_kind": "results",
    "summary": 0,
    "turns": 34039,
-   "turns_file": "experiments/corpus/text/sopbench_hotel.turns.jsonl"
+   "turns_file": "experiments/corpus/text/sopbench_hotel.results.jsonl.gz"
   },
   "tau1_airline": {
    "id_mismatch": 0,
    "none": 0,
+   "side_kind": "results",
    "summary": 0,
    "turns": 3925,
-   "turns_file": "experiments/corpus/text/tau1_airline.turns.jsonl"
+   "turns_file": "experiments/corpus/text/tau1_airline.results.jsonl.gz"
   },
   "tau1_retail": {
    "id_mismatch": 0,
    "none": 0,
+   "side_kind": "results",
    "summary": 0,
    "turns": 10360,
-   "turns_file": "experiments/corpus/text/tau1_retail.turns.jsonl"
+   "turns_file": "experiments/corpus/text/tau1_retail.results.jsonl.gz"
   },
   "tau2_airline": {
    "id_mismatch": 0,
    "none": 0,
+   "side_kind": "results",
    "summary": 0,
    "turns": 5829,
-   "turns_file": "experiments/corpus/text/tau2_airline.turns.jsonl"
+   "turns_file": "experiments/corpus/text/tau2_airline.results.jsonl.gz"
   },
   "tau2_retail": {
    "id_mismatch": 0,
    "none": 0,
+   "side_kind": "results",
    "summary": 0,
    "turns": 13870,
-   "turns_file": "experiments/corpus/text/tau2_retail.turns.jsonl"
+   "turns_file": "experiments/corpus/text/tau2_retail.results.jsonl.gz"
   },
   "tau2_telecom": {
    "id_mismatch": 0,
    "none": 35,
+   "side_kind": "results",
    "summary": 0,
    "turns": 79502,
-   "turns_file": "experiments/corpus/text/tau2_telecom.turns.jsonl"
+   "turns_file": "experiments/corpus/text/tau2_telecom.results.jsonl.gz"
   }
  },
  "security": [
