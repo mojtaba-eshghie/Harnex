@@ -267,6 +267,38 @@ def main() -> None:
                  f"{st}, population {pop}", pop=pop, st=st)
     L.append("")
 
+    # ------------------------------------------------------------------ violations with a specification error
+    L += ["## 9. Observed Violations With a Reported Specification Error", "",
+          "An observed violation is counted when the session's own continuation or the random continuation is a "
+          "violation. The experiment also judges a continuation inside which the monitor reported a specification "
+          "error (an outcome event that was not enabled and was applied by force). `violations_spec_error` counts "
+          "the cuts with a violating continuation of this kind. `violations_spec_error_only` counts the cuts whose "
+          "every violating continuation is of this kind, so the violations minus this number are the cuts with a "
+          "violating continuation in which nothing was reported. `n/a` means that the result files were written "
+          "before these two columns existed. The exhaustive run has a related count for the cuts without a "
+          "potential violation (`obs_not_pv_all_forced_outcome`), given in the last rows.", "",
+          "| number | new | read from |", "|---|---|---|"]
+
+    def has(f_: str, col: str) -> bool:
+        return bool(A.t[f_]) and col in A.t[f_][0]
+
+    for f_, what in ((OBS, "untimed"), (TIM, "timed")):
+        for pop in ("A", "B"):
+            for st in ("S0", "S1", "S3", "S2"):
+                va = A.s(f_, "violations_admitted", pop=pop, st=st)
+                for col in ("violations_spec_error", "violations_spec_error_only"):
+                    x = A.s(f_, col, pop=pop, st=st) if has(f_, col) else None
+                    L.append(f"| {what}, population {pop}, {NAME[st]}: `{col}` (of {fmt(va)} violations) | {fmt(x)} "
+                             f"| `{f_}`: `{col}`, {st}, population {pop} |")
+    for pop in ("A", "B"):
+        for st in ("S0", "S1", "S3", "S2"):
+            x = A.s(EXH, "obs_not_pv_all_forced_outcome", pop=pop, st=st) if has(EXH, "obs_not_pv_all_forced_outcome") \
+                else None
+            L.append(f"| exhaustive, population {pop}, {NAME[st]}: observed violation without a potential one because "
+                     f"an outcome event was applied by force | {fmt(x)} | `{EXH}`: `obs_not_pv_all_forced_outcome`, "
+                     f"{st}, population {pop} |")
+    L.append("")
+
     # ------------------------------------------------------------------ sentences
     g = lambda f_, col, **kw: A.s(f_, col, **kw)
     v = {st: g(OBS, "violations_admitted", pop="A", st=st) for st in ("S0", "S1", "S3")}
@@ -275,7 +307,7 @@ def main() -> None:
     lens = [num(r, "length") for r in A.t[EXHL] if r["population"] == "A" and r["kind"] == "pv_all"]
     tA = lambda col, **kw: g(TIMC, col, pop="A", st="S2", **kw)
     t_ref, t_cuts = g(TIM, "non_migratable", pop="A", st="S2"), g(TIM, "cuts", pop="A", st="S2")
-    L += ["## 9. The Statements of the Paper With the New Numbers", "",
+    L += ["## 10. The Statements of the Paper With the New Numbers", "",
           "Each line restates one statement of the RQ2 text with the values of the new result files (sections 2 to 8 "
           "give the sources).", "",
           f"- Checked replay migrated {fmt(g(OBS, 'migrated', pop='A', st='S2'))} of {fmt(cutsA_n)} cuts "

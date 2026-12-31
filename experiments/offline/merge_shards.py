@@ -9,6 +9,7 @@ package's results/ folder, and regenerates the migration tables and the summary 
   --exhaustive DIR  output folder of the shards of rq3_exhaustive.py
   --timed DIR       output folder of the shards of timed_rq3.py
   --timed-rq1 DIR   output folder of the shards of timed_rq1.py
+  --rq1 DIR         output folder of the shards of rq1_upgrade_checking.py
   --results DIR     results tree to write (default: results/ of the package)
 
 Usage: python experiments/offline/merge_shards.py --rq3 out/rq3 --exhaustive out/exh --timed out/trq3 \\
@@ -34,6 +35,7 @@ PLAN = {   # option -> (script, sub-folder of the results tree, result files, ta
                                             "timed_rq3_summary.md"], ["timed_rq3.tex"]),
     "timed_rq1": ("timed_rq1.py", "timed/rq1", ["timed_rq1_pairs.csv", "timed_rq1_metrics.json",
                                                 "timed_rq1_summary.md"], ["timed_rq1.tex"]),
+    "rq1": ("rq1_upgrade_checking.py", "rq1", ["rq1_pairs.csv", "rq1_metrics.json", "rq1_summary.md"], []),
 }
 
 

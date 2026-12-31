@@ -271,7 +271,9 @@ def compact_calibration(cal: list[dict]) -> list[dict]:
 def calibration_figure(cc: list[dict]) -> None:
     if not cc:
         return
-    plt = C.mpl()
+    plt = C.mpl_or_skip("calibration figure of the replays")
+    if plt is None:
+        return
     import numpy as np
     labels = [f"{r['domain'].replace('agentdojo_', 'AD ').replace('sopbench_', 'SOP ').replace('_', ' ')}" + chr(10) +
               f"{r['split'].split(' / ')[0]} vs {r['split'].split(' / ')[1]}" for r in cc]

@@ -42,6 +42,7 @@ CAT_NAME = {"fine": "closed and fine", "open_call": "open call", "invalid_log": 
 OBS = ["cuts", "migrated", "non_migratable", "silent_migration", "violations_admitted", "viol_old_side",
        "viol_new_side", "viol_history", "new_side_unjudged", "obligations_lost", "spurious_blocks", "not_live",
        "deadlock_introduced", "ref_no_completion", "replayable", "old_history_not_run"]
+SPEC_ERR = ["violations_spec_error", "violations_spec_error_only"]   # result files since the audit of the record
 TIMED_EXTRA = ["deadline_dropped", "deadline_missed_in_history", "missed_history_migrated",
                "missed_history_quarantined"]
 EXH = ["migrated", "silent", "obs", "pv_all", "pv_h", "pv_all_repl", "pv_h_repl", "pv_all_silent", "pv_all_old_side",
@@ -140,12 +141,13 @@ def main() -> None:
     cat_rows = C.read_csv(res / "rq3" / "rq3_categories.csv")
     for r in rows + cat_rows:
         r["population"] = pop_of(r)
+    obs = OBS + [k for k in SPEC_ERR if rows and k in rows[0]]
     S["untimed"] = {
         "populations": {p: T2[p]["info"] for p in ("A", "B")},
-        "by_population_strategy": cells(rows, OBS, ["population", "strategy"]),
-        "by_population_strategy_category": cells(cat_rows, OBS, ["population", "strategy", "category"]),
-        "real_by_pair_strategy": cells([r for r in rows if "/real:" in r["pair"]], OBS, ["pair", "strategy"]),
-        "real_by_pair_strategy_category": cells([r for r in cat_rows if "/real:" in r["pair"]], OBS,
+        "by_population_strategy": cells(rows, obs, ["population", "strategy"]),
+        "by_population_strategy_category": cells(cat_rows, obs, ["population", "strategy", "category"]),
+        "real_by_pair_strategy": cells([r for r in rows if "/real:" in r["pair"]], obs, ["pair", "strategy"]),
+        "real_by_pair_strategy_category": cells([r for r in cat_rows if "/real:" in r["pair"]], obs,
                                                 ["pair", "strategy", "category"])}
 
     # ---------------------------------------------------------------- untimed, exhaustive
@@ -173,7 +175,7 @@ def main() -> None:
         "violation: some continuation the migrated monitor admits is a violation (exhaustive search; in the last "
         "column only events the new harness can produce).", "tab:rq3categories")
     write_csv(tab / "rq3_categories.csv", out_rows,
-              ["population", "strategy", "category"] + OBS + ["potential_violation", "potential_violation_harness",
+              ["population", "strategy", "category"] + obs + ["potential_violation", "potential_violation_harness",
                                                               "potential_spurious_restriction"])
 
     # ---------------------------------------------------------------- timed
@@ -185,7 +187,7 @@ def main() -> None:
         tcat = C.read_csv(tdir / "timed_rq3_categories.csv")
         for r in trows + tcat:
             r["population"] = pop_of(r)
-        keys = OBS + TIMED_EXTRA
+        keys = OBS + [k for k in SPEC_ERR if trows and k in trows[0]] + TIMED_EXTRA
         S["timed"] = {"by_population_strategy": cells(trows, keys, ["population", "strategy"]),
                       "by_population_strategy_category": cells(tcat, keys, ["population", "strategy", "category"]),
                       "pairs": {p: len({r["pair"] for r in trows if r["population"] == p}) for p in ("A", "B")}}

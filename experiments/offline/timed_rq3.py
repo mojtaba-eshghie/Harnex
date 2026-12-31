@@ -93,12 +93,18 @@ def deadline_dropped(gp, rm, mm) -> tuple[int, int]:
     return inf, longer
 
 
-def rand_cont_t(gp, cat: C.Catalog, m, rng: random.Random, steps_mode: bool, path: str | None = None):
+def rand_cont_t(gp, cat: C.Catalog, m, rng: random.Random, steps_mode: bool, path: str | None = None,
+                info: dict | None = None):
     """Seeded random continuation (events, the time step, tau calls); every concrete call gets a sampled result
     whose outcome event (mu' post rules of bundle path) follows it without a time step (steps mode: after the
-    call's tick, where the enforcer records it)."""
+    call's tick, where the enforcer records it).  ``info['spec_error']`` is set when an outcome event was applied
+    by force (the monitor reports a specification error there)."""
     word: list[str] = []
     missed = False
+
+    def note(before, o) -> None:
+        if info is not None and o is not None and not gp.enabled(before, o):
+            info["spec_error"] = True
     for _ in range(RAND_LEN):
         en = [e for e in gp.enabled_events(m) if e != TICK and e in cat.by_event]
         choices = en + (["<tau>"] if cat.tau else []) + (["<tick>"] if not steps_mode and gp.tick_enabled(m) else [])
@@ -108,7 +114,9 @@ def rand_cont_t(gp, cat: C.Catalog, m, rng: random.Random, steps_mode: bool, pat
         if e == "<tau>":
             if path is not None:
                 a = rng.choice(cat.tau)
+                before = m
                 m, o = C.apply_outcome(path, m, a, C.sample_result(path, a, rng))
+                note(before, o)
                 if o is not None:
                     word.append(o)
             continue
@@ -127,7 +135,9 @@ def rand_cont_t(gp, cat: C.Catalog, m, rng: random.Random, steps_mode: bool, pat
             m = gp.tick(m)
             word.append(TICK)
         if path is not None:
+            before = m
             m, o = C.apply_outcome(path, m, a, r)
+            note(before, o)
             if o is not None:
                 word.append(o)
     return word, m, gp.accepting(m) and not missed, missed
@@ -216,22 +226,26 @@ def task(pid: str, domain: str, old_dir: str, new_dir: str, upath: str) -> dict:
                 if not ro.denied:
                     c["accepted_own"] += int(ro.accepting and not ro.missed)
                     v_own, complete_own = ro.word, ro.accepting and not ro.missed
+                    se_own = R3.spec_error(ro.model_errors)
                 else:
                     if s2_own_ok:
                         c["spurious_block_own"] += 1
                     rpre = T.treplay(new_dir, own[:ro.denied[0]], own_ts[:ro.denied[0]] if own_ts else None,
                                      start=start, start_time=now, results=own_res[:ro.denied[0]])
                     v_own, complete_own = rpre.word, False
+                    se_own = R3.spec_error(rpre.model_errors)
                 c["deadline_missed_cont_own"] += int(bool(ro.missed))
                 d_own = CE.judge(ref, g, gp, p_old.mapping, eta, v_own, complete_own)
                 rng = random.Random(C.stable_seed("trq3r", pid, si, k, st))
-                vr, _, acc_r, missed_r = rand_cont_t(gp, cat2, r.marking, rng, steps_mode, new_dir)
+                info_r: dict = {}
+                vr, _, acc_r, missed_r = rand_cont_t(gp, cat2, r.marking, rng, steps_mode, new_dir, info_r)
                 c["accepted_rand"] += int(acc_r)
                 c["deadline_missed_cont_rand"] += int(missed_r)
                 d_rand = CE.judge(ref, g, gp, p_old.mapping, eta, vr, acc_r)
                 c["legacy_violations_admitted"] += int(CE.legacy_violation(g, gp, eta, lref, v_own, complete_own)
                                                        or CE.legacy_violation(g, gp, eta, lref, vr, acc_r))
-                if R3.count_violation(c, d_own, d_rand) and st == "S2" and cls == "conformant" \
+                if R3.count_violation(c, d_own, d_rand, se_own, bool(info_r.get("spec_error"))) \
+                        and st == "S2" and cls == "conformant" \
                         and len(witnesses) < 20:
                     dv = d_own if d_own.viol else d_rand
                     witnesses.append({"pair": pid, "session_index": si, "cut": k, "category": ref.cat, "u": ref.u,

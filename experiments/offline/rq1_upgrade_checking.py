@@ -16,6 +16,10 @@ B4 Progent-style:    accept iff every v2 tool name exists in v1 with the identic
 
 Output: results/rq1/{rq1_pairs.csv, rq1_summary.md, rq1_metrics.json, fig_rq1_*.pdf}. Resumable (key: pair id +
 content hash), seeded.
+
+Sharded runs (one batch job per shard): --shard i --of n --out DIR writes one part file per upgrade under
+DIR/parts and nothing else; --merge --out DIR checks that every part file is there and writes the result files
+under DIR (common.add_shard_args).  The figures are skipped with a message when matplotlib is not installed.
 """
 from __future__ import annotations
 
@@ -279,7 +283,9 @@ def write_summary(rows: list[dict], S: dict, partial_note: str) -> None:
 
 
 def figures(rows: list[dict], S: dict) -> None:
-    plt = C.mpl()
+    plt = C.mpl_or_skip("RQ1 figures")
+    if plt is None:
+        return
     import numpy as np
     # 1: overall P/R/F1 per method
     fig, ax = plt.subplots(figsize=(6.5, 2.4))
@@ -334,12 +340,23 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--fresh", action="store_true")
     ap.add_argument("--limit", type=int, default=0)
+    C.add_shard_args(ap)
     a = ap.parse_args()
+    global OUT
+    out = C.use_out(a)
+    if out is not None:
+        OUT = out
     OUT.mkdir(parents=True, exist_ok=True)
     pairs = C.discover_pairs()
     if a.limit:
         pairs = pairs[:a.limit]
     C.log(f"RQ1 start: {len(pairs)} pairs (fixtures={C.use_fixtures()}, bench complete={C.bench_complete()})", "rq1")
+    if a.shard is not None or a.merge:
+        rows = run_shards(pairs, a)
+        if rows is None:
+            return
+        finish(rows, time.time())
+        return
     sink = C.CsvSink(OUT / "rq1_pairs.csv", FIELDS, ("pair", "hash"), fresh=a.fresh)
     traces_cache: dict = {}
     hashes = {}
@@ -362,6 +379,45 @@ def main() -> None:
             print(f"  {k+1}/{len(pairs)} {p.pid} {time.time()-t0:.0f}s", flush=True)
     sink.close()
     rows = [r for r in C.read_csv(OUT / "rq1_pairs.csv") if hashes.get(r["pair"]) == r["hash"]]
+    finish(rows, t0)
+
+
+def run_shards(pairs: list, a) -> list[dict] | None:
+    """--shard: run this shard's upgrades, one part file each (named by upgrade and content hash; an existing part
+    file is kept, a failed upgrade writes none), and return None.  --merge: the rows of all part files, written
+    to rq1_pairs.csv in the order of the upgrade list."""
+    parts = OUT / "parts"
+    parts.mkdir(parents=True, exist_ok=True)
+    hashes = {p.pid: pair_hash(p) for p in pairs}
+    name = lambda p: p.pid.replace("/", "_").replace(":", "_") + f"__{hashes[p.pid][:12]}.json"
+    if a.merge:
+        C.require_parts(parts, [name(p) for p in pairs])
+        rows = [json.loads((parts / name(p)).read_text(encoding="utf-8")) for p in pairs]
+        import csv
+        with open(OUT / "rq1_pairs.csv", "w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=FIELDS, extrasaction="ignore")
+            w.writeheader()
+            for r in rows:
+                w.writerow({k: r.get(k, "") for k in FIELDS})
+        return C.read_csv(OUT / "rq1_pairs.csv")
+    todo = [p for p in C.take_shard(pairs, a) if a.fresh or not (parts / name(p)).exists()]
+    traces_cache: dict = {}
+    t0 = time.time()
+    for k, p in enumerate(todo):
+        try:
+            row = run_pair(p, traces_cache)
+        except Exception:
+            C.log(f"RQ1 error on {p.pid}: {traceback.format_exc(limit=3)}", "rq1")
+            FAILED.append(p.pid)                      # no part file: the merge then fails and a rerun retries it
+            continue
+        row["hash"] = hashes[p.pid]
+        (parts / name(p)).write_text(json.dumps({k2: C._fmt(row.get(k2)) for k2 in FIELDS}), encoding="utf-8")
+        print(f"  {k+1}/{len(todo)} {p.pid} {time.time()-t0:.0f}s", flush=True)
+    C.log(f"RQ1 shard {a.shard} of {a.of} done: {len(todo)} upgrades, {time.time()-t0:.0f}s", "rq1")
+    return None
+
+
+def finish(rows: list[dict], t0: float) -> None:
     S = summarize(rows)
     note = ("**Benchmark complete** (bench/pairs/_summary.json present)." if C.bench_complete() else
             "**PARTIAL: benchmark not complete when this ran** (results cover the pairs that existed).")

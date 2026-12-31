@@ -47,6 +47,12 @@ holds the sums over the categories.  Unit: cuts.
                         completion exists).  They reproduce the earlier counts on the same cuts, so that every
                         difference can be attributed to a category (compare_migration.py).
   accepted_own / accepted_rand, model_errors_own   as before.
+  violations_spec_error   among violations_admitted: cuts with a violating continuation inside which the monitor
+                        reported a specification error (an outcome event applied by force).  Such a continuation
+                        is not admitted in the strict sense of the formal record; it is judged and counted all the
+                        same.  violations_spec_error_only: cuts whose every violating continuation is of this
+                        kind, so violations_admitted - violations_spec_error_only are the cuts with a violating
+                        continuation in which nothing was reported.
 Outcomes: every session carries its results (common.corpus_results: turns text, else result_summary; generated
   runs: sampled results).  The v1 session is built through the enforcer with the post-call hook, so the migrated
   log carries results; migrate() translates them and S2's checked replay executes the outcome events.
@@ -84,7 +90,8 @@ METRICS = ["cuts", "migrated", "violations_admitted_own", "violations_admitted_r
            "unsafe_steps_admitted_own", "unsafe_steps_admitted_rand", "obligations_lost", "obligations_lost_events",
            "spurious_blocks", "spurious_blocks_events", "spurious_block_own", "deadlock_introduced", "not_live",
            "non_migratable", "refused_liveness", "silent_migration", "replayable", "accepted_own", "accepted_rand",
-           "non_migratable_outcome", "model_errors_own", "ref_no_completion", "old_history_not_run",
+           "non_migratable_outcome", "model_errors_own", "violations_spec_error", "violations_spec_error_only",
+           "ref_no_completion", "old_history_not_run",
            "legacy_silent", "legacy_trivial", "legacy_silent_migrated", "legacy_trivial_migrated",
            "legacy_migrated", "legacy_violations_admitted", "legacy_silent_migration"]
 CATS = CE.CATS
@@ -125,6 +132,7 @@ def rand_cont(enf: Enforcer, cat: C.Catalog, start, rng: random.Random, path: st
     g = enf.graph
     m = start
     evs: list[str] = []
+    errs: list[dict] = []
     for _ in range(RAND_LEN):
         en = [e for e in g.enabled_events(m) if e in cat.by_event]
         choices = en + (["<tau>"] if cat.tau else [])
@@ -138,10 +146,18 @@ def rand_cont(enf: Enforcer, cat: C.Catalog, start, rng: random.Random, path: st
             m = g.execute(m, e)
             evs.append(e)
         if path is not None:
+            before = m
             m, o = C.apply_outcome(path, m, a, C.sample_result(path, a, rng))
             if o is not None:
                 evs.append(o)
-    return C.Replay([], [], evs, m, g.accepting(m))
+                if not g.enabled(before, o):         # applied by force: the monitor reports a specification error
+                    errs.append({"kind": "outcome_not_enabled", "event": o})
+    return C.Replay([], [], evs, m, g.accepting(m), errs)
+
+
+def spec_error(model_errors) -> bool:
+    """A specification error in the sense of the formal record: an outcome event that was applied by force."""
+    return any(x.get("kind") == "outcome_not_enabled" for x in (model_errors or []))
 
 
 def check_viol(gp, g, eta, u, v, complete: bool) -> tuple[bool, str]:
@@ -213,8 +229,19 @@ def count_cut(c: Counter, r, ref: CE.CutRef, st: str, v1_live: bool, legacy: tup
     return True
 
 
-def count_violation(c: Counter, d_own: CE.Verdict, d_rand: CE.Verdict) -> bool:
-    """The observed-violation counters of one migrated cut from the verdicts on its two continuations."""
+def count_violation(c: Counter, d_own: CE.Verdict, d_rand: CE.Verdict, se_own: bool = False,
+                    se_rand: bool = False) -> bool:
+    """The observed-violation counters of one migrated cut from the verdicts on its two continuations.
+
+    ``se_own`` / ``se_rand`` say whether the monitor reported a specification error (an outcome event applied by
+    force) inside the judged continuation.  Such a continuation is not admitted in the strict sense of the formal
+    record, but it is judged and counted like every other one.  ``violations_spec_error`` counts the cuts with a
+    violating continuation of this kind, and ``violations_spec_error_only`` the cuts whose every violating
+    continuation is of this kind (``violations_admitted`` minus this number are the cuts with a violating
+    continuation in which nothing was reported)."""
+    c["violations_spec_error"] += int((d_own.viol and se_own) or (d_rand.viol and se_rand))
+    c["violations_spec_error_only"] += int((d_own.viol or d_rand.viol) and (se_own or not d_own.viol)
+                                           and (se_rand or not d_rand.viol))
     c["violations_admitted_own"] += int(d_own.viol)
     c["unsafe_steps_admitted_own"] += int(d_own.viol and d_own.prefix)
     c["violations_admitted_rand"] += int(d_rand.viol)
@@ -315,12 +342,12 @@ def task(pid: str, domain: str, old_dir: str, new_dir: str, upath: str) -> dict:
                 c["model_errors_own"] += int(bool(ro.model_errors))
                 if not ro.denied:
                     c["accepted_own"] += 1
-                    v_own, complete_own = ro.allowed_events, ro.accepting
+                    v_own, complete_own, se_own = ro.allowed_events, ro.accepting, spec_error(ro.model_errors)
                 else:
                     if s2_own_ok:
                         c["spurious_block_own"] += 1
                     rp = run_cont(enf2, r.marking, own[:ro.denied[0]], own_res[:ro.denied[0]])
-                    v_own, complete_own = rp.allowed_events, False
+                    v_own, complete_own, se_own = rp.allowed_events, False, spec_error(rp.model_errors)
                 d_own = CE.judge(ref, g, gp, p_old.mapping, eta, v_own, complete_own)
                 # random continuation (every step admitted by construction)
                 rng = random.Random(C.stable_seed("rq3r", pid, si, k, st))
@@ -330,7 +357,7 @@ def task(pid: str, domain: str, old_dir: str, new_dir: str, upath: str) -> dict:
                 c["legacy_violations_admitted"] += int(
                     CE.legacy_violation(g, gp, eta, lref, v_own, complete_own)
                     or CE.legacy_violation(g, gp, eta, lref, rr.allowed_events, rr.accepting))
-                if count_violation(c, d_own, d_rand):
+                if count_violation(c, d_own, d_rand, se_own, spec_error(rr.model_errors)):
                     bp["violations_admitted"] += 1
                     if st == "S2" and cls == "conformant" and len(witnesses) < 20:
                         dv = d_own if d_own.viol else d_rand
@@ -397,7 +424,9 @@ def summarize(rows: list[dict], by_pos_all: list[dict]) -> dict:
 
 
 def figures(S: dict) -> None:
-    plt = C.mpl()
+    plt = C.mpl_or_skip("RQ2 figures")
+    if plt is None:
+        return
     import numpy as np
     mets = ["violations_admitted_rate", "obligations_lost_rate", "spurious_blocks_rate", "deadlock_introduced_rate",
             "silent_migration_rate", "non_migratable_rate"]
