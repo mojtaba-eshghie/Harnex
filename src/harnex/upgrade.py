@@ -634,6 +634,18 @@ _REACH_MEMO: dict[tuple[str, int | None], int] = {}
 _LIVE_MEMO: dict[tuple[str, int | None], LivenessReport] = {}
 
 
+def time_convention_clash(g: Graph, gp: Graph) -> str:
+    """Empty unless both graphs are timed and measure time differently (time source, or the unit with
+    timestamps).  Such graphs have no common time step: the refinement G' <= G, which shares the time step, and the
+    comparison of timed histories at a migration are then meaningless, so the upgrade is refused."""
+    def conv(x: Graph):
+        return None if not x.timed else (("steps",) if x.time_source == "steps" else ("timestamps", x.time_unit))
+    a, b = conv(g), conv(gp)
+    if a is None or b is None or a == b:
+        return ""
+    return f"time convention: the specifications measure time differently (old: {a}, new: {b})"
+
+
 def reach_size(g: Graph, limit: int | None = 500000) -> int:
     """|reach(G)|, memoised by graph hash (check-chain reuses reach tables)."""
     key = (graph_hash(g), limit)
@@ -704,7 +716,10 @@ def check_upgrade(old: Bundle, new: Bundle, up: Upgrade, reach_limit: int | None
                             f"{[(v['pre_event'], v['outcome_event']) for v in ol['violations'][:5]]} "
                             f"(waived: require_outcome_lint false; model errors possible at run time)")
     lint_fail = bool(outcomes) and not outcomes["ok"] and up.require_outcome_lint
-    if not o1.ok:
+    clash = time_convention_clash(old.graph, new.graph)
+    if clash:
+        cls, reason = REFUSED, clash
+    elif not o1.ok:
         bad = sorted({x.tool for x in o1.tools if not x.covered})
         reason = "O1 coverage: " + (f"uncovered effectful tools {bad}" if bad else
                                     f"mapping targets unknown events {o1.unknown_events}")
@@ -1159,6 +1174,9 @@ def gate(v1dir: str | Path, v2dir: str | Path, upgrade_path: str | Path, cert: d
             elif files[k] != actual[k]:
                 reasons.append(f"hash mismatch for {k}: the certificate was issued for a different file")
     eta = normalize_eta(new.graph, old.graph, up.eta)
+    clash = time_convention_clash(old.graph, new.graph)
+    if clash:
+        reasons.append(clash)
     cc = verify_certificate(new.graph, old.graph, cert, eta)
     if not cc.ok:
         reasons.append(f"O3 certificate invalid: {cc.reason}")

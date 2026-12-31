@@ -967,3 +967,23 @@ def test_cli_migrate_takes_the_observation_time(release_dir, tmp_path, capsys):
     assert saved["observed"] == 500.5 and saved["time_origin"] == 500.5
     assert cli_main(args) == 0                                           # default: the wall clock
     assert json.loads(capsys.readouterr().out)["observed_at"] > 1.0e9
+
+
+def test_static_check_refuses_different_time_conventions():
+    """The static upgrade check refuses an upgrade whose two timed graphs differ in time unit or time source; an
+    untimed graph on either side, or equal conventions, is not affected."""
+    from harnex.upgrade import CONFORMANT_CLASSES, REFUSED, Bundle, Upgrade, check_upgrade
+
+    def b(t: Triple) -> Bundle:
+        return Bundle(t.harness, t.graph, t.mapping)
+
+    up = Upgrade("u", ID, {})
+    base = deadline_triple(2, unit=1.0)
+    rep = check_upgrade(b(base), b(deadline_triple(2, name="G2", unit=60.0)), up)
+    assert rep.classification == REFUSED and rep.reason.startswith("time convention")
+    steps = Triple(graph(["deploy", "verify", "other", "x"], [resp("deploy", "verify", 2)], "G3", excluded=["x"],
+                         time_source="steps"))
+    assert check_upgrade(b(base), b(steps), up).reason.startswith("time convention")
+    assert check_upgrade(b(base), b(deadline_triple(2, name="G4")), up).classification in CONFORMANT_CLASSES
+    untimed = Triple(graph(["deploy", "verify", "other", "x"], [resp("deploy", "verify")], "G5", excluded=["x"]))
+    assert check_upgrade(b(untimed), b(deadline_triple(2, name="G6", unit=60.0)), up).classification in CONFORMANT_CLASSES
