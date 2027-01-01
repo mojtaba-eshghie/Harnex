@@ -62,10 +62,19 @@ def pair_hash(p: C.Pair) -> str:
 
 
 # ------------------------------------------------------------------ baselines
+def _content(obj) -> str:
+    """Canonical JSON of a bundle part without its labels (name, version), which differ in every upgrade."""
+    d = dict(obj.to_json())
+    for k in ("name", "version"):
+        d.pop(k, None)
+    return json.dumps(d, sort_keys=True)
+
+
 def b1(old, new) -> str:
-    same_tools = set(old.harness.tools) == set(new.harness.tools)
-    same_spec = json.dumps(old.graph.to_json(), sort_keys=True) == json.dumps(new.graph.to_json(), sort_keys=True)
-    return "accept" if same_tools and same_spec else "reject"
+    """Unchanged interpretation: accept only if the harness (tools, sub-agents), the interpretation (pre-call and
+    post-call rules) and the DCR specification are all unchanged, names and versions of the files aside."""
+    same = all(_content(getattr(old, part)) == _content(getattr(new, part)) for part in ("harness", "mapping", "graph"))
+    return "accept" if same else "reject"
 
 
 def _targets(b, tool: str) -> frozenset:
